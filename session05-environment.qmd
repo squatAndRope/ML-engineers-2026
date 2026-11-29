@@ -1,0 +1,235 @@
+---
+title: "Your Python environment and reproducibility"
+subtitle: "Session 5 · Topic 1.5 · Tue 15 Dec"
+format: revealjs
+---
+
+## Today
+
+::: {.agenda}
+1. Where Python lives: interpreter, packages, environments
+2. The terminal
+3. Setting up the course environment (one script)
+4. Notebooks vs scripts, Jupyter Lab and VS Code
+5. Reproducibility: versions, seeds, paths, restart-and-run-all
+:::
+
+## Why this matters
+
+A calculation report states the code, its version and the input files.
+A Python analysis needs the same:
+
+- which Python and which package versions?
+- which data file, from which folder?
+- does it give the **same numbers** when someone else runs it — or when you run it in a year?
+
+# Your Python environment {.divider}
+
+## What is actually installed?
+
+- **Python interpreter** — the program that runs your code (`python`)
+- **packages** — extra libraries: NumPy, pandas, Matplotlib, scikit-learn, ...
+- **pip** — installs packages: `pip install pandas`
+- **virtual environment** — a separate folder with its own Python + packages for one project
+
+::: {.tip}
+Why separate environments? Project A needs pandas 2.1, project B needs 2.2. Without
+environments one of them breaks. With them, each project has exactly what it was tested with
+— the same idea as recording the solver version in a calculation report.
+:::
+
+## The terminal
+
+| Windows (PowerShell) | macOS / Linux | What it does |
+|---|---|---|
+| `cd folder` | `cd folder` | go into a folder |
+| `cd ..` | `cd ..` | go one level up |
+| `dir` | `ls` | list files |
+| `pwd` | `pwd` | where am I? |
+| `mkdir name` | `mkdir name` | new folder |
+
+- you type a command, press Enter, read the answer
+- **Tab** completes names; **↑** repeats the previous command
+
+## Setting up the course environment
+
+1. install **Python 3.12** from python.org (Windows: tick *Add python.exe to PATH*)
+2. create a folder for the course, e.g. `ml-course`
+3. download the setup script from the course site and run it in that folder:
+
+```bash
+# Windows (PowerShell)
+powershell -ExecutionPolicy Bypass -File setup_env.ps1
+
+# macOS / Linux
+bash setup_env.sh
+```
+
+The script creates `.venv`, installs all course packages and registers a Jupyter kernel.
+
+## Using the environment
+
+```bash
+# activate (every time you open a new terminal)
+.venv\Scripts\Activate.ps1        # Windows
+source .venv/bin/activate         # macOS / Linux
+
+python --version                  # Python 3.12.x
+python -c "import pandas; print(pandas.__version__)"
+jupyter lab                       # opens in the browser
+```
+
+- `(.venv)` at the start of the prompt = the environment is active
+- no admin rights or problems with installing? **Google Colab** works for the whole course
+
+## Installing and removing packages
+
+```bash
+pip install scipy                 # newest version
+pip install "pandas==2.2.3"       # an exact version
+pip list                          # what is installed
+pip show pandas                   # details of one package
+pip uninstall scipy
+```
+
+::: {.muted}
+Install into the **active** environment only. If `pip` installs "somewhere else",
+check `python -m pip --version` — it shows which Python it belongs to.
+:::
+
+## Notebook or script?
+
+::: {.columns}
+::: {.column width="50%"}
+**Notebook** `.ipynb`
+
+- explore, try, plot, explain
+- code + results + text together
+- danger: cells run in any order
+:::
+::: {.column width="50%"}
+**Script / module** `.py`
+
+- checked, reusable code
+- runs top to bottom, the same every time
+- `python analysis.py`
+:::
+:::
+
+Typical workflow: explore in a notebook → move what works into `.py` → import it back.
+
+**Editors:** Jupyter Lab (notebooks) · VS Code (both, with Python and Jupyter extensions)
+
+## Your turn (10 min)
+
+::: {.exercise}
+1. Install Python 3.12 and run the setup script (or open Colab if this fails —
+   we fix installations after the session).
+2. Start `jupyter lab`, create a notebook, select the kernel **Python (ML engineers)**.
+3. Run `import numpy, pandas, matplotlib; print(pandas.__version__)`.
+4. Copy your `bracket.py` into the course folder and import it in the notebook.
+:::
+
+# Reproducibility {.divider}
+
+## 1. Pinned versions
+
+```bash
+pip freeze > requirements.txt     # exact versions of everything installed
+pip install -r requirements.txt   # recreate on another machine
+```
+
+```{python}
+import sys, numpy, pandas
+print(sys.version.split()[0], numpy.__version__, pandas.__version__)
+```
+
+::: {.tip}
+The case "model passport" in Module 3 asks for package versions. `pip freeze` is
+where you get them.
+:::
+
+## 2. Random seeds
+
+```{python}
+import numpy as np
+
+print(np.random.default_rng().normal(size=3).round(3))   # different every run
+rng = np.random.default_rng(42)
+print(rng.normal(size=3).round(3))                       # the same every run
+```
+
+- train / test splits, sampling and neural-network training all use random numbers
+- fix the **seed** and record it — otherwise nobody (you included) can repeat the result
+
+## 3. Relative paths
+
+::: {.columns}
+::: {.column width="50%"}
+✗
+
+```python
+pd.read_csv(r"C:\Users\Olena\Desktop\new\bracket_final2.csv")
+```
+:::
+::: {.column width="50%"}
+✓
+
+```python
+pd.read_csv("data/bracket.csv")
+```
+:::
+:::
+
+- keep one project folder: `data/`, `notebooks/`, `bracket.py`, `requirements.txt`
+- paths relative to the project folder work on any computer
+
+## 4. Restart and run all
+
+- a notebook remembers variables from cells you **deleted** or ran out of order
+- before you trust or share a result: *Kernel → Restart Kernel and Run All Cells*
+  (Colab: *Runtime → Restart and run all*)
+- if it fails or gives different numbers — the notebook was not reproducible
+
+```{python}
+#| error: true
+# after a restart: `yield_MPa` came from a cell that was deleted long ago
+stress_MPa = 6 * 1500 * 150 / (40 * 12 ** 2)
+sf = yield_MPa / stress_MPa
+```
+
+## A reproducibility checklist
+
+| | Question |
+|---|---|
+| ☐ | Is there a `requirements.txt` with exact versions? |
+| ☐ | Are all random seeds fixed and written down? |
+| ☐ | Are all paths relative to the project folder? |
+| ☐ | Does *Restart and run all* finish without errors? |
+| ☐ | Is the data file named and described (source, date)? |
+
+## Practice (25 min)
+
+::: {.exercise}
+1. Create the project structure `data/`, `notebooks/`, `bracket.py`.
+2. In a notebook: load `data/bracket.csv` with the `csv` module (Session 4) using a relative path.
+3. Draw 20 random loads between 500 and 3000 N with `np.random.default_rng(seed)`;
+   compute the mean stress. Run twice with and without a seed — compare.
+4. `pip freeze > requirements.txt`.
+5. *Restart and run all.* Fix whatever breaks.
+:::
+
+## Summary
+
+- each project gets its own **virtual environment**; `pip freeze` records versions
+- notebooks to explore, `.py` files for checked code
+- fix random seeds, use relative paths
+- *Restart and run all* before you trust a notebook
+
+**Next session:** version control with Git.
+
+## Practice at home (~1 h)
+
+- make sure `jupyter lab` starts from your environment (or Colab works)
+- move your Session 1–4 exercises into the project folder
+- create a free account on **github.com** if you have not yet

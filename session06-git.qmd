@@ -1,0 +1,228 @@
+---
+title: "Version control with Git"
+subtitle: "Session 6 · Topic 2.1 · Thu 17 Dec"
+format: revealjs
+---
+
+## Today
+
+::: {.agenda}
+1. Why version control
+2. Git: repository, commit, history
+3. Seeing and undoing changes
+4. GitHub: a copy of your work online
+5. Branches and merge conflicts
+:::
+
+# Why version control {.divider}
+
+## The problem
+
+```
+bracket_final.py
+bracket_final_v2.py
+bracket_final_v2_corrected.py
+bracket_final_v2_corrected_KB_NEW.py
+```
+
+- which one produced the results in the report?
+- what changed between v2 and v2_corrected — and why?
+- how do two people work on the same code?
+
+## Git in one picture
+
+```
+ working folder  ──git add──►  staging area  ──git commit──►  history (.git)
+   (your files)                (what goes into                (snapshots with
+                                the next snapshot)              message, author, date)
+```
+
+- a **repository** = a folder whose history Git tracks
+- a **commit** = a saved snapshot of the project + a message saying why
+- you can look at any snapshot, compare them, go back
+
+# Git: the daily cycle {.divider}
+
+## One-time setup
+
+```bash
+git --version
+git config --global user.name  "Your Name"
+git config --global user.email "you@example.com"
+git config --global init.defaultBranch main
+```
+
+::: {.muted}
+Windows: install *Git for Windows* (git-scm.com) — keep the default options.
+:::
+
+## The daily cycle
+
+```bash
+cd ml-course
+git init                      # once: start tracking this folder
+git status                    # what changed?
+git add bracket.py            # choose what goes into the snapshot
+git commit -m "Add bending stress function"
+git log --oneline             # history
+```
+
+```
+a41f2c9 Add bending stress function
+```
+
+**status → add → commit**, many times a day.
+
+## Seeing what changed
+
+```bash
+git diff                      # changes not yet added
+git diff --staged             # changes added, not yet committed
+git show a41f2c9              # one commit in detail
+```
+
+```diff
+ def bending_stress(F, t, L=150, b=40):
+-    return 6 * F * L / (b * t * t)
++    """Max bending stress of a rectangular cantilever, MPa."""
++    return 6 * F * L / (b * t ** 2)
+```
+
+## Good commit messages
+
+| ✗ | ✓ |
+|---|---|
+| `update` | `Add deflection function` |
+| `fix` | `Fix unit error: load was in kN, not N` |
+| `asdf` | `Read run results from CSV` |
+
+- one commit = one logical change
+- the message answers: **what** and **why**
+
+## `.gitignore`: what Git should not track
+
+```
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.log
+results/
+```
+
+- environments, temporary files, large generated results
+- never commit passwords or confidential data
+
+::: {.tip}
+Calculation results from a confidential project do not belong in a public repository.
+Keep code public or private on GitHub, data where your organisation allows.
+:::
+
+## Undoing things
+
+```bash
+git restore bracket.py            # throw away uncommitted changes in a file
+git restore --staged bracket.py   # un-add (keep the changes)
+git checkout a41f2c9 -- bracket.py  # get the file as it was in that commit
+git revert a41f2c9                # a new commit that undoes an old one
+```
+
+::: {.muted}
+Everything committed can be recovered. Uncommitted work cannot — commit often.
+:::
+
+## Your turn (15 min)
+
+::: {.exercise}
+1. Configure your name and e-mail in Git.
+2. `git init` your course folder, add a `.gitignore` with `.venv/`.
+3. Commit `bracket.py`, `requirements.txt` and your notebook.
+4. Change the docstring of a function, look at `git diff`, commit again.
+5. `git log --oneline` — two commits?
+:::
+
+# GitHub {.divider}
+
+## GitHub: your repository online
+
+```bash
+# on github.com: New repository → "ml-course" (no README) → copy the URL
+git remote add origin https://github.com/<you>/ml-course.git
+git push -u origin main           # first time
+git push                          # afterwards
+git pull                          # get changes made elsewhere
+```
+
+- backup + access from any computer + sharing with colleagues
+- the first push asks you to log in (browser window or token)
+
+## Notebooks and Git
+
+- `.ipynb` files are JSON with outputs inside → diffs are hard to read
+- clear outputs before committing large notebooks (*Edit → Clear All Outputs*)
+- keep important functions in `.py` files — they diff nicely
+
+# Branches and conflicts {.divider}
+
+## Branches: try something without breaking `main`
+
+```bash
+git switch -c fillet-correction    # new branch
+# ... edit, add, commit ...
+git switch main                    # back
+git merge fillet-correction        # bring the work in
+```
+
+```
+main      ●───●───────────●  (merge)
+               \         /
+fillet          ●───●───●
+```
+
+## A merge conflict
+
+Two people changed **the same line** differently:
+
+```
+<<<<<<< HEAD
+    return 6 * F * L / (b * t ** 2)
+=======
+    return 6 * F * L / (b * t ** 2) * Kt
+>>>>>>> fillet-correction
+```
+
+1. open the file, decide what the line should be (often: discuss with the colleague)
+2. delete the markers `<<<<<<<`, `=======`, `>>>>>>>`
+3. `git add bracket.py` → `git commit`
+
+::: {.tip}
+A conflict is not an error — Git refuses to guess an engineering decision for you.
+:::
+
+## Practice (25 min)
+
+::: {.exercise}
+1. Create an empty repository on GitHub and push. Refresh the page — your files are there.
+2. Create a branch `deflection`, add a `deflection()` function, commit, merge into `main`.
+3. Simulate a conflict: on a branch change the default `L` to 200, on `main` change it to 180,
+   then merge. Resolve the conflict and commit.
+4. Push and look at the history on GitHub.
+:::
+
+## Summary
+
+- Git: **status → add → commit**, `log` and `diff` to look back
+- `.gitignore` for things that should not be tracked
+- GitHub: `push` to back up and share, `pull` to update
+- branches for experiments; a conflict = a decision Git leaves to you
+
+**After the break:** data fundamentals — what a dataset of calculations looks like.
+
+## Over the break
+
+::: {.muted}
+No obligatory homework. If you want to practise:
+:::
+
+- commit your Session 1–5 exercises and push them to GitHub
+- send me the link to your repository
+- write down anything that did not work — we start Session 7 with your questions

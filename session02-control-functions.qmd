@@ -1,0 +1,325 @@
+---
+title: "Control flow and functions"
+subtitle: "Session 2 · Topic 1.2 · Thu 3 Dec"
+format: revealjs
+---
+
+## Quick recap
+
+```{python}
+F, L, b, t = 1500, 150, 40, 12           # N, mm, mm, mm
+sigma_MPa = 6 * F * L / (b * t ** 2)
+sf = 355 / sigma_MPa
+print(f"sigma = {sigma_MPa:.1f} MPa, SF = {sf:.2f}, OK: {sf >= 1.5}")
+```
+
+::: {.muted}
+Types, variables, operators. Today: let the program **decide** and **repeat**, and package
+a calculation so you write it only once.
+:::
+
+## Today
+
+::: {.agenda}
+1. Decisions: `if` / `elif` / `else`
+2. Repetition: `for` and `while`
+3. Stopping a loop: `break`, `continue`
+4. Functions: arguments and return values
+5. Variable scope
+:::
+
+# Decisions: `if` {.divider}
+
+## `if` / `elif` / `else`
+
+```{python}
+sf = 1.32
+
+if sf >= 2.0:
+    print("OK, with margin")
+elif sf >= 1.5:
+    print("OK")
+elif sf >= 1.0:
+    print("Below required margin – check the design")
+else:
+    print("FAILURE: yield stress exceeded")
+```
+
+- the colon `:` opens a block; the block is **indented** (4 spaces)
+- Python checks the conditions from top to bottom and runs **the first** that is true
+
+## Indentation matters
+
+::: {.columns}
+::: {.column width="50%"}
+```python
+if sf < 1.5:
+    print("Rejected")
+    print("Increase thickness")
+print("Check finished")
+```
+Last line always runs.
+:::
+::: {.column width="50%"}
+```python
+if sf < 1.5:
+    print("Rejected")
+print("Increase thickness")
+print("Check finished")
+```
+Now "Increase thickness" is printed **every time**.
+:::
+:::
+
+::: {.muted}
+Other languages use `{ }` for blocks. Python uses indentation — it is part of the syntax.
+:::
+
+## Conditions on several criteria
+
+```{python}
+sf, deflection_mm = 1.62, 1.4
+
+if sf >= 1.5 and deflection_mm <= 1.0:
+    verdict = "accepted"
+elif sf >= 1.5:
+    verdict = "strength OK, too flexible"
+else:
+    verdict = "rejected"
+print(verdict)
+```
+
+::: {.tip}
+Write the strictest or most dangerous case so it cannot be skipped by an earlier branch.
+Read the chain top to bottom and ask: which branch catches SF = 0.9?
+:::
+
+# Repetition: loops {.divider}
+
+## `for`: repeat for every item
+
+```{python}
+for t in [8, 10, 12, 16, 20]:
+    sigma = 6 * 1500 * 150 / (40 * t ** 2)
+    print(f"t = {t:2d} mm  ->  sigma = {sigma:6.1f} MPa")
+```
+
+- `t` takes each value in turn; the indented block runs once per value
+- `[8, 10, ...]` is a **list** — more about lists in Session 3
+
+## `range()`: sequences of numbers
+
+```{python}
+print(list(range(5)))          # 0 .. 4
+print(list(range(2, 10, 2)))   # start, stop (excluded), step
+```
+
+```{python}
+total = 0
+for load in range(500, 3001, 500):     # 500, 1000, ..., 3000 N
+    total = total + load
+print("sum of loads:", total)
+```
+
+- the **accumulator** pattern: start with 0, add in each step
+
+## Counting and finding the worst case
+
+```{python}
+n_fail = 0
+worst_sf = float("inf")
+for load in range(500, 3001, 250):
+    sf = 355 / (6 * load * 150 / (40 * 12 ** 2))
+    if sf < 1.5:
+        n_fail += 1
+    if sf < worst_sf:
+        worst_sf, worst_load = sf, load
+print(n_fail, "loads fail;", f"worst SF {worst_sf:.2f} at {worst_load} N")
+```
+
+- counters and "best so far" are accumulators too
+- `float("inf")` — a start value larger than anything you will meet
+
+## `while`: repeat until a condition changes
+
+Find the smallest thickness (step 0.5 mm) that gives SF ≥ 1.5:
+
+```{python}
+t = 6.0
+sf = 0
+while sf < 1.5:
+    t = t + 0.5
+    sigma = 6 * 1500 * 150 / (40 * t ** 2)
+    sf = 355 / sigma
+print(f"minimum thickness: {t} mm (SF = {sf:.2f})")
+```
+
+::: {.tip}
+Use `for` when you know what to loop over, `while` when you only know when to stop.
+Make sure the condition can become false, or the loop never ends (in Colab: ■ stop button).
+:::
+
+## `break` and `continue`
+
+```{python}
+for t in [8, 10, 12, 14, 16]:
+    sigma = 6 * 1500 * 150 / (40 * t ** 2)
+    if sigma > 355:
+        continue            # skip this one, go to the next t
+    print(f"first acceptable thickness: {t} mm")
+    break                   # leave the loop
+```
+
+## A safe `while`: a limit on iterations
+
+```{python}
+t, sf, n_iter = 6.0, 0, 0
+while sf < 1.5:
+    n_iter += 1
+    if n_iter > 100:
+        print("no solution found within 100 steps")
+        break
+    t += 0.5
+    sf = 355 / (6 * 3000 * 150 / (40 * t ** 2))
+print(t, round(sf, 2), n_iter)
+```
+
+- iterative engineering calculations always need a **maximum number of iterations**
+
+## Your turn (10 min)
+
+::: {.exercise}
+Loads from 500 N to 3000 N in steps of 250 N, thickness 12 mm.
+
+1. For each load print the stress and `"OK"` or `"FAIL"` (SF below 1.5 = fail).
+2. Count how many loads pass.
+3. *Bonus:* with `while`, find the largest load (step 10 N) that still gives SF ≥ 1.5.
+:::
+
+# Functions {.divider}
+
+## Why functions?
+
+We already typed `6 * F * L / (b * t ** 2)` many times.
+
+- a function = **a named, reusable piece of calculation**
+- fewer copy-paste errors: fix the formula in one place
+- the name documents the intent: `bending_stress(...)`
+
+## Defining a function
+
+```{python}
+def bending_stress(F, L, b, t):
+    """Max bending stress of a rectangular cantilever, MPa (F in N, lengths in mm)."""
+    return 6 * F * L / (b * t ** 2)
+
+s = bending_stress(1500, 150, 40, 12)
+print(f"{s:.1f} MPa")
+```
+
+- `def name(parameters):` + indented body
+- `return` sends the result back; without it, the function returns `None`
+- the text in `"""..."""` is a **docstring**: what the function does, units
+
+## Default values and keyword arguments
+
+```{python}
+def bending_stress(F, t, L=150, b=40):
+    return 6 * F * L / (b * t ** 2)
+
+print(bending_stress(1500, 12))              # uses L=150, b=40
+print(bending_stress(1500, 12, L=200))       # override one value
+print(bending_stress(t=12, F=1500, b=50))    # keywords: any order
+```
+
+- parameters with defaults go **after** the ones without
+- keyword arguments make calls readable: you see what each number means
+
+## Functions calling functions
+
+```{python}
+def safety_factor(stress_MPa, yield_MPa=355):
+    return yield_MPa / stress_MPa
+
+def check_design(F, t):
+    sf = safety_factor(bending_stress(F, t))
+    status = "OK" if sf >= 1.5 else "FAIL"
+    return f"F={F} N, t={t} mm: SF={sf:.2f} {status}"
+
+print(check_design(1500, 12))
+print(check_design(2500, 10))
+```
+
+- `"OK" if condition else "FAIL"` — a one-line `if`
+
+## Returning several values
+
+```{python}
+def bracket_response(F, t, L=150, b=40, E=200_000):
+    stress = 6 * F * L / (b * t ** 2)
+    deflection = 4 * F * L ** 3 / (E * b * t ** 3)
+    return stress, deflection
+
+s, d = bracket_response(1500, 12)
+print(f"stress {s:.1f} MPa, deflection {d:.3f} mm")
+```
+
+- `200_000` — underscores make long numbers readable
+- `return a, b` returns both; `s, d = ...` unpacks them
+
+## Variables inside functions stay inside
+
+```{python}
+def area(b, t):
+    result = b * t
+    return result
+
+print(area(40, 12))
+# print(result)   -> NameError: 'result' is not defined
+```
+
+- names created inside a function are **local**
+- pass data in through **parameters**, get it out with **return**
+
+## Checking inputs inside a function
+
+```{python}
+def bending_stress(F, t, L=150, b=40):
+    """Max bending stress, MPa. F in N, t, L, b in mm."""
+    if t <= 0 or b <= 0:
+        raise ValueError(f"dimensions must be positive, got t={t}, b={b}")
+    return 6 * F * L / (b * t ** 2)
+
+print(bending_stress(1500, 12))
+```
+
+- `raise` stops with a clear message instead of returning nonsense
+- more about errors in Session 4
+
+## Practice (25 min)
+
+::: {.exercise}
+1. Write `deflection(F, t, L=150, b=40, E=200_000)` with a docstring.
+2. Write `is_acceptable(F, t, sf_min=1.5, max_deflection=2.0)` that returns `True`
+   only if **both** the stress and the deflection criteria are met.
+3. Loop over thicknesses 8–20 mm (step 1) for F = 2000 N and print the first
+   thickness that is acceptable.
+4. Write `min_thickness(F, step=0.5)` with a `while` loop and an iteration limit.
+   Check it for F = 1000, 2000 and 3000 N.
+:::
+
+## Summary
+
+- `if` / `elif` / `else` — decisions; indentation defines blocks
+- `for` — repeat over items; `while` — repeat until a condition; always a way out
+- `break` leaves a loop, `continue` skips to the next item
+- `def` — functions with parameters, defaults and `return`; docstring with units
+- names inside a function are local
+
+**Next session:** lists, tuples, dictionaries and sets.
+
+## Practice at home (~1 h)
+
+- finish the exercises
+- write `bracket_report(F, t)` that prints stress, deflection, SF and a verdict
+- try breaking your code on purpose (missing `:`, wrong indentation) and read the error

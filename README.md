@@ -1,7 +1,7 @@
 # Python & Data for Engineers
 
 Quarto slides for the 22 sessions of *Fundamentals of Machine Learning for Engineers*
-(1 Dec 2026 – 4 Mar 2027). Sessions 11–22 (Modules 3–4) are placeholder outlines. Published with GitHub Pages.
+(1 Dec 2026 – 18 Mar 2027). Sessions 15–26 (Modules 3–4) are placeholder outlines. Published with GitHub Pages.
 
 ## Structure
 
@@ -24,7 +24,7 @@ quarto publish gh-pages
 ```
 
 If you use a different repository name, replace `ML-engineers-2026` in
-`data.qmd`, `session06-pandas.qmd`, `scripts/setup_env.sh` and `scripts/setup_env.ps1`.
+`data.qmd`, `session09-pandas.qmd`, `scripts/setup_env.sh` and `scripts/setup_env.ps1`.
 
 ## PDF downloads
 
@@ -40,7 +40,7 @@ quarto publish gh-pages
 ## Edit and preview
 
 ```bash
-quarto preview session05-numpy.qmd
+quarto preview session08-numpy.qmd
 ```
 
 Code chunks run in Python (numpy, pandas, matplotlib, jupyter). Outputs are frozen

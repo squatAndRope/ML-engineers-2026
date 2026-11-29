@@ -1,0 +1,86 @@
+---
+title: "Classification: logistic regression"
+subtitle: "Session 17 · Topic 3.3 · Tue 16 Feb"
+format: revealjs
+---
+
+## Draft {.center}
+
+::: {.muted}
+Placeholder deck — the outline follows the course syllabus.
+Slides and the practice notebook are in preparation.
+:::
+
+## Today
+
+::: {.agenda}
+1. Logistic regression
+2. Multiclass classification
+3. Evaluation
+4. Practice
+:::
+
+# Logistic regression {.divider}
+
+## Logistic regression
+
+- Assumptions
+- Sigmoid, logits
+
+::: {.muted}
+TODO: slides
+:::
+
+# Multiclass classification {.divider}
+
+## Multiclass classification
+
+- One-vs-Rest
+- Softmax
+
+::: {.muted}
+TODO: slides
+:::
+
+# Evaluation {.divider}
+
+## Evaluation
+
+- Confusion matrix
+- Accuracy, precision, recall, F1
+- ROC-AUC
+
+::: {.muted}
+TODO: slides
+:::
+
+## In our context
+
+::: {.tip}
+- Target: case **passes / fails** the acceptance criterion
+- The two errors are not equal: calling an unacceptable case acceptable is **non-conservative**
+- So look at recall of the "fails" class and choose the decision threshold deliberately — not the default 0.5
+- Accuracy hides this when failing cases are rare
+:::
+
+## Practice (40 min)
+
+::: {.exercise}
+1. Train logistic regression for binary and multiclass tasks
+2. Build a confusion matrix and a ROC curve
+3. Compute the metrics, choose a conservative threshold and explain when accuracy is misleading
+:::
+
+## Case 1 issued {.smaller}
+
+::: {.case}
+**Machine learning: an engineering ML model with NumPy and scikit-learn.**
+Full cycle from calculation results to a model choice. Review: Session 21 (Tue 2 Mar).
+Estimated work: 6–8 h between sessions.
+:::
+
+## Summary
+
+::: {.muted}
+TODO
+:::

@@ -1,0 +1,306 @@
+---
+title: "Working with code"
+subtitle: "Session 4 · Topic 1.4 · Thu 10 Dec"
+format: revealjs
+---
+
+## Quick recap
+
+```{python}
+def bending_stress(F, t, L=150, b=40):
+    """Max bending stress of a rectangular cantilever, MPa."""
+    return 6 * F * L / (b * t ** 2)
+
+runs = [{"run_id": f"R{i:03d}", "thickness_mm": t, "load_N": 1500}
+        for i, t in enumerate([10, 12, 14], start=1)]
+[r["run_id"] for r in runs if 355 / bending_stress(r["load_N"], r["thickness_mm"]) >= 1.5]
+```
+
+::: {.muted}
+Lists, dictionaries, comprehensions. Today: what to do when the code does not work,
+and how to read and write files.
+:::
+
+## Today
+
+::: {.agenda}
+1. f-strings for reports
+2. Errors: reading a traceback
+3. Handling expected problems: `try` / `except`
+4. Objects, attributes, methods
+5. Files and paths
+6. Modules, packages and the standard library
+:::
+
+# f-strings for reports {.divider}
+
+## Formatting numbers
+
+```{python}
+sigma, sf, n = 287.456, 1.23456, 7
+print(f"{sigma:.1f} MPa | {sf:.2f} | {sigma:.3e} | {sf:.0%}")
+print(f"[{n:5d}] [{n:<5d}] [{n:05d}]")
+print(f"{'run':<6}{'stress':>10}")
+print(f"{'R001':<6}{sigma:>10.1f}")
+```
+
+| Spec | Meaning |
+|---|---|
+| `.2f` | 2 decimals |
+| `.3e` | scientific |
+| `.0%` | percent |
+| `>10` / `<6` | width 10 right / 6 left aligned |
+
+## Debug output in one go
+
+```{python}
+F, t = 1500, 12
+print(f"{F=}, {t=}, {bending_stress(F, t)=:.1f}")
+```
+
+- `{name=}` prints the name and the value — quick checks while developing
+
+# Errors {.divider}
+
+## Errors are normal
+
+```{python}
+#| error: true
+loads = [500, 1000, 1500]
+print(loads[3])
+```
+
+How to read a **traceback**:
+
+1. go to the **last line**: the error type and message
+2. look one line up: where it happened
+3. ask: what value did Python have at that moment?
+
+## A traceback through functions {.smaller}
+
+```{python}
+#| error: true
+def safety_factor(F, t):
+    return 355 / bending_stress(F, t)
+
+def report(run):
+    return f"{run['run_id']}: SF {safety_factor(run['load_N'], run['t_mm']):.2f}"
+
+report({"run_id": "R001", "load_N": 1500, "thickness_mm": 12})
+```
+
+- read from the bottom: `KeyError: 't_mm'` in `report` — the key is called `thickness_mm`
+
+## The errors you will see most
+
+| Error | Usual reason |
+|---|---|
+| `SyntaxError` | missing `:`, bracket or quote |
+| `IndentationError` | wrong spaces at the start of a line |
+| `NameError` | a typo in a name, or the variable was never created (cell not run?) |
+| `TypeError` | wrong type, e.g. `"12" + 3` |
+| `IndexError` | list position that does not exist |
+| `KeyError` | dictionary key that does not exist |
+| `ZeroDivisionError` | dividing by zero |
+| `ValueError` | right type, wrong value, e.g. `float("abc")` |
+| `FileNotFoundError` | wrong path or wrong working folder |
+
+## Debugging tools you already have {.smaller}
+
+```{python}
+def safety_factor(F, t):
+    s = bending_stress(F, t)
+    print("DEBUG stress =", s)          # look inside
+    return 355 / s
+
+safety_factor(1500, 12)
+```
+
+- `print()` intermediate values; `type(x)` when in doubt
+- test with simple numbers you can check by hand
+- `assert` — stop if something is not as expected:
+
+```{python}
+#| error: true
+t = -12
+assert t > 0, f"thickness must be positive, got {t}"
+```
+
+## Handling expected problems: `try` / `except`
+
+```{python}
+values = ["12.5", "13", "n/a", "11.8"]
+clean = []
+for v in values:
+    try:
+        clean.append(float(v))
+    except ValueError:
+        print(f"skipped bad value: {v!r}")
+print(clean)
+```
+
+::: {.muted}
+Catch only errors you expect and know how to handle. Never hide all errors with a bare `except:`.
+:::
+
+## `else` and `finally`
+
+```{python}
+def parse_load(text):
+    try:
+        value = float(text.replace(",", "."))
+    except ValueError:
+        raise ValueError(f"cannot read load from {text!r}") from None
+    else:
+        return value
+
+print(parse_load("1,5"), parse_load("2000"))
+```
+
+- `else` runs when nothing went wrong; `finally` runs always (e.g. closing a connection)
+- re-raise with a **clearer message** rather than silently returning `None`
+
+# Objects, attributes, methods {.divider}
+
+## Everything is an object
+
+```{python}
+material = "  S355 steel "
+print(material.strip().upper())          # methods: functions attached to the value
+print(material.count("s"), material.split())
+
+z = 3 + 4j
+print(z.real, z.imag, abs(z))            # attributes: values attached to the object
+
+loads = [1500, 500, 1000]
+loads.sort()
+print(loads)
+```
+
+- `obj.method(...)` does something with the object; `obj.attribute` is data stored in it
+- `dir(obj)` lists what is available; `help(obj.method)` explains it
+- pandas DataFrames work the same way: `df.shape`, `df.describe()`
+
+# Files and paths {.divider}
+
+## Paths with `pathlib`
+
+```{python}
+from pathlib import Path
+
+data_dir = Path("data")
+csv_path = data_dir / "bracket.csv"        # joins with the right separator
+print(csv_path, csv_path.exists(), csv_path.suffix)
+print(sorted(p.name for p in data_dir.glob("*.csv")))
+```
+
+- `/` joins path parts — works on Windows and macOS alike
+- use **relative** paths (`data/bracket.csv`), not `C:\Users\Name\...` — others can run your code
+
+## Writing and reading a text file
+
+```{python}
+with open("results.txt", "w") as f:
+    for t in [10, 12, 14]:
+        f.write(f"{t},{bending_stress(1500, t):.1f}\n")
+
+with open("results.txt") as f:
+    for line in f:
+        t, s = line.strip().split(",")
+        print(float(t), float(s))
+```
+
+- `with open(...) as f:` closes the file automatically
+- `"w"` write (overwrites), `"a"` append, default `"r"` read
+- each line is a **string**: `.strip()`, `.split(",")`, then convert
+
+## CSV with the standard library
+
+```{python}
+import csv
+
+with open("data/bracket.csv", newline="") as f:
+    reader = csv.DictReader(f)
+    first = next(reader)
+print({k: first[k] for k in ["run_id", "thickness_mm", "load_N"]})
+```
+
+- each row becomes a dictionary — but all values are **strings**
+- from Session 9 we let pandas do this work
+
+# Modules and packages {.divider}
+
+## `import`: use code written by others
+
+```{python}
+import math
+print(math.pi, math.sqrt(2), math.radians(30))
+
+from math import sin, cos
+print(round(sin(math.pi / 6), 3))
+
+import statistics as st
+print(st.mean([1.2, 1.5, 1.9]), st.stdev([1.2, 1.5, 1.9]))
+```
+
+- **module** = one `.py` file; **package** = a folder of modules (e.g. `pandas`)
+- **standard library** — comes with Python (`math`, `statistics`, `pathlib`, `csv`, `json`, `datetime`, ...)
+- other packages (NumPy, pandas) are installed separately — Session 5
+
+## Your own module
+
+Save the functions in a file `bracket.py`:
+
+```python
+# bracket.py
+def bending_stress(F, t, L=150, b=40):
+    return 6 * F * L / (b * t ** 2)
+```
+
+Then, in a notebook or another script in the same folder:
+
+```python
+from bracket import bending_stress
+bending_stress(1500, 12)
+```
+
+::: {.tip}
+Once a formula is checked, put it in a module. Every notebook then uses the same, tested version.
+:::
+
+## Good habits
+
+- meaningful names: `stress_MPa`, not `x2`
+- one function = one job; docstring with units
+- comments explain **why**, the code shows **what**
+- run the notebook top to bottom (*Runtime → Restart and run all*) before you trust it
+- style guide: PEP 8 — 4 spaces, `snake_case`, lines not too long
+
+## Practice (30 min)
+
+::: {.exercise}
+1. Write five runs (`run_id`, `thickness_mm`, `load_N`, `stress_MPa`) to `runs.csv`
+   (header line + one line per run).
+2. Read the file back, convert the numbers and compute the mean stress with `statistics.mean`.
+3. Add one broken line (`R099,abc,1500`) to the file and make your reader skip it
+   with `try` / `except`, printing a warning with the line number.
+4. Print a neat aligned report table with f-strings.
+5. Move your functions into `bracket.py` and import them.
+:::
+
+## Summary
+
+- f-strings: `:.2f`, `:.3e`, alignment, `{x=}` for debugging
+- read tracebacks from the bottom; most errors are typos or wrong types
+- `try` / `except` only for problems you expect; re-raise with a clear message
+- objects have attributes and methods
+- `pathlib` and relative paths; `with open(...)`, lines are strings
+- `import` modules; put checked functions in your own `.py` file
+
+**Next session:** your own Python environment and reproducibility.
+
+## Practice at home (~1 h)
+
+- finish the exercises
+- write `read_runs(path)` that returns a list of dictionaries with numbers converted
+- before Session 6: create a free account on **github.com**

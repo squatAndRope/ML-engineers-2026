@@ -3,7 +3,7 @@
 # (reveal.js print mode). Run after `quarto render`, then commit pdf/ and publish.
 #
 #   quarto render && scripts/make_pdfs.sh && quarto publish gh-pages
-#   scripts/make_pdfs.sh session11-ml-intro session12-linear-regression   # only these decks
+#   scripts/make_pdfs.sh session15-ml-intro session16-linear-regression   # only these decks
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
