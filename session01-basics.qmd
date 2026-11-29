@@ -198,6 +198,53 @@ print(F1, F2)
 - Python evaluates the **right side** first, then puts the result under the name
 - a variable holds the **last** value assigned to it
 
+## Labels, not boxes
+
+Predict in the chat — what does this print?
+
+```python
+x = 5
+y = x
+x = 10
+print(y)
+```
+
+## Labels, not boxes: the answer is `5` {.smaller}
+
+A variable is not a box that holds a value. It is a **label (name tag) attached to a value**.
+
+::: {.columns}
+::: {.column width="50%"}
+```
+x = 5      x ──► 5
+
+y = x      x ──► 5 ◄── y
+
+x = 10     x ──► 10
+           y ──► 5
+```
+:::
+::: {.column width="50%"}
+- `y = x` puts a **second label on the same value** — nothing is copied
+- `x = 10` **moves** the label `x` to a new value
+- `y` still points to `5`
+- assignment never changes a value, it only moves a name
+:::
+:::
+
+```{python}
+x = 5
+y = x
+print(y is x)     # True: two labels on one value
+x = 10
+print(y, y is x)
+```
+
+::: {.tip}
+Remember this picture — later today it explains why changing a **list** through one name
+changes it "for the other name too".
+:::
+
 ## Basic types
 
 ```{python}
@@ -361,11 +408,11 @@ print(loads)
 - **immutable**: `int`, `float`, `str`, `bool`, `tuple` — operations produce new values
 - **mutable**: `list`, `dict`, `set` — can be changed in place
 
-## Why it matters: two names, one object
+## Why it matters: two labels, one object
 
 ```{python}
 loads_a = [500, 1000]
-loads_b = loads_a           # NOT a copy: a second name for the same list
+loads_b = loads_a           # NOT a copy: a second label on the same list
 loads_b.append(9999)
 print(loads_a)
 
