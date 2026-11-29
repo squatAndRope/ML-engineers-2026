@@ -31,7 +31,7 @@ One dataset, the whole Modules 1–2 workflow, mostly hands-on:
 import pandas as pd
 from bracket import clean_bracket, validate     # your functions from Session 10
 
-df = clean_bracket("data/bracket_raw.csv")
+df, report = clean_bracket("data/bracket_raw.csv")
 validate(df)
 
 summary = (df.groupby("thickness_mm")
@@ -46,6 +46,8 @@ Your own functions from Sessions 10–13 do most of the work. Today you put them
 ## Task (60 min)
 
 ::: {.exercise}
+[→ Practice notebook (session14-workshop.ipynb)](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session14-workshop.ipynb){target="_blank"}
+
 **Option A — course data.** Starting from `bracket_raw.csv` only:
 
 1. produce a clean table identical in structure to `bracket.csv`;

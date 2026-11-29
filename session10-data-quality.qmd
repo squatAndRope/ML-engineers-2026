@@ -24,6 +24,8 @@ low.sort_values("safety_factor").head(3)           # sort
 ## Recap: your turn (5 min)
 
 ::: {.exercise}
+[→ Practice notebook (session10-data-quality.ipynb)](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session10-data-quality.ipynb){target="_blank"}
+
 Without looking at the old slides:
 
 1. How many runs have thickness above 15 mm **and** SF below 1.5?
@@ -286,6 +288,8 @@ solver → one line to get clean, checked data.
 ## Your turn (25 min)
 
 ::: {.exercise}
+[→ Practice notebook (session10-data-quality.ipynb)](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session10-data-quality.ipynb){target="_blank"}
+
 Start from `bracket_raw.csv` yourself (do not copy the slides):
 
 1. Read it correctly and list every problem you find (types, gaps, duplicates, ranges, status).

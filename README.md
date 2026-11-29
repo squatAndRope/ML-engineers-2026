@@ -26,6 +26,14 @@ quarto publish gh-pages
 If you use a different repository name, replace `ML-engineers-2026` in
 `data.qmd`, `session09-pandas.qmd`, `scripts/setup_env.sh` and `scripts/setup_env.ps1`.
 
+## Practice notebooks
+
+`notebooks/` holds one practice notebook per session (1–14) and `notebooks/solutions/` the worked
+solutions. Both are generated — edit the tasks in `scripts/make_notebooks.py`, then run
+`python3 scripts/make_notebooks.py`. The calendar links each notebook to Google Colab (opened from
+the `main` branch on GitHub, so push before you publish) and offers it as a download; the solutions
+link appears only after the session date.
+
 ## PDF downloads
 
 Each deck is also offered as a PDF (`pdf/sessionNN-*.pdf`, linked from the calendar).

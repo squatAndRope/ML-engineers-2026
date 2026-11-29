@@ -219,6 +219,8 @@ for f in findings: print("•", f)
 ## Your turn (30 min)
 
 ::: {.exercise}
+[→ Practice notebook (session12-eda.ipynb)](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session12-eda.ipynb){target="_blank"}
+
 Full EDA of `bracket.csv` — produce a notebook with a findings list at the end.
 
 1. Distributions of all columns; which are skewed?

@@ -123,6 +123,8 @@ Typical workflow: explore in a notebook → move what works into `.py` → impor
 ## Your turn (10 min)
 
 ::: {.exercise}
+[→ Practice notebook (session05-environment.ipynb)](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session05-environment.ipynb){target="_blank"}
+
 1. Install Python 3.12 and run the setup script (or open Colab if this fails —
    we fix installations after the session).
 2. Start `jupyter lab`, create a notebook, select the kernel **Python (ML engineers)**.
@@ -211,6 +213,8 @@ sf = yield_MPa / stress_MPa
 ## Practice (25 min)
 
 ::: {.exercise}
+[→ Practice notebook (session05-environment.ipynb)](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session05-environment.ipynb){target="_blank"}
+
 1. Create the project structure `data/`, `notebooks/`, `bracket.py`.
 2. In a notebook: load `data/bracket.csv` with the `csv` module (Session 4) using a relative path.
 3. Draw 20 random loads between 500 and 3000 N with `np.random.default_rng(seed)`;

@@ -1,0 +1,648 @@
+"""Build the practice notebooks for Sessions 1-14.
+
+For every session this writes
+    notebooks/<deck>.ipynb                      exercises with empty cells
+    notebooks/solutions/<deck>-solutions.ipynb  the same tasks with worked solutions
+
+Run from the project root:  python3 scripts/make_notebooks.py
+The tasks follow the practice slides of each deck; edit them here, not in the .ipynb files.
+"""
+from pathlib import Path
+
+import nbformat
+from nbformat.v4 import new_code_cell, new_markdown_cell, new_notebook
+
+SITE = "https://squatandrope.github.io/ML-engineers-2026"
+REPO = "squatAndRope/ML-engineers-2026"
+
+DATA_SETUP = '''\
+# Setup: run this cell first. It downloads course data into a local data/ folder (once).
+from pathlib import Path
+import urllib.request
+
+BASE = "https://squatandrope.github.io/ML-engineers-2026/data/"
+
+def get_data(name):
+    """Download a course data file to data/<name> if it is not there yet; return the path."""
+    path = Path("data") / name
+    if not path.exists():
+        path.parent.mkdir(exist_ok=True)
+        urllib.request.urlretrieve(BASE + name, path)
+    return path'''
+
+PANDAS_SETUP = DATA_SETUP + '''
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv(get_data("bracket.csv"))
+df.shape'''
+
+BRACKET_FUNCS = '''\
+# Functions from earlier sessions
+def bending_stress(F, t, L=150, b=40):
+    """Max bending stress of a rectangular cantilever, MPa (F in N, lengths in mm)."""
+    return 6 * F * L / (b * t ** 2)
+
+def deflection(F, t, L=150, b=40, E=200_000):
+    """Tip deflection of a rectangular cantilever, mm (F in N, lengths in mm, E in MPa)."""
+    return 4 * F * L ** 3 / (E * b * t ** 3)'''
+
+# Each session: (deck, title, cells). Cell kinds:
+#   ("md", text)                      markdown in both notebooks
+#   ("code", code)                    code in both notebooks
+#   ("task", text, starter, solution) task text; starter code (exercises) / solution (solutions)
+#   ("answer", text)                  markdown only in the solutions notebook
+S = []
+
+# --------------------------------------------------------------------------- Session 1
+S.append(("session01-basics", "Python language basics", [
+    ("md", "## Part 1 — the bracket in numbers\n\n"
+           "A welded cantilever bracket: width $b = 40$ mm, length $L = 150$ mm, thickness $t = 12$ mm, "
+           "tip load $F = 1500$ N, steel S355 (yield 355 MPa), $E = 200\\,000$ MPa.\n\n"
+           "Bending stress: $\\sigma = \\dfrac{6FL}{b\\,t^2}$"),
+    ("code", "F = 1500      # N\nL = 150       # mm\nb = 40        # mm\nt = 12        # mm\n"
+             "E = 200_000   # MPa\n\nsigma_MPa = 6 * F * L / (b * t ** 2)\nprint(f\"sigma = {sigma_MPa:.1f} MPa\")"),
+    ("task", "**1.** Compute the tip deflection $\\delta = \\dfrac{4FL^3}{E\\,b\\,t^3}$.\n\n"
+             "**2.** Compute the safety factor `sf = 355 / sigma_MPa`.\n\n"
+             "**3.** Print both with an f-string, deflection with 3 decimals.",
+     "# your code here\n",
+     "delta_mm = 4 * F * L ** 3 / (E * b * t ** 3)\nsf = 355 / sigma_MPa\n"
+     "print(f\"deflection = {delta_mm:.3f} mm, safety factor = {sf:.2f}\")"),
+    ("md", "## Part 2 — values from a file\n\nValues read from files arrive as **text**."),
+    ("task", "**1.** The thickness comes as `\"12\"` and the load as `\"1,5 kN\"`. "
+             "Convert both to numbers in mm and N (hint: `.replace(\",\", \".\")`, then `* 1000`).",
+     't_text = "12"\nload_text = "1,5 kN"\n\n# your code here\n',
+     't_text = "12"\nload_text = "1,5 kN"\n\n'
+     't = float(t_text)\nF = float(load_text.replace(" kN", "").replace(",", ".")) * 1000\n'
+     'print(t, F, type(t), type(F))'),
+    ("task", "**2.** Compute stress, deflection and safety factor; print them with units and sensible decimals.",
+     "# your code here\n",
+     "sigma_MPa = 6 * F * L / (b * t ** 2)\ndelta_mm = 4 * F * L ** 3 / (E * b * t ** 3)\nsf = 355 / sigma_MPa\n"
+     "print(f\"stress {sigma_MPa:.1f} MPa | deflection {delta_mm:.3f} mm | SF {sf:.2f}\")"),
+    ("task", "**3.** Write one boolean `acceptable` that is `True` only if SF ≥ 1.5 **and** deflection ≤ 1 mm.",
+     "# your code here\n",
+     "acceptable = sf >= 1.5 and delta_mm <= 1.0\nacceptable"),
+    ("task", "**4.** Check that `sigma_MPa * b * t**2 / (6 * L)` gives back the load — "
+             "use a tolerance, not `==`.",
+     "# your code here\n",
+     "F_back = sigma_MPa * b * t ** 2 / (6 * L)\nprint(F_back, F_back == F, abs(F_back - F) < 1e-9)"),
+    ("task", "**5.** Which of the lines you wrote are **expressions**, which are **statements**? "
+             "Write the answer in a text cell.",
+     "", None),
+    ("answer", "Assignments (`t = float(t_text)`, `sf = 355 / sigma_MPa`) are statements: they store a value. "
+               "The right-hand sides (`float(t_text)`, `355 / sigma_MPa`), `sf >= 1.5` and "
+               "`abs(F_back - F) < 1e-9` are expressions: they have a value. `print(...)` is used as a statement."),
+]))
+
+# --------------------------------------------------------------------------- Session 2
+S.append(("session02-control-functions", "Control flow and functions", [
+    ("md", "## Part 1 — loops\n\nLoads from 500 N to 3000 N in steps of 250 N, thickness 12 mm, "
+           "$L = 150$ mm, $b = 40$ mm, S355."),
+    ("task", "**1.** For each load print the stress and `\"OK\"` or `\"FAIL\"` (SF below 1.5 = fail).\n\n"
+             "**2.** Count how many loads pass.",
+     "# your code here\n",
+     "n_ok = 0\nfor F in range(500, 3001, 250):\n    sigma = 6 * F * 150 / (40 * 12 ** 2)\n"
+     "    status = \"OK\" if 355 / sigma >= 1.5 else \"FAIL\"\n    if status == \"OK\":\n        n_ok += 1\n"
+     "    print(f\"{F:5d} N  {sigma:6.1f} MPa  {status}\")\nprint(n_ok, \"loads pass\")"),
+    ("task", "**3.** *Bonus:* with `while`, find the largest load (step 10 N) that still gives SF ≥ 1.5.",
+     "# your code here\n",
+     "F = 500\nwhile 355 / (6 * (F + 10) * 150 / (40 * 12 ** 2)) >= 1.5:\n    F += 10\n"
+     "print(\"largest load with SF >= 1.5:\", F, \"N\")"),
+    ("md", "## Part 2 — functions"),
+    ("code", "def bending_stress(F, t, L=150, b=40):\n"
+             "    \"\"\"Max bending stress of a rectangular cantilever, MPa (F in N, lengths in mm).\"\"\"\n"
+             "    return 6 * F * L / (b * t ** 2)"),
+    ("task", "**1.** Write `deflection(F, t, L=150, b=40, E=200_000)` with a docstring.",
+     "# your code here\n",
+     "def deflection(F, t, L=150, b=40, E=200_000):\n"
+     "    \"\"\"Tip deflection of a rectangular cantilever, mm (F in N, lengths in mm, E in MPa).\"\"\"\n"
+     "    return 4 * F * L ** 3 / (E * b * t ** 3)\n\nround(deflection(1500, 12), 3)"),
+    ("task", "**2.** Write `is_acceptable(F, t, sf_min=1.5, max_deflection=2.0)` that returns `True` "
+             "only if **both** the stress and the deflection criteria are met.",
+     "# your code here\n",
+     "def is_acceptable(F, t, sf_min=1.5, max_deflection=2.0):\n"
+     "    \"\"\"True if the bracket meets both the strength and the stiffness criterion.\"\"\"\n"
+     "    sf = 355 / bending_stress(F, t)\n    return sf >= sf_min and deflection(F, t) <= max_deflection\n\n"
+     "is_acceptable(1500, 12), is_acceptable(3000, 8)"),
+    ("task", "**3.** Loop over thicknesses 8–20 mm (step 1) for F = 2000 N and print the first acceptable thickness.",
+     "# your code here\n",
+     "for t in range(8, 21):\n    if is_acceptable(2000, t):\n        print(\"first acceptable thickness:\", t, \"mm\")\n        break"),
+    ("task", "**4.** Write `min_thickness(F, step=0.5)` with a `while` loop and an iteration limit. "
+             "Check it for F = 1000, 2000 and 3000 N.",
+     "# your code here\n",
+     "def min_thickness(F, step=0.5, t_start=4.0, max_iter=200):\n"
+     "    \"\"\"Smallest thickness (mm, in steps of `step`) that is acceptable for load F (N).\"\"\"\n"
+     "    t = t_start\n    for _ in range(max_iter):\n        if is_acceptable(F, t):\n            return t\n"
+     "        t += step\n    raise ValueError(f\"no acceptable thickness up to {t} mm\")\n\n"
+     "for F in (1000, 2000, 3000):\n    print(F, \"N ->\", min_thickness(F), \"mm\")"),
+    ("answer", "A `for` loop over a `range` with a `return` inside is the simplest safe version: "
+               "it can never run more than `max_iter` times. A `while` loop with a counter works the same way."),
+]))
+
+# --------------------------------------------------------------------------- Session 3
+S.append(("session03-data-structures", "Data structures", [
+    ("code", BRACKET_FUNCS),
+    ("task", "**1.** Create a list of five `(thickness, load)` tuples of your choice.",
+     "designs = []  # your tuples here\n",
+     "designs = [(13, 2000), (12, 1500), (16, 2500), (10, 1000), (18, 3000)]"),
+    ("task", "**2.** For each, compute the stress and store the results in a **list of dictionaries** "
+             "with keys `thickness_mm`, `load_N`, `stress_MPa`, `sf`.",
+     "# your code here\n",
+     "runs = []\nfor t, F in designs:\n    s = bending_stress(F, t)\n"
+     "    runs.append({\"thickness_mm\": t, \"load_N\": F, \"stress_MPa\": round(s, 1), \"sf\": round(355 / s, 2)})\nruns"),
+    ("task", "**3.** With a list comprehension, keep only the runs with `sf < 1.5`.",
+     "# your code here\n",
+     "weak = [r for r in runs if r[\"sf\"] < 1.5]\nweak"),
+    ("task", "**4.** With a dictionary of steel grades, find the cheapest grade (lowest yield) "
+             "that makes every run pass (SF ≥ 1.5).",
+     'yield_strength = {"S235": 235, "S355": 355, "S460": 460}\n\n# your code here\n',
+     'yield_strength = {"S235": 235, "S355": 355, "S460": 460}\n\n'
+     'max_stress = max(r["stress_MPa"] for r in runs)\n'
+     'ok = [g for g, fy in sorted(yield_strength.items(), key=lambda kv: kv[1]) if fy / max_stress >= 1.5]\n'
+     'print("max stress", max_stress, "MPa ->", ok[0] if ok else "no grade is enough")'),
+    ("task", "**5.** With a set, list the distinct thicknesses used. With sorting and slicing, print the three "
+             "runs with the highest stress (hint: `sorted(..., key=lambda r: r[\"stress_MPa\"])`).",
+     "# your code here\n",
+     "print(set(r[\"thickness_mm\"] for r in runs))\n"
+     "top3 = sorted(runs, key=lambda r: r[\"stress_MPa\"], reverse=True)[:3]\nfor r in top3:\n    print(r)"),
+]))
+
+# --------------------------------------------------------------------------- Session 4
+S.append(("session04-working-with-code", "Working with code", [
+    ("code", BRACKET_FUNCS),
+    ("task", "**1.** Write five runs (`run_id`, `thickness_mm`, `load_N`, `stress_MPa`) to `runs.csv` "
+             "(header line + one line per run).",
+     "# your code here\n",
+     'designs = [(10, 2000), (12, 1500), (14, 2500), (8, 1000), (16, 3000)]\n'
+     'with open("runs.csv", "w") as f:\n    f.write("run_id,thickness_mm,load_N,stress_MPa\\n")\n'
+     '    for i, (t, F) in enumerate(designs, start=1):\n'
+     '        f.write(f"R{i:03d},{t},{F},{bending_stress(F, t):.1f}\\n")\n\nprint(open("runs.csv").read())'),
+    ("task", "**2.** Read the file back, convert the numbers and compute the mean stress with `statistics.mean`.",
+     "# your code here\n",
+     'import statistics\n\nstresses = []\nwith open("runs.csv") as f:\n    next(f)                       # skip header\n'
+     '    for line in f:\n        run_id, t, F, s = line.strip().split(",")\n        stresses.append(float(s))\n'
+     'print(f"mean stress: {statistics.mean(stresses):.1f} MPa")'),
+    ("task", "**3.** Add one broken line `R099,abc,1500,` to the file and make your reader skip it "
+             "with `try` / `except`, printing a warning with the line number.",
+     'with open("runs.csv", "a") as f:\n    f.write("R099,abc,1500,\\n")\n\n# your reader here\n',
+     'with open("runs.csv", "a") as f:\n    f.write("R099,abc,1500,\\n")\n\n'
+     'def read_runs(path):\n    """Read runs.csv into a list of dictionaries; skip lines that cannot be converted."""\n'
+     '    runs = []\n    with open(path) as f:\n        next(f)\n        for n, line in enumerate(f, start=2):\n'
+     '            run_id, t, F, s = line.strip().split(",")\n            try:\n'
+     '                runs.append({"run_id": run_id, "thickness_mm": float(t), "load_N": float(F),\n'
+     '                             "stress_MPa": float(s)})\n            except ValueError:\n'
+     '                print(f"warning: line {n} skipped: {line.strip()!r}")\n    return runs\n\nruns = read_runs("runs.csv")\nlen(runs)'),
+    ("task", "**4.** Print a neat aligned report table with f-strings.",
+     "# your code here\n",
+     'print(f"{\'run\':<6}{\'t, mm\':>8}{\'F, N\':>8}{\'stress, MPa\':>14}{\'SF\':>7}")\n'
+     'for r in runs:\n    print(f"{r[\'run_id\']:<6}{r[\'thickness_mm\']:>8.1f}{r[\'load_N\']:>8.0f}'
+     '{r[\'stress_MPa\']:>14.1f}{355 / r[\'stress_MPa\']:>7.2f}")'),
+    ("task", "**5.** Move your functions into `bracket.py` and import them. In a notebook, the cell magic "
+             "`%%writefile bracket.py` writes the cell into a file.",
+     "%%writefile bracket.py\n# your functions here\n",
+     '%%writefile bracket.py\n"""Bracket formulas used in the course."""\n\n'
+     'def bending_stress(F, t, L=150, b=40):\n    """Max bending stress of a rectangular cantilever, MPa (F in N, lengths in mm)."""\n'
+     '    return 6 * F * L / (b * t ** 2)\n\n\ndef deflection(F, t, L=150, b=40, E=200_000):\n'
+     '    """Tip deflection of a rectangular cantilever, mm (F in N, lengths in mm, E in MPa)."""\n'
+     '    return 4 * F * L ** 3 / (E * b * t ** 3)'),
+    ("code", "from bracket import bending_stress, deflection\nround(bending_stress(1500, 12), 1), round(deflection(1500, 12), 3)"),
+]))
+
+# --------------------------------------------------------------------------- Session 5
+S.append(("session05-environment", "Your Python environment and reproducibility", [
+    ("md", "## Part 1 — your environment\n\nDo the installation steps from the slides "
+           "(Python 3.12 + setup script, or Google Colab). Then check what you have:"),
+    ("code", "import sys, numpy, pandas, matplotlib\n"
+             "print(\"Python\", sys.version.split()[0])\nprint(\"numpy\", numpy.__version__, \"| pandas\", pandas.__version__,\n"
+             "      \"| matplotlib\", matplotlib.__version__)"),
+    ("md", "## Part 2 — reproducibility"),
+    ("code", DATA_SETUP),
+    ("task", "**1.** Make the project structure: a `data/` folder (the setup cell does it), a `notebooks/` folder "
+             "and a file `bracket.py` with your functions.",
+     "# your code here\n",
+     'Path("notebooks").mkdir(exist_ok=True)\nPath("bracket.py").write_text(\n'
+     '    "def bending_stress(F, t, L=150, b=40):\\n"\n    "    return 6 * F * L / (b * t ** 2)\\n"\n)\n'
+     'sorted(p.name for p in Path(".").iterdir() if not p.name.startswith("."))'),
+    ("task", "**2.** Load `data/bracket.csv` with the `csv` module (Session 4) using a **relative** path; "
+             "how many runs are there?",
+     'path = get_data("bracket.csv")   # -> data/bracket.csv\n\n# your code here\n',
+     'import csv\n\npath = get_data("bracket.csv")\nwith open(path, newline="") as f:\n'
+     '    rows = list(csv.DictReader(f))\nprint(path, len(rows), "runs")'),
+    ("task", "**3.** Draw 20 random loads between 500 and 3000 N with `np.random.default_rng(seed)` and compute "
+             "the mean stress for $t = 12$ mm. Run the cell twice with and twice without a seed — compare.",
+     "import numpy as np\nfrom bracket import bending_stress\n\n# your code here\n",
+     "import numpy as np\nfrom bracket import bending_stress\n\n"
+     "for seed in (None, None, 42, 42):\n    rng = np.random.default_rng(seed)\n"
+     "    loads = rng.uniform(500, 3000, size=20)\n"
+     "    print(f\"seed={seed}: mean stress {bending_stress(loads, 12).mean():.1f} MPa\")"),
+    ("task", "**4.** Record the package versions: `pip freeze > requirements.txt` "
+             "(in a notebook, start the line with `!`).",
+     "# your code here\n",
+     "!pip freeze > requirements.txt\nprint(open(\"requirements.txt\").read()[:300])"),
+    ("md", "**5.** *Kernel → Restart Kernel and Run All Cells* (Colab: *Runtime → Restart and run all*). "
+           "Fix whatever breaks.\n\n"
+           "Checklist: ☐ `requirements.txt` ☐ seeds fixed ☐ relative paths ☐ restart-and-run-all works"),
+]))
+
+# --------------------------------------------------------------------------- Session 6
+GIT_STEPS = [
+    ("Your turn (15 min)", [
+        ("Configure your name and e-mail in Git.",
+         'git config --global user.name  "Your Name"\ngit config --global user.email "you@example.com"\n'
+         'git config --global init.defaultBranch main'),
+        ("`git init` your course folder, add a `.gitignore` with `.venv/`.",
+         'cd ml-course\ngit init\necho ".venv/" >> .gitignore\necho ".ipynb_checkpoints/" >> .gitignore'),
+        ("Commit `bracket.py`, `requirements.txt` and your notebook.",
+         'git add .gitignore bracket.py requirements.txt notebooks/\ngit commit -m "Add bracket functions and first notebook"'),
+        ("Change the docstring of a function, look at `git diff`, commit again.",
+         'git diff\ngit add bracket.py\ngit commit -m "Document units in bending_stress"'),
+        ("`git log --oneline` — two commits?", 'git log --oneline'),
+    ]),
+    ("Practice (25 min)", [
+        ("Create an empty repository on GitHub and push. Refresh the page — your files are there.",
+         'git remote add origin https://github.com/<you>/ml-course.git\ngit push -u origin main'),
+        ("Create a branch `deflection`, add a `deflection()` function, commit, merge into `main`.",
+         'git switch -c deflection\n# edit bracket.py: add deflection()\ngit add bracket.py\n'
+         'git commit -m "Add deflection function"\ngit switch main\ngit merge deflection'),
+        ("Simulate a conflict: on a branch change the default `L` to 200, on `main` change it to 180, "
+         "then merge. Resolve the conflict and commit.",
+         'git switch -c longer\n# edit: L=200\ngit commit -am "Bracket length 200 mm"\ngit switch main\n'
+         '# edit: L=180\ngit commit -am "Bracket length 180 mm"\ngit merge longer        # CONFLICT\n'
+         '# open bracket.py, keep the right value, delete <<<<<<< ======= >>>>>>>\n'
+         'git add bracket.py\ngit commit -m "Merge longer: keep L=180 (agreed design)"'),
+        ("Push and look at the history on GitHub.", 'git push'),
+    ]),
+]
+
+def git_cells():
+    cells = [("md", "Git works in the **terminal**, not in Python. Keep this notebook open next to the terminal "
+                    "and tick off the steps. (In Colab you can run shell commands in a cell with `!`, "
+                    "but for this session use your own computer.)")]
+    for part, steps in GIT_STEPS:
+        cells.append(("md", f"## {part}"))
+        for i, (task, cmd) in enumerate(steps, start=1):
+            cells.append(("md", f"☐ **{i}.** {task}"))
+            cells.append(("answer", f"```bash\n{cmd}\n```"))
+    return cells
+
+S.append(("session06-git", "Version control with Git", git_cells()))
+
+# --------------------------------------------------------------------------- Session 7
+S.append(("session07-data-fundamentals", "Data fundamentals", [
+    ("code", DATA_SETUP),
+    ("md", "## Part 1 — planning a series of calculations"),
+    ("task", "With `itertools.product`, build a full grid for thickness 8–20 mm (step 2), fillet radius "
+             "{2, 5, 8} mm and load {1000, 2000, 3000} N.\n\n"
+             "**1.** How many runs is that?  **2.** How many would it be with 10 levels for each of the four inputs?",
+     "import itertools\n\n# your code here\n",
+     "import itertools\n\nthickness = range(8, 21, 2)\nradius = [2, 5, 8]\nload = [1000, 2000, 3000]\n"
+     "plan = list(itertools.product(thickness, radius, load))\n"
+     "print(len(plan), \"runs\")\nprint(10 ** 4, \"runs with 10 levels for 4 inputs\")"),
+    ("task", "**3.** Write the plan to `plan.csv` with a header and a `run_id` column.",
+     "# your code here\n",
+     'with open("plan.csv", "w") as f:\n    f.write("run_id,thickness_mm,fillet_radius_mm,load_N\\n")\n'
+     '    for i, (t, r, F) in enumerate(plan, start=1):\n        f.write(f"P{i:03d},{t},{r},{F}\\n")\n'
+     'print(open("plan.csv").read()[:120])'),
+    ("md", "## Part 2 — the course dataset with plain Python"),
+    ("code", 'import csv\n\nwith open(get_data("bracket.csv"), newline="") as f:\n    rows = list(csv.DictReader(f))\n'
+             'for r in rows:                                  # text -> numbers\n'
+             '    for k in r:\n        if k != "run_id":\n            r[k] = float(r[k])\nrows[0]'),
+    ("task", "**1.** Find the minimum and maximum of each input column (the domain of applicability).",
+     'inputs = ["thickness_mm", "fillet_radius_mm", "load_N", "E_GPa"]\n\n# your code here\n',
+     'inputs = ["thickness_mm", "fillet_radius_mm", "load_N", "E_GPa"]\n'
+     'for c in inputs:\n    values = [r[c] for r in rows]\n    print(f"{c:<18}{min(values):>9}{max(values):>9}")'),
+    ("task", "**2.** Which run has the largest deflection? Print its full row.",
+     "# your code here\n",
+     'max(rows, key=lambda r: r["deflection_mm"])'),
+    ("task", "**3.** Compute the mean stress separately for thickness < 12 mm and ≥ 12 mm.",
+     "# your code here\n",
+     'import statistics\n\nthin = [r["max_stress_MPa"] for r in rows if r["thickness_mm"] < 12]\n'
+     'thick = [r["max_stress_MPa"] for r in rows if r["thickness_mm"] >= 12]\n'
+     'print(f"t < 12 mm: {statistics.mean(thin):.0f} MPa ({len(thin)} runs)")\n'
+     'print(f"t >= 12 mm: {statistics.mean(thick):.0f} MPa ({len(thick)} runs)")'),
+    ("task", "**4.** Check: is `safety_factor` really `355 / max_stress_MPa` in every row (to 0.01)?",
+     "# your code here\n",
+     'bad = [r["run_id"] for r in rows if abs(355 / r["max_stress_MPa"] - r["safety_factor"]) > 0.01]\n'
+     'print(len(bad), "inconsistent rows", bad[:5])'),
+]))
+
+# --------------------------------------------------------------------------- Session 8
+S.append(("session08-numpy", "NumPy", [
+    ("code", DATA_SETUP + "\n\nimport numpy as np"),
+    ("task", "**1.** Load columns 1–7 of `bracket.csv` with `np.loadtxt` into `D` (300 × 7).\n\n"
+             "Columns: thickness, fillet radius, load, E, max stress, deflection, safety factor.",
+     "# your code here\n",
+     'D = np.loadtxt(get_data("bracket.csv"), delimiter=",", skiprows=1, usecols=range(1, 8))\n'
+     't, r, F, E, stress, defl, sf = D.T            # one 1-D array per column\nD.shape'),
+    ("task", "**2.** Recompute the nominal bending stress for all 300 runs from `load_N` and `thickness_mm` — no loop.",
+     "# your code here\n",
+     "nominal = 6 * F * 150 / (40 * t ** 2)\nnominal[:5].round(1), stress[:5]"),
+    ("task", "**3.** With a mask, find how many runs have SF < 1 and their mean thickness.",
+     "# your code here\n",
+     "mask = sf < 1\nprint(mask.sum(), \"runs with SF < 1; mean thickness\", t[mask].mean().round(2), \"mm\")"),
+    ("task", "**4.** Compute mean and std of every column with one call (`axis=`).",
+     "# your code here\n",
+     "np.set_printoptions(suppress=True)\nprint(D.mean(axis=0).round(2))\nprint(D.std(axis=0).round(2))"),
+    ("task", "**5.** Broadcasting: a table of SF (nominal formula, S355) for t = 8…20 mm (step 2) × "
+             "F = 500…3000 N (step 500). Which combinations pass SF ≥ 1.5?",
+     "# your code here\n",
+     "tt = np.arange(8, 21, 2)[:, None]      # column\nFF = np.arange(500, 3001, 500)[None, :]  # row\n"
+     "SF = 355 / (6 * FF * 150 / (40 * tt ** 2))\nprint(SF.round(2))\nprint(SF >= 1.5)"),
+]))
+
+# --------------------------------------------------------------------------- Session 9
+S.append(("session09-pandas", "pandas: loading and inspecting data", [
+    ("code", PANDAS_SETUP),
+    ("task", "**1.** How many runs, which types, which ranges?",
+     "# your code here\n",
+     "df.info()\ndf.describe().loc[[\"min\", \"max\"]].round(2)"),
+    ("task", "**2.** How many runs exceed yield (SF < 1)? What share is that?",
+     "# your code here\n",
+     "n = (df[\"safety_factor\"] < 1).sum()\nprint(n, \"runs,\", f\"{n / len(df):.0%}\")"),
+    ("task", "**3.** Show the 5 runs with the **smallest** safety factor — which inputs do they have in common?",
+     "# your code here\n",
+     "df.nsmallest(5, \"safety_factor\")"),
+    ("answer", "They combine thin plates, small fillet radii and high loads."),
+    ("task", "**4.** Add `nominal_stress_MPa` and `Kt` (= max stress / nominal stress). Is `Kt` larger for small "
+             "or for large fillet radii? (Compare means for `r < 3` and `r > 6`.)",
+     "# your code here\n",
+     'df["nominal_stress_MPa"] = 6 * df["load_N"] * 150 / (40 * df["thickness_mm"] ** 2)\n'
+     'df["Kt"] = df["max_stress_MPa"] / df["nominal_stress_MPa"]\n'
+     'print("r < 3:", df.loc[df["fillet_radius_mm"] < 3, "Kt"].mean().round(2))\n'
+     'print("r > 6:", df.loc[df["fillet_radius_mm"] > 6, "Kt"].mean().round(2))'),
+    ("answer", "Small fillet radii give a larger stress concentration factor."),
+    ("task", "**5.** Save runs with 1 ≤ SF < 1.5 (borderline designs) to `borderline.csv`.",
+     "# your code here\n",
+     'borderline = df[df["safety_factor"].between(1, 1.5, inclusive="left")]\n'
+     'borderline.to_csv("borderline.csv", index=False)\nlen(borderline)'),
+]))
+
+# --------------------------------------------------------------------------- Session 10
+S.append(("session10-data-quality", "Data quality", [
+    ("code", PANDAS_SETUP),
+    ("md", "## Recap"),
+    ("task", "**1.** How many runs have thickness above 15 mm **and** SF below 1.5?\n\n"
+             "**2.** Add a column `deflection_um` (micrometres).  **3.** Which run has the largest deflection?",
+     "# your code here\n",
+     'print(((df["thickness_mm"] > 15) & (df["safety_factor"] < 1.5)).sum())\n'
+     'df["deflection_um"] = df["deflection_mm"] * 1000\ndf.loc[df["deflection_um"].idxmax()]'),
+    ("md", "## Cleaning `bracket_raw.csv`\n\nStart from the raw export yourself — do not copy the slides."),
+    ("task", "**1.** Read it correctly and list every problem you find (types, gaps, duplicates, ranges, status).",
+     'raw_path = get_data("bracket_raw.csv")\n\n# your code here\n',
+     'raw_path = get_data("bracket_raw.csv")\nraw = pd.read_csv(raw_path, sep=";", decimal=",")\n'
+     'print(raw.dtypes, "\\n")\nprint(raw.isna().sum(), "\\n")\n'
+     'print(raw.duplicated().sum(), "identical rows,", raw["run_id"].duplicated().sum(), "repeated IDs")\n'
+     'print(raw["solver_status"].value_counts())\nraw.describe().loc[["min", "max"]]'),
+    ("answer", "Problems: `load_N` and `max_stress_MPa` are text (mixed decimal separators, `n/a`); missing E, "
+               "deflection and stress; exact duplicates; loads entered in kN; thicknesses outside the plan "
+               "(negative, ×10); failed solver runs."),
+    ("task", "**2.** For each problem decide: fix, drop, or flag — and write why in a comment.\n\n"
+             "**3.** Write `clean_bracket(path)` returning the clean data and a report of how many rows were "
+             "removed **for which reason**.",
+     "def clean_bracket(path):\n    ...\n",
+     'def to_number(col):\n    """Text -> float; accepts decimal commas and dots, bad values become NaN."""\n'
+     '    return pd.to_numeric(col.astype(str).str.replace(",", "."), errors="coerce")\n\n\n'
+     'def clean_bracket(path):\n    """Read and clean a raw bracket export. Returns (clean DataFrame, report dict)."""\n'
+     '    df = pd.read_csv(path, sep=";", decimal=",")\n    report = {"rows_in": len(df)}\n\n'
+     '    def drop(mask, reason):\n        nonlocal df\n        report[reason] = int(mask.sum())\n        df = df[~mask]\n\n'
+     '    for c in ["load_N", "max_stress_MPa"]:          # fix: text -> number\n        df[c] = to_number(df[c])\n'
+     '    drop(df.duplicated(), "exact duplicate")         # drop: no information lost\n'
+     '    in_kN = df["load_N"] < 10                        # fix: unit is certain (kN -> N)\n'
+     '    df.loc[in_kN, "load_N"] *= 1000\n    report["load fixed kN->N"] = int(in_kN.sum())\n'
+     '    report["E filled with 200 GPa"] = int(df["E_GPa"].isna().sum())   # fix: same steel, nominal E\n'
+     '    df["E_GPa"] = df["E_GPa"].fillna(200.0)\n'
+     '    drop(df["solver_status"] != "converged", "solver not converged")\n'
+     '    drop(~df["thickness_mm"].between(8, 20), "thickness outside plan")   # cannot guess -> flag for re-run\n'
+     '    drop(df[["max_stress_MPa", "deflection_mm"]].isna().any(axis=1), "missing output")  # never invent outputs\n'
+     '    df["safety_factor"] = 355 / df["max_stress_MPa"]    # recompute, consistent\n'
+     '    report["rows_out"] = len(df)\n    return df.drop(columns="solver_status").reset_index(drop=True), report\n\n'
+     'clean, report = clean_bracket(raw_path)\nreport'),
+    ("task", "**4.** Compare your clean data with `bracket.csv` (the reference): same number of rows? Same mean stress?",
+     "# your code here\n",
+     'print(len(clean), "vs", len(df))\n'
+     'print(round(clean["max_stress_MPa"].mean(), 1), "vs", round(df["max_stress_MPa"].mean(), 1))\n'
+     'missing = set(df["run_id"]) - set(clean["run_id"])\nprint(len(missing), "reference runs not in the clean data")'),
+    ("answer", "285 vs 300 runs: the 15 missing runs were removed because their raw values could not be trusted "
+               "(solver not converged, impossible thickness, missing outputs). The mean stress agrees within 0.2 %. "
+               "In a real project you would ask for these runs to be re-calculated rather than guess them."),
+]))
+
+# --------------------------------------------------------------------------- Session 11
+S.append(("session11-reshaping", "Reshaping and aggregation", [
+    ("code", PANDAS_SETUP + '\n\ndf["t_class"] = pd.cut(df["thickness_mm"], bins=[8, 12, 16, 20],\n'
+             '                       labels=["8–12", "12–16", "16–20"], include_lowest=True)'),
+    ("task", "**1.** Classify load into 3 classes with `pd.qcut`. For each load class × thickness class: number of "
+             "runs, mean stress, share of runs with SF < 1.5 (one `pivot_table` per statistic).",
+     "# your code here\n",
+     'df["F_class"] = pd.qcut(df["load_N"], 3, labels=["low F", "mid F", "high F"])\n'
+     'df["weak"] = df["safety_factor"] < 1.5\nkw = dict(index="t_class", columns="F_class", observed=True)\n'
+     'display(pd.pivot_table(df, values="run_id", aggfunc="count", **kw))\n'
+     'display(pd.pivot_table(df, values="max_stress_MPa", aggfunc="mean", **kw).round(0))\n'
+     'pd.pivot_table(df, values="weak", aggfunc="mean", **kw).round(2)'),
+    ("task", "**2.** From `bracket_loadcases.csv`: melt to long format, find the governing load case per run, "
+             "and its safety factor for S355.",
+     'wide = pd.read_csv(get_data("bracket_loadcases.csv"))\n\n# your code here\n',
+     'wide = pd.read_csv(get_data("bracket_loadcases.csv"))\n'
+     'long = wide.melt(id_vars=["run_id", "thickness_mm", "fillet_radius_mm"],\n'
+     '                 var_name="load_case", value_name="stress_MPa")\n'
+     'long["load_case"] = long["load_case"].str.replace("stress_", "")\n'
+     'governing = long.loc[long.groupby("run_id")["stress_MPa"].idxmax()].copy()\n'
+     'governing["sf"] = 355 / governing["stress_MPa"]\n'
+     'print(governing["load_case"].value_counts())\ngoverning.head()'),
+    ("task", "**3.** Using a `\"cross\"` merge with `materials.csv`: for every run, which is the **cheapest** steel "
+             "grade (lowest yield) that gives SF ≥ 1.5? How many runs need S460? How many cannot be saved by any grade?",
+     'materials = pd.read_csv(get_data("materials.csv"))\n\n# your code here\n',
+     'materials = pd.read_csv(get_data("materials.csv"))\n'
+     'check = df[["run_id", "max_stress_MPa"]].merge(materials, how="cross")\n'
+     'check["sf"] = check["yield_MPa"] / check["max_stress_MPa"]\n'
+     'ok = check[check["sf"] >= 1.5]\ncheapest = ok.loc[ok.groupby("run_id")["yield_MPa"].idxmin(), ["run_id", "material"]]\n'
+     'print(cheapest["material"].value_counts())\n'
+     'print(len(df) - len(cheapest), "runs cannot reach SF 1.5 with any grade")'),
+]))
+
+# --------------------------------------------------------------------------- Session 12
+S.append(("session12-eda", "Exploratory analysis", [
+    ("code", PANDAS_SETUP),
+    ("md", "Full EDA of `bracket.csv` — finish with a findings list at the end."),
+    ("task", "**1.** Distributions of all columns; which are skewed?",
+     "# your code here\n",
+     'num = df.select_dtypes("number")\nnum.hist(bins=30, figsize=(12, 6))\nplt.tight_layout()\n'
+     'num.skew().round(2).sort_values()'),
+    ("task", "**2.** Coverage: is there any region of (thickness, fillet radius) with few runs?",
+     "# your code here\n",
+     'pd.crosstab(pd.cut(df["thickness_mm"], [8, 11, 14, 17, 20], include_lowest=True),\n'
+     '            pd.cut(df["fillet_radius_mm"], [1, 3, 5, 8], include_lowest=True))'),
+    ("task", "**3.** Relationships: which input has the strongest effect on stress? On deflection?",
+     "# your code here\n",
+     'inputs = ["thickness_mm", "fillet_radius_mm", "load_N", "E_GPa"]\n'
+     'df[inputs + ["max_stress_MPa", "deflection_mm"]].corr(method="spearman").loc[inputs, ["max_stress_MPa", "deflection_mm"]].round(2)'),
+    ("task", "**4.** Physics: find a combination of inputs that makes **stress** linear "
+             "(hint: nominal stress $6FL/(b t^2)$, and the fillet effect).",
+     "# your code here\n",
+     'df["nominal_MPa"] = 6 * df["load_N"] * 150 / (40 * df["thickness_mm"] ** 2)\n'
+     'print("corr(stress, nominal):", df["max_stress_MPa"].corr(df["nominal_MPa"]).round(3))\n'
+     'df["Kt"] = df["max_stress_MPa"] / df["nominal_MPa"]\n'
+     'fig, ax = plt.subplots(1, 2, figsize=(11, 4))\n'
+     'ax[0].scatter(df["nominal_MPa"], df["max_stress_MPa"], s=8)\n'
+     'ax[0].set(xlabel="nominal stress 6FL/(bt²), MPa", ylabel="max stress, MPa")\n'
+     'ax[1].scatter(df["fillet_radius_mm"], df["Kt"], s=8)\n'
+     'ax[1].set(xlabel="fillet radius, mm", ylabel="Kt = max / nominal")\nplt.tight_layout()'),
+    ("task", "**5.** Write 5 findings with numbers in a text cell. Commit the notebook.",
+     "", None),
+    ("answer", "Example: (1) SF and stress are right-skewed — a few thin, highly loaded runs dominate; "
+               "(2) every thickness × radius cell has at least 15 runs — no empty region inside the plan; "
+               "(3) load and thickness drive stress, thickness drives deflection; "
+               "(4) stress ≈ Kt(r) × nominal stress — nearly linear in the nominal stress; "
+               "(5) E barely matters for stress (statically determinate beam)."),
+]))
+
+# --------------------------------------------------------------------------- Session 13
+DATASHEET = '''\
+import numpy as np
+
+df["t_class"] = pd.cut(df["thickness_mm"], [8, 12, 16, 20], labels=["8–12", "12–16", "16–20"],
+                       include_lowest=True)
+nominal = 6 * df["load_N"] * 150 / (40 * df["thickness_mm"] ** 2)
+
+fig, ax = plt.subplots(2, 2, figsize=(12, 9))
+
+ax[0, 0].hist(df["safety_factor"], bins=40, range=(0, 6))
+ax[0, 0].axvline(1, color="C1", ls="--", label="SF = 1 (yield)")
+ax[0, 0].set(xlabel="safety factor, –", ylabel="number of runs", title="Safety factor")
+ax[0, 0].legend()
+
+groups = [g["max_stress_MPa"] for _, g in df.groupby("t_class", observed=True)]
+ax[0, 1].boxplot(groups, tick_labels=["8–12", "12–16", "16–20"])
+ax[0, 1].set(xlabel="thickness class, mm", ylabel="max stress, MPa", title="Stress by thickness")
+
+sc = ax[1, 0].scatter(df["thickness_mm"], df["load_N"], c=df["safety_factor"].clip(0, 4), s=12, cmap="viridis")
+tt, FF = np.meshgrid(np.linspace(8, 20, 100), np.linspace(200, 3000, 100))
+cs = ax[1, 0].contour(tt, FF, 355 / (6 * FF * 150 / (40 * tt ** 2)), levels=[1.5], colors="k")
+ax[1, 0].clabel(cs, fmt="SF 1.5 (nominal)")
+fig.colorbar(sc, ax=ax[1, 0], label="safety factor (clipped at 4)")
+ax[1, 0].set(xlabel="thickness, mm", ylabel="load, N", title="Design space")
+
+ax[1, 1].scatter(df["max_stress_MPa"], nominal, s=8, alpha=.6)
+lim = [0, df["max_stress_MPa"].max()]
+ax[1, 1].plot(lim, lim, "k--", label="1:1")
+ax[1, 1].set(xlabel="calculated max stress, MPa", ylabel="nominal formula, MPa",
+             title="Nominal formula vs calculation")
+ax[1, 1].legend()
+
+fig.suptitle("Welded bracket — 300 calculation runs")
+fig.tight_layout()
+fig.savefig("datasheet.png", dpi=150)
+fig.savefig("datasheet.pdf")'''
+
+S.append(("session13-visualisation", "Visualisation", [
+    ("code", PANDAS_SETUP),
+    ("task", "Make a one-page **data sheet** figure for `bracket.csv` (2 × 2 subplots, saved as PNG and PDF):\n\n"
+             "1. histogram of safety factor with the line SF = 1\n"
+             "2. box plots of max stress per thickness class\n"
+             "3. scatter thickness vs load, coloured by SF, with the SF = 1.5 contour of the nominal formula\n"
+             "4. predicted (nominal formula) vs calculated stress with the 1:1 line\n\n"
+             "All axes with units; one title for the whole figure.",
+     "fig, ax = plt.subplots(2, 2, figsize=(12, 9))\n\n# your code here\n", DATASHEET),
+    ("answer", "Note how far the nominal formula is from the calculation for small fillet radii: "
+               "it does not include the stress concentration at the weld."),
+]))
+
+# --------------------------------------------------------------------------- Session 14
+S.append(("session14-workshop", "Modules 1–2 workshop: from raw export to findings", [
+    ("code", DATA_SETUP + "\n\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt"),
+    ("md", "**Option A — course data**: start from `bracket_raw.csv` only.  \n"
+           "**Option B — your own data**: the same steps on results of your own calculations "
+           "(only if the data may leave your organisation; otherwise anonymise or use Option A)."),
+    ("task", "**1.** Produce a clean table identical in structure to `bracket.csv`; list every cleaning decision "
+             "in a text cell.",
+     'raw_path = get_data("bracket_raw.csv")\n\n# your code here (reuse clean_bracket from Session 10)\n',
+     'raw_path = get_data("bracket_raw.csv")\n\n'
+     'def to_number(col):\n    return pd.to_numeric(col.astype(str).str.replace(",", "."), errors="coerce")\n\n\n'
+     'def clean_bracket(path):\n    """Read and clean a raw bracket export. Returns (clean DataFrame, report dict)."""\n'
+     '    df = pd.read_csv(path, sep=";", decimal=",")\n    report = {"rows_in": len(df)}\n'
+     '    for c in ["load_N", "max_stress_MPa"]:\n        df[c] = to_number(df[c])\n'
+     '    n = len(df); df = df.drop_duplicates(); report["exact duplicate"] = n - len(df)\n'
+     '    in_kN = df["load_N"] < 10; df.loc[in_kN, "load_N"] *= 1000; report["load fixed kN->N"] = int(in_kN.sum())\n'
+     '    df["E_GPa"] = df["E_GPa"].fillna(200.0)\n'
+     '    n = len(df); df = df[df["solver_status"] == "converged"]; report["not converged"] = n - len(df)\n'
+     '    n = len(df); df = df[df["thickness_mm"].between(8, 20)]; report["thickness outside plan"] = n - len(df)\n'
+     '    n = len(df); df = df.dropna(subset=["max_stress_MPa", "deflection_mm"]); report["missing output"] = n - len(df)\n'
+     '    df["safety_factor"] = 355 / df["max_stress_MPa"]\n    report["rows_out"] = len(df)\n'
+     '    return df.drop(columns="solver_status").reset_index(drop=True), report\n\n\n'
+     'def validate(df):\n    assert df["run_id"].is_unique, "duplicate run IDs"\n'
+     '    assert df.notna().all().all(), "missing values left"\n'
+     '    assert df["thickness_mm"].between(8, 20).all(), "thickness out of plan range"\n'
+     '    assert df["load_N"].between(200, 3000).all(), "load out of plan range (unit?)"\n'
+     '    assert (df["max_stress_MPa"] > 0).all(), "non-positive stress"\n    return True\n\n\n'
+     'df, report = clean_bracket(raw_path)\nvalidate(df)\nreference = pd.read_csv(get_data("bracket.csv"))\n'
+     'print(list(df.columns) == list(reference.columns), len(df), "runs")\nreport'),
+    ("task", "**2.** Which parameter has the strongest effect on the safety factor? Show it with one plot.",
+     "# your code here\n",
+     'inputs = ["thickness_mm", "fillet_radius_mm", "load_N", "E_GPa"]\n'
+     'effect = df[inputs].corrwith(df["safety_factor"], method="spearman").round(2)\nprint(effect)\n'
+     'fig, ax = plt.subplots(figsize=(6, 4))\n'
+     'sc = ax.scatter(df["load_N"], df["safety_factor"], c=df["thickness_mm"], s=10, cmap="viridis")\n'
+     'fig.colorbar(sc, label="thickness, mm")\nax.axhline(1.5, color="k", ls="--", lw=1)\n'
+     'ax.set(xlabel="load, N", ylabel="safety factor, –", ylim=(0, 6), title="Safety factor vs load")'),
+    ("answer", "Load has the strongest (negative) effect, then thickness (positive); the fillet radius matters less "
+               "and E not at all. Colouring by thickness shows the second effect in the same plot."),
+    ("task", "**3.** Which runs are borderline (1 ≤ SF < 1.5)? Save them to `borderline.csv`.",
+     "# your code here\n",
+     'borderline = df[df["safety_factor"].between(1, 1.5, inclusive="left")]\n'
+     'borderline.to_csv("borderline.csv", index=False)\nlen(borderline)'),
+    ("task", "**4.** Make the 2 × 2 data sheet figure (Session 13).",
+     "# your code here\n", DATASHEET),
+    ("md", "**Checklist** ☐ restart-and-run-all ☐ every cleaning step explained ☐ `validate()` passes "
+           "☐ units on every axis ☐ notebook, `bracket.py`, `requirements.txt` committed and pushed"),
+]))
+
+
+# --------------------------------------------------------------------------- build
+def colab_url(path):
+    return f"https://colab.research.google.com/github/{REPO}/blob/main/{path}"
+
+
+def build(deck, title, cells, solutions):
+    number = int(deck[7:9])
+    kind = "Solutions" if solutions else "Practice"
+    rel = f"notebooks/solutions/{deck}-solutions.ipynb" if solutions else f"notebooks/{deck}.ipynb"
+    head = (f"# Session {number} · {title} — {kind}\n\n"
+            f"Slides: [{deck}]({SITE}/{deck}.html) · "
+            f"[Open this notebook in Colab]({colab_url(rel)})\n\n"
+            + ("Worked solutions. Try the tasks yourself first — there is usually more than one good answer."
+               if solutions else
+               "Work through the tasks top to bottom. Write your code in the empty cells; "
+               "add your own cells whenever you like."))
+    nb = new_notebook()
+    nb.metadata = {"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"},
+                   "language_info": {"name": "python"}}
+    out = [new_markdown_cell(head)]
+    for c in cells:
+        if c[0] == "md":
+            out.append(new_markdown_cell(c[1]))
+        elif c[0] == "code":
+            out.append(new_code_cell(c[1]))
+        elif c[0] == "answer":
+            if solutions:
+                out.append(new_markdown_cell("**Answer.** " + c[1] if not c[1].startswith("```") else c[1]))
+        elif c[0] == "task":
+            _, text, starter, solution = c
+            out.append(new_markdown_cell(text))
+            code = solution if solutions else starter
+            if code is not None and code != "":
+                out.append(new_code_cell(code))
+            elif not solutions:
+                out.append(new_markdown_cell("*Your answer:*"))
+    nb.cells = out
+    path = Path(rel)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    nbformat.write(nb, path)
+    return path
+
+
+if __name__ == "__main__":
+    for deck, title, cells in S:
+        for sol in (False, True):
+            print(build(deck, title, cells, sol))

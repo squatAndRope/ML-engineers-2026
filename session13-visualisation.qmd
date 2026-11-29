@@ -236,6 +236,8 @@ fig.savefig("figures/stress_vs_thickness.pdf", bbox_inches="tight")   # vector, 
 ## Your turn (30 min)
 
 ::: {.exercise}
+[→ Practice notebook (session13-visualisation.ipynb)](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session13-visualisation.ipynb){target="_blank"}
+
 Make a one-page "data sheet" figure for `bracket.csv` (2 × 2 subplots, saved as PNG and PDF):
 
 1. histogram of safety factor with the line SF = 1

@@ -133,6 +133,8 @@ Everything committed can be recovered. Uncommitted work cannot — commit often.
 ## Your turn (15 min)
 
 ::: {.exercise}
+[→ Practice notebook (session06-git.ipynb)](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session06-git.ipynb){target="_blank"}
+
 1. Configure your name and e-mail in Git.
 2. `git init` your course folder, add a `.gitignore` with `.venv/`.
 3. Commit `bracket.py`, `requirements.txt` and your notebook.
@@ -201,6 +203,8 @@ A conflict is not an error — Git refuses to guess an engineering decision for 
 ## Practice (25 min)
 
 ::: {.exercise}
+[→ Practice notebook (session06-git.ipynb)](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session06-git.ipynb){target="_blank"}
+
 1. Create an empty repository on GitHub and push. Refresh the page — your files are there.
 2. Create a branch `deflection`, add a `deflection()` function, commit, merge into `main`.
 3. Simulate a conflict: on a branch change the default `L` to 200, on `main` change it to 180,

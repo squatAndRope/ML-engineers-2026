@@ -265,6 +265,8 @@ print(data.shape)
 ## Your turn (25 min)
 
 ::: {.exercise}
+[→ Practice notebook (session08-numpy.ipynb)](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session08-numpy.ipynb){target="_blank"}
+
 1. Load columns 1–7 of `bracket.csv` with `np.loadtxt` into `D` (300 × 7).
 2. Recompute the nominal bending stress for all 300 runs from columns
    `load_N` and `thickness_mm` — no loop.

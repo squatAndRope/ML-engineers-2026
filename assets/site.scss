@@ -32,3 +32,6 @@ a.slide-btn {
 }
 a.slide-btn:hover { background: #EEF3F9; }
 a.pdf-btn { color: #4B5563; }
+
+/* solutions appear in the calendar only after the session has taken place */
+table.calendar tr:not(.past-row) a.sol-btn { display: none; }

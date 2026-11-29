@@ -1,9 +1,14 @@
 project:
   type: website
   output-dir: _site
+  render:
+    - "*.qmd"
+    - "!notebooks/"
   resources:
     - data/*.csv
     - pdf/*.pdf
+    - notebooks/*.ipynb
+    - notebooks/solutions/*.ipynb
     - scripts/setup_env.sh
     - scripts/setup_env.ps1
     - scripts/requirements.txt

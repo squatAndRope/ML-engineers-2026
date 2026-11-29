@@ -279,6 +279,8 @@ Once a formula is checked, put it in a module. Every notebook then uses the same
 ## Practice (30 min)
 
 ::: {.exercise}
+[→ Practice notebook (session04-working-with-code.ipynb)](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session04-working-with-code.ipynb){target="_blank"}
+
 1. Write five runs (`run_id`, `thickness_mm`, `load_N`, `stress_MPa`) to `runs.csv`
    (header line + one line per run).
 2. Read the file back, convert the numbers and compute the mean stress with `statistics.mean`.

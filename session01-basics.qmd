@@ -78,6 +78,23 @@ Your work calendar decides, not mine. If some dates are impossible for many of y
 Decision today: do we need a representative, and who? Which channel do you actually read?
 :::
 
+## Let's decide: where you write code
+
+| | **Google Colab** | **Local: Python + VS Code** |
+|---|---|---|
+| install | nothing — runs in the browser | Python, VS Code, packages (Session 5) |
+| needs | a Google account | permission to install software |
+| your data | goes to Google's cloud | stays on your computer |
+
+- Can you use a Google account at work?
+- Are you allowed to upload work data to cloud services?
+- Can you install programs on your work computer yourself, or does IT do it?
+
+::: {.muted}
+Every session has a practice notebook (`.ipynb`). The same file opens in Colab, Jupyter Lab
+and VS Code — so we can switch later without losing anything.
+:::
+
 ## Today
 
 ::: {.agenda}
@@ -248,6 +265,8 @@ print(f"sigma = {sigma_MPa:.1f} MPa")
 ## Your turn (5 min)
 
 ::: {.exercise}
+[→ Practice notebook (session01-basics.ipynb)](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session01-basics.ipynb){target="_blank"}
+
 1. Compute the tip deflection of the same bracket:
    $\delta = \dfrac{4 F L^3}{E\,b\,t^3}$ with $E = 200\,000$ MPa.
 2. Compute the safety factor `sf = 355 / sigma_MPa`.
@@ -363,6 +382,8 @@ When you want an independent copy, say so with `.copy()`.
 ## Practice (15 min)
 
 ::: {.exercise}
+[→ Practice notebook (session01-basics.ipynb)](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session01-basics.ipynb){target="_blank"}
+
 A bracket with $b = 40$ mm, $L = 150$ mm, $E = 200\,000$ MPa, steel S355.
 
 1. Read the thickness as text `"12"` and the load as text `"1,5 kN"`. Convert both to numbers

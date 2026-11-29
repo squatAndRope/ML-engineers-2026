@@ -187,6 +187,8 @@ LHS: every one of the 16 columns and 16 rows contains exactly one point — good
 ## Your turn (5 min)
 
 ::: {.exercise}
+[→ Practice notebook (session07-data-fundamentals.ipynb)](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session07-data-fundamentals.ipynb){target="_blank"}
+
 With `itertools.product`, build a full grid for thickness 8–20 mm (step 2),
 fillet radius {2, 5, 8} mm and load {1000, 2000, 3000} N.
 
@@ -233,6 +235,8 @@ do this in one line each.
 ## Your turn (15 min)
 
 ::: {.exercise}
+[→ Practice notebook (session07-data-fundamentals.ipynb)](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session07-data-fundamentals.ipynb){target="_blank"}
+
 Using `bracket.csv` and plain Python:
 
 1. Find the minimum and maximum of each input column (the domain of applicability).

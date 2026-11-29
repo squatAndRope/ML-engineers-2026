@@ -249,6 +249,8 @@ print(round(bending_stress(1500, **geometry), 1))   # dict → keyword arguments
 ## Practice (30 min)
 
 ::: {.exercise}
+[→ Practice notebook (session03-data-structures.ipynb)](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session03-data-structures.ipynb){target="_blank"}
+
 1. Create a list of five `(thickness, load)` tuples of your choice.
 2. For each, compute the stress and store the results in a **list of dictionaries**
    with keys `thickness_mm`, `load_N`, `stress_MPa`, `sf`.

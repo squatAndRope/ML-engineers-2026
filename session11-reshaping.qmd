@@ -212,6 +212,8 @@ After a merge, always compare the number of rows before and after. Unexpected gr
 ## Your turn (30 min)
 
 ::: {.exercise}
+[→ Practice notebook (session11-reshaping.ipynb)](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session11-reshaping.ipynb){target="_blank"}
+
 1. Classify load into 3 classes with `pd.qcut`. For each load class × thickness class:
    number of runs, mean stress, share of runs with SF < 1.5 (one `pivot_table` per statistic).
 2. From `bracket_loadcases.csv`: melt to long format, find the governing load case
