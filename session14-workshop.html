@@ -220,7 +220,7 @@
 <div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a><span class="im">from</span> bracket <span class="im">import</span> clean_bracket, validate     <span class="co"># your functions from Session 10</span></span>
 <span id="cb1-3"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-4"><a aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> clean_bracket(<span class="st">"data/bracket_raw.csv"</span>)</span>
+<span id="cb1-4"><a aria-hidden="true" tabindex="-1"></a>df, report <span class="op">=</span> clean_bracket(<span class="st">"data/bracket_raw.csv"</span>)</span>
 <span id="cb1-5"><a aria-hidden="true" tabindex="-1"></a>validate(df)</span>
 <span id="cb1-6"><a aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-7"><a aria-hidden="true" tabindex="-1"></a>summary <span class="op">=</span> (df.groupby(<span class="st">"thickness_mm"</span>)</span>
@@ -233,6 +233,7 @@
 <section id="task-60-min" class="slide level2">
 <h2>Task (60 min)</h2>
 <div class="exercise">
+<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session14-workshop.ipynb" target="_blank">→ Practice notebook (session14-workshop.ipynb)</a></p>
 <p><strong>Option A — course data.</strong> Starting from <code>bracket_raw.csv</code> only:</p>
 <ol type="1">
 <li>produce a clean table identical in structure to <code>bracket.csv</code>; list every cleaning decision in a markdown cell</li>

@@ -193,7 +193,7 @@
 </section>
 <section id="quick-recap" class="slide level2">
 <h2>Quick recap</h2>
-<div id="634a1d00" class="cell" data-execution_count="1">
+<div id="b179dcae" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> bending_stress(F, t, L<span class="op">=</span><span class="dv">150</span>, b<span class="op">=</span><span class="dv">40</span>):</span>
 <span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Max bending stress of a rectangular cantilever, MPa."""</span></span>
 <span id="cb1-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">6</span> <span class="op">*</span> F <span class="op">*</span> L <span class="op">/</span> (b <span class="op">*</span> t <span class="op">**</span> <span class="dv">2</span>)</span>
@@ -231,7 +231,7 @@ t=14 mm: 172 MPa OK</code></pre>
 </section>
 <section id="a-list-holds-many-values-in-order" class="slide level2">
 <h2>A list holds many values in order</h2>
-<div id="ceb738b0" class="cell" data-execution_count="2">
+<div id="379326ac" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>thicknesses <span class="op">=</span> [<span class="dv">8</span>, <span class="dv">10</span>, <span class="dv">12</span>, <span class="dv">16</span>, <span class="dv">20</span>]          <span class="co"># mm</span></span>
 <span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(thicknesses))</span>
 <span id="cb3-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(thicknesses[<span class="dv">0</span>], thicknesses[<span class="op">-</span><span class="dv">1</span>])     <span class="co"># first, last</span></span>
@@ -249,7 +249,7 @@ t=14 mm: 172 MPa OK</code></pre>
 </section>
 <section id="more-slicing" class="slide level2">
 <h2>More slicing</h2>
-<div id="03177b20" class="cell" data-execution_count="3">
+<div id="8313d569" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-hidden="true" tabindex="-1"></a>loads <span class="op">=</span> [<span class="dv">500</span>, <span class="dv">750</span>, <span class="dv">1000</span>, <span class="dv">1250</span>, <span class="dv">1500</span>, <span class="dv">1750</span>, <span class="dv">2000</span>]</span>
 <span id="cb5-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(loads[:<span class="dv">3</span>])        <span class="co"># first three</span></span>
 <span id="cb5-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(loads[<span class="op">-</span><span class="dv">2</span>:])       <span class="co"># last two</span></span>
@@ -269,7 +269,7 @@ t=14 mm: 172 MPa OK</code></pre>
 </section>
 <section id="changing-a-list" class="slide level2">
 <h2>Changing a list</h2>
-<div id="9db5b65e" class="cell" data-execution_count="4">
+<div id="944ace51" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-hidden="true" tabindex="-1"></a>loads <span class="op">=</span> [<span class="dv">500</span>, <span class="dv">1000</span>, <span class="dv">1500</span>]</span>
 <span id="cb7-2"><a aria-hidden="true" tabindex="-1"></a>loads.append(<span class="dv">2000</span>)          <span class="co"># add at the end</span></span>
 <span id="cb7-3"><a aria-hidden="true" tabindex="-1"></a>loads[<span class="dv">0</span>] <span class="op">=</span> <span class="dv">750</span>              <span class="co"># replace an item</span></span>
@@ -289,7 +289,7 @@ t=14 mm: 172 MPa OK</code></pre>
 </section>
 <section id="building-a-list-in-a-loop" class="slide level2">
 <h2>Building a list in a loop</h2>
-<div id="f5e59d5c" class="cell" data-execution_count="5">
+<div id="71e69610" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a>stresses <span class="op">=</span> []</span>
 <span id="cb9-2"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> thicknesses:</span>
 <span id="cb9-3"><a aria-hidden="true" tabindex="-1"></a>    stresses.append(bending_stress(<span class="dv">1500</span>, t))</span>
@@ -306,7 +306,7 @@ t=14 mm: 172 MPa OK</code></pre>
 </section>
 <section id="the-same-in-one-line" class="slide level2">
 <h2>The same in one line</h2>
-<div id="06a8aa6b" class="cell" data-execution_count="6">
+<div id="6fda7b12" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a aria-hidden="true" tabindex="-1"></a>stresses <span class="op">=</span> [bending_stress(<span class="dv">1500</span>, t) <span class="cf">for</span> t <span class="kw">in</span> thicknesses]</span>
 <span id="cb11-2"><a aria-hidden="true" tabindex="-1"></a>ok <span class="op">=</span> [t <span class="cf">for</span> t <span class="kw">in</span> thicknesses <span class="cf">if</span> <span class="dv">355</span> <span class="op">/</span> bending_stress(<span class="dv">1500</span>, t) <span class="op">&gt;=</span> <span class="fl">1.5</span>]</span>
 <span id="cb11-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(ok)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -322,7 +322,7 @@ t=14 mm: 172 MPa OK</code></pre>
 </section>
 <section id="comprehensions-for-filtering-data" class="slide level2">
 <h2>Comprehensions for filtering data</h2>
-<div id="e9d73103" class="cell" data-execution_count="7">
+<div id="6b090440" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a aria-hidden="true" tabindex="-1"></a>raw <span class="op">=</span> [<span class="st">"12.5"</span>, <span class="st">"13.0"</span>, <span class="st">""</span>, <span class="st">"n/a"</span>, <span class="st">"11.8"</span>, <span class="st">"12.1"</span>]</span>
 <span id="cb13-2"><a aria-hidden="true" tabindex="-1"></a>values <span class="op">=</span> [<span class="bu">float</span>(v) <span class="cf">for</span> v <span class="kw">in</span> raw <span class="cf">if</span> v <span class="kw">not</span> <span class="kw">in</span> (<span class="st">""</span>, <span class="st">"n/a"</span>)]</span>
 <span id="cb13-3"><a aria-hidden="true" tabindex="-1"></a>in_range <span class="op">=</span> [v <span class="cf">for</span> v <span class="kw">in</span> values <span class="cf">if</span> <span class="dv">12</span> <span class="op">&lt;=</span> v <span class="op">&lt;=</span> <span class="dv">13</span>]</span>
@@ -331,7 +331,7 @@ t=14 mm: 172 MPa OK</code></pre>
 <pre><code>[12.5, 13.0, 11.8, 12.1] [12.5, 13.0, 12.1]</code></pre>
 </div>
 </div>
-<div id="ebe80dc1" class="cell" data-execution_count="8">
+<div id="adb66264" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a aria-hidden="true" tabindex="-1"></a>squares <span class="op">=</span> {t: t <span class="op">**</span> <span class="dv">2</span> <span class="cf">for</span> t <span class="kw">in</span> thicknesses}     <span class="co"># a dictionary comprehension</span></span>
 <span id="cb15-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(squares)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -341,7 +341,7 @@ t=14 mm: 172 MPa OK</code></pre>
 </section>
 <section id="looping-over-two-lists-together" class="slide level2">
 <h2>Looping over two lists together</h2>
-<div id="2734f7ce" class="cell" data-execution_count="9">
+<div id="74452230" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t, s <span class="kw">in</span> <span class="bu">zip</span>(thicknesses, stresses):</span>
 <span id="cb17-2"><a aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>t<span class="sc">:&gt;3}</span><span class="ss"> mm  </span><span class="sc">{</span>s<span class="sc">:7.1f}</span><span class="ss"> MPa"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -352,7 +352,7 @@ t=14 mm: 172 MPa OK</code></pre>
  20 mm     84.4 MPa</code></pre>
 </div>
 </div>
-<div id="bcc8bc15" class="cell" data-execution_count="10">
+<div id="1d442b5b" class="cell" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, t <span class="kw">in</span> <span class="bu">enumerate</span>(thicknesses):</span>
 <span id="cb19-2"><a aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(i, t)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -375,7 +375,7 @@ t=14 mm: 172 MPa OK</code></pre>
 </section>
 <section id="tuples-fixed-records" class="slide level2">
 <h2>Tuples: fixed records</h2>
-<div id="898bbef7" class="cell" data-execution_count="11">
+<div id="34982f13" class="cell" data-execution_count="11">
 <div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a aria-hidden="true" tabindex="-1"></a>design <span class="op">=</span> (<span class="fl">12.0</span>, <span class="fl">4.5</span>, <span class="dv">1500</span>)        <span class="co"># thickness, fillet radius, load</span></span>
 <span id="cb21-2"><a aria-hidden="true" tabindex="-1"></a>t, r, F <span class="op">=</span> design                   <span class="co"># unpacking</span></span>
 <span id="cb21-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(t, r, F)</span>
@@ -391,7 +391,7 @@ t=14 mm: 172 MPa OK</code></pre>
 </section>
 <section id="unpacking-with" class="slide level2">
 <h2>Unpacking with <code>*</code></h2>
-<div id="79dfb29c" class="cell" data-execution_count="12">
+<div id="33d04152" class="cell" data-execution_count="12">
 <div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a aria-hidden="true" tabindex="-1"></a>loads <span class="op">=</span> [<span class="dv">500</span>, <span class="dv">750</span>, <span class="dv">1000</span>, <span class="dv">1250</span>, <span class="dv">1500</span>]</span>
 <span id="cb23-2"><a aria-hidden="true" tabindex="-1"></a>first, <span class="op">*</span>middle, last <span class="op">=</span> loads</span>
 <span id="cb23-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(first, middle, last)</span>
@@ -414,7 +414,7 @@ t=14 mm: 172 MPa OK</code></pre>
 </section>
 <section id="dictionaries-values-by-name" class="slide level2">
 <h2>Dictionaries: values by name</h2>
-<div id="e985af7a" class="cell" data-execution_count="13">
+<div id="27358bcc" class="cell" data-execution_count="13">
 <div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a aria-hidden="true" tabindex="-1"></a>steel <span class="op">=</span> {<span class="st">"name"</span>: <span class="st">"S355"</span>, <span class="st">"yield_MPa"</span>: <span class="dv">355</span>, <span class="st">"E_GPa"</span>: <span class="dv">210</span>, <span class="st">"density"</span>: <span class="dv">7850</span>}</span>
 <span id="cb25-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(steel[<span class="st">"yield_MPa"</span>])</span>
 <span id="cb25-3"><a aria-hidden="true" tabindex="-1"></a>steel[<span class="st">"E_GPa"</span>] <span class="op">=</span> <span class="dv">205</span>           <span class="co"># change</span></span>
@@ -432,7 +432,7 @@ dict_keys(['name', 'yield_MPa', 'E_GPa', 'density', 'weldable'])</code></pre>
 </section>
 <section id="dictionaries-in-practice" class="slide level2">
 <h2>Dictionaries in practice</h2>
-<div id="9f4e396c" class="cell" data-execution_count="14">
+<div id="3d60f5c3" class="cell" data-execution_count="14">
 <div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a aria-hidden="true" tabindex="-1"></a>yield_strength <span class="op">=</span> {<span class="st">"S235"</span>: <span class="dv">235</span>, <span class="st">"S355"</span>: <span class="dv">355</span>, <span class="st">"S460"</span>: <span class="dv">460</span>}</span>
 <span id="cb27-2"><a aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-3"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> grade, fy <span class="kw">in</span> yield_strength.items():</span>
@@ -454,7 +454,7 @@ unknown grade</code></pre>
 </section>
 <section id="a-calculation-run-as-a-dictionary" class="slide level2 smaller">
 <h2>A calculation run as a dictionary</h2>
-<div id="96ee9872" class="cell" data-execution_count="15">
+<div id="a56798c3" class="cell" data-execution_count="15">
 <div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a aria-hidden="true" tabindex="-1"></a>run <span class="op">=</span> {<span class="st">"run_id"</span>: <span class="st">"R001"</span>, <span class="st">"thickness_mm"</span>: <span class="dv">12</span>, <span class="st">"load_N"</span>: <span class="dv">1500</span>}</span>
 <span id="cb29-2"><a aria-hidden="true" tabindex="-1"></a>run[<span class="st">"stress_MPa"</span>] <span class="op">=</span> bending_stress(run[<span class="st">"load_N"</span>], run[<span class="st">"thickness_mm"</span>])</span>
 <span id="cb29-3"><a aria-hidden="true" tabindex="-1"></a>run</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -463,7 +463,7 @@ unknown grade</code></pre>
 </div>
 </div>
 <p>A list of such dictionaries = a <strong>table</strong>:</p>
-<div id="da5536be" class="cell" data-execution_count="16">
+<div id="ad9d8129" class="cell" data-execution_count="16">
 <div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a aria-hidden="true" tabindex="-1"></a>runs <span class="op">=</span> [</span>
 <span id="cb31-2"><a aria-hidden="true" tabindex="-1"></a>    {<span class="st">"run_id"</span>: <span class="st">"R001"</span>, <span class="st">"thickness_mm"</span>: <span class="dv">12</span>, <span class="st">"load_N"</span>: <span class="dv">1500</span>},</span>
 <span id="cb31-3"><a aria-hidden="true" tabindex="-1"></a>    {<span class="st">"run_id"</span>: <span class="st">"R002"</span>, <span class="st">"thickness_mm"</span>: <span class="dv">10</span>, <span class="st">"load_N"</span>: <span class="dv">2500</span>},</span>
@@ -481,7 +481,7 @@ R002 562.5</code></pre>
 </section>
 <section id="sets-unique-values" class="slide level2">
 <h2>Sets: unique values</h2>
-<div id="fc44b5ef" class="cell" data-execution_count="17">
+<div id="2ef6a9a0" class="cell" data-execution_count="17">
 <div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a aria-hidden="true" tabindex="-1"></a>materials_used <span class="op">=</span> [<span class="st">"S355"</span>, <span class="st">"S235"</span>, <span class="st">"S355"</span>, <span class="st">"S355"</span>, <span class="st">"S460"</span>]</span>
 <span id="cb33-2"><a aria-hidden="true" tabindex="-1"></a>unique <span class="op">=</span> <span class="bu">set</span>(materials_used)</span>
 <span id="cb33-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(unique, <span class="bu">len</span>(unique))</span>
@@ -550,7 +550,7 @@ set() {'S235'}</code></pre>
 </section>
 <section id="args-and-kwargs" class="slide level2">
 <h2><code>*args</code> and <code>**kwargs</code></h2>
-<div id="92ccf104" class="cell" data-execution_count="18">
+<div id="41407eca" class="cell" data-execution_count="18">
 <div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> max_stress(<span class="op">*</span>loads, t<span class="op">=</span><span class="dv">12</span>):</span>
 <span id="cb35-2"><a aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Largest stress over any number of loads."""</span></span>
 <span id="cb35-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">max</span>(bending_stress(F, t) <span class="cf">for</span> F <span class="kw">in</span> loads)</span>
@@ -572,6 +572,7 @@ set() {'S235'}</code></pre>
 <section id="practice-30-min" class="slide level2">
 <h2>Practice (30 min)</h2>
 <div class="exercise">
+<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session03-data-structures.ipynb" target="_blank">→ Practice notebook (session03-data-structures.ipynb)</a></p>
 <ol type="1">
 <li>Create a list of five <code>(thickness, load)</code> tuples of your choice.</li>
 <li>For each, compute the stress and store the results in a <strong>list of dictionaries</strong> with keys <code>thickness_mm</code>, <code>load_N</code>, <code>stress_MPa</code>, <code>sf</code>.</li>

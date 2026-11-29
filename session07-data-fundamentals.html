@@ -470,7 +470,7 @@
 </section>
 <section id="full-factorial-grid" class="slide level2">
 <h2>Full factorial grid</h2>
-<div id="0f4b893b" class="cell" data-execution_count="1">
+<div id="b65413f8" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">from</span> itertools <span class="im">import</span> product</span>
 <span id="cb2-2"><a aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-3"><a aria-hidden="true" tabindex="-1"></a>thickness <span class="op">=</span> [<span class="dv">8</span>, <span class="dv">12</span>, <span class="dv">16</span>, <span class="dv">20</span>]</span>
@@ -491,7 +491,7 @@
 </section>
 <section id="random-and-latin-hypercube-sampling" class="slide level2">
 <h2>Random and Latin hypercube sampling</h2>
-<div id="208300f1" class="cell" data-fig-height="3.6" data-fig-width="11" data-execution_count="2">
+<div id="7f74fd3c" class="cell" data-fig-height="3.6" data-fig-width="11" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -515,6 +515,7 @@
 <section id="your-turn-5-min" class="slide level2">
 <h2>Your turn (5 min)</h2>
 <div class="exercise">
+<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session07-data-fundamentals.ipynb" target="_blank">→ Practice notebook (session07-data-fundamentals.ipynb)</a></p>
 <p>With <code>itertools.product</code>, build a full grid for thickness 8–20 mm (step 2), fillet radius {2, 5, 8} mm and load {1000, 2000, 3000} N.</p>
 <ol type="1">
 <li>How many runs is that?</li>
@@ -530,7 +531,7 @@
 </section>
 <section id="reading-a-csv-with-the-standard-library" class="slide level2">
 <h2>Reading a CSV with the standard library</h2>
-<div id="c27eaf1a" class="cell" data-execution_count="3">
+<div id="673c22cc" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
 <span id="cb4-2"><a aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"data/bracket.csv"</span>) <span class="im">as</span> f:</span>
@@ -550,7 +551,7 @@
 </section>
 <section id="computing-statistics-by-hand" class="slide level2">
 <h2>Computing statistics by hand</h2>
-<div id="f555f51c" class="cell" data-execution_count="4">
+<div id="e881df28" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a>stress <span class="op">=</span> [<span class="bu">float</span>(r[<span class="st">"max_stress_MPa"</span>]) <span class="cf">for</span> r <span class="kw">in</span> rows]</span>
 <span id="cb6-2"><a aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="bu">len</span>(stress)</span>
 <span id="cb6-3"><a aria-hidden="true" tabindex="-1"></a>mean <span class="op">=</span> <span class="bu">sum</span>(stress) <span class="op">/</span> n</span>
@@ -571,6 +572,7 @@
 <section id="your-turn-15-min" class="slide level2">
 <h2>Your turn (15 min)</h2>
 <div class="exercise">
+<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session07-data-fundamentals.ipynb" target="_blank">→ Practice notebook (session07-data-fundamentals.ipynb)</a></p>
 <p>Using <code>bracket.csv</code> and plain Python:</p>
 <ol type="1">
 <li>Find the minimum and maximum of each input column (the domain of applicability).</li>

@@ -193,7 +193,7 @@
 </section>
 <section id="quick-recap" class="slide level2">
 <h2>Quick recap</h2>
-<div id="21d86a1b" class="cell" data-execution_count="1">
+<div id="b1f280be" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a>F, L, b, t <span class="op">=</span> <span class="dv">1500</span>, <span class="dv">150</span>, <span class="dv">40</span>, <span class="dv">12</span>           <span class="co"># N, mm, mm, mm</span></span>
 <span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a>sigma_MPa <span class="op">=</span> <span class="dv">6</span> <span class="op">*</span> F <span class="op">*</span> L <span class="op">/</span> (b <span class="op">*</span> t <span class="op">**</span> <span class="dv">2</span>)</span>
 <span id="cb1-3"><a aria-hidden="true" tabindex="-1"></a>sf <span class="op">=</span> <span class="dv">355</span> <span class="op">/</span> sigma_MPa</span>
@@ -225,7 +225,7 @@
 </section>
 <section id="if-elif-else" class="slide level2">
 <h2><code>if</code> / <code>elif</code> / <code>else</code></h2>
-<div id="ce246fb1" class="cell" data-execution_count="2">
+<div id="9483d77c" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>sf <span class="op">=</span> <span class="fl">1.32</span></span>
 <span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-3"><a aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> sf <span class="op">&gt;=</span> <span class="fl">2.0</span>:</span>
@@ -267,7 +267,7 @@
 </section>
 <section id="conditions-on-several-criteria" class="slide level2">
 <h2>Conditions on several criteria</h2>
-<div id="72745f36" class="cell" data-execution_count="3">
+<div id="69188cc3" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-hidden="true" tabindex="-1"></a>sf, deflection_mm <span class="op">=</span> <span class="fl">1.62</span>, <span class="fl">1.4</span></span>
 <span id="cb7-2"><a aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-3"><a aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> sf <span class="op">&gt;=</span> <span class="fl">1.5</span> <span class="kw">and</span> deflection_mm <span class="op">&lt;=</span> <span class="fl">1.0</span>:</span>
@@ -292,7 +292,7 @@
 </section>
 <section id="for-repeat-for-every-item" class="slide level2">
 <h2><code>for</code>: repeat for every item</h2>
-<div id="f9484707" class="cell" data-execution_count="4">
+<div id="8bf4d39e" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> [<span class="dv">8</span>, <span class="dv">10</span>, <span class="dv">12</span>, <span class="dv">16</span>, <span class="dv">20</span>]:</span>
 <span id="cb9-2"><a aria-hidden="true" tabindex="-1"></a>    sigma <span class="op">=</span> <span class="dv">6</span> <span class="op">*</span> <span class="dv">1500</span> <span class="op">*</span> <span class="dv">150</span> <span class="op">/</span> (<span class="dv">40</span> <span class="op">*</span> t <span class="op">**</span> <span class="dv">2</span>)</span>
 <span id="cb9-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"t = </span><span class="sc">{</span>t<span class="sc">:2d}</span><span class="ss"> mm  -&gt;  sigma = </span><span class="sc">{</span>sigma<span class="sc">:6.1f}</span><span class="ss"> MPa"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -311,7 +311,7 @@ t = 20 mm  -&gt;  sigma =   84.4 MPa</code></pre>
 </section>
 <section id="range-sequences-of-numbers" class="slide level2">
 <h2><code>range()</code>: sequences of numbers</h2>
-<div id="79eaf597" class="cell" data-execution_count="5">
+<div id="5f0dbfaa" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">5</span>)))          <span class="co"># 0 .. 4</span></span>
 <span id="cb11-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">2</span>, <span class="dv">10</span>, <span class="dv">2</span>)))   <span class="co"># start, stop (excluded), step</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -319,7 +319,7 @@ t = 20 mm  -&gt;  sigma =   84.4 MPa</code></pre>
 [2, 4, 6, 8]</code></pre>
 </div>
 </div>
-<div id="24d09b4a" class="cell" data-execution_count="6">
+<div id="2b344203" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> <span class="dv">0</span></span>
 <span id="cb13-2"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> load <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">500</span>, <span class="dv">3001</span>, <span class="dv">500</span>):     <span class="co"># 500, 1000, ..., 3000 N</span></span>
 <span id="cb13-3"><a aria-hidden="true" tabindex="-1"></a>    total <span class="op">=</span> total <span class="op">+</span> load</span>
@@ -334,7 +334,7 @@ t = 20 mm  -&gt;  sigma =   84.4 MPa</code></pre>
 </section>
 <section id="counting-and-finding-the-worst-case" class="slide level2">
 <h2>Counting and finding the worst case</h2>
-<div id="491e3f55" class="cell" data-execution_count="7">
+<div id="ab10f987" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a aria-hidden="true" tabindex="-1"></a>n_fail <span class="op">=</span> <span class="dv">0</span></span>
 <span id="cb15-2"><a aria-hidden="true" tabindex="-1"></a>worst_sf <span class="op">=</span> <span class="bu">float</span>(<span class="st">"inf"</span>)</span>
 <span id="cb15-3"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> load <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">500</span>, <span class="dv">3001</span>, <span class="dv">250</span>):</span>
@@ -356,7 +356,7 @@ t = 20 mm  -&gt;  sigma =   84.4 MPa</code></pre>
 <section id="while-repeat-until-a-condition-changes" class="slide level2">
 <h2><code>while</code>: repeat until a condition changes</h2>
 <p>Find the smallest thickness (step 0.5 mm) that gives SF ≥ 1.5:</p>
-<div id="468fbb1f" class="cell" data-execution_count="8">
+<div id="e564cf2a" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> <span class="fl">6.0</span></span>
 <span id="cb17-2"><a aria-hidden="true" tabindex="-1"></a>sf <span class="op">=</span> <span class="dv">0</span></span>
 <span id="cb17-3"><a aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> sf <span class="op">&lt;</span> <span class="fl">1.5</span>:</span>
@@ -374,7 +374,7 @@ t = 20 mm  -&gt;  sigma =   84.4 MPa</code></pre>
 </section>
 <section id="break-and-continue" class="slide level2">
 <h2><code>break</code> and <code>continue</code></h2>
-<div id="e4bebe52" class="cell" data-execution_count="9">
+<div id="818366e3" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> [<span class="dv">8</span>, <span class="dv">10</span>, <span class="dv">12</span>, <span class="dv">14</span>, <span class="dv">16</span>]:</span>
 <span id="cb19-2"><a aria-hidden="true" tabindex="-1"></a>    sigma <span class="op">=</span> <span class="dv">6</span> <span class="op">*</span> <span class="dv">1500</span> <span class="op">*</span> <span class="dv">150</span> <span class="op">/</span> (<span class="dv">40</span> <span class="op">*</span> t <span class="op">**</span> <span class="dv">2</span>)</span>
 <span id="cb19-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> sigma <span class="op">&gt;</span> <span class="dv">355</span>:</span>
@@ -388,7 +388,7 @@ t = 20 mm  -&gt;  sigma =   84.4 MPa</code></pre>
 </section>
 <section id="a-safe-while-a-limit-on-iterations" class="slide level2">
 <h2>A safe <code>while</code>: a limit on iterations</h2>
-<div id="a3eef25c" class="cell" data-execution_count="10">
+<div id="2751b896" class="cell" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a aria-hidden="true" tabindex="-1"></a>t, sf, n_iter <span class="op">=</span> <span class="fl">6.0</span>, <span class="dv">0</span>, <span class="dv">0</span></span>
 <span id="cb21-2"><a aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> sf <span class="op">&lt;</span> <span class="fl">1.5</span>:</span>
 <span id="cb21-3"><a aria-hidden="true" tabindex="-1"></a>    n_iter <span class="op">+=</span> <span class="dv">1</span></span>
@@ -409,6 +409,7 @@ t = 20 mm  -&gt;  sigma =   84.4 MPa</code></pre>
 <section id="your-turn-10-min" class="slide level2">
 <h2>Your turn (10 min)</h2>
 <div class="exercise">
+<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session02-control-functions.ipynb" target="_blank">→ Practice notebook (session02-control-functions.ipynb)</a></p>
 <p>Loads from 500 N to 3000 N in steps of 250 N, thickness 12 mm.</p>
 <ol type="1">
 <li>For each load print the stress and <code>"OK"</code> or <code>"FAIL"</code> (SF below 1.5 = fail).</li>
@@ -433,7 +434,7 @@ t = 20 mm  -&gt;  sigma =   84.4 MPa</code></pre>
 </section>
 <section id="defining-a-function" class="slide level2">
 <h2>Defining a function</h2>
-<div id="58e0e3a0" class="cell" data-execution_count="11">
+<div id="5e36a98d" class="cell" data-execution_count="11">
 <div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> bending_stress(F, L, b, t):</span>
 <span id="cb23-2"><a aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Max bending stress of a rectangular cantilever, MPa (F in N, lengths in mm)."""</span></span>
 <span id="cb23-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">6</span> <span class="op">*</span> F <span class="op">*</span> L <span class="op">/</span> (b <span class="op">*</span> t <span class="op">**</span> <span class="dv">2</span>)</span>
@@ -452,7 +453,7 @@ t = 20 mm  -&gt;  sigma =   84.4 MPa</code></pre>
 </section>
 <section id="default-values-and-keyword-arguments" class="slide level2">
 <h2>Default values and keyword arguments</h2>
-<div id="91699d46" class="cell" data-execution_count="12">
+<div id="2e349c4f" class="cell" data-execution_count="12">
 <div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> bending_stress(F, t, L<span class="op">=</span><span class="dv">150</span>, b<span class="op">=</span><span class="dv">40</span>):</span>
 <span id="cb25-2"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">6</span> <span class="op">*</span> F <span class="op">*</span> L <span class="op">/</span> (b <span class="op">*</span> t <span class="op">**</span> <span class="dv">2</span>)</span>
 <span id="cb25-3"><a aria-hidden="true" tabindex="-1"></a></span>
@@ -472,7 +473,7 @@ t = 20 mm  -&gt;  sigma =   84.4 MPa</code></pre>
 </section>
 <section id="functions-calling-functions" class="slide level2">
 <h2>Functions calling functions</h2>
-<div id="b0cc66b5" class="cell" data-execution_count="13">
+<div id="5ee9d3ca" class="cell" data-execution_count="13">
 <div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> safety_factor(stress_MPa, yield_MPa<span class="op">=</span><span class="dv">355</span>):</span>
 <span id="cb27-2"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> yield_MPa <span class="op">/</span> stress_MPa</span>
 <span id="cb27-3"><a aria-hidden="true" tabindex="-1"></a></span>
@@ -494,7 +495,7 @@ F=2500 N, t=10 mm: SF=0.63 FAIL</code></pre>
 </section>
 <section id="returning-several-values" class="slide level2">
 <h2>Returning several values</h2>
-<div id="a33d8b9d" class="cell" data-execution_count="14">
+<div id="e15d82f6" class="cell" data-execution_count="14">
 <div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> bracket_response(F, t, L<span class="op">=</span><span class="dv">150</span>, b<span class="op">=</span><span class="dv">40</span>, E<span class="op">=</span><span class="dv">200_000</span>):</span>
 <span id="cb29-2"><a aria-hidden="true" tabindex="-1"></a>    stress <span class="op">=</span> <span class="dv">6</span> <span class="op">*</span> F <span class="op">*</span> L <span class="op">/</span> (b <span class="op">*</span> t <span class="op">**</span> <span class="dv">2</span>)</span>
 <span id="cb29-3"><a aria-hidden="true" tabindex="-1"></a>    deflection <span class="op">=</span> <span class="dv">4</span> <span class="op">*</span> F <span class="op">*</span> L <span class="op">**</span> <span class="dv">3</span> <span class="op">/</span> (E <span class="op">*</span> b <span class="op">*</span> t <span class="op">**</span> <span class="dv">3</span>)</span>
@@ -513,7 +514,7 @@ F=2500 N, t=10 mm: SF=0.63 FAIL</code></pre>
 </section>
 <section id="variables-inside-functions-stay-inside" class="slide level2">
 <h2>Variables inside functions stay inside</h2>
-<div id="71a89d7e" class="cell" data-execution_count="15">
+<div id="132a5d5e" class="cell" data-execution_count="15">
 <div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> area(b, t):</span>
 <span id="cb31-2"><a aria-hidden="true" tabindex="-1"></a>    result <span class="op">=</span> b <span class="op">*</span> t</span>
 <span id="cb31-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> result</span>
@@ -531,7 +532,7 @@ F=2500 N, t=10 mm: SF=0.63 FAIL</code></pre>
 </section>
 <section id="checking-inputs-inside-a-function" class="slide level2">
 <h2>Checking inputs inside a function</h2>
-<div id="31c8861f" class="cell" data-execution_count="16">
+<div id="9dd1c7d5" class="cell" data-execution_count="16">
 <div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> bending_stress(F, t, L<span class="op">=</span><span class="dv">150</span>, b<span class="op">=</span><span class="dv">40</span>):</span>
 <span id="cb33-2"><a aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Max bending stress, MPa. F in N, t, L, b in mm."""</span></span>
 <span id="cb33-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> t <span class="op">&lt;=</span> <span class="dv">0</span> <span class="kw">or</span> b <span class="op">&lt;=</span> <span class="dv">0</span>:</span>
@@ -551,6 +552,7 @@ F=2500 N, t=10 mm: SF=0.63 FAIL</code></pre>
 <section id="practice-25-min" class="slide level2">
 <h2>Practice (25 min)</h2>
 <div class="exercise">
+<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session02-control-functions.ipynb" target="_blank">→ Practice notebook (session02-control-functions.ipynb)</a></p>
 <ol type="1">
 <li>Write <code>deflection(F, t, L=150, b=40, E=200_000)</code> with a docstring.</li>
 <li>Write <code>is_acceptable(F, t, sf_min=1.5, max_deflection=2.0)</code> that returns <code>True</code> only if <strong>both</strong> the stress and the deflection criteria are met.</li>
