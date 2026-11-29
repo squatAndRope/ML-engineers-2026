@@ -1351,6 +1351,20 @@
     "text": "Assignment step by step\n\nload_N = 1500\nload_N = load_N + 250      # right side first, then store\nload_N += 250              # the same, shorter\nprint(load_N)\n\nF1, F2 = 1000, 2000        # two names at once\nF1, F2 = F2, F1            # swap\nprint(F1, F2)\n\n2000\n2000 1000\n\n\n\nPython evaluates the right side first, then puts the result under the name\na variable holds the last value assigned to it"
   },
   {
+    "objectID": "session01-basics.html#labels-not-boxes",
+    "href": "session01-basics.html#labels-not-boxes",
+    "title": "Python language basics",
+    "section": "Labels, not boxes",
+    "text": "Labels, not boxes\nPredict in the chat — what does this print?\nx = 5\ny = x\nx = 10\nprint(y)"
+  },
+  {
+    "objectID": "session01-basics.html#labels-not-boxes-the-answer-is-5",
+    "href": "session01-basics.html#labels-not-boxes-the-answer-is-5",
+    "title": "Python language basics",
+    "section": "Labels, not boxes: the answer is 5",
+    "text": "Labels, not boxes: the answer is 5\nA variable is not a box that holds a value. It is a label (name tag) attached to a value.\n\n\nx = 5      x ──► 5\n\ny = x      x ──► 5 ◄── y\n\nx = 10     x ──► 10\n           y ──► 5\n\n\ny = x puts a second label on the same value — nothing is copied\nx = 10 moves the label x to a new value\ny still points to 5\nassignment never changes a value, it only moves a name\n\n\n\nx = 5\ny = x\nprint(y is x)     # True: two labels on one value\nx = 10\nprint(y, y is x)\n\nTrue\n5 False\n\n\n\nRemember this picture — later today it explains why changing a list through one name changes it “for the other name too”."
+  },
+  {
     "objectID": "session01-basics.html#basic-types",
     "href": "session01-basics.html#basic-types",
     "title": "Python language basics",
@@ -1428,11 +1442,11 @@
     "text": "Mutability\n\nmaterial = \"S355\"\nmaterial.lower()            # gives a NEW string\nprint(material)             # the original is unchanged\n\nloads = [500, 1000, 1500]   # a list (Session 3)\nloads.append(2000)          # changes the list itself\nprint(loads)\n\nS355\n[500, 1000, 1500, 2000]\n\n\n\nimmutable: int, float, str, bool, tuple — operations produce new values\nmutable: list, dict, set — can be changed in place"
   },
   {
-    "objectID": "session01-basics.html#why-it-matters-two-names-one-object",
-    "href": "session01-basics.html#why-it-matters-two-names-one-object",
+    "objectID": "session01-basics.html#why-it-matters-two-labels-one-object",
+    "href": "session01-basics.html#why-it-matters-two-labels-one-object",
     "title": "Python language basics",
-    "section": "Why it matters: two names, one object",
-    "text": "Why it matters: two names, one object\n\nloads_a = [500, 1000]\nloads_b = loads_a           # NOT a copy: a second name for the same list\nloads_b.append(9999)\nprint(loads_a)\n\nloads_c = loads_a.copy()    # a real copy\nloads_c.append(1)\nprint(loads_a, loads_c)\n\n[500, 1000, 9999]\n[500, 1000, 9999] [500, 1000, 9999, 1]\n\n\n\nThis is the source of many “my original data changed by itself” surprises — in pandas too. When you want an independent copy, say so with .copy()."
+    "section": "Why it matters: two labels, one object",
+    "text": "Why it matters: two labels, one object\n\nloads_a = [500, 1000]\nloads_b = loads_a           # NOT a copy: a second label on the same list\nloads_b.append(9999)\nprint(loads_a)\n\nloads_c = loads_a.copy()    # a real copy\nloads_c.append(1)\nprint(loads_a, loads_c)\n\n[500, 1000, 9999]\n[500, 1000, 9999] [500, 1000, 9999, 1]\n\n\n\nThis is the source of many “my original data changed by itself” surprises — in pandas too. When you want an independent copy, say so with .copy()."
   },
   {
     "objectID": "session01-basics.html#practice-15-min",
