@@ -15,8 +15,8 @@ Slides and the practice notebook are in preparation.
 
 ::: {.agenda}
 1. Clustering
-2. Dimensionality reduction
-3. Anomaly detection
+2. Dimensionality reduction (зниження розмірності)
+3. Anomaly detection (виявлення аномалій)
 4. Practice
 :::
 

@@ -52,7 +52,7 @@ Your own functions from Sessions 10–13 do most of the work. Today you put them
 
 1. produce a clean table identical in structure to `bracket.csv`;
    list every cleaning decision in a markdown cell
-2. answer: which parameter has the strongest effect on the safety factor? Show it with one plot
+2. answer: which parameter has the strongest effect on the safety factor (коефіцієнт запасу)? Show it with one plot
 3. which runs are borderline (1 ≤ SF < 1.5)? Save them to `borderline.csv`
 4. make the 2 × 2 data sheet figure
 
@@ -71,8 +71,8 @@ Your own functions from Sessions 10–13 do most of the work. Today you put them
 | ☐ | the notebook, `bracket.py` and `requirements.txt` are committed and pushed |
 
 ::: {.tip}
-The same checklist — extended with model accuracy and the domain of applicability —
-becomes the acceptance criteria of Case 1.
+The same checklist — extended with model accuracy and the domain of applicability (область застосовності) —
+becomes the acceptance criteria (критерії приймання) of Case 1.
 :::
 
 ## Modules 1–2: what you can do now
@@ -89,4 +89,4 @@ becomes the acceptance criteria of Case 1.
 
 - finish the workshop notebook and push your repository; send me the link
 - keep `clean_bracket`, `validate` and your EDA notebook — you will use them in Case 1
-- if you have results of your own strength calculations: prepare them as a clean CSV
+- if you have results of your own strength calculations (розрахунки на міцність): prepare them as a clean CSV

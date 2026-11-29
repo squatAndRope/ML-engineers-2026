@@ -6,9 +6,9 @@ format: revealjs
 
 ## Welcome {.center}
 
-- 26 sessions: Modules 1–2 **Python and data analysis**, Modules 3–4 machine learning and neural networks
+- 26 sessions: Modules 1–2 **Python and data analysis**, Modules 3–4 machine learning and neural networks (нейронні мережі)
 - every session: ~50 min theory + ~40 min hands-on
-- one engineering object through the whole course: a **welded cantilever bracket**
+- one engineering object through the whole course: a **welded cantilever bracket** (зварний консольний кронштейн)
 
 ::: {.muted}
 Goal of Modules 1–2: by early February you can load the results of your own calculations,
@@ -334,7 +334,7 @@ print(f"Max stress: {stress:.1f} MPa, safety factor: {sf:.2f}")
 - `f"..."` with `{expression}` inside
 - `:.1f` = one decimal place, `:.2f` = two, `:.2e` = scientific notation
 
-## Bending stress — our first engineering formula
+## Bending stress (напруження при згині) — our first engineering formula
 
 For a rectangular cantilever (width *b*, thickness *t*, length *L*, load *F*):
 
@@ -354,9 +354,9 @@ print(f"sigma = {sigma_MPa:.1f} MPa")
 ::: {.exercise}
 [→ Practice notebook (session01-basics.ipynb)](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session01-basics.ipynb){target="_blank"}
 
-1. Compute the tip deflection of the same bracket:
+1. Compute the tip deflection (прогин на кінці) of the same bracket:
    $\delta = \dfrac{4 F L^3}{E\,b\,t^3}$ with $E = 200\,000$ MPa.
-2. Compute the safety factor `sf = 355 / sigma_MPa`.
+2. Compute the safety factor (коефіцієнт запасу) `sf = 355 / sigma_MPa`.
 3. Print both with an f-string, deflection with 3 decimals.
 :::
 

@@ -36,7 +36,7 @@ TODO: slides
 
 ## The PINN idea
 
-- The differential equation is embedded in the loss function
+- The differential equation is embedded in the loss function (функція втрат)
 - Automatic differentiation: derivatives of the network output w.r.t. coordinates
 
 ::: {.muted}
@@ -58,8 +58,8 @@ TODO: slides
 ## In our context
 
 ::: {.tip}
-- 1D heat conduction through a wall — close to thermal-hydraulics tasks
-- Beam bending — close to strength calculations
+- 1D heat conduction (теплопровідність) through a wall — close to thermal-hydraulics tasks
+- Beam bending (згин балки) — close to strength calculations (розрахунки на міцність)
 - Physics in the loss makes the model respect the equation where data are missing — but it still has to be checked against an analytical or FEM solution
 :::
 

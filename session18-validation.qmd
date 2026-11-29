@@ -24,9 +24,9 @@ Slides and the practice notebook are in preparation.
 
 ## What can go wrong
 
-- Overfitting / underfitting
+- Overfitting (перенавчання) / underfitting (недонавчання)
 - The bias–variance trade-off
-- Data leakage
+- Data leakage (витік даних)
 
 ::: {.muted}
 TODO: slides
@@ -58,8 +58,8 @@ TODO: slides
 
 ::: {.tip}
 - Leakage in calculation data: runs of the **same design variant** in both train and test — use group K-Fold by variant
-- A random split only tests interpolation; lifetime extension asks questions **outside** the original data
-- Report where the training data ends: this becomes the domain of applicability in the model passport
+- A random split only tests interpolation; lifetime extension (продовження терміну експлуатації) asks questions **outside** the original data
+- Report where the training data ends: this becomes the domain of applicability (область застосовності) in the model passport (паспорт моделі)
 :::
 
 ## Practice (40 min)

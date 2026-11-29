@@ -46,7 +46,7 @@ TODO: slides
 
 ## Evaluation
 
-- Confusion matrix
+- Confusion matrix (матриця помилок)
 - Accuracy, precision, recall, F1
 - ROC-AUC
 

@@ -25,7 +25,7 @@ Slides and the practice notebook are in preparation.
 ## Optimisers
 
 - Gradient descent, SGD, momentum, Adam
-- Learning rate and schedulers
+- Learning rate (швидкість навчання) and schedulers
 - Batch size
 
 ::: {.muted}
@@ -46,7 +46,7 @@ TODO: slides
 
 ## Diagnostics
 
-- Learning curves: overfitting, underfitting, “stalling”
+- Learning curves: overfitting (перенавчання), underfitting (недонавчання), “stalling”
 - Early stopping
 - Practical techniques for stabilising training
 

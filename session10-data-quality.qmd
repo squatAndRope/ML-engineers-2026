@@ -30,7 +30,7 @@ Without looking at the old slides:
 
 1. How many runs have thickness above 15 mm **and** SF below 1.5?
 2. Add a column `deflection_um` (micrometres).
-3. Which run has the largest deflection?
+3. Which run has the largest deflection (прогин)?
 :::
 
 ## Today
@@ -39,7 +39,7 @@ Without looking at the old slides:
 1. What can be wrong with calculation data
 2. Reading a messy export
 3. Wrong types and mixed formats
-4. Missing values
+4. Missing values (пропущені значення)
 5. Duplicates
 6. Units and physically impossible values
 7. Failed calculations
@@ -48,7 +48,7 @@ Without looking at the old slides:
 
 ## Garbage in, garbage out
 
-A surrogate model does not know that a value is wrong. It learns it.
+A surrogate model (сурогатна модель) does not know that a value is wrong. It learns it.
 
 | Problem | Example | Effect on a model |
 |---|---|---|
@@ -145,7 +145,7 @@ print(f"dropped {before - len(clean)} runs without deflection")
 ```
 
 ::: {.muted}
-Write down every decision like this. It goes into the model passport later.
+Write down every decision like this. It goes into the model passport (паспорт моделі) later.
 :::
 
 # Duplicates {.divider}
@@ -199,7 +199,7 @@ print(len(clean), "runs left")
 Fix only what you can explain (kN → N is certain). If you would have to guess: exclude and flag for re-calculation.
 :::
 
-## Outliers: suspicious, not automatically wrong
+## Outliers (викиди): suspicious, not automatically wrong
 
 ```{python}
 q1, q3 = clean["max_stress_MPa"].quantile([0.25, 0.75])

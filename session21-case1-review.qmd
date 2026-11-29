@@ -24,7 +24,7 @@ Slides and the practice notebook are in preparation.
 
 - Full cycle: dataset from calculation results → cleaning and scaling
 - Data diagnostics (linearity, compactness)
-- Several models (linear, boosting) + cross-validation
+- Several models (linear, boosting) + cross-validation (перехресна перевірка)
 - Model choice by the accuracy / speed trade-off
 - Error in engineering terms
 
@@ -48,18 +48,18 @@ TODO: slides
 ::: {.tip}
 - How was the dataset produced: which code, which inputs, how many runs?
 - Is the model **conservative** where it matters, and how large is the worst error?
-- What happens outside the domain of applicability?
+- What happens outside the domain of applicability (область застосовності)?
 - Could another engineer reproduce the result from the passport?
 :::
 
-## Acceptance criteria {.smaller}
+## Acceptance criteria (критерії приймання) {.smaller}
 
 A case passes only if all four hold:
 
 1. accuracy is assessed on an **independent test set**, not the one used for tuning
-2. error is in **engineering terms** — MaxAE as % of yield strength (or allowable deflection), not only R²
+2. error is in **engineering terms** — MaxAE as % of yield strength (or allowable deflection (прогин)), not only R²
 3. model behaviour **outside the domain of applicability** is shown
-4. the **model passport** is complete: domain, data volume and source, accuracy, package versions
+4. the **model passport** (паспорт моделі) is complete: domain, data volume and source, accuracy, package versions
 
 ::: {.muted}
 A formal R² = 0.99 without these points is not an acceptance.

@@ -245,7 +245,7 @@ print(f"P(SF < 1.5) = {(sf < 1.5).mean():.2%}")
 
 ::: {.tip}
 100 000 evaluations in milliseconds — because the formula is cheap. With an FEM
-solver each point costs minutes. That is exactly why we want surrogate models.
+solver each point costs minutes. That is exactly why we want surrogate models (сурогатні моделі).
 :::
 
 ## Saving and loading arrays
@@ -268,7 +268,7 @@ print(data.shape)
 [→ Practice notebook (session08-numpy.ipynb)](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session08-numpy.ipynb){target="_blank"}
 
 1. Load columns 1–7 of `bracket.csv` with `np.loadtxt` into `D` (300 × 7).
-2. Recompute the nominal bending stress for all 300 runs from columns
+2. Recompute the nominal bending stress (номінальне напруження при згині) for all 300 runs from columns
    `load_N` and `thickness_mm` — no loop.
 3. With a mask, find how many runs have SF < 1 and their mean thickness.
 4. Compute mean and std of every column with one call (`axis=`).

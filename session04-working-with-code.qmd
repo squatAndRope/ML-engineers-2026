@@ -25,7 +25,7 @@ and how to read and write files.
 
 ::: {.agenda}
 1. f-strings for reports
-2. Errors: reading a traceback
+2. Errors: reading a traceback (трасування помилки)
 3. Handling expected problems: `try` / `except`
 4. Objects, attributes, methods
 5. Files and paths
@@ -299,7 +299,7 @@ Once a formula is checked, put it in a module. Every notebook then uses the same
 - `pathlib` and relative paths; `with open(...)`, lines are strings
 - `import` modules; put checked functions in your own `.py` file
 
-**Next session:** your own Python environment and reproducibility.
+**Next session:** your own Python environment and reproducibility (відтворюваність).
 
 ## Practice at home (~1 h)
 

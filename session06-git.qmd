@@ -7,7 +7,7 @@ format: revealjs
 ## Today
 
 ::: {.agenda}
-1. Why version control
+1. Why version control (контроль версій)
 2. Git: repository, commit, history
 3. Seeing and undoing changes
 4. GitHub: a copy of your work online

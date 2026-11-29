@@ -16,7 +16,7 @@ Slides and the practice notebook are in preparation.
 ::: {.agenda}
 1. From a linear model to a network
 2. Building blocks
-3. When to use a neural network
+3. When to use a neural network (нейронна мережа)
 4. Practice
 :::
 
@@ -36,7 +36,7 @@ TODO: slides
 ## Building blocks
 
 - Activation functions (ReLU, tanh, sigmoid) and why they are needed
-- Loss functions
+- Loss functions (функції втрат)
 - Forward and backward propagation
 
 ::: {.muted}

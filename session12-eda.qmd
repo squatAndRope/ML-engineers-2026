@@ -17,7 +17,7 @@ plt.style.use("assets/course.mplstyle")
 2. A checklist for a calculation dataset
 3. One variable at a time: distributions
 4. Design-space coverage
-5. Relationships: scatter plots and correlation
+5. Relationships: scatter plots (діаграми розсіювання) and correlation
 6. Checking physics in the data
 7. Writing down the findings
 :::
@@ -40,7 +40,7 @@ df = pd.read_csv("data/bracket.csv")
 - set expectations: what accuracy is realistic, which model family fits
 
 ::: {.tip}
-EDA is also the start of the model passport: domain of applicability, data volume, sources.
+EDA is also the start of the model passport (паспорт моделі): domain of applicability (область застосовності), data volume, sources.
 :::
 
 ## EDA checklist
@@ -132,7 +132,7 @@ for a, c in zip(ax, inputs):
 ax[0].set_ylabel("max stress, MPa"); plt.tight_layout(); plt.show()
 ```
 
-- strong trends with thickness and load; weaker with fillet radius; none with *E*
+- strong trends with thickness and load; weaker with fillet radius (радіус галтелі); none with *E*
 - large scatter in each plot — the other inputs also vary
 
 ## Correlation with the outputs
@@ -225,9 +225,9 @@ Full EDA of `bracket.csv` — produce a notebook with a findings list at the end
 
 1. Distributions of all columns; which are skewed?
 2. Coverage: is there any region of (thickness, fillet radius) with few runs?
-3. Relationships: which input has the strongest effect on stress? On deflection?
+3. Relationships: which input has the strongest effect on stress? On deflection (прогин)?
 4. Physics: find a combination of inputs that makes **stress** linear.
-   (Hint: nominal stress $6FL/(b t^2)$, and the fillet effect.)
+   (Hint: nominal stress (номінальне напруження) $6FL/(b t^2)$, and the fillet effect.)
 5. Write 5 findings with numbers. Commit the notebook.
 :::
 

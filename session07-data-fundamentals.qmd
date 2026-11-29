@@ -17,13 +17,13 @@ format: revealjs
 2. Inputs and outputs of a calculation series
 3. Types of variables and units
 4. File formats you will meet
-5. Planning a series of calculations (design of experiments)
+5. Planning a series of calculations (design of experiments / планування експерименту)
 6. First look at the course dataset — with plain Python
 :::
 
 ## Why this matters for ML
 
-A surrogate model learns **output = f(inputs)** from examples.
+A surrogate model (сурогатна модель) learns **output = f(inputs)** from examples.
 
 - it can only be as good as the data: range, density, errors, units
 - most of the time in a real ML project goes into data, not models
@@ -50,7 +50,7 @@ A surrogate model learns **output = f(inputs)** from examples.
 **Inputs** — you choose them
 
 - thickness *t*
-- fillet radius *r*
+- fillet radius (радіус галтелі) *r*
 - load *F*
 - modulus *E*
 
@@ -60,8 +60,8 @@ In ML: **features**, *X*
 **Outputs** — the solver computes them
 
 - max stress
-- deflection
-- safety factor
+- deflection (прогин)
+- safety factor (коефіцієнт запасу)
 
 In ML: **targets**, *y*
 :::
@@ -69,7 +69,7 @@ In ML: **targets**, *y*
 
 ::: {.tip}
 Safety factor = 355 / max stress. It is *derived* from another output, so it adds no new
-information. Knowing which columns are derived avoids surprises later (data leakage, Module 3).
+information. Knowing which columns are derived avoids surprises later (data leakage (витік даних), Module 3).
 :::
 
 ## Types of variables
@@ -178,7 +178,7 @@ LHS: every one of the 16 columns and 16 rows contains exactly one point — good
 
 ## Practical rules for a calculation plan
 
-- define the **domain of applicability** first: min and max of every input
+- define the **domain of applicability** (область застосовності) first: min and max of every input
 - include the corners and the centre (extremes are where models fail)
 - record everything: inputs, solver version, mesh, status, date
 - keep some runs **aside** for testing (Module 3)

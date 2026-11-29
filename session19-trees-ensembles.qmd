@@ -14,7 +14,7 @@ Slides and the practice notebook are in preparation.
 ## Today
 
 ::: {.agenda}
-1. Decision trees
+1. Decision trees (дерева рішень)
 2. Ensembles
 3. Hyperparameter tuning
 4. Practice

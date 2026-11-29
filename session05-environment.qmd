@@ -11,7 +11,7 @@ format: revealjs
 2. The terminal
 3. Setting up the course environment (one script)
 4. Notebooks vs scripts, Jupyter Lab and VS Code
-5. Reproducibility: versions, seeds, paths, restart-and-run-all
+5. Reproducibility (відтворюваність): versions, seeds, paths, restart-and-run-all
 :::
 
 ## Why this matters
@@ -30,7 +30,7 @@ A Python analysis needs the same:
 - **Python interpreter** — the program that runs your code (`python`)
 - **packages** — extra libraries: NumPy, pandas, Matplotlib, scikit-learn, ...
 - **pip** — installs packages: `pip install pandas`
-- **virtual environment** — a separate folder with its own Python + packages for one project
+- **virtual environment** (віртуальне середовище) — a separate folder with its own Python + packages for one project
 
 ::: {.tip}
 Why separate environments? Project A needs pandas 2.1, project B needs 2.2. Without
@@ -147,7 +147,7 @@ print(sys.version.split()[0], numpy.__version__, pandas.__version__)
 ```
 
 ::: {.tip}
-The case "model passport" in Module 3 asks for package versions. `pip freeze` is
+The case "model passport (паспорт моделі)" in Module 3 asks for package versions. `pip freeze` is
 where you get them.
 :::
 
@@ -230,7 +230,7 @@ sf = yield_MPa / stress_MPa
 - fix random seeds, use relative paths
 - *Restart and run all* before you trust a notebook
 
-**Next session:** version control with Git.
+**Next session:** version control (контроль версій) with Git.
 
 ## Practice at home (~1 h)
 

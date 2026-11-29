@@ -305,7 +305,7 @@ print(bending_stress(1500, 12))
 
 1. Write `deflection(F, t, L=150, b=40, E=200_000)` with a docstring.
 2. Write `is_acceptable(F, t, sf_min=1.5, max_deflection=2.0)` that returns `True`
-   only if **both** the stress and the deflection criteria are met.
+   only if **both** the stress and the deflection (прогин) criteria are met.
 3. Loop over thicknesses 8–20 mm (step 1) for F = 2000 N and print the first
    thickness that is acceptable.
 4. Write `min_thickness(F, step=0.5)` with a `while` loop and an iteration limit.
