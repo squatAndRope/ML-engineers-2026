@@ -203,11 +203,46 @@
     "text": "Welcome\n\n26 sessions: Modules 1–2 Python and data analysis, Modules 3–4 machine learning and neural networks\nevery session: ~50 min theory + ~40 min hands-on\none engineering object through the whole course: a welded cantilever bracket\n\n\nGoal of Modules 1–2: by early February you can load the results of your own calculations, clean them, analyse them and plot them, in Python."
   },
   {
+    "objectID": "session01-basics.html#about-me",
+    "href": "session01-basics.html#about-me",
+    "title": "Python language basics",
+    "section": "About me",
+    "text": "About me\nKlaudia Brzezińska\n\nMSc in Physics (Gdańsk University of Technology) and MSc in Bioinformatics (FH Campus Wien)\nexperience as a software developer and a data engineer / data analyst\nlecturer at KSE, Bioinformatics programme\nfounder of the Cyrkarium Foundation — aerial acrobatics\n\n\nkbrzezinska@kse.org.ua · linkedin.com/in/klaudia-brzezinska"
+  },
+  {
+    "objectID": "session01-basics.html#about-you",
+    "href": "session01-basics.html#about-you",
+    "title": "Python language basics",
+    "section": "About you",
+    "text": "About you\nA short round — one or two sentences each:\n\nYour work: department, what you calculate or assess\nPython so far: never · a little · regularly\nData you work with: calculation results, measurements, reports, databases …\nWhat you expect from the course — and one task you would like to solve with it\n\n\nI adapt examples and the pace to your answers. Anything you prefer not to say in the group — write to me by e-mail."
+  },
+  {
+    "objectID": "session01-basics.html#how-the-course-works",
+    "href": "session01-basics.html#how-the-course-works",
+    "title": "Python language basics",
+    "section": "How the course works",
+    "text": "How the course works\n\n26 sessions online, Tuesdays and Thursdays, 1.5 h each: ~50 min theory + ~40 min practice\nModules 1–2: Python and data analysis (Sessions 1–14)\nModules 3–4: machine learning and neural networks (Sessions 15–26)\nTwo cases done between sessions (Case 1 and Case 2) + an optional Case 3\nslides and PDFs: the course site · materials and assignments: Moodle\npractice at home: about 1 h after each session"
+  },
+  {
+    "objectID": "session01-basics.html#lets-decide-a-break-around-new-year",
+    "href": "session01-basics.html#lets-decide-a-break-around-new-year",
+    "title": "Python language basics",
+    "section": "Let’s decide: a break around New Year?",
+    "text": "Let’s decide: a break around New Year?\n\n\n\nOption\nNo sessions\n\n\n\n\nA no break\n—\n\n\nB short break\n24 Dec – 6 Jan\n\n\nC long break (current plan)\n18 Dec – 11 Jan\n\n\n\n\nYour work calendar decides, not mine. If some dates are impossible for many of you (reporting deadlines, duty schedules), tell me now — we move single sessions too."
+  },
+  {
+    "objectID": "session01-basics.html#lets-decide-how-we-stay-in-touch",
+    "href": "session01-basics.html#lets-decide-how-we-stay-in-touch",
+    "title": "Python language basics",
+    "section": "Let’s decide: how we stay in touch",
+    "text": "Let’s decide: how we stay in touch\n\n\n\n\n\n\n\nChannel\nFor what\n\n\n\n\nMoodle\nmaterials, assignments, announcements to everyone\n\n\nE-mail kbrzezinska@kse.org.ua\nindividual questions, anything personal\n\n\nGroup representative?\none person collects common questions, schedule changes, feedback\n\n\nGroup chat?\nquick questions — only if you want one and on a platform you are allowed to use\n\n\n\n\nDecision today: do we need a representative, and who? Which channel do you actually read?"
+  },
+  {
     "objectID": "session01-basics.html#today",
     "href": "session01-basics.html#today",
     "title": "Python language basics",
     "section": "Today",
-    "text": "Today\n\n\nWhy Python for engineers\nRunning code in Google Colab\nValues, types and variables\nOperators: arithmetic, comparison, logical\nExpressions and statements\nChangeable and unchangeable values"
+    "text": "Today\n\n\nGetting to know each other and organisation\nWhy Python for engineers\nRunning code in Google Colab\nValues, types and variables\nOperators: arithmetic, comparison, logical\nExpressions and statements\nChangeable and unchangeable values"
   },
   {
     "objectID": "session01-basics.html#why-python",
@@ -336,11 +371,11 @@
     "text": "Why it matters: two names, one object\n\nloads_a = [500, 1000]\nloads_b = loads_a           # NOT a copy: a second name for the same list\nloads_b.append(9999)\nprint(loads_a)\n\nloads_c = loads_a.copy()    # a real copy\nloads_c.append(1)\nprint(loads_a, loads_c)\n\n[500, 1000, 9999]\n[500, 1000, 9999] [500, 1000, 9999, 1]\n\n\n\nThis is the source of many “my original data changed by itself” surprises — in pandas too. When you want an independent copy, say so with .copy()."
   },
   {
-    "objectID": "session01-basics.html#practice-25-min",
-    "href": "session01-basics.html#practice-25-min",
+    "objectID": "session01-basics.html#practice-15-min",
+    "href": "session01-basics.html#practice-15-min",
     "title": "Python language basics",
-    "section": "Practice (25 min)",
-    "text": "Practice (25 min)\n\nA bracket with \\(b = 40\\) mm, \\(L = 150\\) mm, \\(E = 200\\,000\\) MPa, steel S355.\n\nRead the thickness as text \"12\" and the load as text \"1,5 kN\". Convert both to numbers in mm and N (hint: .replace(\",\", \".\"), then * 1000).\nCompute stress, deflection and safety factor; print them with units and sensible decimals.\nWrite one boolean acceptable that is True only if SF ≥ 1.5 and deflection ≤ 1 mm.\nCheck that sigma_MPa * b * t**2 / (6 * L) gives back the load, using a tolerance, not ==.\nWhich of the lines you wrote are expressions, which are statements?"
+    "section": "Practice (15 min)",
+    "text": "Practice (15 min)\n\nA bracket with \\(b = 40\\) mm, \\(L = 150\\) mm, \\(E = 200\\,000\\) MPa, steel S355.\n\nRead the thickness as text \"12\" and the load as text \"1,5 kN\". Convert both to numbers in mm and N (hint: .replace(\",\", \".\"), then * 1000).\nCompute stress, deflection and safety factor; print them with units and sensible decimals.\nWrite one boolean acceptable that is True only if SF ≥ 1.5 and deflection ≤ 1 mm.\nCheck that sigma_MPa * b * t**2 / (6 * L) gives back the load, using a tolerance, not ==.\nWhich of the lines you wrote are expressions, which are statements?\n\nItems you do not finish today: at home."
   },
   {
     "objectID": "session01-basics.html#summary",
@@ -711,14 +746,14 @@
     "href": "index.html",
     "title": "Python & Data for Engineers",
     "section": "",
-    "text": "Klaudia Brzezińska kbrzezinska@kse.org.ua\nQuestions about the material, exercises or setup: write to me by email.\n\n\n\n1 Dec 2026 – 18 Mar 2027 Winter break: 18 Dec – 11 Jan\n26 sessions online · Tuesdays and Thursdays · 1.5 h each (about 50 min theory + 40 min practice)"
+    "text": "Klaudia Brzezińska kbrzezinska@kse.org.ua\nQuestions about the material, exercises or setup: write to me by email.\n\n\n\n1 Dec 2026 – 18 Mar 2027 Break around New Year: to be agreed in Session 1(current plan 18 Dec – 11 Jan)\n26 sessions online · Tuesdays and Thursdays · 1.5 h each (about 50 min theory + 40 min practice)"
   },
   {
     "objectID": "index.html#calendar",
     "href": "index.html#calendar",
     "title": "Python & Data for Engineers",
     "section": "Calendar",
-    "text": "Calendar\n\n\n\n#\nDate\nTopic\nSlides\n\n\n\n\n1\nTue 1 Dec 2026\n1.1 Language basics\nopen PDF\n\n\n2\nThu 3 Dec 2026\n1.2 Control flow and functions\nopen PDF\n\n\n3\nTue 8 Dec 2026\n1.3 Data structures\nopen PDF\n\n\n4\nThu 10 Dec 2026\n1.4 Working with code\nopen PDF\n\n\n5\nTue 15 Dec 2026\n1.5 Environment and reproducibility\nopen PDF\n\n\n6\nThu 17 Dec 2026\n2.1 Version control (Git)\nopen PDF\n\n\n\n18 Dec – 11 Jan\nWinter break\n\n\n\n7\nTue 12 Jan 2027\n2.2 Data fundamentals\nopen PDF\n\n\n8\nThu 14 Jan 2027\n2.3 NumPy\nopen PDF\n\n\n9\nTue 19 Jan 2027\n2.4 pandas: loading and inspecting data\nopen PDF\n\n\n10\nThu 21 Jan 2027\n2.5 Data quality\nopen PDF\n\n\n11\nTue 26 Jan 2027\n2.6 Reshaping and aggregation\nopen PDF\n\n\n12\nThu 28 Jan 2027\n2.7 Exploratory analysis\nopen PDF\n\n\n13\nTue 2 Feb 2027\n2.8 Visualisation\nopen PDF\n\n\n14\nThu 4 Feb 2027\nModules 1–2 workshop: from raw export to findings\nopen PDF\n\n\n15\nTue 9 Feb 2027\n3.1 Introduction to machine learning\ndraft PDF\n\n\n16\nThu 11 Feb 2027\n3.2 Regression, linear regression\ndraft PDF\n\n\n17\nTue 16 Feb 2027\n3.3 Classification, logistic regression · Case 1 issued\ndraft PDF\n\n\n18\nThu 18 Feb 2027\n3.4 Model validation, regularisation\ndraft PDF\n\n\n19\nTue 23 Feb 2027\n3.5 Decision trees and ensembles\ndraft PDF\n\n\n20\nThu 25 Feb 2027\n3.6 Unsupervised learning\ndraft PDF\n\n\n21\nTue 2 Mar 2027\nCase 1 review\ndraft PDF\n\n\n22\nThu 4 Mar 2027\n4.1 Introduction to neural networks · Case 2 issued\ndraft PDF\n\n\n23\nTue 9 Mar 2027\n4.2 Neural network architectures and layers\ndraft PDF\n\n\n24\nThu 11 Mar 2027\n4.3 Optimisation and training diagnostics\ndraft PDF\n\n\n25\nTue 16 Mar 2027\n4.4 Physics-informed ML (PINNs)\ndraft PDF\n\n\n26\nThu 18 Mar 2027\nCase 2 defence\ndraft PDF\n\n\n\nCourse datasets are described on the Data page."
+    "text": "Calendar\n\n\n\n#\nDate\nTopic\nSlides\n\n\n\n\n1\nTue 1 Dec 2026\n1.1 Language basics\nopen PDF\n\n\n2\nThu 3 Dec 2026\n1.2 Control flow and functions\nopen PDF\n\n\n3\nTue 8 Dec 2026\n1.3 Data structures\nopen PDF\n\n\n4\nThu 10 Dec 2026\n1.4 Working with code\nopen PDF\n\n\n5\nTue 15 Dec 2026\n1.5 Environment and reproducibility\nopen PDF\n\n\n6\nThu 17 Dec 2026\n2.1 Version control (Git)\nopen PDF\n\n\n\n18 Dec – 11 Jan\nBreak (to be agreed in Session 1)\n\n\n\n7\nTue 12 Jan 2027\n2.2 Data fundamentals\nopen PDF\n\n\n8\nThu 14 Jan 2027\n2.3 NumPy\nopen PDF\n\n\n9\nTue 19 Jan 2027\n2.4 pandas: loading and inspecting data\nopen PDF\n\n\n10\nThu 21 Jan 2027\n2.5 Data quality\nopen PDF\n\n\n11\nTue 26 Jan 2027\n2.6 Reshaping and aggregation\nopen PDF\n\n\n12\nThu 28 Jan 2027\n2.7 Exploratory analysis\nopen PDF\n\n\n13\nTue 2 Feb 2027\n2.8 Visualisation\nopen PDF\n\n\n14\nThu 4 Feb 2027\nModules 1–2 workshop: from raw export to findings\nopen PDF\n\n\n15\nTue 9 Feb 2027\n3.1 Introduction to machine learning\ndraft PDF\n\n\n16\nThu 11 Feb 2027\n3.2 Regression, linear regression\ndraft PDF\n\n\n17\nTue 16 Feb 2027\n3.3 Classification, logistic regression · Case 1 issued\ndraft PDF\n\n\n18\nThu 18 Feb 2027\n3.4 Model validation, regularisation\ndraft PDF\n\n\n19\nTue 23 Feb 2027\n3.5 Decision trees and ensembles\ndraft PDF\n\n\n20\nThu 25 Feb 2027\n3.6 Unsupervised learning\ndraft PDF\n\n\n21\nTue 2 Mar 2027\nCase 1 review\ndraft PDF\n\n\n22\nThu 4 Mar 2027\n4.1 Introduction to neural networks · Case 2 issued\ndraft PDF\n\n\n23\nTue 9 Mar 2027\n4.2 Neural network architectures and layers\ndraft PDF\n\n\n24\nThu 11 Mar 2027\n4.3 Optimisation and training diagnostics\ndraft PDF\n\n\n25\nTue 16 Mar 2027\n4.4 Physics-informed ML (PINNs)\ndraft PDF\n\n\n26\nThu 18 Mar 2027\nCase 2 defence\ndraft PDF\n\n\n\nCourse datasets are described on the Data page."
   },
   {
     "objectID": "session14-workshop.html#today",
