@@ -245,6 +245,46 @@ Remember this picture — later today it explains why changing a **list** throug
 changes it "for the other name too".
 :::
 
+## `==` or `is`?
+
+```{python}
+loads_a = [500, 1000]
+loads_b = [500, 1000]
+print(loads_a == loads_b)   # the same values?
+print(loads_a is loads_b)   # the same object (one value, two labels)?
+```
+
+| | asks | use it for |
+|---|---|---|
+| `==` | are the **values** equal? | almost always |
+| `is` | are both labels on **the same object**? | in practice only `x is None` |
+
+## Curiosity: 256 vs 257 {.smaller}
+
+Predict first, then run each line in its own cell in Colab:
+
+```{python}
+#| output: false
+a = 256; b = 256;  a is b
+```
+
+```{python}
+#| output: false
+a = 257; b = 257;  a is b
+```
+
+::: {.fragment}
+**Answer:** `True`, then `False`.
+
+- Python keeps the small whole numbers −5 … 256 ready in memory: every `256` is **the same object**
+- `257` is created anew each time: two objects with **equal values**
+- this is an internal optimisation, not a rule of the language — in a `.py` script the second line can print `True`
+
+::: {.tip}
+That is exactly why numbers are compared with `==`, never with `is`.
+:::
+:::
+
 ## Basic types
 
 ```{python}
