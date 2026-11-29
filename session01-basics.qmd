@@ -15,15 +15,79 @@ Goal of Modules 1–2: by early February you can load the results of your own ca
 clean them, analyse them and plot them, in Python.
 :::
 
+## About me
+
+**Klaudia Brzezińska**
+
+- MSc in Physics (Gdańsk University of Technology) and MSc in Bioinformatics (FH Campus Wien)
+- experience as a software developer and a data engineer / data analyst
+- lecturer at KSE, Bioinformatics programme
+- founder of the Cyrkarium Foundation — aerial acrobatics
+
+::: {.muted}
+[kbrzezinska@kse.org.ua](mailto:kbrzezinska@kse.org.ua) ·
+[linkedin.com/in/klaudia-brzezinska](https://www.linkedin.com/in/klaudia-brzezinska/)
+:::
+
+## About you {.center}
+
+A short round — one or two sentences each:
+
+1. **Your work:** department, what you calculate or assess
+2. **Python so far:** never · a little · regularly
+3. **Data you work with:** calculation results, measurements, reports, databases ...
+4. **What you expect from the course** — and one task you would like to solve with it
+
+::: {.muted}
+I adapt examples and the pace to your answers. Anything you prefer not to say in the group —
+write to me by e-mail.
+:::
+
+## How the course works
+
+- **26 sessions** online, Tuesdays and Thursdays, 1.5 h each: ~50 min theory + ~40 min practice
+- Modules 1–2: Python and data analysis (Sessions 1–14)
+- Modules 3–4: machine learning and neural networks (Sessions 15–26)
+- **Two cases** done between sessions (Case 1 and Case 2) + an optional Case 3
+- slides and PDFs: the course site · materials and assignments: **Moodle**
+- practice at home: about 1 h after each session
+
+## Let's decide: a break around New Year?
+
+| Option | No sessions |
+|---|---|
+| **A** no break | — |
+| **B** short break | 24 Dec – 6 Jan |
+| **C** long break (current plan) | 18 Dec – 11 Jan |
+
+::: {.muted}
+Your work calendar decides, not mine. If some dates are impossible for many of you
+(reporting deadlines, duty schedules), tell me now — we move single sessions too.
+:::
+
+## Let's decide: how we stay in touch
+
+| Channel | For what |
+|---|---|
+| **Moodle** | materials, assignments, announcements to everyone |
+| **E-mail** kbrzezinska@kse.org.ua | individual questions, anything personal |
+| **Group representative?** | one person collects common questions, schedule changes, feedback |
+| **Group chat?** | quick questions — only if you want one and on a platform you are allowed to use |
+
+::: {.muted}
+Decision today: do we need a representative, and who? Which channel do you actually read?
+:::
+
 ## Today
 
 ::: {.agenda}
-1. Why Python for engineers
-2. Running code in Google Colab
-3. Values, types and variables
-4. Operators: arithmetic, comparison, logical
-5. Expressions and statements
-6. Changeable and unchangeable values
+1. Getting to know each other and organisation
+2. Why Python for engineers
+3. Running code in Google Colab
+4. Values, types and variables
+5. Operators: arithmetic, comparison, logical
+6. Expressions and statements
+7. Changeable and unchangeable values
 :::
 
 ## Why Python?
@@ -296,7 +360,7 @@ This is the source of many "my original data changed by itself" surprises — in
 When you want an independent copy, say so with `.copy()`.
 :::
 
-## Practice (25 min)
+## Practice (15 min)
 
 ::: {.exercise}
 A bracket with $b = 40$ mm, $L = 150$ mm, $E = 200\,000$ MPa, steel S355.
@@ -307,6 +371,8 @@ A bracket with $b = 40$ mm, $L = 150$ mm, $E = 200\,000$ MPa, steel S355.
 3. Write one boolean `acceptable` that is `True` only if SF ≥ 1.5 **and** deflection ≤ 1 mm.
 4. Check that `sigma_MPa * b * t**2 / (6 * L)` gives back the load, using a tolerance, not `==`.
 5. Which of the lines you wrote are expressions, which are statements?
+
+Items you do not finish today: at home.
 :::
 
 ## Summary
