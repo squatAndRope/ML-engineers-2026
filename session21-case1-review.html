@@ -158,7 +158,7 @@
 <ul>
 <li>Full cycle: dataset from calculation results → cleaning and scaling</li>
 <li>Data diagnostics (linearity, compactness)</li>
-<li>Several models (linear, boosting) + cross-validation</li>
+<li>Several models (linear, boosting) + cross-validation (перехресна перевірка)</li>
 <li>Model choice by the accuracy / speed trade-off</li>
 <li>Error in engineering terms</li>
 </ul>
@@ -187,19 +187,19 @@
 <ul>
 <li>How was the dataset produced: which code, which inputs, how many runs?</li>
 <li>Is the model <strong>conservative</strong> where it matters, and how large is the worst error?</li>
-<li>What happens outside the domain of applicability?</li>
+<li>What happens outside the domain of applicability (область застосовності)?</li>
 <li>Could another engineer reproduce the result from the passport?</li>
 </ul>
 </div>
 </section>
-<section id="acceptance-criteria" class="slide level2 smaller">
-<h2>Acceptance criteria</h2>
+<section id="acceptance-criteria-критерії-приймання" class="slide level2 smaller">
+<h2>Acceptance criteria (критерії приймання)</h2>
 <p>A case passes only if all four hold:</p>
 <ol type="1">
 <li>accuracy is assessed on an <strong>independent test set</strong>, not the one used for tuning</li>
-<li>error is in <strong>engineering terms</strong> — MaxAE as % of yield strength (or allowable deflection), not only R²</li>
+<li>error is in <strong>engineering terms</strong> — MaxAE as % of yield strength (or allowable deflection (прогин)), not only R²</li>
 <li>model behaviour <strong>outside the domain of applicability</strong> is shown</li>
-<li>the <strong>model passport</strong> is complete: domain, data volume and source, accuracy, package versions</li>
+<li>the <strong>model passport</strong> (паспорт моделі) is complete: domain, data volume and source, accuracy, package versions</li>
 </ol>
 <div class="muted">
 <p>A formal R² = 0.99 without these points is not an acceptance.</p>

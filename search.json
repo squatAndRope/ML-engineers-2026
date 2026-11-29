@@ -42,11 +42,11 @@
     "text": "In our context\n\n\nWhere ML can help in expert review: fast parametric studies, screening, checking whether submitted results are plausible\nWhere it cannot: it does not replace the qualified calculation used in a safety case\nWhatever the model, the passport — domain, data, accuracy, versions — is what makes it reviewable"
   },
   {
-    "objectID": "session26-case2-defence.html#acceptance-criteria",
-    "href": "session26-case2-defence.html#acceptance-criteria",
+    "objectID": "session26-case2-defence.html#acceptance-criteria-критерії-приймання",
+    "href": "session26-case2-defence.html#acceptance-criteria-критерії-приймання",
     "title": "Case 2 defence",
-    "section": "Acceptance criteria",
-    "text": "Acceptance criteria\nA case passes only if all four hold:\n\naccuracy is assessed on an independent test set, not the one used for tuning\nerror is in engineering terms — MaxAE as % of yield strength (or allowable deflection), not only R²\nmodel behaviour outside the domain of applicability is shown\nthe model passport is complete: domain, data volume and source, accuracy, package versions\n\n\nA formal R² = 0.99 without these points is not an acceptance."
+    "section": "Acceptance criteria (критерії приймання)",
+    "text": "Acceptance criteria (критерії приймання)\nA case passes only if all four hold:\n\naccuracy is assessed on an independent test set, not the one used for tuning\nerror is in engineering terms — MaxAE as % of yield strength (or allowable deflection (прогин)), not only R²\nmodel behaviour outside the domain of applicability (область застосовності) is shown\nthe model passport (паспорт моделі) is complete: domain, data volume and source, accuracy, package versions\n\n\nA formal R² = 0.99 without these points is not an acceptance."
   },
   {
     "objectID": "session26-case2-defence.html#summary",
@@ -74,7 +74,7 @@
     "href": "session24-optimisation.html#optimisers-1",
     "title": "Optimisation and training diagnostics",
     "section": "Optimisers",
-    "text": "Optimisers\n\nGradient descent, SGD, momentum, Adam\nLearning rate and schedulers\nBatch size\n\n\nTODO: slides"
+    "text": "Optimisers\n\nGradient descent, SGD, momentum, Adam\nLearning rate (швидкість навчання) and schedulers\nBatch size\n\n\nTODO: slides"
   },
   {
     "objectID": "session24-optimisation.html#scaling-1",
@@ -88,7 +88,7 @@
     "href": "session24-optimisation.html#diagnostics-1",
     "title": "Optimisation and training diagnostics",
     "section": "Diagnostics",
-    "text": "Diagnostics\n\nLearning curves: overfitting, underfitting, “stalling”\nEarly stopping\nPractical techniques for stabilising training\n\n\nTODO: slides"
+    "text": "Diagnostics\n\nLearning curves: overfitting (перенавчання), underfitting (недонавчання), “stalling”\nEarly stopping\nPractical techniques for stabilising training\n\n\nTODO: slides"
   },
   {
     "objectID": "session24-optimisation.html#in-our-context",
@@ -123,7 +123,7 @@
     "href": "session22-nn-intro.html#today",
     "title": "Introduction to neural networks",
     "section": "Today",
-    "text": "Today\n\n\nFrom a linear model to a network\nBuilding blocks\nWhen to use a neural network\nPractice"
+    "text": "Today\n\n\nFrom a linear model to a network\nBuilding blocks\nWhen to use a neural network (нейронна мережа)\nPractice"
   },
   {
     "objectID": "session22-nn-intro.html#from-a-linear-model-to-a-network-1",
@@ -137,7 +137,7 @@
     "href": "session22-nn-intro.html#building-blocks-1",
     "title": "Introduction to neural networks",
     "section": "Building blocks",
-    "text": "Building blocks\n\nActivation functions (ReLU, tanh, sigmoid) and why they are needed\nLoss functions\nForward and backward propagation\n\n\nTODO: slides"
+    "text": "Building blocks\n\nActivation functions (ReLU, tanh, sigmoid) and why they are needed\nLoss functions (функції втрат)\nForward and backward propagation\n\n\nTODO: slides"
   },
   {
     "objectID": "session22-nn-intro.html#when-to-use-a-neural-network-1",
@@ -186,7 +186,7 @@
     "href": "session20-unsupervised.html#today",
     "title": "Unsupervised learning",
     "section": "Today",
-    "text": "Today\n\n\nClustering\nDimensionality reduction\nAnomaly detection\nPractice"
+    "text": "Today\n\n\nClustering\nDimensionality reduction (зниження розмірності)\nAnomaly detection (виявлення аномалій)\nPractice"
   },
   {
     "objectID": "session20-unsupervised.html#clustering-1",
@@ -249,7 +249,7 @@
     "href": "session18-validation.html#what-can-go-wrong-1",
     "title": "Model validation and regularisation",
     "section": "What can go wrong",
-    "text": "What can go wrong\n\nOverfitting / underfitting\nThe bias–variance trade-off\nData leakage\n\n\nTODO: slides"
+    "text": "What can go wrong\n\nOverfitting (перенавчання) / underfitting (недонавчання)\nThe bias–variance trade-off\nData leakage (витік даних)\n\n\nTODO: slides"
   },
   {
     "objectID": "session18-validation.html#validation-1",
@@ -270,7 +270,7 @@
     "href": "session18-validation.html#in-our-context",
     "title": "Model validation and regularisation",
     "section": "In our context",
-    "text": "In our context\n\n\nLeakage in calculation data: runs of the same design variant in both train and test — use group K-Fold by variant\nA random split only tests interpolation; lifetime extension asks questions outside the original data\nReport where the training data ends: this becomes the domain of applicability in the model passport"
+    "text": "In our context\n\n\nLeakage in calculation data: runs of the same design variant in both train and test — use group K-Fold by variant\nA random split only tests interpolation; lifetime extension (продовження терміну експлуатації) asks questions outside the original data\nReport where the training data ends: this becomes the domain of applicability (область застосовності) in the model passport (паспорт моделі)"
   },
   {
     "objectID": "session18-validation.html#practice-40-min",
@@ -368,14 +368,14 @@
     "href": "session14-workshop.html#task-60-min",
     "title": "Modules 1–2 workshop: from raw export to findings",
     "section": "Task (60 min)",
-    "text": "Task (60 min)\n\n→ Practice notebook (session14-workshop.ipynb)\nOption A — course data. Starting from bracket_raw.csv only:\n\nproduce a clean table identical in structure to bracket.csv; list every cleaning decision in a markdown cell\nanswer: which parameter has the strongest effect on the safety factor? Show it with one plot\nwhich runs are borderline (1 ≤ SF &lt; 1.5)? Save them to borderline.csv\nmake the 2 × 2 data sheet figure\n\nOption B — your own data. The same steps on results of your own calculations (if the data may leave your organisation; otherwise anonymise or use Option A)."
+    "text": "Task (60 min)\n\n→ Practice notebook (session14-workshop.ipynb)\nOption A — course data. Starting from bracket_raw.csv only:\n\nproduce a clean table identical in structure to bracket.csv; list every cleaning decision in a markdown cell\nanswer: which parameter has the strongest effect on the safety factor (коефіцієнт запасу)? Show it with one plot\nwhich runs are borderline (1 ≤ SF &lt; 1.5)? Save them to borderline.csv\nmake the 2 × 2 data sheet figure\n\nOption B — your own data. The same steps on results of your own calculations (if the data may leave your organisation; otherwise anonymise or use Option A)."
   },
   {
     "objectID": "session14-workshop.html#acceptance-checklist",
     "href": "session14-workshop.html#acceptance-checklist",
     "title": "Modules 1–2 workshop: from raw export to findings",
     "section": "Acceptance checklist",
-    "text": "Acceptance checklist\n\n\n\n\n\n\n\n☐\nRestart and run all finishes without errors\n\n\n☐\nevery cleaning step is explained: what, why, how many rows affected\n\n\n☐\nvalidate() passes on the cleaned data\n\n\n☐\nevery axis has a quantity and a unit\n\n\n☐\nthe notebook, bracket.py and requirements.txt are committed and pushed\n\n\n\n\nThe same checklist — extended with model accuracy and the domain of applicability — becomes the acceptance criteria of Case 1."
+    "text": "Acceptance checklist\n\n\n\n\n\n\n\n☐\nRestart and run all finishes without errors\n\n\n☐\nevery cleaning step is explained: what, why, how many rows affected\n\n\n☐\nvalidate() passes on the cleaned data\n\n\n☐\nevery axis has a quantity and a unit\n\n\n☐\nthe notebook, bracket.py and requirements.txt are committed and pushed\n\n\n\n\nThe same checklist — extended with model accuracy and the domain of applicability (область застосовності) — becomes the acceptance criteria (критерії приймання) of Case 1."
   },
   {
     "objectID": "session14-workshop.html#modules-12-what-you-can-do-now",
@@ -389,14 +389,14 @@
     "href": "session14-workshop.html#before-module-3",
     "title": "Modules 1–2 workshop: from raw export to findings",
     "section": "Before Module 3",
-    "text": "Before Module 3\n\nfinish the workshop notebook and push your repository; send me the link\nkeep clean_bracket, validate and your EDA notebook — you will use them in Case 1\nif you have results of your own strength calculations: prepare them as a clean CSV"
+    "text": "Before Module 3\n\nfinish the workshop notebook and push your repository; send me the link\nkeep clean_bracket, validate and your EDA notebook — you will use them in Case 1\nif you have results of your own strength calculations (розрахунки на міцність): prepare them as a clean CSV"
   },
   {
     "objectID": "session12-eda.html#today",
     "href": "session12-eda.html#today",
     "title": "Exploratory data analysis",
     "section": "Today",
-    "text": "Today\n\n\nWhat EDA is for — before any model\nA checklist for a calculation dataset\nOne variable at a time: distributions\nDesign-space coverage\nRelationships: scatter plots and correlation\nChecking physics in the data\nWriting down the findings"
+    "text": "Today\n\n\nWhat EDA is for — before any model\nA checklist for a calculation dataset\nOne variable at a time: distributions\nDesign-space coverage\nRelationships: scatter plots (діаграми розсіювання) and correlation\nChecking physics in the data\nWriting down the findings"
   },
   {
     "objectID": "session12-eda.html#setup-for-today",
@@ -410,7 +410,7 @@
     "href": "session12-eda.html#why-eda",
     "title": "Exploratory data analysis",
     "section": "Why EDA?",
-    "text": "Why EDA?\n\nLook at the data before you fit anything.\n\n\nfind problems that cleaning missed\nlearn which inputs matter and how (linear? threshold? interaction?)\nsee where the design space is covered — and where it is empty\nset expectations: what accuracy is realistic, which model family fits\n\n\nEDA is also the start of the model passport: domain of applicability, data volume, sources."
+    "text": "Why EDA?\n\nLook at the data before you fit anything.\n\n\nfind problems that cleaning missed\nlearn which inputs matter and how (linear? threshold? interaction?)\nsee where the design space is covered — and where it is empty\nset expectations: what accuracy is realistic, which model family fits\n\n\nEDA is also the start of the model passport (паспорт моделі): domain of applicability (область застосовності), data volume, sources."
   },
   {
     "objectID": "session12-eda.html#eda-checklist",
@@ -459,7 +459,7 @@
     "href": "session12-eda.html#output-vs-each-input",
     "title": "Exploratory data analysis",
     "section": "Output vs each input",
-    "text": "Output vs each input\n\nfig, ax = plt.subplots(1, 4, figsize=(12, 3.4), sharey=True)\nfor a, c in zip(ax, inputs):\n    a.scatter(df[c], df[\"max_stress_MPa\"], s=8, alpha=.6)\n    a.set_xlabel(c)\nax[0].set_ylabel(\"max stress, MPa\"); plt.tight_layout(); plt.show()\n\n\n\n\n\n\n\n\n\nstrong trends with thickness and load; weaker with fillet radius; none with E\nlarge scatter in each plot — the other inputs also vary"
+    "text": "Output vs each input\n\nfig, ax = plt.subplots(1, 4, figsize=(12, 3.4), sharey=True)\nfor a, c in zip(ax, inputs):\n    a.scatter(df[c], df[\"max_stress_MPa\"], s=8, alpha=.6)\n    a.set_xlabel(c)\nax[0].set_ylabel(\"max stress, MPa\"); plt.tight_layout(); plt.show()\n\n\n\n\n\n\n\n\n\nstrong trends with thickness and load; weaker with fillet radius (радіус галтелі); none with E\nlarge scatter in each plot — the other inputs also vary"
   },
   {
     "objectID": "session12-eda.html#correlation-with-the-outputs",
@@ -508,7 +508,7 @@
     "href": "session12-eda.html#your-turn-30-min",
     "title": "Exploratory data analysis",
     "section": "Your turn (30 min)",
-    "text": "Your turn (30 min)\n\n→ Practice notebook (session12-eda.ipynb)\nFull EDA of bracket.csv — produce a notebook with a findings list at the end.\n\nDistributions of all columns; which are skewed?\nCoverage: is there any region of (thickness, fillet radius) with few runs?\nRelationships: which input has the strongest effect on stress? On deflection?\nPhysics: find a combination of inputs that makes stress linear. (Hint: nominal stress \\(6FL/(b t^2)\\), and the fillet effect.)\nWrite 5 findings with numbers. Commit the notebook."
+    "text": "Your turn (30 min)\n\n→ Practice notebook (session12-eda.ipynb)\nFull EDA of bracket.csv — produce a notebook with a findings list at the end.\n\nDistributions of all columns; which are skewed?\nCoverage: is there any region of (thickness, fillet radius) with few runs?\nRelationships: which input has the strongest effect on stress? On deflection (прогин)?\nPhysics: find a combination of inputs that makes stress linear. (Hint: nominal stress (номінальне напруження) \\(6FL/(b t^2)\\), and the fillet effect.)\nWrite 5 findings with numbers. Commit the notebook."
   },
   {
     "objectID": "session12-eda.html#summary",
@@ -536,21 +536,21 @@
     "href": "session10-data-quality.html#recap-your-turn-5-min",
     "title": "Data quality",
     "section": "Recap: your turn (5 min)",
-    "text": "Recap: your turn (5 min)\n\n→ Practice notebook (session10-data-quality.ipynb)\nWithout looking at the old slides:\n\nHow many runs have thickness above 15 mm and SF below 1.5?\nAdd a column deflection_um (micrometres).\nWhich run has the largest deflection?"
+    "text": "Recap: your turn (5 min)\n\n→ Practice notebook (session10-data-quality.ipynb)\nWithout looking at the old slides:\n\nHow many runs have thickness above 15 mm and SF below 1.5?\nAdd a column deflection_um (micrometres).\nWhich run has the largest deflection (прогин)?"
   },
   {
     "objectID": "session10-data-quality.html#today",
     "href": "session10-data-quality.html#today",
     "title": "Data quality",
     "section": "Today",
-    "text": "Today\n\n\nWhat can be wrong with calculation data\nReading a messy export\nWrong types and mixed formats\nMissing values\nDuplicates\nUnits and physically impossible values\nFailed calculations\nA reusable cleaning function + checks"
+    "text": "Today\n\n\nWhat can be wrong with calculation data\nReading a messy export\nWrong types and mixed formats\nMissing values (пропущені значення)\nDuplicates\nUnits and physically impossible values\nFailed calculations\nA reusable cleaning function + checks"
   },
   {
     "objectID": "session10-data-quality.html#garbage-in-garbage-out",
     "href": "session10-data-quality.html#garbage-in-garbage-out",
     "title": "Data quality",
     "section": "Garbage in, garbage out",
-    "text": "Garbage in, garbage out\nA surrogate model does not know that a value is wrong. It learns it.\n\n\n\n\n\n\n\n\nProblem\nExample\nEffect on a model\n\n\n\n\nwrong unit\nload in kN in some rows\nlearns a fake relationship\n\n\ntypo\nthickness 196 mm instead of 19.6\none point pulls the fit\n\n\nfailed run\nstress = 0\n“infinitely safe” designs\n\n\nduplicates\nsame run exported twice\nover-weights some designs, leaks into the test set\n\n\ngaps\nmissing deflection\nerrors or silently dropped rows"
+    "text": "Garbage in, garbage out\nA surrogate model (сурогатна модель) does not know that a value is wrong. It learns it.\n\n\n\n\n\n\n\n\nProblem\nExample\nEffect on a model\n\n\n\n\nwrong unit\nload in kN in some rows\nlearns a fake relationship\n\n\ntypo\nthickness 196 mm instead of 19.6\none point pulls the fit\n\n\nfailed run\nstress = 0\n“infinitely safe” designs\n\n\nduplicates\nsame run exported twice\nover-weights some designs, leaks into the test set\n\n\ngaps\nmissing deflection\nerrors or silently dropped rows"
   },
   {
     "objectID": "session10-data-quality.html#first-attempt",
@@ -599,7 +599,7 @@
     "href": "session10-data-quality.html#in-our-data",
     "title": "Data quality",
     "section": "In our data",
-    "text": "In our data\n\n# E is missing in a few rows: material is the same steel, 200 GPa is a defensible nominal value\nclean[\"E_GPa\"] = clean[\"E_GPa\"].fillna(200.0)\n\n# deflection is an output: we cannot invent it\nbefore = len(clean)\nclean = clean.dropna(subset=[\"deflection_mm\"])\nprint(f\"dropped {before - len(clean)} runs without deflection\")\n\ndropped 6 runs without deflection\n\n\n\nWrite down every decision like this. It goes into the model passport later."
+    "text": "In our data\n\n# E is missing in a few rows: material is the same steel, 200 GPa is a defensible nominal value\nclean[\"E_GPa\"] = clean[\"E_GPa\"].fillna(200.0)\n\n# deflection is an output: we cannot invent it\nbefore = len(clean)\nclean = clean.dropna(subset=[\"deflection_mm\"])\nprint(f\"dropped {before - len(clean)} runs without deflection\")\n\ndropped 6 runs without deflection\n\n\n\nWrite down every decision like this. It goes into the model passport (паспорт моделі) later."
   },
   {
     "objectID": "session10-data-quality.html#exact-duplicates-and-duplicated-ids",
@@ -623,11 +623,11 @@
     "text": "Fixing what we understand\n\nin_kN = clean[\"load_N\"] &lt; 10\nprint(in_kN.sum(), \"loads look like kN\")\nclean.loc[in_kN, \"load_N\"] = clean.loc[in_kN, \"load_N\"] * 1000\n\nbad_t = ~clean[\"thickness_mm\"].between(8, 20)\nclean.loc[bad_t, [\"run_id\", \"thickness_mm\"]]\n\n6 loads look like kN\n\n\n\n\n\n\n\n\n\nrun_id\nthickness_mm\n\n\n\n\n86\nR107\n-13.4\n\n\n121\nR032\n196.0\n\n\n\n\n\n\n\n\nclean = clean[~bad_t]      # unclear what the right value was -&gt; remove and report\nprint(len(clean), \"runs left\")\n\n292 runs left\n\n\n\nFix only what you can explain (kN → N is certain). If you would have to guess: exclude and flag for re-calculation."
   },
   {
-    "objectID": "session10-data-quality.html#outliers-suspicious-not-automatically-wrong",
-    "href": "session10-data-quality.html#outliers-suspicious-not-automatically-wrong",
+    "objectID": "session10-data-quality.html#outliers-викиди-suspicious-not-automatically-wrong",
+    "href": "session10-data-quality.html#outliers-викиди-suspicious-not-automatically-wrong",
     "title": "Data quality",
-    "section": "Outliers: suspicious, not automatically wrong",
-    "text": "Outliers: suspicious, not automatically wrong\n\nq1, q3 = clean[\"max_stress_MPa\"].quantile([0.25, 0.75])\niqr = q3 - q1\nfar = clean[clean[\"max_stress_MPa\"] &gt; q3 + 1.5 * iqr]      # classic 1.5 × IQR rule\nprint(len(far), \"runs far above the rest\")\nfar[[\"run_id\", \"thickness_mm\", \"fillet_radius_mm\", \"load_N\", \"max_stress_MPa\"]].head()\n\n13 runs far above the rest\n\n\n\n\n\n\n\n\n\nrun_id\nthickness_mm\nfillet_radius_mm\nload_N\nmax_stress_MPa\n\n\n\n\n10\nR052\n8.1\n2.2\n2708.0\n1443.1\n\n\n34\nR258\n9.3\n4.4\n2659.0\n991.3\n\n\n46\nR290\n9.2\n1.2\n2117.0\n1026.2\n\n\n47\nR005\n9.1\n7.0\n2897.0\n1052.0\n\n\n89\nR292\n8.6\n4.1\n2874.0\n1252.8\n\n\n\n\n\n\n\n\nstatistical rule (IQR) finds candidates; physics decides\nthin plate + small radius + high load → high stress is real, keep it"
+    "section": "Outliers (викиди): suspicious, not automatically wrong",
+    "text": "Outliers (викиди): suspicious, not automatically wrong\n\nq1, q3 = clean[\"max_stress_MPa\"].quantile([0.25, 0.75])\niqr = q3 - q1\nfar = clean[clean[\"max_stress_MPa\"] &gt; q3 + 1.5 * iqr]      # classic 1.5 × IQR rule\nprint(len(far), \"runs far above the rest\")\nfar[[\"run_id\", \"thickness_mm\", \"fillet_radius_mm\", \"load_N\", \"max_stress_MPa\"]].head()\n\n13 runs far above the rest\n\n\n\n\n\n\n\n\n\nrun_id\nthickness_mm\nfillet_radius_mm\nload_N\nmax_stress_MPa\n\n\n\n\n10\nR052\n8.1\n2.2\n2708.0\n1443.1\n\n\n34\nR258\n9.3\n4.4\n2659.0\n991.3\n\n\n46\nR290\n9.2\n1.2\n2117.0\n1026.2\n\n\n47\nR005\n9.1\n7.0\n2897.0\n1052.0\n\n\n89\nR292\n8.6\n4.1\n2874.0\n1252.8\n\n\n\n\n\n\n\n\nstatistical rule (IQR) finds candidates; physics decides\nthin plate + small radius + high load → high stress is real, keep it"
   },
   {
     "objectID": "session10-data-quality.html#solver-status-and-zero-results",
@@ -690,7 +690,7 @@
     "href": "session08-numpy.html#why-numpy",
     "title": "NumPy: calculations on whole arrays",
     "section": "Why NumPy?",
-    "text": "Why NumPy?\n\nimport numpy as np\nimport time\n\nt = list(range(1, 1_000_001))\nstart = time.perf_counter()\ns_list = [6 * 1500 * 150 / (40 * x ** 2) for x in t]\nt_list = time.perf_counter() - start\n\nt_arr = np.arange(1, 1_000_001)\nstart = time.perf_counter()\ns_arr = 6 * 1500 * 150 / (40 * t_arr ** 2.0)\nt_np = time.perf_counter() - start\nprint(f\"list: {t_list*1000:.0f} ms   numpy: {t_np*1000:.0f} ms   ({t_list/t_np:.0f}× faster)\")\n\nlist: 41 ms   numpy: 5 ms   (9× faster)\n\n\n\none operation on the whole array, executed in compiled code\nthe basis of pandas, scikit-learn and PyTorch"
+    "text": "Why NumPy?\n\nimport numpy as np\nimport time\n\nt = list(range(1, 1_000_001))\nstart = time.perf_counter()\ns_list = [6 * 1500 * 150 / (40 * x ** 2) for x in t]\nt_list = time.perf_counter() - start\n\nt_arr = np.arange(1, 1_000_001)\nstart = time.perf_counter()\ns_arr = 6 * 1500 * 150 / (40 * t_arr ** 2.0)\nt_np = time.perf_counter() - start\nprint(f\"list: {t_list*1000:.0f} ms   numpy: {t_np*1000:.0f} ms   ({t_list/t_np:.0f}× faster)\")\n\nlist: 43 ms   numpy: 4 ms   (10× faster)\n\n\n\none operation on the whole array, executed in compiled code\nthe basis of pandas, scikit-learn and PyTorch"
   },
   {
     "objectID": "session08-numpy.html#creating-arrays",
@@ -788,7 +788,7 @@
     "href": "session08-numpy.html#monte-carlo-scatter-in-the-inputs",
     "title": "NumPy: calculations on whole arrays",
     "section": "Monte Carlo: scatter in the inputs",
-    "text": "Monte Carlo: scatter in the inputs\nThickness tolerance ±0.3 mm (= 3σ), load scatter 10 % (1σ):\n\nrng = np.random.default_rng(1)\nN = 100_000\nt = rng.normal(12, 0.1, N)\nF = rng.normal(1500, 150, N)\nsf = 355 / bending_stress(F, t)\nprint(f\"mean SF {sf.mean():.2f}, 1st percentile {np.percentile(sf, 1):.2f}\")\nprint(f\"P(SF &lt; 1.5) = {(sf &lt; 1.5).mean():.2%}\")\n\nmean SF 1.53, 1st percentile 1.22\nP(SF &lt; 1.5) = 46.32%\n\n\n\n100 000 evaluations in milliseconds — because the formula is cheap. With an FEM solver each point costs minutes. That is exactly why we want surrogate models."
+    "text": "Monte Carlo: scatter in the inputs\nThickness tolerance ±0.3 mm (= 3σ), load scatter 10 % (1σ):\n\nrng = np.random.default_rng(1)\nN = 100_000\nt = rng.normal(12, 0.1, N)\nF = rng.normal(1500, 150, N)\nsf = 355 / bending_stress(F, t)\nprint(f\"mean SF {sf.mean():.2f}, 1st percentile {np.percentile(sf, 1):.2f}\")\nprint(f\"P(SF &lt; 1.5) = {(sf &lt; 1.5).mean():.2%}\")\n\nmean SF 1.53, 1st percentile 1.22\nP(SF &lt; 1.5) = 46.32%\n\n\n\n100 000 evaluations in milliseconds — because the formula is cheap. With an FEM solver each point costs minutes. That is exactly why we want surrogate models (сурогатні моделі)."
   },
   {
     "objectID": "session08-numpy.html#saving-and-loading-arrays",
@@ -802,7 +802,7 @@
     "href": "session08-numpy.html#your-turn-25-min",
     "title": "NumPy: calculations on whole arrays",
     "section": "Your turn (25 min)",
-    "text": "Your turn (25 min)\n\n→ Practice notebook (session08-numpy.ipynb)\n\nLoad columns 1–7 of bracket.csv with np.loadtxt into D (300 × 7).\nRecompute the nominal bending stress for all 300 runs from columns load_N and thickness_mm — no loop.\nWith a mask, find how many runs have SF &lt; 1 and their mean thickness.\nCompute mean and std of every column with one call (axis=).\nBroadcasting: a table of SF for t = 8…20 mm (step 2) × F = 500…3000 N (step 500). Which combinations pass SF ≥ 1.5?"
+    "text": "Your turn (25 min)\n\n→ Practice notebook (session08-numpy.ipynb)\n\nLoad columns 1–7 of bracket.csv with np.loadtxt into D (300 × 7).\nRecompute the nominal bending stress (номінальне напруження при згині) for all 300 runs from columns load_N and thickness_mm — no loop.\nWith a mask, find how many runs have SF &lt; 1 and their mean thickness.\nCompute mean and std of every column with one call (axis=).\nBroadcasting: a table of SF for t = 8…20 mm (step 2) × F = 500…3000 N (step 500). Which combinations pass SF ≥ 1.5?"
   },
   {
     "objectID": "session08-numpy.html#summary",
@@ -823,7 +823,7 @@
     "href": "session06-git.html#today",
     "title": "Version control with Git",
     "section": "Today",
-    "text": "Today\n\n\nWhy version control\nGit: repository, commit, history\nSeeing and undoing changes\nGitHub: a copy of your work online\nBranches and merge conflicts"
+    "text": "Today\n\n\nWhy version control (контроль версій)\nGit: repository, commit, history\nSeeing and undoing changes\nGitHub: a copy of your work online\nBranches and merge conflicts"
   },
   {
     "objectID": "session06-git.html#the-problem",
@@ -949,7 +949,7 @@
     "href": "session04-working-with-code.html#today",
     "title": "Working with code",
     "section": "Today",
-    "text": "Today\n\n\nf-strings for reports\nErrors: reading a traceback\nHandling expected problems: try / except\nObjects, attributes, methods\nFiles and paths\nModules, packages and the standard library"
+    "text": "Today\n\n\nf-strings for reports\nErrors: reading a traceback (трасування помилки)\nHandling expected problems: try / except\nObjects, attributes, methods\nFiles and paths\nModules, packages and the standard library"
   },
   {
     "objectID": "session04-working-with-code.html#formatting-numbers",
@@ -1068,7 +1068,7 @@
     "href": "session04-working-with-code.html#summary",
     "title": "Working with code",
     "section": "Summary",
-    "text": "Summary\n\nf-strings: :.2f, :.3e, alignment, {x=} for debugging\nread tracebacks from the bottom; most errors are typos or wrong types\ntry / except only for problems you expect; re-raise with a clear message\nobjects have attributes and methods\npathlib and relative paths; with open(...), lines are strings\nimport modules; put checked functions in your own .py file\n\nNext session: your own Python environment and reproducibility."
+    "text": "Summary\n\nf-strings: :.2f, :.3e, alignment, {x=} for debugging\nread tracebacks from the bottom; most errors are typos or wrong types\ntry / except only for problems you expect; re-raise with a clear message\nobjects have attributes and methods\npathlib and relative paths; with open(...), lines are strings\nimport modules; put checked functions in your own .py file\n\nNext session: your own Python environment and reproducibility (відтворюваність)."
   },
   {
     "objectID": "session04-working-with-code.html#practice-at-home-1-h",
@@ -1215,7 +1215,7 @@
     "href": "session02-control-functions.html#practice-25-min",
     "title": "Control flow and functions",
     "section": "Practice (25 min)",
-    "text": "Practice (25 min)\n\n→ Practice notebook (session02-control-functions.ipynb)\n\nWrite deflection(F, t, L=150, b=40, E=200_000) with a docstring.\nWrite is_acceptable(F, t, sf_min=1.5, max_deflection=2.0) that returns True only if both the stress and the deflection criteria are met.\nLoop over thicknesses 8–20 mm (step 1) for F = 2000 N and print the first thickness that is acceptable.\nWrite min_thickness(F, step=0.5) with a while loop and an iteration limit. Check it for F = 1000, 2000 and 3000 N."
+    "text": "Practice (25 min)\n\n→ Practice notebook (session02-control-functions.ipynb)\n\nWrite deflection(F, t, L=150, b=40, E=200_000) with a docstring.\nWrite is_acceptable(F, t, sf_min=1.5, max_deflection=2.0) that returns True only if both the stress and the deflection (прогин) criteria are met.\nLoop over thicknesses 8–20 mm (step 1) for F = 2000 N and print the first thickness that is acceptable.\nWrite min_thickness(F, step=0.5) with a while loop and an iteration limit. Check it for F = 1000, 2000 and 3000 N."
   },
   {
     "objectID": "session02-control-functions.html#summary",
@@ -1257,7 +1257,7 @@
     "href": "session01-basics.html#welcome",
     "title": "Python language basics",
     "section": "Welcome",
-    "text": "Welcome\n\n26 sessions: Modules 1–2 Python and data analysis, Modules 3–4 machine learning and neural networks\nevery session: ~50 min theory + ~40 min hands-on\none engineering object through the whole course: a welded cantilever bracket\n\n\nGoal of Modules 1–2: by early February you can load the results of your own calculations, clean them, analyse them and plot them, in Python."
+    "text": "Welcome\n\n26 sessions: Modules 1–2 Python and data analysis, Modules 3–4 machine learning and neural networks (нейронні мережі)\nevery session: ~50 min theory + ~40 min hands-on\none engineering object through the whole course: a welded cantilever bracket (зварний консольний кронштейн)\n\n\nGoal of Modules 1–2: by early February you can load the results of your own calculations, clean them, analyse them and plot them, in Python."
   },
   {
     "objectID": "session01-basics.html#about-me",
@@ -1407,18 +1407,18 @@
     "text": "f-strings: readable output\n\nstress = 287.456\nsf = 355 / stress\nprint(f\"Max stress: {stress:.1f} MPa, safety factor: {sf:.2f}\")\n\nMax stress: 287.5 MPa, safety factor: 1.23\n\n\n\nf\"...\" with {expression} inside\n:.1f = one decimal place, :.2f = two, :.2e = scientific notation"
   },
   {
-    "objectID": "session01-basics.html#bending-stress-our-first-engineering-formula",
-    "href": "session01-basics.html#bending-stress-our-first-engineering-formula",
+    "objectID": "session01-basics.html#bending-stress-напруження-при-згині-our-first-engineering-formula",
+    "href": "session01-basics.html#bending-stress-напруження-при-згині-our-first-engineering-formula",
     "title": "Python language basics",
-    "section": "Bending stress — our first engineering formula",
-    "text": "Bending stress — our first engineering formula\nFor a rectangular cantilever (width b, thickness t, length L, load F):\n\\[\\sigma = \\frac{6 F L}{b\\,t^2}\\]\n\nF = 1500      # N\nL = 150       # mm\nb = 40        # mm\nt = 12        # mm\nsigma_MPa = 6 * F * L / (b * t ** 2)     # N/mm² = MPa\nprint(f\"sigma = {sigma_MPa:.1f} MPa\")\n\nsigma = 234.4 MPa"
+    "section": "Bending stress (напруження при згині) — our first engineering formula",
+    "text": "Bending stress (напруження при згині) — our first engineering formula\nFor a rectangular cantilever (width b, thickness t, length L, load F):\n\\[\\sigma = \\frac{6 F L}{b\\,t^2}\\]\n\nF = 1500      # N\nL = 150       # mm\nb = 40        # mm\nt = 12        # mm\nsigma_MPa = 6 * F * L / (b * t ** 2)     # N/mm² = MPa\nprint(f\"sigma = {sigma_MPa:.1f} MPa\")\n\nsigma = 234.4 MPa"
   },
   {
     "objectID": "session01-basics.html#your-turn-5-min",
     "href": "session01-basics.html#your-turn-5-min",
     "title": "Python language basics",
     "section": "Your turn (5 min)",
-    "text": "Your turn (5 min)\n\n→ Practice notebook (session01-basics.ipynb)\n\nCompute the tip deflection of the same bracket: \\(\\delta = \\dfrac{4 F L^3}{E\\,b\\,t^3}\\) with \\(E = 200\\,000\\) MPa.\nCompute the safety factor sf = 355 / sigma_MPa.\nPrint both with an f-string, deflection with 3 decimals."
+    "text": "Your turn (5 min)\n\n→ Practice notebook (session01-basics.ipynb)\n\nCompute the tip deflection (прогин на кінці) of the same bracket: \\(\\delta = \\dfrac{4 F L^3}{E\\,b\\,t^3}\\) with \\(E = 200\\,000\\) MPa.\nCompute the safety factor (коефіцієнт запасу) sf = 355 / sigma_MPa.\nPrint both with an f-string, deflection with 3 decimals."
   },
   {
     "objectID": "session01-basics.html#comparisons-give-true-or-false",
@@ -1628,7 +1628,7 @@
     "href": "session05-environment.html#today",
     "title": "Your Python environment and reproducibility",
     "section": "Today",
-    "text": "Today\n\n\nWhere Python lives: interpreter, packages, environments\nThe terminal\nSetting up the course environment (one script)\nNotebooks vs scripts, Jupyter Lab and VS Code\nReproducibility: versions, seeds, paths, restart-and-run-all"
+    "text": "Today\n\n\nWhere Python lives: interpreter, packages, environments\nThe terminal\nSetting up the course environment (one script)\nNotebooks vs scripts, Jupyter Lab and VS Code\nReproducibility (відтворюваність): versions, seeds, paths, restart-and-run-all"
   },
   {
     "objectID": "session05-environment.html#why-this-matters",
@@ -1642,7 +1642,7 @@
     "href": "session05-environment.html#what-is-actually-installed",
     "title": "Your Python environment and reproducibility",
     "section": "What is actually installed?",
-    "text": "What is actually installed?\n\nPython interpreter — the program that runs your code (python)\npackages — extra libraries: NumPy, pandas, Matplotlib, scikit-learn, …\npip — installs packages: pip install pandas\nvirtual environment — a separate folder with its own Python + packages for one project\n\n\nWhy separate environments? Project A needs pandas 2.1, project B needs 2.2. Without environments one of them breaks. With them, each project has exactly what it was tested with — the same idea as recording the solver version in a calculation report."
+    "text": "What is actually installed?\n\nPython interpreter — the program that runs your code (python)\npackages — extra libraries: NumPy, pandas, Matplotlib, scikit-learn, …\npip — installs packages: pip install pandas\nvirtual environment (віртуальне середовище) — a separate folder with its own Python + packages for one project\n\n\nWhy separate environments? Project A needs pandas 2.1, project B needs 2.2. Without environments one of them breaks. With them, each project has exactly what it was tested with — the same idea as recording the solver version in a calculation report."
   },
   {
     "objectID": "session05-environment.html#the-terminal",
@@ -1691,14 +1691,14 @@
     "href": "session05-environment.html#pinned-versions",
     "title": "Your Python environment and reproducibility",
     "section": "1. Pinned versions",
-    "text": "1. Pinned versions\npip freeze &gt; requirements.txt     # exact versions of everything installed\npip install -r requirements.txt   # recreate on another machine\n\nimport sys, numpy, pandas\nprint(sys.version.split()[0], numpy.__version__, pandas.__version__)\n\n3.12.3 2.5.1 3.0.3\n\n\n\nThe case “model passport” in Module 3 asks for package versions. pip freeze is where you get them."
+    "text": "1. Pinned versions\npip freeze &gt; requirements.txt     # exact versions of everything installed\npip install -r requirements.txt   # recreate on another machine\n\nimport sys, numpy, pandas\nprint(sys.version.split()[0], numpy.__version__, pandas.__version__)\n\n3.12.3 2.5.1 3.0.3\n\n\n\nThe case “model passport (паспорт моделі)” in Module 3 asks for package versions. pip freeze is where you get them."
   },
   {
     "objectID": "session05-environment.html#random-seeds",
     "href": "session05-environment.html#random-seeds",
     "title": "Your Python environment and reproducibility",
     "section": "2. Random seeds",
-    "text": "2. Random seeds\n\nimport numpy as np\n\nprint(np.random.default_rng().normal(size=3).round(3))   # different every run\nrng = np.random.default_rng(42)\nprint(rng.normal(size=3).round(3))                       # the same every run\n\n[-0.305 -0.561 -0.481]\n[ 0.305 -1.04   0.75 ]\n\n\n\ntrain / test splits, sampling and neural-network training all use random numbers\nfix the seed and record it — otherwise nobody (you included) can repeat the result"
+    "text": "2. Random seeds\n\nimport numpy as np\n\nprint(np.random.default_rng().normal(size=3).round(3))   # different every run\nrng = np.random.default_rng(42)\nprint(rng.normal(size=3).round(3))                       # the same every run\n\n[-0.551  1.702 -1.171]\n[ 0.305 -1.04   0.75 ]\n\n\n\ntrain / test splits, sampling and neural-network training all use random numbers\nfix the seed and record it — otherwise nobody (you included) can repeat the result"
   },
   {
     "objectID": "session05-environment.html#relative-paths",
@@ -1733,7 +1733,7 @@
     "href": "session05-environment.html#summary",
     "title": "Your Python environment and reproducibility",
     "section": "Summary",
-    "text": "Summary\n\neach project gets its own virtual environment; pip freeze records versions\nnotebooks to explore, .py files for checked code\nfix random seeds, use relative paths\nRestart and run all before you trust a notebook\n\nNext session: version control with Git."
+    "text": "Summary\n\neach project gets its own virtual environment; pip freeze records versions\nnotebooks to explore, .py files for checked code\nfix random seeds, use relative paths\nRestart and run all before you trust a notebook\n\nNext session: version control (контроль версій) with Git."
   },
   {
     "objectID": "session05-environment.html#practice-at-home-1-h",
@@ -1754,14 +1754,14 @@
     "href": "session07-data-fundamentals.html#today",
     "title": "Data fundamentals",
     "section": "Today",
-    "text": "Today\n\n\nA dataset is a table: observations and variables\nInputs and outputs of a calculation series\nTypes of variables and units\nFile formats you will meet\nPlanning a series of calculations (design of experiments)\nFirst look at the course dataset — with plain Python"
+    "text": "Today\n\n\nA dataset is a table: observations and variables\nInputs and outputs of a calculation series\nTypes of variables and units\nFile formats you will meet\nPlanning a series of calculations (design of experiments / планування експерименту)\nFirst look at the course dataset — with plain Python"
   },
   {
     "objectID": "session07-data-fundamentals.html#why-this-matters-for-ml",
     "href": "session07-data-fundamentals.html#why-this-matters-for-ml",
     "title": "Data fundamentals",
     "section": "Why this matters for ML",
-    "text": "Why this matters for ML\nA surrogate model learns output = f(inputs) from examples.\n\nit can only be as good as the data: range, density, errors, units\nmost of the time in a real ML project goes into data, not models\nModules 1–2 give you the tools; Module 3 builds on them"
+    "text": "Why this matters for ML\nA surrogate model (сурогатна модель) learns output = f(inputs) from examples.\n\nit can only be as good as the data: range, density, errors, units\nmost of the time in a real ML project goes into data, not models\nModules 1–2 give you the tools; Module 3 builds on them"
   },
   {
     "objectID": "session07-data-fundamentals.html#rows-and-columns",
@@ -1775,7 +1775,7 @@
     "href": "session07-data-fundamentals.html#inputs-and-outputs",
     "title": "Data fundamentals",
     "section": "Inputs and outputs",
-    "text": "Inputs and outputs\n\n\nInputs — you choose them\n\nthickness t\nfillet radius r\nload F\nmodulus E\n\nIn ML: features, X\n\nOutputs — the solver computes them\n\nmax stress\ndeflection\nsafety factor\n\nIn ML: targets, y\n\n\nSafety factor = 355 / max stress. It is derived from another output, so it adds no new information. Knowing which columns are derived avoids surprises later (data leakage, Module 3)."
+    "text": "Inputs and outputs\n\n\nInputs — you choose them\n\nthickness t\nfillet radius (радіус галтелі) r\nload F\nmodulus E\n\nIn ML: features, X\n\nOutputs — the solver computes them\n\nmax stress\ndeflection (прогин)\nsafety factor (коефіцієнт запасу)\n\nIn ML: targets, y\n\n\nSafety factor = 355 / max stress. It is derived from another output, so it adds no new information. Knowing which columns are derived avoids surprises later (data leakage (витік даних), Module 3)."
   },
   {
     "objectID": "session07-data-fundamentals.html#types-of-variables",
@@ -1831,7 +1831,7 @@
     "href": "session07-data-fundamentals.html#practical-rules-for-a-calculation-plan",
     "title": "Data fundamentals",
     "section": "Practical rules for a calculation plan",
-    "text": "Practical rules for a calculation plan\n\ndefine the domain of applicability first: min and max of every input\ninclude the corners and the centre (extremes are where models fail)\nrecord everything: inputs, solver version, mesh, status, date\nkeep some runs aside for testing (Module 3)\nautomate: the plan is a table; the solver reads it and writes results in a table"
+    "text": "Practical rules for a calculation plan\n\ndefine the domain of applicability (область застосовності) first: min and max of every input\ninclude the corners and the centre (extremes are where models fail)\nrecord everything: inputs, solver version, mesh, status, date\nkeep some runs aside for testing (Module 3)\nautomate: the plan is a table; the solver reads it and writes results in a table"
   },
   {
     "objectID": "session07-data-fundamentals.html#your-turn-5-min",
@@ -1887,7 +1887,7 @@
     "href": "session09-pandas.html#from-numpy-to-pandas",
     "title": "pandas: loading and inspecting data",
     "section": "From NumPy to pandas",
-    "text": "From NumPy to pandas\nNumPy: fast arrays, but columns have no names and one type for everything.\npandas adds:\n\nnamed columns, each with its own type (numbers, text, dates)\na row index (labels for rows)\nreading / writing CSV, Excel, …; handling missing values; grouping\n\n\nimport pandas as pd\nimport numpy as np\npd.__version__\n\n'3.0.3'"
+    "text": "From NumPy to pandas\nNumPy: fast arrays, but columns have no names and one type for everything.\npandas adds:\n\nnamed columns, each with its own type (numbers, text, dates)\na row index (labels for rows)\nreading / writing CSV, Excel, …; handling missing values (пропущені значення); grouping\n\n\nimport pandas as pd\nimport numpy as np\npd.__version__\n\n'3.0.3'"
   },
   {
     "objectID": "session09-pandas.html#series-one-labelled-column",
@@ -1985,7 +1985,7 @@
     "href": "session09-pandas.html#new-columns",
     "title": "pandas: loading and inspecting data",
     "section": "New columns",
-    "text": "New columns\n\ndf[\"nominal_stress_MPa\"] = 6 * df[\"load_N\"] * 150 / (40 * df[\"thickness_mm\"] ** 2)\ndf[\"Kt\"] = df[\"max_stress_MPa\"] / df[\"nominal_stress_MPa\"]\ndf[\"passes\"] = df[\"safety_factor\"] &gt;= 1.5\ndf[\"E_MPa\"] = df[\"E_GPa\"] * 1000\ndf[[\"run_id\", \"nominal_stress_MPa\", \"Kt\", \"passes\"]].head()\n\n\n\n\n\n\n\n\nrun_id\nnominal_stress_MPa\nKt\npasses\n\n\n\n\n0\nR001\n115.548465\n1.474706\nTrue\n\n\n1\nR002\n296.625021\n1.778340\nFalse\n\n\n2\nR003\n183.351250\n1.624750\nFalse\n\n\n3\nR004\n185.548037\n1.594735\nFalse\n\n\n4\nR005\n787.133196\n1.336496\nFalse\n\n\n\n\n\n\n\n\ncolumn arithmetic is vectorised, like NumPy\nKt — stress concentration from the weld fillet, recovered from the data"
+    "text": "New columns\n\ndf[\"nominal_stress_MPa\"] = 6 * df[\"load_N\"] * 150 / (40 * df[\"thickness_mm\"] ** 2)\ndf[\"Kt\"] = df[\"max_stress_MPa\"] / df[\"nominal_stress_MPa\"]\ndf[\"passes\"] = df[\"safety_factor\"] &gt;= 1.5\ndf[\"E_MPa\"] = df[\"E_GPa\"] * 1000\ndf[[\"run_id\", \"nominal_stress_MPa\", \"Kt\", \"passes\"]].head()\n\n\n\n\n\n\n\n\nrun_id\nnominal_stress_MPa\nKt\npasses\n\n\n\n\n0\nR001\n115.548465\n1.474706\nTrue\n\n\n1\nR002\n296.625021\n1.778340\nFalse\n\n\n2\nR003\n183.351250\n1.624750\nFalse\n\n\n3\nR004\n185.548037\n1.594735\nFalse\n\n\n4\nR005\n787.133196\n1.336496\nFalse\n\n\n\n\n\n\n\n\ncolumn arithmetic is vectorised, like NumPy\nKt — stress concentration (концентрація напружень) from the weld fillet, recovered from the data"
   },
   {
     "objectID": "session09-pandas.html#renaming-dropping-apply",
@@ -2006,14 +2006,14 @@
     "href": "session09-pandas.html#your-turn-25-min",
     "title": "pandas: loading and inspecting data",
     "section": "Your turn (25 min)",
-    "text": "Your turn (25 min)\n\n→ Practice notebook (session09-pandas.ipynb)\n\nLoad bracket.csv; how many runs, which types, which ranges?\nHow many runs exceed yield (SF &lt; 1)? What share is that?\nShow the 5 runs with the smallest safety factor — which inputs do they have in common?\nAdd nominal_stress_MPa and Kt. Plot nothing yet — just check: is Kt larger for small or for large fillet radii? (Hint: compare means for r &lt; 3 and r &gt; 6.)\nSave runs with SF between 1 and 1.5 (borderline designs) to borderline.csv."
+    "text": "Your turn (25 min)\n\n→ Practice notebook (session09-pandas.ipynb)\n\nLoad bracket.csv; how many runs, which types, which ranges?\nHow many runs exceed yield (SF &lt; 1)? What share is that?\nShow the 5 runs with the smallest safety factor (коефіцієнт запасу) — which inputs do they have in common?\nAdd nominal_stress_MPa and Kt. Plot nothing yet — just check: is Kt larger for small or for large fillet radii? (Hint: compare means for r &lt; 3 and r &gt; 6.)\nSave runs with SF between 1 and 1.5 (borderline designs) to borderline.csv."
   },
   {
     "objectID": "session09-pandas.html#summary",
     "href": "session09-pandas.html#summary",
     "title": "pandas: loading and inspecting data",
     "section": "Summary",
-    "text": "Summary\n\npd.read_csv with sep, decimal, na_values, usecols, index_col\nfirst look: shape, info(), describe(), head()\ndf[\"col\"], df[[\"a\", \"b\"]], loc by label, iloc by position\nfilter with masks or query; sort with sort_values\nnew columns by vectorised arithmetic; to_csv to save\n\nNext session: data quality — what to do when the file is not clean."
+    "text": "Summary\n\npd.read_csv with sep, decimal, na_values, usecols, index_col\nfirst look: shape, info(), describe(), head()\ndf[\"col\"], df[[\"a\", \"b\"]], loc by label, iloc by position\nfilter with masks or query; sort with sort_values\nnew columns by vectorised arithmetic; to_csv to save\n\nNext session: data quality (якість даних) — what to do when the file is not clean."
   },
   {
     "objectID": "session09-pandas.html#practice-at-home-1-h",
@@ -2097,7 +2097,7 @@
     "href": "session11-reshaping.html#the-same-data-two-shapes",
     "title": "Reshaping and aggregation",
     "section": "The same data, two shapes",
-    "text": "The same data, two shapes\n\nwide = pd.read_csv(\"data/bracket_loadcases.csv\")\nwide.head(3)\n\n\n\n\n\n\n\n\nrun_id\nthickness_mm\nfillet_radius_mm\nstress_LC1_static\nstress_LC2_impact\nstress_LC3_lateral\n\n\n\n\n0\nR001\n17.3\n6.5\n170.4\n238.6\n324.5\n\n\n1\nR002\n13.3\n1.9\n527.5\n738.5\n677.0\n\n\n2\nR003\n18.3\n4.8\n297.9\n417.1\n617.1\n\n\n\n\n\n\n\n\nwide: one row per run, one column per load case — easy to read\nlong: one row per run and load case — easy to group, filter and plot"
+    "text": "The same data, two shapes\n\nwide = pd.read_csv(\"data/bracket_loadcases.csv\")\nwide.head(3)\n\n\n\n\n\n\n\n\nrun_id\nthickness_mm\nfillet_radius_mm\nstress_LC1_static\nstress_LC2_impact\nstress_LC3_lateral\n\n\n\n\n0\nR001\n17.3\n6.5\n170.4\n238.6\n324.5\n\n\n1\nR002\n13.3\n1.9\n527.5\n738.5\n677.0\n\n\n2\nR003\n18.3\n4.8\n297.9\n417.1\n617.1\n\n\n\n\n\n\n\n\nwide: one row per run, one column per load case (випадок навантаження) — easy to read\nlong: one row per run and load case — easy to group, filter and plot"
   },
   {
     "objectID": "session11-reshaping.html#melt-wide-long",
@@ -2146,14 +2146,14 @@
     "href": "session11-reshaping.html#your-turn-30-min",
     "title": "Reshaping and aggregation",
     "section": "Your turn (30 min)",
-    "text": "Your turn (30 min)\n\n→ Practice notebook (session11-reshaping.ipynb)\n\nClassify load into 3 classes with pd.qcut. For each load class × thickness class: number of runs, mean stress, share of runs with SF &lt; 1.5 (one pivot_table per statistic).\nFrom bracket_loadcases.csv: melt to long format, find the governing load case per run, and its safety factor for S355.\nUsing a \"cross\" merge with materials.csv: for every run, which is the cheapest steel grade (lowest yield) that gives SF ≥ 1.5? How many runs need S460? How many cannot be saved by any grade?"
+    "text": "Your turn (30 min)\n\n→ Practice notebook (session11-reshaping.ipynb)\n\nClassify load into 3 classes with pd.qcut. For each load class × thickness class: number of runs, mean stress, share of runs with SF &lt; 1.5 (one pivot_table per statistic).\nFrom bracket_loadcases.csv: melt to long format, find the governing load case per run, and its safety factor (коефіцієнт запасу) for S355.\nUsing a \"cross\" merge with materials.csv: for every run, which is the cheapest steel grade (lowest yield) that gives SF ≥ 1.5? How many runs need S460? How many cannot be saved by any grade?"
   },
   {
     "objectID": "session11-reshaping.html#summary",
     "href": "session11-reshaping.html#summary",
     "title": "Reshaping and aggregation",
     "section": "Summary",
-    "text": "Summary\n\npd.cut / pd.qcut — classes from continuous variables\ngroupby(...).agg(name=(col, func)) — split, apply, combine\npivot_table and crosstab — two-way summaries\nmelt (wide → long) and pivot (long → wide)\nconcat stacks, merge joins by keys; check row counts after every merge\n\nNext session: exploratory data analysis — asking the data questions systematically."
+    "text": "Summary\n\npd.cut / pd.qcut — classes from continuous variables\ngroupby(...).agg(name=(col, func)) — split, apply, combine\npivot_table and crosstab — two-way summaries\nmelt (wide → long) and pivot (long → wide)\nconcat stacks, merge joins by keys; check row counts after every merge\n\nNext session: exploratory data analysis (розвідувальний аналіз даних) — asking the data questions systematically."
   },
   {
     "objectID": "session11-reshaping.html#practice-at-home-1-h",
@@ -2167,7 +2167,7 @@
     "href": "session13-visualisation.html#today",
     "title": "Visualisation",
     "section": "Today",
-    "text": "Today\n\n\nAnatomy of a Matplotlib figure\nChoosing the plot for the question\nLine, scatter, histogram, box plot\nSeveral plots in one figure\nColour and colour maps\nEngineering plots: units, log scales, limits\nSaving figures for reports\nPlots you will need in Modules 3–4"
+    "text": "Today\n\n\nAnatomy of a Matplotlib figure\nChoosing the plot for the question\nLine, scatter, histogram, box plot (діаграма розмаху)\nSeveral plots in one figure\nColour and colour maps\nEngineering plots: units, log scales, limits\nSaving figures for reports\nPlots you will need in Modules 3–4"
   },
   {
     "objectID": "session13-visualisation.html#setup-for-today",
@@ -2209,7 +2209,7 @@
     "href": "session13-visualisation.html#histogram-and-box-plot",
     "title": "Visualisation",
     "section": "Histogram and box plot",
-    "text": "Histogram and box plot\n\ndf[\"t_class\"] = pd.cut(df[\"thickness_mm\"], [8, 12, 16, 20], labels=[\"8–12\", \"12–16\", \"16–20\"],\n                       include_lowest=True)\nfig, ax = plt.subplots(1, 2, figsize=(12, 3.8))\nax[0].hist(df[\"safety_factor\"], bins=40, range=(0, 6))\nax[0].axvline(1, color=\"k\", ls=\"--\"); ax[0].set(xlabel=\"safety factor\", ylabel=\"runs\")\ngroups = [g[\"max_stress_MPa\"] for _, g in df.groupby(\"t_class\", observed=True)]\nax[1].boxplot(groups, tick_labels=[\"8–12\", \"12–16\", \"16–20\"])\nax[1].set(xlabel=\"thickness class, mm\", ylabel=\"max stress, MPa\")\nplt.tight_layout(); plt.show()\n\n\n\n\n\n\n\n\n\nbox: median, quartiles, whiskers, outlier points — compact comparison of groups"
+    "text": "Histogram and box plot\n\ndf[\"t_class\"] = pd.cut(df[\"thickness_mm\"], [8, 12, 16, 20], labels=[\"8–12\", \"12–16\", \"16–20\"],\n                       include_lowest=True)\nfig, ax = plt.subplots(1, 2, figsize=(12, 3.8))\nax[0].hist(df[\"safety_factor\"], bins=40, range=(0, 6))\nax[0].axvline(1, color=\"k\", ls=\"--\"); ax[0].set(xlabel=\"safety factor\", ylabel=\"runs\")\ngroups = [g[\"max_stress_MPa\"] for _, g in df.groupby(\"t_class\", observed=True)]\nax[1].boxplot(groups, tick_labels=[\"8–12\", \"12–16\", \"16–20\"])\nax[1].set(xlabel=\"thickness class, mm\", ylabel=\"max stress, MPa\")\nplt.tight_layout(); plt.show()\n\n\n\n\n\n\n\n\n\nbox: median, quartiles, whiskers, outlier (викид) points — compact comparison of groups"
   },
   {
     "objectID": "session13-visualisation.html#quick-plots-from-pandas",
@@ -2237,7 +2237,7 @@
     "href": "session13-visualisation.html#contour-plot-of-a-model",
     "title": "Visualisation",
     "section": "Contour plot of a model",
-    "text": "Contour plot of a model\n\nT, F = np.meshgrid(np.linspace(8, 20, 100), np.linspace(200, 3000, 100))\nSF = 355 / (6 * F * 150 / (40 * T ** 2))\nfig, ax = plt.subplots(figsize=(8, 4.2))\ncs = ax.contourf(T, F, SF, levels=[0, 0.5, 1, 1.5, 2, 3, 5, 10, 40], cmap=\"cividis\")\nax.contour(T, F, SF, levels=[1.5], colors=\"k\", linewidths=2)\nfig.colorbar(cs, label=\"SF (nominal)\"); ax.set(xlabel=\"thickness, mm\", ylabel=\"load, N\")\nplt.show()\n\n\n\n\n\n\n\n\nThe black line is the design limit SF = 1.5 — a surrogate model will draw maps like this."
+    "text": "Contour plot of a model\n\nT, F = np.meshgrid(np.linspace(8, 20, 100), np.linspace(200, 3000, 100))\nSF = 355 / (6 * F * 150 / (40 * T ** 2))\nfig, ax = plt.subplots(figsize=(8, 4.2))\ncs = ax.contourf(T, F, SF, levels=[0, 0.5, 1, 1.5, 2, 3, 5, 10, 40], cmap=\"cividis\")\nax.contour(T, F, SF, levels=[1.5], colors=\"k\", linewidths=2)\nfig.colorbar(cs, label=\"SF (nominal)\"); ax.set(xlabel=\"thickness, mm\", ylabel=\"load, N\")\nplt.show()\n\n\n\n\n\n\n\n\nThe black line is the design limit SF = 1.5 — a surrogate model (сурогатна модель) will draw maps like this."
   },
   {
     "objectID": "session13-visualisation.html#colour-maps-choose-on-purpose",
@@ -2258,14 +2258,14 @@
     "href": "session13-visualisation.html#the-plot-you-will-make-most-in-module-3-predicted-vs-actual",
     "title": "Visualisation",
     "section": "The plot you will make most in Module 3: predicted vs actual",
-    "text": "The plot you will make most in Module 3: predicted vs actual\n\nnominal = 6 * df[\"load_N\"] * 150 / (40 * df[\"thickness_mm\"] ** 2)\nfig, ax = plt.subplots(figsize=(5.2, 4.3))\nax.scatter(df[\"max_stress_MPa\"], nominal, s=10, alpha=.6)\nlim = [0, df[\"max_stress_MPa\"].max() * 1.05]\nax.plot(lim, lim, \"k--\", lw=1, label=\"perfect prediction\")\nax.set(xlim=lim, ylim=lim, xlabel=\"calculated stress, MPa\", ylabel=\"predicted stress, MPa\",\n       title=\"simple beam formula as a 'model'\"); ax.set_aspect(\"equal\"); ax.legend()\nplt.show()\n\n\n\n\n\n\n\n\nThe beam formula alone under-predicts — it misses the weld fillet stress concentration."
+    "text": "The plot you will make most in Module 3: predicted vs actual\n\nnominal = 6 * df[\"load_N\"] * 150 / (40 * df[\"thickness_mm\"] ** 2)\nfig, ax = plt.subplots(figsize=(5.2, 4.3))\nax.scatter(df[\"max_stress_MPa\"], nominal, s=10, alpha=.6)\nlim = [0, df[\"max_stress_MPa\"].max() * 1.05]\nax.plot(lim, lim, \"k--\", lw=1, label=\"perfect prediction\")\nax.set(xlim=lim, ylim=lim, xlabel=\"calculated stress, MPa\", ylabel=\"predicted stress, MPa\",\n       title=\"simple beam formula as a 'model'\"); ax.set_aspect(\"equal\"); ax.legend()\nplt.show()\n\n\n\n\n\n\n\n\nThe beam formula alone under-predicts — it misses the weld fillet stress concentration (концентрація напружень)."
   },
   {
     "objectID": "session13-visualisation.html#honest-plots",
     "href": "session13-visualisation.html#honest-plots",
     "title": "Visualisation",
     "section": "Honest plots",
-    "text": "Honest plots\n\nlabel every axis with the quantity and the unit\nsame quantity in several panels → same axis range (sharex, sharey)\nshow the limit that matters: yield, allowable deflection, SF = 1.5\nbar charts start at zero; scatter plots do not have to\nshow the data points, not only a fitted line\none figure — one message; put the message in the title or caption"
+    "text": "Honest plots\n\nlabel every axis with the quantity and the unit\nsame quantity in several panels → same axis range (sharex, sharey)\nshow the limit that matters: yield, allowable deflection (прогин), SF = 1.5\nbar charts start at zero; scatter plots (діаграми розсіювання) do not have to\nshow the data points, not only a fitted line\none figure — one message; put the message in the title or caption"
   },
   {
     "objectID": "session13-visualisation.html#saving-figures",
@@ -2279,7 +2279,7 @@
     "href": "session13-visualisation.html#your-turn-30-min",
     "title": "Visualisation",
     "section": "Your turn (30 min)",
-    "text": "Your turn (30 min)\n\n→ Practice notebook (session13-visualisation.ipynb)\nMake a one-page “data sheet” figure for bracket.csv (2 × 2 subplots, saved as PNG and PDF):\n\nhistogram of safety factor with the line SF = 1\nbox plots of max stress per thickness class\nscatter thickness vs load, coloured by SF, with the SF = 1.5 contour of the nominal formula\npredicted (nominal formula) vs calculated stress with the 1:1 line\n\nAll axes with units; one title for the whole figure. Commit the figure and the code."
+    "text": "Your turn (30 min)\n\n→ Practice notebook (session13-visualisation.ipynb)\nMake a one-page “data sheet” figure for bracket.csv (2 × 2 subplots, saved as PNG and PDF):\n\nhistogram of safety factor (коефіцієнт запасу) with the line SF = 1\nbox plots of max stress per thickness class\nscatter thickness vs load, coloured by SF, with the SF = 1.5 contour of the nominal formula\npredicted (nominal formula) vs calculated stress with the 1:1 line\n\nAll axes with units; one title for the whole figure. Commit the figure and the code."
   },
   {
     "objectID": "session13-visualisation.html#summary",
@@ -2293,7 +2293,7 @@
     "href": "session13-visualisation.html#practice-at-home-1-h",
     "title": "Visualisation",
     "section": "Practice at home (~1 h)",
-    "text": "Practice at home (~1 h)\n\nfinish the data sheet figure and push your repository\nkeep clean_bracket, validate and your EDA notebook — you will need them in the workshop and in Case 1\nif you have results of your own strength calculations: bring them as a CSV to the workshop"
+    "text": "Practice at home (~1 h)\n\nfinish the data sheet figure and push your repository\nkeep clean_bracket, validate and your EDA notebook — you will need them in the workshop and in Case 1\nif you have results of your own strength calculations (розрахунки на міцність): bring them as a CSV to the workshop"
   },
   {
     "objectID": "session15-ml-intro.html#draft",
@@ -2321,7 +2321,7 @@
     "href": "session15-ml-intro.html#data-for-a-model-1",
     "title": "Introduction to machine learning",
     "section": "Data for a model",
-    "text": "Data for a model\n\nFeatures and target\nThe format a model takes: matrix X, vector y\n\n\nTODO: slides"
+    "text": "Data for a model\n\nFeatures (ознаки) and target\nThe format a model takes: matrix X, vector y\n\n\nTODO: slides"
   },
   {
     "objectID": "session15-ml-intro.html#the-ml-project-pipeline-1",
@@ -2335,7 +2335,7 @@
     "href": "session15-ml-intro.html#in-our-context",
     "title": "Introduction to machine learning",
     "section": "In our context",
-    "text": "In our context\n\n\nRegression: max stress in a bracket or pipe support from geometry and load — a surrogate for a strength calculation\nClassification: does a calculated case meet the acceptance criterion (stress below allowable)?\nUnsupervised: grouping operating regimes, flagging unusual records in monitoring data\nML does not replace a qualified calculation code: it speeds up screening and parametric studies"
+    "text": "In our context\n\n\nRegression: max stress in a bracket or pipe support from geometry and load — a surrogate for a strength calculation (розрахунок на міцність)\nClassification: does a calculated case meet the acceptance criterion (stress below allowable)?\nUnsupervised: grouping operating regimes, flagging unusual records in monitoring data\nML does not replace a qualified calculation code: it speeds up screening and parametric studies"
   },
   {
     "objectID": "session15-ml-intro.html#practice-40-min",
@@ -2384,7 +2384,7 @@
     "href": "session17-classification.html#evaluation-1",
     "title": "Classification: logistic regression",
     "section": "Evaluation",
-    "text": "Evaluation\n\nConfusion matrix\nAccuracy, precision, recall, F1\nROC-AUC\n\n\nTODO: slides"
+    "text": "Evaluation\n\nConfusion matrix (матриця помилок)\nAccuracy, precision, recall, F1\nROC-AUC\n\n\nTODO: slides"
   },
   {
     "objectID": "session17-classification.html#in-our-context",
@@ -2426,7 +2426,7 @@
     "href": "session19-trees-ensembles.html#today",
     "title": "Decision trees and ensembles",
     "section": "Today",
-    "text": "Today\n\n\nDecision trees\nEnsembles\nHyperparameter tuning\nPractice"
+    "text": "Today\n\n\nDecision trees (дерева рішень)\nEnsembles\nHyperparameter tuning\nPractice"
   },
   {
     "objectID": "session19-trees-ensembles.html#decision-trees-1",
@@ -2489,7 +2489,7 @@
     "href": "session21-case1-review.html#case-1-an-engineering-ml-model-1",
     "title": "Case 1 review",
     "section": "Case 1: an engineering ML model",
-    "text": "Case 1: an engineering ML model\n\nFull cycle: dataset from calculation results → cleaning and scaling\nData diagnostics (linearity, compactness)\nSeveral models (linear, boosting) + cross-validation\nModel choice by the accuracy / speed trade-off\nError in engineering terms\n\n\nTODO: slides"
+    "text": "Case 1: an engineering ML model\n\nFull cycle: dataset from calculation results → cleaning and scaling\nData diagnostics (linearity, compactness)\nSeveral models (linear, boosting) + cross-validation (перехресна перевірка)\nModel choice by the accuracy / speed trade-off\nError in engineering terms\n\n\nTODO: slides"
   },
   {
     "objectID": "session21-case1-review.html#review-1",
@@ -2503,14 +2503,14 @@
     "href": "session21-case1-review.html#in-our-context",
     "title": "Case 1 review",
     "section": "In our context",
-    "text": "In our context\n\n\nHow was the dataset produced: which code, which inputs, how many runs?\nIs the model conservative where it matters, and how large is the worst error?\nWhat happens outside the domain of applicability?\nCould another engineer reproduce the result from the passport?"
+    "text": "In our context\n\n\nHow was the dataset produced: which code, which inputs, how many runs?\nIs the model conservative where it matters, and how large is the worst error?\nWhat happens outside the domain of applicability (область застосовності)?\nCould another engineer reproduce the result from the passport?"
   },
   {
-    "objectID": "session21-case1-review.html#acceptance-criteria",
-    "href": "session21-case1-review.html#acceptance-criteria",
+    "objectID": "session21-case1-review.html#acceptance-criteria-критерії-приймання",
+    "href": "session21-case1-review.html#acceptance-criteria-критерії-приймання",
     "title": "Case 1 review",
-    "section": "Acceptance criteria",
-    "text": "Acceptance criteria\nA case passes only if all four hold:\n\naccuracy is assessed on an independent test set, not the one used for tuning\nerror is in engineering terms — MaxAE as % of yield strength (or allowable deflection), not only R²\nmodel behaviour outside the domain of applicability is shown\nthe model passport is complete: domain, data volume and source, accuracy, package versions\n\n\nA formal R² = 0.99 without these points is not an acceptance."
+    "section": "Acceptance criteria (критерії приймання)",
+    "text": "Acceptance criteria (критерії приймання)\nA case passes only if all four hold:\n\naccuracy is assessed on an independent test set, not the one used for tuning\nerror is in engineering terms — MaxAE as % of yield strength (or allowable deflection (прогин)), not only R²\nmodel behaviour outside the domain of applicability is shown\nthe model passport (паспорт моделі) is complete: domain, data volume and source, accuracy, package versions\n\n\nA formal R² = 0.99 without these points is not an acceptance."
   },
   {
     "objectID": "session21-case1-review.html#summary",
@@ -2601,7 +2601,7 @@
     "href": "session25-pinns.html#the-pinn-idea-1",
     "title": "Physics-informed ML (PINNs)",
     "section": "The PINN idea",
-    "text": "The PINN idea\n\nThe differential equation is embedded in the loss function\nAutomatic differentiation: derivatives of the network output w.r.t. coordinates\n\n\nTODO: slides"
+    "text": "The PINN idea\n\nThe differential equation is embedded in the loss function (функція втрат)\nAutomatic differentiation: derivatives of the network output w.r.t. coordinates\n\n\nTODO: slides"
   },
   {
     "objectID": "session25-pinns.html#loss-components-1",
@@ -2615,7 +2615,7 @@
     "href": "session25-pinns.html#in-our-context",
     "title": "Physics-informed ML (PINNs)",
     "section": "In our context",
-    "text": "In our context\n\n\n1D heat conduction through a wall — close to thermal-hydraulics tasks\nBeam bending — close to strength calculations\nPhysics in the loss makes the model respect the equation where data are missing — but it still has to be checked against an analytical or FEM solution"
+    "text": "In our context\n\n\n1D heat conduction (теплопровідність) through a wall — close to thermal-hydraulics tasks\nBeam bending (згин балки) — close to strength calculations (розрахунки на міцність)\nPhysics in the loss makes the model respect the equation where data are missing — but it still has to be checked against an analytical or FEM solution"
   },
   {
     "objectID": "session25-pinns.html#practice-40-min",

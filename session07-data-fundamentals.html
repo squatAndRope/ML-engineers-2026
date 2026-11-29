@@ -207,14 +207,14 @@
 <li>Inputs and outputs of a calculation series</li>
 <li>Types of variables and units</li>
 <li>File formats you will meet</li>
-<li>Planning a series of calculations (design of experiments)</li>
+<li>Planning a series of calculations (design of experiments / планування експерименту)</li>
 <li>First look at the course dataset — with plain Python</li>
 </ol>
 </div>
 </section>
 <section id="why-this-matters-for-ml" class="slide level2">
 <h2>Why this matters for ML</h2>
-<p>A surrogate model learns <strong>output = f(inputs)</strong> from examples.</p>
+<p>A surrogate model (сурогатна модель) learns <strong>output = f(inputs)</strong> from examples.</p>
 <ul>
 <li>it can only be as good as the data: range, density, errors, units</li>
 <li>most of the time in a real ML project goes into data, not models</li>
@@ -297,7 +297,7 @@
 <p><strong>Inputs</strong> — you choose them</p>
 <ul>
 <li>thickness <em>t</em></li>
-<li>fillet radius <em>r</em></li>
+<li>fillet radius (радіус галтелі) <em>r</em></li>
 <li>load <em>F</em></li>
 <li>modulus <em>E</em></li>
 </ul>
@@ -306,13 +306,13 @@
 <p><strong>Outputs</strong> — the solver computes them</p>
 <ul>
 <li>max stress</li>
-<li>deflection</li>
-<li>safety factor</li>
+<li>deflection (прогин)</li>
+<li>safety factor (коефіцієнт запасу)</li>
 </ul>
 <p>In ML: <strong>targets</strong>, <em>y</em></p>
 </div></div>
 <div class="tip">
-<p>Safety factor = 355 / max stress. It is <em>derived</em> from another output, so it adds no new information. Knowing which columns are derived avoids surprises later (data leakage, Module 3).</p>
+<p>Safety factor = 355 / max stress. It is <em>derived</em> from another output, so it adds no new information. Knowing which columns are derived avoids surprises later (data leakage (витік даних), Module 3).</p>
 </div>
 </section>
 <section id="types-of-variables" class="slide level2">
@@ -470,7 +470,7 @@
 </section>
 <section id="full-factorial-grid" class="slide level2">
 <h2>Full factorial grid</h2>
-<div id="b65413f8" class="cell" data-execution_count="1">
+<div id="928b4428" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">from</span> itertools <span class="im">import</span> product</span>
 <span id="cb2-2"><a aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-3"><a aria-hidden="true" tabindex="-1"></a>thickness <span class="op">=</span> [<span class="dv">8</span>, <span class="dv">12</span>, <span class="dv">16</span>, <span class="dv">20</span>]</span>
@@ -491,7 +491,7 @@
 </section>
 <section id="random-and-latin-hypercube-sampling" class="slide level2">
 <h2>Random and Latin hypercube sampling</h2>
-<div id="7f74fd3c" class="cell" data-fig-height="3.6" data-fig-width="11" data-execution_count="2">
+<div id="af6620a2" class="cell" data-fig-height="3.6" data-fig-width="11" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -505,7 +505,7 @@
 <section id="practical-rules-for-a-calculation-plan" class="slide level2">
 <h2>Practical rules for a calculation plan</h2>
 <ul>
-<li>define the <strong>domain of applicability</strong> first: min and max of every input</li>
+<li>define the <strong>domain of applicability</strong> (область застосовності) first: min and max of every input</li>
 <li>include the corners and the centre (extremes are where models fail)</li>
 <li>record everything: inputs, solver version, mesh, status, date</li>
 <li>keep some runs <strong>aside</strong> for testing (Module 3)</li>
@@ -531,7 +531,7 @@
 </section>
 <section id="reading-a-csv-with-the-standard-library" class="slide level2">
 <h2>Reading a CSV with the standard library</h2>
-<div id="673c22cc" class="cell" data-execution_count="3">
+<div id="4f7ce6b0" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
 <span id="cb4-2"><a aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"data/bracket.csv"</span>) <span class="im">as</span> f:</span>
@@ -551,7 +551,7 @@
 </section>
 <section id="computing-statistics-by-hand" class="slide level2">
 <h2>Computing statistics by hand</h2>
-<div id="e881df28" class="cell" data-execution_count="4">
+<div id="b7d42ff3" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a>stress <span class="op">=</span> [<span class="bu">float</span>(r[<span class="st">"max_stress_MPa"</span>]) <span class="cf">for</span> r <span class="kw">in</span> rows]</span>
 <span id="cb6-2"><a aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="bu">len</span>(stress)</span>
 <span id="cb6-3"><a aria-hidden="true" tabindex="-1"></a>mean <span class="op">=</span> <span class="bu">sum</span>(stress) <span class="op">/</span> n</span>

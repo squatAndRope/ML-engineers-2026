@@ -199,7 +199,7 @@
 <li>The terminal</li>
 <li>Setting up the course environment (one script)</li>
 <li>Notebooks vs scripts, Jupyter Lab and VS Code</li>
-<li>Reproducibility: versions, seeds, paths, restart-and-run-all</li>
+<li>Reproducibility (відтворюваність): versions, seeds, paths, restart-and-run-all</li>
 </ol>
 </div>
 </section>
@@ -223,7 +223,7 @@
 <li><strong>Python interpreter</strong> — the program that runs your code (<code>python</code>)</li>
 <li><strong>packages</strong> — extra libraries: NumPy, pandas, Matplotlib, scikit-learn, …</li>
 <li><strong>pip</strong> — installs packages: <code>pip install pandas</code></li>
-<li><strong>virtual environment</strong> — a separate folder with its own Python + packages for one project</li>
+<li><strong>virtual environment</strong> (віртуальне середовище) — a separate folder with its own Python + packages for one project</li>
 </ul>
 <div class="tip">
 <p>Why separate environments? Project A needs pandas 2.1, project B needs 2.2. Without environments one of them breaks. With them, each project has exactly what it was tested with — the same idea as recording the solver version in a calculation report.</p>
@@ -353,7 +353,7 @@
 <h2>1. Pinned versions</h2>
 <div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> freeze <span class="op">&gt;</span> requirements.txt     <span class="co"># exact versions of everything installed</span></span>
 <span id="cb4-2"><a aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-r</span> requirements.txt   <span class="co"># recreate on another machine</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div id="f5aa1efa" class="cell" data-execution_count="1">
+<div id="d7c0d540" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys, numpy, pandas</span>
 <span id="cb5-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sys.version.split()[<span class="dv">0</span>], numpy.__version__, pandas.__version__)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -361,19 +361,19 @@
 </div>
 </div>
 <div class="tip">
-<p>The case “model passport” in Module 3 asks for package versions. <code>pip freeze</code> is where you get them.</p>
+<p>The case “model passport (паспорт моделі)” in Module 3 asks for package versions. <code>pip freeze</code> is where you get them.</p>
 </div>
 </section>
 <section id="random-seeds" class="slide level2">
 <h2>2. Random seeds</h2>
-<div id="748dba79" class="cell" data-execution_count="2">
+<div id="0f2c3836" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb7-2"><a aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.random.default_rng().normal(size<span class="op">=</span><span class="dv">3</span>).<span class="bu">round</span>(<span class="dv">3</span>))   <span class="co"># different every run</span></span>
 <span id="cb7-4"><a aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">42</span>)</span>
 <span id="cb7-5"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(rng.normal(size<span class="op">=</span><span class="dv">3</span>).<span class="bu">round</span>(<span class="dv">3</span>))                       <span class="co"># the same every run</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[-0.305 -0.561 -0.481]
+<pre><code>[-0.551  1.702 -1.171]
 [ 0.305 -1.04   0.75 ]</code></pre>
 </div>
 </div>
@@ -404,7 +404,7 @@
 <li>before you trust or share a result: <em>Kernel → Restart Kernel and Run All Cells</em> (Colab: <em>Runtime → Restart and run all</em>)</li>
 <li>if it fails or gives different numbers — the notebook was not reproducible</li>
 </ul>
-<div id="2fbe80fb" class="cell" data-execution_count="3">
+<div id="d3f72134" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a aria-hidden="true" tabindex="-1"></a><span class="co"># after a restart: `yield_MPa` came from a cell that was deleted long ago</span></span>
 <span id="cb11-2"><a aria-hidden="true" tabindex="-1"></a>stress_MPa <span class="op">=</span> <span class="dv">6</span> <span class="op">*</span> <span class="dv">1500</span> <span class="op">*</span> <span class="dv">150</span> <span class="op">/</span> (<span class="dv">40</span> <span class="op">*</span> <span class="dv">12</span> <span class="op">**</span> <span class="dv">2</span>)</span>
 <span id="cb11-3"><a aria-hidden="true" tabindex="-1"></a>sf <span class="op">=</span> yield_MPa <span class="op">/</span> stress_MPa</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -476,7 +476,7 @@
 <li>fix random seeds, use relative paths</li>
 <li><em>Restart and run all</em> before you trust a notebook</li>
 </ul>
-<p><strong>Next session:</strong> version control with Git.</p>
+<p><strong>Next session:</strong> version control (контроль версій) with Git.</p>
 </section>
 <section id="practice-at-home-1-h" class="slide level2">
 <h2>Practice at home (~1 h)</h2>
