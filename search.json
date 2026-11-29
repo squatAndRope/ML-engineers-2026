@@ -1365,6 +1365,20 @@
     "text": "Labels, not boxes: the answer is 5\nA variable is not a box that holds a value. It is a label (name tag) attached to a value.\n\n\nx = 5      x ──► 5\n\ny = x      x ──► 5 ◄── y\n\nx = 10     x ──► 10\n           y ──► 5\n\n\ny = x puts a second label on the same value — nothing is copied\nx = 10 moves the label x to a new value\ny still points to 5\nassignment never changes a value, it only moves a name\n\n\n\nx = 5\ny = x\nprint(y is x)     # True: two labels on one value\nx = 10\nprint(y, y is x)\n\nTrue\n5 False\n\n\n\nRemember this picture — later today it explains why changing a list through one name changes it “for the other name too”."
   },
   {
+    "objectID": "session01-basics.html#or-is",
+    "href": "session01-basics.html#or-is",
+    "title": "Python language basics",
+    "section": "== or is?",
+    "text": "== or is?\n\nloads_a = [500, 1000]\nloads_b = [500, 1000]\nprint(loads_a == loads_b)   # the same values?\nprint(loads_a is loads_b)   # the same object (one value, two labels)?\n\nTrue\nFalse\n\n\n\n\n\n\n\n\n\n\n\nasks\nuse it for\n\n\n\n\n==\nare the values equal?\nalmost always\n\n\nis\nare both labels on the same object?\nin practice only x is None"
+  },
+  {
+    "objectID": "session01-basics.html#curiosity-256-vs-257",
+    "href": "session01-basics.html#curiosity-256-vs-257",
+    "title": "Python language basics",
+    "section": "Curiosity: 256 vs 257",
+    "text": "Curiosity: 256 vs 257\nPredict first, then run each line in its own cell in Colab:\n\na = 256; b = 256;  a is b\n\n\na = 257; b = 257;  a is b\n\n\nAnswer: True, then False.\n\nPython keeps the small whole numbers −5 … 256 ready in memory: every 256 is the same object\n257 is created anew each time: two objects with equal values\nthis is an internal optimisation, not a rule of the language — in a .py script the second line can print True\n\n\nThat is exactly why numbers are compared with ==, never with is."
+  },
+  {
     "objectID": "session01-basics.html#basic-types",
     "href": "session01-basics.html#basic-types",
     "title": "Python language basics",
