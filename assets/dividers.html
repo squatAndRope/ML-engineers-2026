@@ -1,6 +1,8 @@
 <script>
-/* Turns every "# Section {.divider}" slide into a small agenda:
-   "Part i of n", finished sections greyed with a tick, current one highlighted, the rest below. */
+/* Layout v2 helpers.
+   1. Turns every "# Section {.divider}" slide into a small agenda:
+      "Part i of n", finished sections greyed with a tick, current one highlighted, the rest below.
+   2. fit(): shrinks code blocks and tables that are wider than the slide. */
 (function () {
   function build() {
     var divs = Array.prototype.slice.call(document.querySelectorAll('.reveal .slides section.divider'));
@@ -34,10 +36,49 @@
       h.parentNode.insertBefore(next, h.nextSibling);
     });
   }
+  /* Code and tables that are wider than the slide: shrink just that block, step by step,
+     down to the old code size, so long lines are not cut off. Runs when a slide is shown. */
+  function fitNoLayout(s) {
+    s.querySelectorAll('pre').forEach(function (p) {
+      var el = p.querySelector('code') || p;
+      var f = 0.78;
+      while (el.scrollWidth > el.clientWidth + 1 && f > 0.6) {
+        f -= 0.04;
+        p.style.fontSize = f.toFixed(2) + 'em';
+      }
+    });
+  }
+  function fit(s) {
+    if (!s || s.dataset.fitted) return;
+    s.dataset.fitted = '1';
+    s.querySelectorAll('pre').forEach(function (p) {
+      var el = p.querySelector('code') || p;
+      var f = 0.78;
+      while (el.scrollWidth > el.clientWidth + 1 && f > 0.6) {
+        f -= 0.04;
+        p.style.fontSize = f.toFixed(2) + 'em';
+      }
+    });
+    s.querySelectorAll('table').forEach(function (t) {
+      var w = s.clientWidth;
+      if (t.scrollWidth > w) t.style.fontSize = Math.max(0.45, 0.72 * w / t.scrollWidth).toFixed(2) + 'em';
+    });
+    if (window.Reveal) Reveal.layout();
+  }
   build();
-  if (window.Reveal) {
-    Reveal.on('ready', function () { build(); Reveal.layout(); });
-    if (Reveal.isReady && Reveal.isReady()) Reveal.layout();
+  if (window.Reveal && /print-pdf/.test(location.search)) {
+    /* PDF export: every slide is on the page at once; fit them all and never re-layout */
+    Reveal.on('ready', function () {
+      build();
+      document.querySelectorAll('.reveal .slides section').forEach(function (s) {
+        s.dataset.fitted = '';
+        fitNoLayout(s);
+      });
+    });
+  } else if (window.Reveal) {
+    Reveal.on('ready', function () { build(); Reveal.layout(); fit(Reveal.getCurrentSlide()); });
+    Reveal.on('slidechanged', function (e) { fit(e.currentSlide); });
+    if (Reveal.isReady && Reveal.isReady()) { Reveal.layout(); fit(Reveal.getCurrentSlide()); }
   }
 })();
 </script>

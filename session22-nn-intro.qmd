@@ -1,7 +1,12 @@
 ---
 title: "Introduction to neural networks"
-subtitle: "Session 22 · Topic 4.1 · Thu 4 Mar"
-format: revealjs
+subtitle: "Topic 4.1 · Thu 4 Mar 2027 · 1.5 h"
+session: "Session 22"
+module: "Module 4 · Neural networks"
+format:
+  revealjs:
+    theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module4.scss]
+    footer: "Session 22 · Introduction to neural networks"
 ---
 
 ## Draft {.center}
@@ -16,7 +21,7 @@ Slides and the practice notebook are in preparation.
 ::: {.agenda}
 1. From a linear model to a network
 2. Building blocks
-3. When to use a neural network (нейронна мережа)
+3. When to use a neural network [(нейронна мережа)]{.ua}
 4. Practice
 :::
 
@@ -36,7 +41,7 @@ TODO: slides
 ## Building blocks
 
 - Activation functions (ReLU, tanh, sigmoid) and why they are needed
-- Loss functions (функції втрат)
+- Loss functions [(функції втрат)]{.ua}
 - Forward and backward propagation
 
 ::: {.muted}
@@ -61,7 +66,7 @@ TODO: slides
 - For a review, simpler is easier to justify: compare with the Case 1 models first
 :::
 
-## Practice (40 min)
+## Practice [40 min]{.time}
 
 ::: {.exercise}
 1. Implement the simplest network by hand in PyTorch

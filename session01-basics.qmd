@@ -5,9 +5,6 @@ session: "Session 1"
 module: "Module 1 · Python"
 format:
   revealjs:
-    theme: [default, assets/slides.scss, assets/slides-v2.scss]
-    template-partials: [assets/title-slide.html]
-    include-after-body: assets/dividers.html
     footer: "Session 1 · Python language basics"
 ---
 

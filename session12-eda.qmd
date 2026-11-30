@@ -1,7 +1,12 @@
 ---
 title: "Exploratory data analysis"
-subtitle: "Session 12 · Topic 2.7 · Thu 28 Jan"
-format: revealjs
+subtitle: "Topic 2.7 · Thu 28 Jan 2027 · 1.5 h"
+session: "Session 12"
+module: "Module 2 · Data"
+format:
+  revealjs:
+    theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module2.scss]
+    footer: "Session 12 · Exploratory data analysis"
 ---
 
 ```{python}
@@ -17,7 +22,7 @@ plt.style.use("assets/course.mplstyle")
 2. A checklist for a calculation dataset
 3. One variable at a time: distributions
 4. Design-space coverage
-5. Relationships: scatter plots (діаграми розсіювання) and correlation
+5. Relationships: scatter plots [(діаграми розсіювання)]{.ua} and correlation
 6. Checking physics in the data
 7. Writing down the findings
 :::
@@ -40,7 +45,7 @@ df = pd.read_csv("data/bracket.csv")
 - set expectations: what accuracy is realistic, which model family fits
 
 ::: {.tip}
-EDA is also the start of the model passport (паспорт моделі): domain of applicability (область застосовності), data volume, sources.
+EDA is also the start of the model passport [(паспорт моделі)]{.ua}: domain of applicability [(область застосовності)]{.ua}, data volume, sources.
 :::
 
 ## EDA checklist
@@ -132,7 +137,7 @@ for a, c in zip(ax, inputs):
 ax[0].set_ylabel("max stress, MPa"); plt.tight_layout(); plt.show()
 ```
 
-- strong trends with thickness and load; weaker with fillet radius (радіус галтелі); none with *E*
+- strong trends with thickness and load; weaker with fillet radius [(радіус галтелі)]{.ua}; none with *E*
 - large scatter in each plot — the other inputs also vary
 
 ## Correlation with the outputs
@@ -216,18 +221,18 @@ findings = [
 for f in findings: print("•", f)
 ```
 
-## Your turn (30 min)
+## Your turn [30 min]{.time}
 
 ::: {.exercise}
-[→ Practice notebook (session12-eda.ipynb)](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session12-eda.ipynb){target="_blank"}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session12-eda.ipynb){.colab-btn target="_blank"}
 
 Full EDA of `bracket.csv` — produce a notebook with a findings list at the end.
 
 1. Distributions of all columns; which are skewed?
 2. Coverage: is there any region of (thickness, fillet radius) with few runs?
-3. Relationships: which input has the strongest effect on stress? On deflection (прогин)?
+3. Relationships: which input has the strongest effect on stress? On deflection [(прогин)]{.ua}?
 4. Physics: find a combination of inputs that makes **stress** linear.
-   (Hint: nominal stress (номінальне напруження) $6FL/(b t^2)$, and the fillet effect.)
+   (Hint: nominal stress [(номінальне напруження)]{.ua} $6FL/(b t^2)$, and the fillet effect.)
 5. Write 5 findings with numbers. Commit the notebook.
 :::
 

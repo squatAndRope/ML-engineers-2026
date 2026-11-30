@@ -1,7 +1,12 @@
 ---
 title: "Optimisation and training diagnostics"
-subtitle: "Session 24 · Topic 4.3 · Thu 11 Mar"
-format: revealjs
+subtitle: "Topic 4.3 · Thu 11 Mar 2027 · 1.5 h"
+session: "Session 24"
+module: "Module 4 · Neural networks"
+format:
+  revealjs:
+    theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module4.scss]
+    footer: "Session 24 · Optimisation and training diagnostics"
 ---
 
 ## Draft {.center}
@@ -25,7 +30,7 @@ Slides and the practice notebook are in preparation.
 ## Optimisers
 
 - Gradient descent, SGD, momentum, Adam
-- Learning rate (швидкість навчання) and schedulers
+- Learning rate [(швидкість навчання)]{.ua} and schedulers
 - Batch size
 
 ::: {.muted}
@@ -46,7 +51,7 @@ TODO: slides
 
 ## Diagnostics
 
-- Learning curves: overfitting (перенавчання), underfitting (недонавчання), “stalling”
+- Learning curves: overfitting [(перенавчання)]{.ua}, underfitting [(недонавчання)]{.ua}, “stalling”
 - Early stopping
 - Practical techniques for stabilising training
 
@@ -62,7 +67,7 @@ TODO: slides
 - Stop training on a validation set, never on the test set
 :::
 
-## Practice (40 min)
+## Practice [40 min]{.time}
 
 ::: {.exercise}
 1. Tune training hyperparameters systematically

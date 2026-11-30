@@ -1,7 +1,12 @@
 ---
 title: "Unsupervised learning"
-subtitle: "Session 20 · Topic 3.6 · Thu 25 Feb"
-format: revealjs
+subtitle: "Topic 3.6 · Thu 25 Feb 2027 · 1.5 h"
+session: "Session 20"
+module: "Module 3 · Machine learning"
+format:
+  revealjs:
+    theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module3.scss]
+    footer: "Session 20 · Unsupervised learning"
 ---
 
 ## Draft {.center}
@@ -15,8 +20,8 @@ Slides and the practice notebook are in preparation.
 
 ::: {.agenda}
 1. Clustering
-2. Dimensionality reduction (зниження розмірності)
-3. Anomaly detection (виявлення аномалій)
+2. Dimensionality reduction [(зниження розмірності)]{.ua}
+3. Anomaly detection [(виявлення аномалій)]{.ua}
 4. Practice
 :::
 
@@ -60,7 +65,7 @@ TODO: slides
 - The output is a list for an expert to check, not a conclusion
 :::
 
-## Practice (40 min)
+## Practice [40 min]{.time}
 
 ::: {.exercise}
 1. Perform k-means clustering and evaluate the result

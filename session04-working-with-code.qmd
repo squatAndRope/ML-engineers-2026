@@ -1,7 +1,11 @@
 ---
 title: "Working with code"
-subtitle: "Session 4 · Topic 1.4 · Thu 10 Dec"
-format: revealjs
+subtitle: "Topic 1.4 · Thu 10 Dec 2026 · 1.5 h"
+session: "Session 4"
+module: "Module 1 · Python"
+format:
+  revealjs:
+    footer: "Session 4 · Working with code"
 ---
 
 ## Quick recap
@@ -25,7 +29,7 @@ and how to read and write files.
 
 ::: {.agenda}
 1. f-strings for reports
-2. Errors: reading a traceback (трасування помилки)
+2. Errors: reading a traceback [(трасування помилки)]{.ua}
 3. Handling expected problems: `try` / `except`
 4. Objects, attributes, methods
 5. Files and paths
@@ -276,10 +280,10 @@ Once a formula is checked, put it in a module. Every notebook then uses the same
 - run the notebook top to bottom (*Runtime → Restart and run all*) before you trust it
 - style guide: PEP 8 — 4 spaces, `snake_case`, lines not too long
 
-## Practice (30 min)
+## Practice [30 min]{.time}
 
 ::: {.exercise}
-[→ Practice notebook (session04-working-with-code.ipynb)](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session04-working-with-code.ipynb){target="_blank"}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session04-working-with-code.ipynb){.colab-btn target="_blank"}
 
 1. Write five runs (`run_id`, `thickness_mm`, `load_N`, `stress_MPa`) to `runs.csv`
    (header line + one line per run).
@@ -299,7 +303,7 @@ Once a formula is checked, put it in a module. Every notebook then uses the same
 - `pathlib` and relative paths; `with open(...)`, lines are strings
 - `import` modules; put checked functions in your own `.py` file
 
-**Next session:** your own Python environment and reproducibility (відтворюваність).
+**Next session:** your own Python environment and reproducibility [(відтворюваність)]{.ua}.
 
 ## Practice at home (~1 h)
 

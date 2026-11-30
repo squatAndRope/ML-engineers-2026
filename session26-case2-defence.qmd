@@ -1,7 +1,12 @@
 ---
 title: "Case 2 defence"
-subtitle: "Session 26 · Thu 18 Mar"
-format: revealjs
+subtitle: "Thu 18 Mar 2027 · 1.5 h"
+session: "Session 26"
+module: "Module 4 · Neural networks"
+format:
+  revealjs:
+    theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module4.scss]
+    footer: "Session 26 · Case 2 defence"
 ---
 
 ## Draft {.center}
@@ -62,14 +67,14 @@ TODO: slides
 - Whatever the model, the passport — domain, data, accuracy, versions — is what makes it reviewable
 :::
 
-## Acceptance criteria (критерії приймання) {.smaller}
+## Acceptance criteria [критерії приймання]{.ua} {.smaller}
 
 A case passes only if all four hold:
 
 1. accuracy is assessed on an **independent test set**, not the one used for tuning
-2. error is in **engineering terms** — MaxAE as % of yield strength (or allowable deflection (прогин)), not only R²
-3. model behaviour **outside the domain of applicability** (область застосовності) is shown
-4. the **model passport** (паспорт моделі) is complete: domain, data volume and source, accuracy, package versions
+2. error is in **engineering terms** — MaxAE as % of yield strength (or allowable deflection [(прогин)]{.ua}), not only R²
+3. model behaviour **outside the domain of applicability** [(область застосовності)]{.ua} is shown
+4. the **model passport** [(паспорт моделі)]{.ua} is complete: domain, data volume and source, accuracy, package versions
 
 ::: {.muted}
 A formal R² = 0.99 without these points is not an acceptance.

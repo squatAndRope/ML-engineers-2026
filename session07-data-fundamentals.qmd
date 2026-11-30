@@ -1,7 +1,12 @@
 ---
 title: "Data fundamentals"
-subtitle: "Session 7 · Topic 2.2 · Tue 12 Jan"
-format: revealjs
+subtitle: "Topic 2.2 · Tue 12 Jan 2027 · 1.5 h"
+session: "Session 7"
+module: "Module 2 · Data"
+format:
+  revealjs:
+    theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module2.scss]
+    footer: "Session 7 · Data fundamentals"
 ---
 
 ## Welcome back {.center}
@@ -23,7 +28,7 @@ format: revealjs
 
 ## Why this matters for ML
 
-A surrogate model (сурогатна модель) learns **output = f(inputs)** from examples.
+A surrogate model [(сурогатна модель)]{.ua} learns **output = f(inputs)** from examples.
 
 - it can only be as good as the data: range, density, errors, units
 - most of the time in a real ML project goes into data, not models
@@ -50,7 +55,7 @@ A surrogate model (сурогатна модель) learns **output = f(inputs)*
 **Inputs** — you choose them
 
 - thickness *t*
-- fillet radius (радіус галтелі) *r*
+- fillet radius [(радіус галтелі)]{.ua} *r*
 - load *F*
 - modulus *E*
 
@@ -60,8 +65,8 @@ In ML: **features**, *X*
 **Outputs** — the solver computes them
 
 - max stress
-- deflection (прогин)
-- safety factor (коефіцієнт запасу)
+- deflection [(прогин)]{.ua}
+- safety factor [(коефіцієнт запасу)]{.ua}
 
 In ML: **targets**, *y*
 :::
@@ -69,7 +74,7 @@ In ML: **targets**, *y*
 
 ::: {.tip}
 Safety factor = 355 / max stress. It is *derived* from another output, so it adds no new
-information. Knowing which columns are derived avoids surprises later (data leakage (витік даних), Module 3).
+information. Knowing which columns are derived avoids surprises later (data leakage [(витік даних)]{.ua}, Module 3).
 :::
 
 ## Types of variables
@@ -178,16 +183,16 @@ LHS: every one of the 16 columns and 16 rows contains exactly one point — good
 
 ## Practical rules for a calculation plan
 
-- define the **domain of applicability** (область застосовності) first: min and max of every input
+- define the **domain of applicability** [(область застосовності)]{.ua} first: min and max of every input
 - include the corners and the centre (extremes are where models fail)
 - record everything: inputs, solver version, mesh, status, date
 - keep some runs **aside** for testing (Module 3)
 - automate: the plan is a table; the solver reads it and writes results in a table
 
-## Your turn (5 min)
+## Your turn [5 min]{.time}
 
 ::: {.exercise}
-[→ Practice notebook (session07-data-fundamentals.ipynb)](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session07-data-fundamentals.ipynb){target="_blank"}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session07-data-fundamentals.ipynb){.colab-btn target="_blank"}
 
 With `itertools.product`, build a full grid for thickness 8–20 mm (step 2),
 fillet radius {2, 5, 8} mm and load {1000, 2000, 3000} N.
@@ -232,10 +237,10 @@ It works — but it is a lot of typing for simple questions. Next sessions: NumP
 do this in one line each.
 :::
 
-## Your turn (15 min)
+## Your turn [15 min]{.time}
 
 ::: {.exercise}
-[→ Practice notebook (session07-data-fundamentals.ipynb)](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session07-data-fundamentals.ipynb){target="_blank"}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session07-data-fundamentals.ipynb){.colab-btn target="_blank"}
 
 Using `bracket.csv` and plain Python:
 

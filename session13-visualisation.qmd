@@ -1,7 +1,12 @@
 ---
 title: "Visualisation"
-subtitle: "Session 13 · Topic 2.8 · Tue 2 Feb"
-format: revealjs
+subtitle: "Topic 2.8 · Tue 2 Feb 2027 · 1.5 h"
+session: "Session 13"
+module: "Module 2 · Data"
+format:
+  revealjs:
+    theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module2.scss]
+    footer: "Session 13 · Visualisation"
 ---
 
 ```{python}
@@ -15,7 +20,7 @@ plt.style.use("assets/course.mplstyle")
 ::: {.agenda}
 1. Anatomy of a Matplotlib figure
 2. Choosing the plot for the question
-3. Line, scatter, histogram, box plot (діаграма розмаху)
+3. Line, scatter, histogram, box plot [(діаграма розмаху)]{.ua}
 4. Several plots in one figure
 5. Colour and colour maps
 6. Engineering plots: units, log scales, limits
@@ -107,7 +112,7 @@ ax[1].set(xlabel="thickness class, mm", ylabel="max stress, MPa")
 plt.tight_layout(); plt.show()
 ```
 
-- box: median, quartiles, whiskers, outlier (викид) points — compact comparison of groups
+- box: median, quartiles, whiskers, outlier [(викид)]{.ua} points — compact comparison of groups
 
 ## Quick plots from pandas {.smaller}
 
@@ -164,7 +169,7 @@ fig.colorbar(cs, label="SF (nominal)"); ax.set(xlabel="thickness, mm", ylabel="l
 plt.show()
 ```
 
-The black line is the **design limit** SF = 1.5 — a surrogate model (сурогатна модель) will draw maps like this.
+The black line is the **design limit** SF = 1.5 — a surrogate model [(сурогатна модель)]{.ua} will draw maps like this.
 
 ## Colour maps: choose on purpose
 
@@ -210,14 +215,14 @@ ax.set(xlim=lim, ylim=lim, xlabel="calculated stress, MPa", ylabel="predicted st
 plt.show()
 ```
 
-The beam formula alone **under-predicts** — it misses the weld fillet stress concentration (концентрація напружень).
+The beam formula alone **under-predicts** — it misses the weld fillet stress concentration [(концентрація напружень)]{.ua}.
 
 ## Honest plots
 
 - label every axis with the quantity **and the unit**
 - same quantity in several panels → same axis range (`sharex`, `sharey`)
-- show the limit that matters: yield, allowable deflection (прогин), SF = 1.5
-- bar charts start at zero; scatter plots (діаграми розсіювання) do not have to
+- show the limit that matters: yield, allowable deflection [(прогин)]{.ua}, SF = 1.5
+- bar charts start at zero; scatter plots [(діаграми розсіювання)]{.ua} do not have to
 - show the data points, not only a fitted line
 - one figure — one message; put the message in the title or caption
 
@@ -233,14 +238,14 @@ fig.savefig("figures/stress_vs_thickness.pdf", bbox_inches="tight")   # vector, 
 - `bbox_inches="tight"` cuts empty margins
 - save from code, not with screenshots → re-run when data changes
 
-## Your turn (30 min)
+## Your turn [30 min]{.time}
 
 ::: {.exercise}
-[→ Practice notebook (session13-visualisation.ipynb)](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session13-visualisation.ipynb){target="_blank"}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session13-visualisation.ipynb){.colab-btn target="_blank"}
 
 Make a one-page "data sheet" figure for `bracket.csv` (2 × 2 subplots, saved as PNG and PDF):
 
-1. histogram of safety factor (коефіцієнт запасу) with the line SF = 1
+1. histogram of safety factor [(коефіцієнт запасу)]{.ua} with the line SF = 1
 2. box plots of max stress per thickness class
 3. scatter thickness vs load, coloured by SF, with the SF = 1.5 contour of the nominal formula
 4. predicted (nominal formula) vs calculated stress with the 1:1 line
@@ -261,4 +266,4 @@ All axes with units; one title for the whole figure. Commit the figure and the c
 
 - finish the data sheet figure and push your repository
 - keep `clean_bracket`, `validate` and your EDA notebook — you will need them in the workshop and in Case 1
-- if you have results of your own strength calculations (розрахунки на міцність): bring them as a CSV to the workshop
+- if you have results of your own strength calculations [(розрахунки на міцність)]{.ua}: bring them as a CSV to the workshop

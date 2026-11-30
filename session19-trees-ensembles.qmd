@@ -1,7 +1,12 @@
 ---
 title: "Decision trees and ensembles"
-subtitle: "Session 19 · Topic 3.5 · Tue 23 Feb"
-format: revealjs
+subtitle: "Topic 3.5 · Tue 23 Feb 2027 · 1.5 h"
+session: "Session 19"
+module: "Module 3 · Machine learning"
+format:
+  revealjs:
+    theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module3.scss]
+    footer: "Session 19 · Decision trees and ensembles"
 ---
 
 ## Draft {.center}
@@ -14,7 +19,7 @@ Slides and the practice notebook are in preparation.
 ## Today
 
 ::: {.agenda}
-1. Decision trees (дерева рішень)
+1. Decision trees [(дерева рішень)]{.ua}
 2. Ensembles
 3. Hyperparameter tuning
 4. Practice
@@ -59,7 +64,7 @@ TODO: slides
 - Boosting is often the most accurate surrogate on tabular calculation results; its limits must still be stated
 :::
 
-## Practice (40 min)
+## Practice [40 min]{.time}
 
 ::: {.exercise}
 1. Train a decision tree, a Random Forest and a boosting model on the same dataset and compare them

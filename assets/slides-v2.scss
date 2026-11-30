@@ -1,5 +1,5 @@
-/* Layout v2 — trial on Session 1. Loaded after slides.scss.
-   Module colour: override $module* before this file for other modules. */
+/* Layout v2 — all decks. Loaded after slides.scss.
+   Module colour: assets/moduleN.scss listed after this file overrides $module*. */
 
 /*-- scss:defaults --*/
 $module: #185FA5 !default;        // Module 1 · Python
@@ -27,7 +27,7 @@ $muted: #6B7280;
 
 /* title slide */
 .reveal .slides section#title-slide {
-  height: 100%; box-sizing: border-box; text-align: left;
+  height: 760px; box-sizing: border-box; text-align: left;
   border-left: 18px solid $module; padding: 150px 40px 0 60px;
 }
 .reveal #title-slide .module-pill {

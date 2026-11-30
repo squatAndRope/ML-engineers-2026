@@ -1,7 +1,12 @@
 ---
 title: "Classification: logistic regression"
-subtitle: "Session 17 · Topic 3.3 · Tue 16 Feb"
-format: revealjs
+subtitle: "Topic 3.3 · Tue 16 Feb 2027 · 1.5 h"
+session: "Session 17"
+module: "Module 3 · Machine learning"
+format:
+  revealjs:
+    theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module3.scss]
+    footer: "Session 17 · Classification: logistic regression"
 ---
 
 ## Draft {.center}
@@ -46,7 +51,7 @@ TODO: slides
 
 ## Evaluation
 
-- Confusion matrix (матриця помилок)
+- Confusion matrix [(матриця помилок)]{.ua}
 - Accuracy, precision, recall, F1
 - ROC-AUC
 
@@ -63,7 +68,7 @@ TODO: slides
 - Accuracy hides this when failing cases are rare
 :::
 
-## Practice (40 min)
+## Practice [40 min]{.time}
 
 ::: {.exercise}
 1. Train logistic regression for binary and multiclass tasks

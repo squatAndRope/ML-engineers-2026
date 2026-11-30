@@ -1,7 +1,12 @@
 ---
 title: "NumPy: calculations on whole arrays"
-subtitle: "Session 8 · Topic 2.3 · Thu 14 Jan"
-format: revealjs
+subtitle: "Topic 2.3 · Thu 14 Jan 2027 · 1.5 h"
+session: "Session 8"
+module: "Module 2 · Data"
+format:
+  revealjs:
+    theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module2.scss]
+    footer: "Session 8 · NumPy: calculations on whole arrays"
 ---
 
 ## Today
@@ -245,7 +250,7 @@ print(f"P(SF < 1.5) = {(sf < 1.5).mean():.2%}")
 
 ::: {.tip}
 100 000 evaluations in milliseconds — because the formula is cheap. With an FEM
-solver each point costs minutes. That is exactly why we want surrogate models (сурогатні моделі).
+solver each point costs minutes. That is exactly why we want surrogate models [(сурогатні моделі)]{.ua}.
 :::
 
 ## Saving and loading arrays
@@ -262,13 +267,13 @@ print(data.shape)
 `np.loadtxt` only handles numbers; for real tables with text columns → pandas (next session).
 :::
 
-## Your turn (25 min)
+## Your turn [25 min]{.time}
 
 ::: {.exercise}
-[→ Practice notebook (session08-numpy.ipynb)](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session08-numpy.ipynb){target="_blank"}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session08-numpy.ipynb){.colab-btn target="_blank"}
 
 1. Load columns 1–7 of `bracket.csv` with `np.loadtxt` into `D` (300 × 7).
-2. Recompute the nominal bending stress (номінальне напруження при згині) for all 300 runs from columns
+2. Recompute the nominal bending stress [(номінальне напруження при згині)]{.ua} for all 300 runs from columns
    `load_N` and `thickness_mm` — no loop.
 3. With a mask, find how many runs have SF < 1 and their mean thickness.
 4. Compute mean and std of every column with one call (`axis=`).

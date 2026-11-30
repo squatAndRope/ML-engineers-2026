@@ -1,7 +1,12 @@
 ---
 title: "Introduction to machine learning"
-subtitle: "Session 15 · Topic 3.1 · Tue 9 Feb"
-format: revealjs
+subtitle: "Topic 3.1 · Tue 9 Feb 2027 · 1.5 h"
+session: "Session 15"
+module: "Module 3 · Machine learning"
+format:
+  revealjs:
+    theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module3.scss]
+    footer: "Session 15 · Introduction to machine learning"
 ---
 
 ## Draft {.center}
@@ -35,7 +40,7 @@ TODO: slides
 
 ## Data for a model
 
-- Features (ознаки) and target
+- Features [(ознаки)]{.ua} and target
 - The format a model takes: matrix X, vector y
 
 ::: {.muted}
@@ -57,13 +62,13 @@ TODO: slides
 ## In our context
 
 ::: {.tip}
-- **Regression:** max stress in a bracket or pipe support from geometry and load — a surrogate for a strength calculation (розрахунок на міцність)
+- **Regression:** max stress in a bracket or pipe support from geometry and load — a surrogate for a strength calculation [(розрахунок на міцність)]{.ua}
 - **Classification:** does a calculated case meet the acceptance criterion (stress below allowable)?
 - **Unsupervised:** grouping operating regimes, flagging unusual records in monitoring data
 - ML does not replace a qualified calculation code: it speeds up screening and parametric studies
 :::
 
-## Practice (40 min)
+## Practice [40 min]{.time}
 
 ::: {.exercise}
 1. For several tasks, define the features and target and represent the data as X and y

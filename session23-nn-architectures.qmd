@@ -1,7 +1,12 @@
 ---
 title: "Neural network architectures and layers"
-subtitle: "Session 23 · Topic 4.2 · Tue 9 Mar"
-format: revealjs
+subtitle: "Topic 4.2 · Tue 9 Mar 2027 · 1.5 h"
+session: "Session 23"
+module: "Module 4 · Neural networks"
+format:
+  revealjs:
+    theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module4.scss]
+    footer: "Session 23 · Neural network architectures and layers"
 ---
 
 ## Draft {.center}
@@ -61,7 +66,7 @@ TODO: slides
 - Transformers: sequences and text — overview only, e.g. searching large sets of technical documents
 :::
 
-## Practice (40 min)
+## Practice [40 min]{.time}
 
 ::: {.exercise}
 1. Walk through and run a CNN example

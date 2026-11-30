@@ -1,7 +1,12 @@
 ---
 title: "Physics-informed ML (PINNs)"
-subtitle: "Session 25 · Topic 4.4 · Tue 16 Mar"
-format: revealjs
+subtitle: "Topic 4.4 · Tue 16 Mar 2027 · 1.5 h"
+session: "Session 25"
+module: "Module 4 · Neural networks"
+format:
+  revealjs:
+    theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module4.scss]
+    footer: "Session 25 · Physics-informed ML (PINNs)"
 ---
 
 ## Draft {.center}
@@ -36,7 +41,7 @@ TODO: slides
 
 ## The PINN idea
 
-- The differential equation is embedded in the loss function (функція втрат)
+- The differential equation is embedded in the loss function [(функція втрат)]{.ua}
 - Automatic differentiation: derivatives of the network output w.r.t. coordinates
 
 ::: {.muted}
@@ -58,12 +63,12 @@ TODO: slides
 ## In our context
 
 ::: {.tip}
-- 1D heat conduction (теплопровідність) through a wall — close to thermal-hydraulics tasks
-- Beam bending (згин балки) — close to strength calculations (розрахунки на міцність)
+- 1D heat conduction [(теплопровідність)]{.ua} through a wall — close to thermal-hydraulics tasks
+- Beam bending [(згин балки)]{.ua} — close to strength calculations [(розрахунки на міцність)]{.ua}
 - Physics in the loss makes the model respect the equation where data are missing — but it still has to be checked against an analytical or FEM solution
 :::
 
-## Practice (40 min)
+## Practice [40 min]{.time}
 
 ::: {.exercise}
 1. A PINN from scratch in PyTorch for a simple equation (1D heat conduction or beam bending)

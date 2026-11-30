@@ -1,7 +1,11 @@
 ---
 title: "Your Python environment and reproducibility"
-subtitle: "Session 5 · Topic 1.5 · Tue 15 Dec"
-format: revealjs
+subtitle: "Topic 1.5 · Tue 15 Dec 2026 · 1.5 h"
+session: "Session 5"
+module: "Module 1 · Python"
+format:
+  revealjs:
+    footer: "Session 5 · Your Python environment and reproducibility"
 ---
 
 ## Today
@@ -11,7 +15,7 @@ format: revealjs
 2. The terminal
 3. Setting up the course environment (one script)
 4. Notebooks vs scripts, Jupyter Lab and VS Code
-5. Reproducibility (відтворюваність): versions, seeds, paths, restart-and-run-all
+5. Reproducibility [(відтворюваність)]{.ua}: versions, seeds, paths, restart-and-run-all
 :::
 
 ## Why this matters
@@ -30,7 +34,7 @@ A Python analysis needs the same:
 - **Python interpreter** — the program that runs your code (`python`)
 - **packages** — extra libraries: NumPy, pandas, Matplotlib, scikit-learn, ...
 - **pip** — installs packages: `pip install pandas`
-- **virtual environment** (віртуальне середовище) — a separate folder with its own Python + packages for one project
+- **virtual environment** [(віртуальне середовище)]{.ua} — a separate folder with its own Python + packages for one project
 
 ::: {.tip}
 Why separate environments? Project A needs pandas 2.1, project B needs 2.2. Without
@@ -120,10 +124,10 @@ Typical workflow: explore in a notebook → move what works into `.py` → impor
 
 **Editors:** Jupyter Lab (notebooks) · VS Code (both, with Python and Jupyter extensions)
 
-## Your turn (10 min)
+## Your turn [10 min]{.time}
 
 ::: {.exercise}
-[→ Practice notebook (session05-environment.ipynb)](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session05-environment.ipynb){target="_blank"}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session05-environment.ipynb){.colab-btn target="_blank"}
 
 1. Install Python 3.12 and run the setup script (or open Colab if this fails —
    we fix installations after the session).
@@ -147,7 +151,7 @@ print(sys.version.split()[0], numpy.__version__, pandas.__version__)
 ```
 
 ::: {.tip}
-The case "model passport (паспорт моделі)" in Module 3 asks for package versions. `pip freeze` is
+The case "model passport [(паспорт моделі)]{.ua}" in Module 3 asks for package versions. `pip freeze` is
 where you get them.
 :::
 
@@ -166,22 +170,10 @@ print(rng.normal(size=3).round(3))                       # the same every run
 
 ## 3. Relative paths
 
-::: {.columns}
-::: {.column width="50%"}
-✗
-
 ```python
-pd.read_csv(r"C:\Users\Olena\Desktop\new\bracket_final2.csv")
+pd.read_csv(r"C:\Users\Olena\Desktop\new\bracket_final2.csv")  # only on this PC
+pd.read_csv("data/bracket.csv")                                 # any computer
 ```
-:::
-::: {.column width="50%"}
-✓
-
-```python
-pd.read_csv("data/bracket.csv")
-```
-:::
-:::
 
 - keep one project folder: `data/`, `notebooks/`, `bracket.py`, `requirements.txt`
 - paths relative to the project folder work on any computer
@@ -210,10 +202,10 @@ sf = yield_MPa / stress_MPa
 | ☐ | Does *Restart and run all* finish without errors? |
 | ☐ | Is the data file named and described (source, date)? |
 
-## Practice (25 min)
+## Practice [25 min]{.time}
 
 ::: {.exercise}
-[→ Practice notebook (session05-environment.ipynb)](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session05-environment.ipynb){target="_blank"}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session05-environment.ipynb){.colab-btn target="_blank"}
 
 1. Create the project structure `data/`, `notebooks/`, `bracket.py`.
 2. In a notebook: load `data/bracket.csv` with the `csv` module (Session 4) using a relative path.
@@ -230,7 +222,7 @@ sf = yield_MPa / stress_MPa
 - fix random seeds, use relative paths
 - *Restart and run all* before you trust a notebook
 
-**Next session:** version control (контроль версій) with Git.
+**Next session:** version control [(контроль версій)]{.ua} with Git.
 
 ## Practice at home (~1 h)
 

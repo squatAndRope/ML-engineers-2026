@@ -1,7 +1,12 @@
 ---
 title: "Reshaping and aggregation"
-subtitle: "Session 11 · Topic 2.6 · Tue 26 Jan"
-format: revealjs
+subtitle: "Topic 2.6 · Tue 26 Jan 2027 · 1.5 h"
+session: "Session 11"
+module: "Module 2 · Data"
+format:
+  revealjs:
+    theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module2.scss]
+    footer: "Session 11 · Reshaping and aggregation"
 ---
 
 ## Today
@@ -124,7 +129,7 @@ wide = pd.read_csv("data/bracket_loadcases.csv")
 wide.head(3)
 ```
 
-- **wide**: one row per run, one column per load case (випадок навантаження) — easy to read
+- **wide**: one row per run, one column per load case [(випадок навантаження)]{.ua} — easy to read
 - **long**: one row per run *and* load case — easy to group, filter and plot
 
 ## `melt`: wide → long
@@ -209,15 +214,15 @@ pd.crosstab(check["material"], check["sf"] >= 1.5, normalize="index").round(2)
 After a merge, always compare the number of rows before and after. Unexpected growth = duplicate keys.
 :::
 
-## Your turn (30 min)
+## Your turn [30 min]{.time}
 
 ::: {.exercise}
-[→ Practice notebook (session11-reshaping.ipynb)](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session11-reshaping.ipynb){target="_blank"}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session11-reshaping.ipynb){.colab-btn target="_blank"}
 
 1. Classify load into 3 classes with `pd.qcut`. For each load class × thickness class:
    number of runs, mean stress, share of runs with SF < 1.5 (one `pivot_table` per statistic).
 2. From `bracket_loadcases.csv`: melt to long format, find the governing load case
-   per run, and its safety factor (коефіцієнт запасу) for S355.
+   per run, and its safety factor [(коефіцієнт запасу)]{.ua} for S355.
 3. Using a `"cross"` merge with `materials.csv`: for every run, which is the
    **cheapest** steel grade (lowest yield) that gives SF ≥ 1.5? How many runs need S460?
    How many cannot be saved by any grade?
@@ -231,7 +236,7 @@ After a merge, always compare the number of rows before and after. Unexpected gr
 - `melt` (wide → long) and `pivot` (long → wide)
 - `concat` stacks, `merge` joins by keys; check row counts after every merge
 
-**Next session:** exploratory data analysis (розвідувальний аналіз даних) — asking the data questions systematically.
+**Next session:** exploratory data analysis [(розвідувальний аналіз даних)]{.ua} — asking the data questions systematically.
 
 ## Practice at home (~1 h)
 

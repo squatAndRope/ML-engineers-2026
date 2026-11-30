@@ -1,7 +1,12 @@
 ---
 title: "Model validation and regularisation"
-subtitle: "Session 18 · Topic 3.4 · Thu 18 Feb"
-format: revealjs
+subtitle: "Topic 3.4 · Thu 18 Feb 2027 · 1.5 h"
+session: "Session 18"
+module: "Module 3 · Machine learning"
+format:
+  revealjs:
+    theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module3.scss]
+    footer: "Session 18 · Model validation and regularisation"
 ---
 
 ## Draft {.center}
@@ -24,9 +29,9 @@ Slides and the practice notebook are in preparation.
 
 ## What can go wrong
 
-- Overfitting (перенавчання) / underfitting (недонавчання)
+- Overfitting [(перенавчання)]{.ua} / underfitting [(недонавчання)]{.ua}
 - The bias–variance trade-off
-- Data leakage (витік даних)
+- Data leakage [(витік даних)]{.ua}
 
 ::: {.muted}
 TODO: slides
@@ -58,11 +63,11 @@ TODO: slides
 
 ::: {.tip}
 - Leakage in calculation data: runs of the **same design variant** in both train and test — use group K-Fold by variant
-- A random split only tests interpolation; lifetime extension (продовження терміну експлуатації) asks questions **outside** the original data
-- Report where the training data ends: this becomes the domain of applicability (область застосовності) in the model passport (паспорт моделі)
+- A random split only tests interpolation; lifetime extension [(продовження терміну експлуатації)]{.ua} asks questions **outside** the original data
+- Report where the training data ends: this becomes the domain of applicability [(область застосовності)]{.ua} in the model passport [(паспорт моделі)]{.ua}
 :::
 
-## Practice (40 min)
+## Practice [40 min]{.time}
 
 ::: {.exercise}
 1. Show overfitting and underfitting by varying model complexity

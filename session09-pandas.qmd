@@ -1,7 +1,12 @@
 ---
 title: "pandas: loading and inspecting data"
-subtitle: "Session 9 · Topic 2.4 · Tue 19 Jan"
-format: revealjs
+subtitle: "Topic 2.4 · Tue 19 Jan 2027 · 1.5 h"
+session: "Session 9"
+module: "Module 2 · Data"
+format:
+  revealjs:
+    theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module2.scss]
+    footer: "Session 9 · pandas: loading and inspecting data"
 ---
 
 ## Today
@@ -24,7 +29,7 @@ pandas adds:
 
 - **named columns**, each with its own type (numbers, text, dates)
 - a **row index** (labels for rows)
-- reading / writing CSV, Excel, ...; handling missing values (пропущені значення); grouping
+- reading / writing CSV, Excel, ...; handling missing values [(пропущені значення)]{.ua}; grouping
 
 ```{python}
 import pandas as pd
@@ -204,7 +209,7 @@ df[["run_id", "nominal_stress_MPa", "Kt", "passes"]].head()
 ```
 
 - column arithmetic is vectorised, like NumPy
-- `Kt` — stress concentration (концентрація напружень) from the weld fillet, recovered from the data
+- `Kt` — stress concentration [(концентрація напружень)]{.ua} from the weld fillet, recovered from the data
 
 ## Renaming, dropping, apply
 
@@ -231,14 +236,14 @@ df.to_excel("bracket.xlsx", index=False)      # needs openpyxl
 df.to_parquet("bracket.parquet")              # fast binary, keeps types
 ```
 
-## Your turn (25 min)
+## Your turn [25 min]{.time}
 
 ::: {.exercise}
-[→ Practice notebook (session09-pandas.ipynb)](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session09-pandas.ipynb){target="_blank"}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session09-pandas.ipynb){.colab-btn target="_blank"}
 
 1. Load `bracket.csv`; how many runs, which types, which ranges?
 2. How many runs exceed yield (SF < 1)? What share is that?
-3. Show the 5 runs with the **smallest** safety factor (коефіцієнт запасу) — which inputs do they have in common?
+3. Show the 5 runs with the **smallest** safety factor [(коефіцієнт запасу)]{.ua} — which inputs do they have in common?
 4. Add `nominal_stress_MPa` and `Kt`. Plot nothing yet — just check:
    is `Kt` larger for small or for large fillet radii? (Hint: compare means for `r < 3` and `r > 6`.)
 5. Save runs with SF between 1 and 1.5 (borderline designs) to `borderline.csv`.
@@ -252,7 +257,7 @@ df.to_parquet("bracket.parquet")              # fast binary, keeps types
 - filter with masks or `query`; sort with `sort_values`
 - new columns by vectorised arithmetic; `to_csv` to save
 
-**Next session:** data quality (якість даних) — what to do when the file is not clean.
+**Next session:** data quality [(якість даних)]{.ua} — what to do when the file is not clean.
 
 ## Practice at home (~1 h)
 

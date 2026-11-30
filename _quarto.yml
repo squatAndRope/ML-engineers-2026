@@ -32,7 +32,9 @@ format:
     theme: [cosmo, assets/site.scss]
     highlight-style: assets/neutral.theme
   revealjs:
-    theme: [default, assets/slides.scss]
+    theme: [default, assets/slides.scss, assets/slides-v2.scss]
+    template-partials: [assets/title-slide.html]
+    include-after-body: assets/dividers.html
     highlight-style: assets/neutral.theme
     slide-number: c/t
     code-line-numbers: false

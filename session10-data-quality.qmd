@@ -1,7 +1,12 @@
 ---
 title: "Data quality"
-subtitle: "Session 10 · Topic 2.5 · Thu 21 Jan"
-format: revealjs
+subtitle: "Topic 2.5 · Thu 21 Jan 2027 · 1.5 h"
+session: "Session 10"
+module: "Module 2 · Data"
+format:
+  revealjs:
+    theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module2.scss]
+    footer: "Session 10 · Data quality"
 ---
 
 ## Quick pandas recap
@@ -21,16 +26,16 @@ low.sort_values("safety_factor").head(3)           # sort
 `read_csv` → `info` / `describe` → `df["col"]` / `loc` → masks → new columns → `to_csv`.
 :::
 
-## Recap: your turn (5 min)
+## Recap: your turn [5 min]{.time}
 
 ::: {.exercise}
-[→ Practice notebook (session10-data-quality.ipynb)](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session10-data-quality.ipynb){target="_blank"}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session10-data-quality.ipynb){.colab-btn target="_blank"}
 
 Without looking at the old slides:
 
 1. How many runs have thickness above 15 mm **and** SF below 1.5?
 2. Add a column `deflection_um` (micrometres).
-3. Which run has the largest deflection (прогин)?
+3. Which run has the largest deflection [(прогин)]{.ua}?
 :::
 
 ## Today
@@ -39,7 +44,7 @@ Without looking at the old slides:
 1. What can be wrong with calculation data
 2. Reading a messy export
 3. Wrong types and mixed formats
-4. Missing values (пропущені значення)
+4. Missing values [(пропущені значення)]{.ua}
 5. Duplicates
 6. Units and physically impossible values
 7. Failed calculations
@@ -48,7 +53,7 @@ Without looking at the old slides:
 
 ## Garbage in, garbage out
 
-A surrogate model (сурогатна модель) does not know that a value is wrong. It learns it.
+A surrogate model [(сурогатна модель)]{.ua} does not know that a value is wrong. It learns it.
 
 | Problem | Example | Effect on a model |
 |---|---|---|
@@ -145,7 +150,7 @@ print(f"dropped {before - len(clean)} runs without deflection")
 ```
 
 ::: {.muted}
-Write down every decision like this. It goes into the model passport (паспорт моделі) later.
+Write down every decision like this. It goes into the model passport [(паспорт моделі)]{.ua} later.
 :::
 
 # Duplicates {.divider}
@@ -199,7 +204,7 @@ print(len(clean), "runs left")
 Fix only what you can explain (kN → N is certain). If you would have to guess: exclude and flag for re-calculation.
 :::
 
-## Outliers (викиди): suspicious, not automatically wrong
+## Outliers: suspicious, not automatically wrong [викиди]{.ua}
 
 ```{python}
 q1, q3 = clean["max_stress_MPa"].quantile([0.25, 0.75])
@@ -285,10 +290,10 @@ Put `clean_bracket` and `validate` in a `.py` file and commit them. New export f
 solver → one line to get clean, checked data.
 :::
 
-## Your turn (25 min)
+## Your turn [25 min]{.time}
 
 ::: {.exercise}
-[→ Practice notebook (session10-data-quality.ipynb)](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session10-data-quality.ipynb){target="_blank"}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session10-data-quality.ipynb){.colab-btn target="_blank"}
 
 Start from `bracket_raw.csv` yourself (do not copy the slides):
 

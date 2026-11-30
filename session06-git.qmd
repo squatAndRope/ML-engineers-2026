@@ -1,13 +1,18 @@
 ---
 title: "Version control with Git"
-subtitle: "Session 6 · Topic 2.1 · Thu 17 Dec"
-format: revealjs
+subtitle: "Topic 2.1 · Thu 17 Dec 2026 · 1.5 h"
+session: "Session 6"
+module: "Module 2 · Data"
+format:
+  revealjs:
+    theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module2.scss]
+    footer: "Session 6 · Version control with Git"
 ---
 
 ## Today
 
 ::: {.agenda}
-1. Why version control (контроль версій)
+1. Why version control [(контроль версій)]{.ua}
 2. Git: repository, commit, history
 3. Seeing and undoing changes
 4. GitHub: a copy of your work online
@@ -130,10 +135,10 @@ git revert a41f2c9                # a new commit that undoes an old one
 Everything committed can be recovered. Uncommitted work cannot — commit often.
 :::
 
-## Your turn (15 min)
+## Your turn [15 min]{.time}
 
 ::: {.exercise}
-[→ Practice notebook (session06-git.ipynb)](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session06-git.ipynb){target="_blank"}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session06-git.ipynb){.colab-btn target="_blank"}
 
 1. Configure your name and e-mail in Git.
 2. `git init` your course folder, add a `.gitignore` with `.venv/`.
@@ -200,10 +205,10 @@ Two people changed **the same line** differently:
 A conflict is not an error — Git refuses to guess an engineering decision for you.
 :::
 
-## Practice (25 min)
+## Practice [25 min]{.time}
 
 ::: {.exercise}
-[→ Practice notebook (session06-git.ipynb)](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session06-git.ipynb){target="_blank"}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session06-git.ipynb){.colab-btn target="_blank"}
 
 1. Create an empty repository on GitHub and push. Refresh the page — your files are there.
 2. Create a branch `deflection`, add a `deflection()` function, commit, merge into `main`.
