@@ -9,7 +9,7 @@
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-2a590c65dd780d72b3f42eaa1bcb4705.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.7.33">
 
-  <title>Python &amp; Data for Engineers – Unsupervised learning</title>
+  <title>Python &amp; Data for Engineers – Physics-informed ML (PINNs)</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -28,7 +28,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-945af54a21f8da4e48c28dbc32812c49.css">
+  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-f458c9505bfb87d165b1a34230d43ca1.css">
   <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -126,12 +126,10 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Unsupervised learning</h1>
-  <p class="subtitle">Session 20 · Topic 3.6 · Thu 25 Feb</p>
-
-<div class="quarto-title-authors">
-</div>
-
+  <p class="module-pill">Module 4 · Neural networks</p>
+  <p class="session-no">Session 25</p>
+  <h1 class="title">Physics-informed ML (PINNs)</h1>
+  <p class="subtitle">Topic 4.4 · Tue 16 Mar 2027 · 1.5 h</p>
 </section>
 <section id="draft" class="slide level2 center">
 <h2>Draft</h2>
@@ -143,51 +141,55 @@
 <h2>Today</h2>
 <div class="agenda">
 <ol type="1">
-<li>Clustering</li>
-<li>Dimensionality reduction (зниження розмірності)</li>
-<li>Anomaly detection (виявлення аномалій)</li>
+<li>Limits of purely data-driven models</li>
+<li>The PINN idea</li>
+<li>Loss components</li>
 <li>Practice</li>
 </ol>
 </div>
 </section>
 <section>
-<section id="clustering" class="title-slide slide level1 divider center">
-<h1>Clustering</h1>
+<section id="limits-of-purely-data-driven-models" class="title-slide slide level1 divider center">
+<h1>Limits of purely data-driven models</h1>
 
 </section>
-<section id="clustering-1" class="slide level2">
-<h2>Clustering</h2>
+<section id="limits-of-purely-data-driven-models-1" class="slide level2">
+<h2>Limits of purely data-driven models</h2>
 <ul>
-<li>k-means</li>
+<li>Many calculations needed</li>
+<li>Physics can be violated</li>
+<li>Poor extrapolation</li>
 </ul>
 <div class="muted">
 <p>TODO: slides</p>
 </div>
 </section></section>
 <section>
-<section id="dimensionality-reduction" class="title-slide slide level1 divider center">
-<h1>Dimensionality reduction</h1>
+<section id="the-pinn-idea" class="title-slide slide level1 divider center">
+<h1>The PINN idea</h1>
 
 </section>
-<section id="dimensionality-reduction-1" class="slide level2">
-<h2>Dimensionality reduction</h2>
+<section id="the-pinn-idea-1" class="slide level2">
+<h2>The PINN idea</h2>
 <ul>
-<li>PCA</li>
-<li>t-SNE</li>
+<li>The differential equation is embedded in the loss function <span class="ua">(функція втрат)</span></li>
+<li>Automatic differentiation: derivatives of the network output w.r.t. coordinates</li>
 </ul>
 <div class="muted">
 <p>TODO: slides</p>
 </div>
 </section></section>
 <section>
-<section id="anomaly-detection" class="title-slide slide level1 divider center">
-<h1>Anomaly detection</h1>
+<section id="loss-components" class="title-slide slide level1 divider center">
+<h1>Loss components</h1>
 
 </section>
-<section id="anomaly-detection-1" class="slide level2">
-<h2>Anomaly detection</h2>
+<section id="loss-components-1" class="slide level2">
+<h2>Loss components</h2>
 <ul>
-<li>Isolation forest</li>
+<li>Equation residual</li>
+<li>Boundary and initial conditions</li>
+<li>Measurement data</li>
 </ul>
 <div class="muted">
 <p>TODO: slides</p>
@@ -197,21 +199,25 @@
 <h2>In our context</h2>
 <div class="tip">
 <ul>
-<li><strong>Clustering:</strong> typical operating regimes of equipment from monitoring records</li>
-<li><strong>PCA:</strong> many correlated sensor channels → a few components for overview and plots</li>
-<li><strong>Anomaly detection:</strong> records that do not fit — sensor fault, data entry error or a real change in condition</li>
-<li>The output is a list for an expert to check, not a conclusion</li>
+<li>1D heat conduction <span class="ua">(теплопровідність)</span> through a wall — close to thermal-hydraulics tasks</li>
+<li>Beam bending <span class="ua">(згин балки)</span> — close to strength calculations <span class="ua">(розрахунки на міцність)</span></li>
+<li>Physics in the loss makes the model respect the equation where data are missing — but it still has to be checked against an analytical or FEM solution</li>
 </ul>
 </div>
 </section>
 <section id="practice-40-min" class="slide level2">
-<h2>Practice (40 min)</h2>
+<h2>Practice <span class="time">40 min</span></h2>
 <div class="exercise">
 <ol type="1">
-<li>Perform k-means clustering and evaluate the result</li>
-<li>Visualise the data with PCA and t-SNE</li>
-<li>Detect anomalies with Isolation forest and explain which records an expert should look at first</li>
+<li>A PINN from scratch in PyTorch for a simple equation (1D heat conduction or beam bending)</li>
+<li>Compare with the analytical solution</li>
 </ol>
+</div>
+</section>
+<section id="case-3-optional" class="slide level2 smaller">
+<h2>Case 3 (optional)</h2>
+<div class="case">
+<p><strong>Physics-informed model in DeepXDE.</strong> Forward problem in mechanics, compared with the FEM solution and with a data-driven surrogate. Completed after the course.</p>
 </div>
 </section>
 <section id="summary" class="slide level2">
@@ -225,7 +231,7 @@
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p>ML for Engineers · kbrzezinska@kse.org.ua</p>
+<p>Session 25 · Physics-informed ML (PINNs)</p>
 </div>
 </div></div>
 
@@ -436,6 +442,90 @@
           RevealZoom
         ]
       });
+    </script>
+    <script>
+    /* Layout v2 helpers.
+       1. Turns every "# Section {.divider}" slide into a small agenda:
+          "Part i of n", finished sections greyed with a tick, current one highlighted, the rest below.
+       2. fit(): shrinks code blocks and tables that are wider than the slide. */
+    (function () {
+      function build() {
+        var divs = Array.prototype.slice.call(document.querySelectorAll('.reveal .slides section.divider'));
+        if (!divs.length || divs[0].querySelector('.div-part')) return;
+        var titles = divs.map(function (d) {
+          var h = d.querySelector('h1');
+          return h ? h.textContent.trim() : '';
+        });
+        divs.forEach(function (d, i) {
+          var h = d.querySelector('h1');
+          if (!h) return;
+          var part = document.createElement('p');
+          part.className = 'div-part';
+          part.textContent = 'Part ' + (i + 1) + ' of ' + divs.length;
+          var done = document.createElement('div');
+          done.className = 'div-done';
+          titles.slice(0, i).forEach(function (t) {
+            var p = document.createElement('p');
+            p.textContent = '✓ ' + t;
+            done.appendChild(p);
+          });
+          var next = document.createElement('div');
+          next.className = 'div-next';
+          titles.slice(i + 1).forEach(function (t) {
+            var p = document.createElement('p');
+            p.textContent = t;
+            next.appendChild(p);
+          });
+          d.insertBefore(part, h);
+          d.insertBefore(done, h);
+          h.parentNode.insertBefore(next, h.nextSibling);
+        });
+      }
+      /* Code and tables that are wider than the slide: shrink just that block, step by step,
+         down to the old code size, so long lines are not cut off. Runs when a slide is shown. */
+      function fitNoLayout(s) {
+        s.querySelectorAll('pre').forEach(function (p) {
+          var el = p.querySelector('code') || p;
+          var f = 0.78;
+          while (el.scrollWidth > el.clientWidth + 1 && f > 0.6) {
+            f -= 0.04;
+            p.style.fontSize = f.toFixed(2) + 'em';
+          }
+        });
+      }
+      function fit(s) {
+        if (!s || s.dataset.fitted) return;
+        s.dataset.fitted = '1';
+        s.querySelectorAll('pre').forEach(function (p) {
+          var el = p.querySelector('code') || p;
+          var f = 0.78;
+          while (el.scrollWidth > el.clientWidth + 1 && f > 0.6) {
+            f -= 0.04;
+            p.style.fontSize = f.toFixed(2) + 'em';
+          }
+        });
+        s.querySelectorAll('table').forEach(function (t) {
+          var w = s.clientWidth;
+          if (t.scrollWidth > w) t.style.fontSize = Math.max(0.45, 0.72 * w / t.scrollWidth).toFixed(2) + 'em';
+        });
+        if (window.Reveal) Reveal.layout();
+      }
+      build();
+      if (window.Reveal && /print-pdf/.test(location.search)) {
+        /* PDF export: every slide is on the page at once; fit them all and never re-layout */
+        Reveal.on('ready', function () {
+          build();
+          document.querySelectorAll('.reveal .slides section').forEach(function (s) {
+            s.dataset.fitted = '';
+            fitNoLayout(s);
+          });
+        });
+      } else if (window.Reveal) {
+        Reveal.on('ready', function () { build(); Reveal.layout(); fit(Reveal.getCurrentSlide()); });
+        Reveal.on('slidechanged', function (e) { fit(e.currentSlide); });
+        if (Reveal.isReady && Reveal.isReady()) { Reveal.layout(); fit(Reveal.getCurrentSlide()); }
+      }
+    })();
     </script>
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {

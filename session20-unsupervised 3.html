@@ -9,7 +9,7 @@
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-2a590c65dd780d72b3f42eaa1bcb4705.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.7.33">
 
-  <title>Python &amp; Data for Engineers – Modules 1–2 workshop: from raw export to findings</title>
+  <title>Python &amp; Data for Engineers – Unsupervised learning</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -27,66 +27,8 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
-    /* CSS for syntax highlighting */
-    html { -webkit-text-size-adjust: 100%; }
-    pre > code.sourceCode { white-space: pre; position: relative; }
-    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-    pre > code.sourceCode > span:empty { height: 1.2em; }
-    .sourceCode { overflow: visible; }
-    code.sourceCode > span { color: inherit; text-decoration: inherit; }
-    div.sourceCode { margin: 1em 0; }
-    pre.sourceCode { margin: 0; }
-    @media screen {
-    div.sourceCode { overflow: auto; }
-    }
-    @media print {
-    pre > code.sourceCode { white-space: pre-wrap; }
-    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-    }
-    pre.numberSource code
-      { counter-reset: source-line 0; }
-    pre.numberSource code > span
-      { position: relative; left: -4em; counter-increment: source-line; }
-    pre.numberSource code > span > a:first-child::before
-      { content: counter(source-line);
-        position: relative; left: -1em; text-align: right; vertical-align: baseline;
-        border: none; display: inline-block;
-        -webkit-touch-callout: none; -webkit-user-select: none;
-        -khtml-user-select: none; -moz-user-select: none;
-        -ms-user-select: none; user-select: none;
-        padding: 0 4px; width: 4em;
-        color: #9aa1ab;
-      }
-    pre.numberSource { margin-left: 3em; border-left: 1px solid #9aa1ab;  padding-left: 4px; }
-    div.sourceCode
-      { color: #1e2329; background-color: #f4f5f7; }
-    @media screen {
-    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-    }
-    code span.al { color: #b42318; font-weight: bold; } /* Alert */
-    code span.at { color: #3d5f8f; } /* Attribute */
-    code span.bn { color: #a1561b; } /* BaseN */
-    code span.bu { color: #3d5f8f; } /* BuiltIn */
-    code span.cf { color: #1f3a5f; font-weight: bold; } /* ControlFlow */
-    code span.ch { color: #2e6b4f; } /* Char */
-    code span.cn { color: #a1561b; } /* Constant */
-    code span.co { color: #6b7280; font-style: italic; } /* Comment */
-    code span.do { color: #6b7280; font-style: italic; } /* Documentation */
-    code span.dt { color: #7a5418; } /* DataType */
-    code span.dv { color: #a1561b; } /* DecVal */
-    code span.er { color: #b42318; font-weight: bold; } /* Error */
-    code span.fl { color: #a1561b; } /* Float */
-    code span.fu { color: #3d5f8f; } /* Function */
-    code span.im { color: #1f3a5f; font-weight: bold; } /* Import */
-    code span.kw { color: #1f3a5f; font-weight: bold; } /* Keyword */
-    code span.op { color: #374151; } /* Operator */
-    code span.ot { color: #3d5f8f; } /* Other */
-    code span.ss { color: #2e6b4f; } /* SpecialString */
-    code span.st { color: #2e6b4f; } /* String */
-    code span.va { color: #1e2329; } /* Variable */
-    code span.vs { color: #2e6b4f; } /* VerbatimString */
   </style>
-  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-945af54a21f8da4e48c28dbc32812c49.css">
+  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-8bbee36c9d76e64b0cbfaf3aac6af1c6.css">
   <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -184,125 +126,104 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Modules 1–2 workshop: from raw export to findings</h1>
-  <p class="subtitle">Session 14 · Modules 1–2 · Thu 4 Feb</p>
-
-<div class="quarto-title-authors">
+  <p class="module-pill">Module 3 · Machine learning</p>
+  <p class="session-no">Session 20</p>
+  <h1 class="title">Unsupervised learning</h1>
+  <p class="subtitle">Topic 3.6 · Thu 25 Feb 2027 · 1.5 h</p>
+</section>
+<section id="draft" class="slide level2 center">
+<h2>Draft</h2>
+<div class="muted">
+<p>Placeholder deck — the outline follows the course syllabus. Slides and the practice notebook are in preparation.</p>
 </div>
-
 </section>
-<section id="today" class="slide level2 center">
+<section id="today" class="slide level2">
 <h2>Today</h2>
-<p>One dataset, the whole Modules 1–2 workflow, mostly hands-on:</p>
-<ul>
-<li>~15 min: the plan and a short demo</li>
-<li>~60 min: you work — on <code>bracket_raw.csv</code> or on your own calculation results</li>
-<li>~15 min: three participants show their data sheet; wrap-up</li>
-</ul>
-</section>
-<section id="the-workflow" class="slide level2">
-<h2>The workflow</h2>
 <div class="agenda">
 <ol type="1">
-<li><strong>Load</strong> the raw export — separator, decimal commas, missing-value codes</li>
-<li><strong>Check</strong> — shape, types, ranges, IDs</li>
-<li><strong>Clean</strong> — types, units, duplicates, failed runs; write down every decision</li>
-<li><strong>Validate</strong> — physical checks as <code>assert</code>s in a function</li>
-<li><strong>Reshape</strong> — group, aggregate, merge with material data</li>
-<li><strong>Explore</strong> — statistics, correlations, what drives the output?</li>
-<li><strong>Show</strong> — a one-page data sheet figure</li>
-<li><strong>Record</strong> — notebook runs top to bottom, code in Git, <code>requirements.txt</code></li>
+<li>Clustering</li>
+<li>Dimensionality reduction <span class="ua">(зниження розмірності)</span></li>
+<li>Anomaly detection <span class="ua">(виявлення аномалій)</span></li>
+<li>Practice</li>
 </ol>
 </div>
 </section>
-<section id="the-skeleton" class="slide level2">
-<h2>The skeleton</h2>
-<div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a><span class="im">from</span> bracket <span class="im">import</span> clean_bracket, validate     <span class="co"># your functions from Session 10</span></span>
-<span id="cb1-3"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-4"><a aria-hidden="true" tabindex="-1"></a>df, report <span class="op">=</span> clean_bracket(<span class="st">"data/bracket_raw.csv"</span>)</span>
-<span id="cb1-5"><a aria-hidden="true" tabindex="-1"></a>validate(df)</span>
-<span id="cb1-6"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-7"><a aria-hidden="true" tabindex="-1"></a>summary <span class="op">=</span> (df.groupby(<span class="st">"thickness_mm"</span>)</span>
-<span id="cb1-8"><a aria-hidden="true" tabindex="-1"></a>             .agg(n<span class="op">=</span>(<span class="st">"run_id"</span>, <span class="st">"size"</span>), sf_min<span class="op">=</span>(<span class="st">"safety_factor"</span>, <span class="st">"min"</span>)))</span>
-<span id="cb1-9"><a aria-hidden="true" tabindex="-1"></a>summary</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<section>
+<section id="clustering" class="title-slide slide level1 divider center">
+<h1>Clustering</h1>
+
+</section>
+<section id="clustering-1" class="slide level2">
+<h2>Clustering</h2>
+<ul>
+<li>k-means</li>
+</ul>
 <div class="muted">
-<p>Your own functions from Sessions 10–13 do most of the work. Today you put them together.</p>
+<p>TODO: slides</p>
+</div>
+</section></section>
+<section>
+<section id="dimensionality-reduction" class="title-slide slide level1 divider center">
+<h1>Dimensionality reduction</h1>
+
+</section>
+<section id="dimensionality-reduction-1" class="slide level2">
+<h2>Dimensionality reduction</h2>
+<ul>
+<li>PCA</li>
+<li>t-SNE</li>
+</ul>
+<div class="muted">
+<p>TODO: slides</p>
+</div>
+</section></section>
+<section>
+<section id="anomaly-detection" class="title-slide slide level1 divider center">
+<h1>Anomaly detection</h1>
+
+</section>
+<section id="anomaly-detection-1" class="slide level2">
+<h2>Anomaly detection</h2>
+<ul>
+<li>Isolation forest</li>
+</ul>
+<div class="muted">
+<p>TODO: slides</p>
 </div>
 </section>
-<section id="task-60-min" class="slide level2">
-<h2>Task (60 min)</h2>
-<div class="exercise">
-<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session14-workshop.ipynb" target="_blank">→ Practice notebook (session14-workshop.ipynb)</a></p>
-<p><strong>Option A — course data.</strong> Starting from <code>bracket_raw.csv</code> only:</p>
-<ol type="1">
-<li>produce a clean table identical in structure to <code>bracket.csv</code>; list every cleaning decision in a markdown cell</li>
-<li>answer: which parameter has the strongest effect on the safety factor (коефіцієнт запасу)? Show it with one plot</li>
-<li>which runs are borderline (1 ≤ SF &lt; 1.5)? Save them to <code>borderline.csv</code></li>
-<li>make the 2 × 2 data sheet figure</li>
-</ol>
-<p><strong>Option B — your own data.</strong> The same steps on results of your own calculations (if the data may leave your organisation; otherwise anonymise or use Option A).</p>
-</div>
-</section>
-<section id="acceptance-checklist" class="slide level2">
-<h2>Acceptance checklist</h2>
-<table class="caption-top">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<tbody>
-<tr class="odd">
-<td>☐</td>
-<td><em>Restart and run all</em> finishes without errors</td>
-</tr>
-<tr class="even">
-<td>☐</td>
-<td>every cleaning step is explained: what, why, how many rows affected</td>
-</tr>
-<tr class="odd">
-<td>☐</td>
-<td><code>validate()</code> passes on the cleaned data</td>
-</tr>
-<tr class="even">
-<td>☐</td>
-<td>every axis has a quantity and a unit</td>
-</tr>
-<tr class="odd">
-<td>☐</td>
-<td>the notebook, <code>bracket.py</code> and <code>requirements.txt</code> are committed and pushed</td>
-</tr>
-</tbody>
-</table>
+<section id="in-our-context" class="slide level2">
+<h2>In our context</h2>
 <div class="tip">
-<p>The same checklist — extended with model accuracy and the domain of applicability (область застосовності) — becomes the acceptance criteria (критерії приймання) of Case 1.</p>
+<ul>
+<li><strong>Clustering:</strong> typical operating regimes of equipment from monitoring records</li>
+<li><strong>PCA:</strong> many correlated sensor channels → a few components for overview and plots</li>
+<li><strong>Anomaly detection:</strong> records that do not fit — sensor fault, data entry error or a real change in condition</li>
+<li>The output is a list for an expert to check, not a conclusion</li>
+</ul>
 </div>
 </section>
-<section id="modules-12-what-you-can-do-now" class="slide level2">
-<h2>Modules 1–2: what you can do now</h2>
-<ul>
-<li>write Python: types, control flow, functions, data structures, modules</li>
-<li>work in your own environment, version your work with Git</li>
-<li>plan a series of calculations and understand its structure</li>
-<li>NumPy for array calculations, pandas to load, clean, reshape and summarise</li>
-<li>explore a dataset systematically and show the findings in clear plots</li>
-</ul>
-<p><strong>From Tuesday 9 Feb:</strong> Module 3 — machine learning fundamentals, on the same bracket data.</p>
+<section id="practice-40-min" class="slide level2">
+<h2>Practice <span class="time">40 min</span></h2>
+<div class="exercise">
+<ol type="1">
+<li>Perform k-means clustering and evaluate the result</li>
+<li>Visualise the data with PCA and t-SNE</li>
+<li>Detect anomalies with Isolation forest and explain which records an expert should look at first</li>
+</ol>
+</div>
 </section>
-<section id="before-module-3" class="slide level2">
-<h2>Before Module 3</h2>
-<ul>
-<li>finish the workshop notebook and push your repository; send me the link</li>
-<li>keep <code>clean_bracket</code>, <code>validate</code> and your EDA notebook — you will use them in Case 1</li>
-<li>if you have results of your own strength calculations (розрахунки на міцність): prepare them as a clean CSV</li>
-</ul>
+<section id="summary" class="slide level2">
+<h2>Summary</h2>
+<div class="muted">
+<p>TODO</p>
+</div>
 
 
-</section>
+</section></section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p>ML for Engineers · kbrzezinska@kse.org.ua</p>
+<p>Session 20 · Unsupervised learning</p>
 </div>
 </div></div>
 
@@ -513,6 +434,90 @@
           RevealZoom
         ]
       });
+    </script>
+    <script>
+    /* Layout v2 helpers.
+       1. Turns every "# Section {.divider}" slide into a small agenda:
+          "Part i of n", finished sections greyed with a tick, current one highlighted, the rest below.
+       2. fit(): shrinks code blocks and tables that are wider than the slide. */
+    (function () {
+      function build() {
+        var divs = Array.prototype.slice.call(document.querySelectorAll('.reveal .slides section.divider'));
+        if (!divs.length || divs[0].querySelector('.div-part')) return;
+        var titles = divs.map(function (d) {
+          var h = d.querySelector('h1');
+          return h ? h.textContent.trim() : '';
+        });
+        divs.forEach(function (d, i) {
+          var h = d.querySelector('h1');
+          if (!h) return;
+          var part = document.createElement('p');
+          part.className = 'div-part';
+          part.textContent = 'Part ' + (i + 1) + ' of ' + divs.length;
+          var done = document.createElement('div');
+          done.className = 'div-done';
+          titles.slice(0, i).forEach(function (t) {
+            var p = document.createElement('p');
+            p.textContent = '✓ ' + t;
+            done.appendChild(p);
+          });
+          var next = document.createElement('div');
+          next.className = 'div-next';
+          titles.slice(i + 1).forEach(function (t) {
+            var p = document.createElement('p');
+            p.textContent = t;
+            next.appendChild(p);
+          });
+          d.insertBefore(part, h);
+          d.insertBefore(done, h);
+          h.parentNode.insertBefore(next, h.nextSibling);
+        });
+      }
+      /* Code and tables that are wider than the slide: shrink just that block, step by step,
+         down to the old code size, so long lines are not cut off. Runs when a slide is shown. */
+      function fitNoLayout(s) {
+        s.querySelectorAll('pre').forEach(function (p) {
+          var el = p.querySelector('code') || p;
+          var f = 0.78;
+          while (el.scrollWidth > el.clientWidth + 1 && f > 0.6) {
+            f -= 0.04;
+            p.style.fontSize = f.toFixed(2) + 'em';
+          }
+        });
+      }
+      function fit(s) {
+        if (!s || s.dataset.fitted) return;
+        s.dataset.fitted = '1';
+        s.querySelectorAll('pre').forEach(function (p) {
+          var el = p.querySelector('code') || p;
+          var f = 0.78;
+          while (el.scrollWidth > el.clientWidth + 1 && f > 0.6) {
+            f -= 0.04;
+            p.style.fontSize = f.toFixed(2) + 'em';
+          }
+        });
+        s.querySelectorAll('table').forEach(function (t) {
+          var w = s.clientWidth;
+          if (t.scrollWidth > w) t.style.fontSize = Math.max(0.45, 0.72 * w / t.scrollWidth).toFixed(2) + 'em';
+        });
+        if (window.Reveal) Reveal.layout();
+      }
+      build();
+      if (window.Reveal && /print-pdf/.test(location.search)) {
+        /* PDF export: every slide is on the page at once; fit them all and never re-layout */
+        Reveal.on('ready', function () {
+          build();
+          document.querySelectorAll('.reveal .slides section').forEach(function (s) {
+            s.dataset.fitted = '';
+            fitNoLayout(s);
+          });
+        });
+      } else if (window.Reveal) {
+        Reveal.on('ready', function () { build(); Reveal.layout(); fit(Reveal.getCurrentSlide()); });
+        Reveal.on('slidechanged', function (e) { fit(e.currentSlide); });
+        if (Reveal.isReady && Reveal.isReady()) { Reveal.layout(); fit(Reveal.getCurrentSlide()); }
+      }
+    })();
     </script>
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {

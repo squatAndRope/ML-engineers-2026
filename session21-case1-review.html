@@ -28,7 +28,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-945af54a21f8da4e48c28dbc32812c49.css">
+  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-1e918db35619f16d8fe157bf3389c494.css">
   <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -126,12 +126,10 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
+  <p class="module-pill">Module 3 · Machine learning</p>
+  <p class="session-no">Session 21</p>
   <h1 class="title">Case 1 review</h1>
-  <p class="subtitle">Session 21 · Tue 2 Mar</p>
-
-<div class="quarto-title-authors">
-</div>
-
+  <p class="subtitle">Tue 2 Mar 2027 · 1.5 h</p>
 </section>
 <section id="draft" class="slide level2 center">
 <h2>Draft</h2>
@@ -158,7 +156,7 @@
 <ul>
 <li>Full cycle: dataset from calculation results → cleaning and scaling</li>
 <li>Data diagnostics (linearity, compactness)</li>
-<li>Several models (linear, boosting) + cross-validation (перехресна перевірка)</li>
+<li>Several models (linear, boosting) + cross-validation <span class="ua">(перехресна перевірка)</span></li>
 <li>Model choice by the accuracy / speed trade-off</li>
 <li>Error in engineering terms</li>
 </ul>
@@ -187,19 +185,19 @@
 <ul>
 <li>How was the dataset produced: which code, which inputs, how many runs?</li>
 <li>Is the model <strong>conservative</strong> where it matters, and how large is the worst error?</li>
-<li>What happens outside the domain of applicability (область застосовності)?</li>
+<li>What happens outside the domain of applicability <span class="ua">(область застосовності)</span>?</li>
 <li>Could another engineer reproduce the result from the passport?</li>
 </ul>
 </div>
 </section>
 <section id="acceptance-criteria-критерії-приймання" class="slide level2 smaller">
-<h2>Acceptance criteria (критерії приймання)</h2>
+<h2>Acceptance criteria <span class="ua">критерії приймання</span></h2>
 <p>A case passes only if all four hold:</p>
 <ol type="1">
 <li>accuracy is assessed on an <strong>independent test set</strong>, not the one used for tuning</li>
-<li>error is in <strong>engineering terms</strong> — MaxAE as % of yield strength (or allowable deflection (прогин)), not only R²</li>
+<li>error is in <strong>engineering terms</strong> — MaxAE as % of yield strength (or allowable deflection <span class="ua">(прогин)</span>), not only R²</li>
 <li>model behaviour <strong>outside the domain of applicability</strong> is shown</li>
-<li>the <strong>model passport</strong> (паспорт моделі) is complete: domain, data volume and source, accuracy, package versions</li>
+<li>the <strong>model passport</strong> <span class="ua">(паспорт моделі)</span> is complete: domain, data volume and source, accuracy, package versions</li>
 </ol>
 <div class="muted">
 <p>A formal R² = 0.99 without these points is not an acceptance.</p>
@@ -216,7 +214,7 @@
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p>ML for Engineers · kbrzezinska@kse.org.ua</p>
+<p>Session 21 · Case 1 review</p>
 </div>
 </div></div>
 
@@ -427,6 +425,90 @@
           RevealZoom
         ]
       });
+    </script>
+    <script>
+    /* Layout v2 helpers.
+       1. Turns every "# Section {.divider}" slide into a small agenda:
+          "Part i of n", finished sections greyed with a tick, current one highlighted, the rest below.
+       2. fit(): shrinks code blocks and tables that are wider than the slide. */
+    (function () {
+      function build() {
+        var divs = Array.prototype.slice.call(document.querySelectorAll('.reveal .slides section.divider'));
+        if (!divs.length || divs[0].querySelector('.div-part')) return;
+        var titles = divs.map(function (d) {
+          var h = d.querySelector('h1');
+          return h ? h.textContent.trim() : '';
+        });
+        divs.forEach(function (d, i) {
+          var h = d.querySelector('h1');
+          if (!h) return;
+          var part = document.createElement('p');
+          part.className = 'div-part';
+          part.textContent = 'Part ' + (i + 1) + ' of ' + divs.length;
+          var done = document.createElement('div');
+          done.className = 'div-done';
+          titles.slice(0, i).forEach(function (t) {
+            var p = document.createElement('p');
+            p.textContent = '✓ ' + t;
+            done.appendChild(p);
+          });
+          var next = document.createElement('div');
+          next.className = 'div-next';
+          titles.slice(i + 1).forEach(function (t) {
+            var p = document.createElement('p');
+            p.textContent = t;
+            next.appendChild(p);
+          });
+          d.insertBefore(part, h);
+          d.insertBefore(done, h);
+          h.parentNode.insertBefore(next, h.nextSibling);
+        });
+      }
+      /* Code and tables that are wider than the slide: shrink just that block, step by step,
+         down to the old code size, so long lines are not cut off. Runs when a slide is shown. */
+      function fitNoLayout(s) {
+        s.querySelectorAll('pre').forEach(function (p) {
+          var el = p.querySelector('code') || p;
+          var f = 0.78;
+          while (el.scrollWidth > el.clientWidth + 1 && f > 0.6) {
+            f -= 0.04;
+            p.style.fontSize = f.toFixed(2) + 'em';
+          }
+        });
+      }
+      function fit(s) {
+        if (!s || s.dataset.fitted) return;
+        s.dataset.fitted = '1';
+        s.querySelectorAll('pre').forEach(function (p) {
+          var el = p.querySelector('code') || p;
+          var f = 0.78;
+          while (el.scrollWidth > el.clientWidth + 1 && f > 0.6) {
+            f -= 0.04;
+            p.style.fontSize = f.toFixed(2) + 'em';
+          }
+        });
+        s.querySelectorAll('table').forEach(function (t) {
+          var w = s.clientWidth;
+          if (t.scrollWidth > w) t.style.fontSize = Math.max(0.45, 0.72 * w / t.scrollWidth).toFixed(2) + 'em';
+        });
+        if (window.Reveal) Reveal.layout();
+      }
+      build();
+      if (window.Reveal && /print-pdf/.test(location.search)) {
+        /* PDF export: every slide is on the page at once; fit them all and never re-layout */
+        Reveal.on('ready', function () {
+          build();
+          document.querySelectorAll('.reveal .slides section').forEach(function (s) {
+            s.dataset.fitted = '';
+            fitNoLayout(s);
+          });
+        });
+      } else if (window.Reveal) {
+        Reveal.on('ready', function () { build(); Reveal.layout(); fit(Reveal.getCurrentSlide()); });
+        Reveal.on('slidechanged', function (e) { fit(e.currentSlide); });
+        if (Reveal.isReady && Reveal.isReady()) { Reveal.layout(); fit(Reveal.getCurrentSlide()); }
+      }
+    })();
     </script>
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {

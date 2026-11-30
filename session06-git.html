@@ -86,7 +86,7 @@
     code span.va { color: #1e2329; } /* Variable */
     code span.vs { color: #2e6b4f; } /* VerbatimString */
   </style>
-  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-945af54a21f8da4e48c28dbc32812c49.css">
+  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-d87f1d8ce8d25d621f1555a9c3040bcf.css">
   <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -184,18 +184,16 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
+  <p class="module-pill">Module 2 · Data</p>
+  <p class="session-no">Session 6</p>
   <h1 class="title">Version control with Git</h1>
-  <p class="subtitle">Session 6 · Topic 2.1 · Thu 17 Dec</p>
-
-<div class="quarto-title-authors">
-</div>
-
+  <p class="subtitle">Topic 2.1 · Thu 17 Dec 2026 · 1.5 h</p>
 </section>
 <section id="today" class="slide level2">
 <h2>Today</h2>
 <div class="agenda">
 <ol type="1">
-<li>Why version control (контроль версій)</li>
+<li>Why version control <span class="ua">(контроль версій)</span></li>
 <li>Git: repository, commit, history</li>
 <li>Seeing and undoing changes</li>
 <li>GitHub: a copy of your work online</li>
@@ -322,9 +320,9 @@ results/</code></pre>
 </div>
 </section>
 <section id="your-turn-15-min" class="slide level2">
-<h2>Your turn (15 min)</h2>
+<h2>Your turn <span class="time">15 min</span></h2>
 <div class="exercise">
-<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session06-git.ipynb" target="_blank">→ Practice notebook (session06-git.ipynb)</a></p>
+<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session06-git.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
 <ol type="1">
 <li>Configure your name and e-mail in Git.</li>
 <li><code>git init</code> your course folder, add a <code>.gitignore</code> with <code>.venv/</code>.</li>
@@ -392,9 +390,9 @@ fillet          ●───●───●</code></pre>
 </div>
 </section>
 <section id="practice-25-min" class="slide level2">
-<h2>Practice (25 min)</h2>
+<h2>Practice <span class="time">25 min</span></h2>
 <div class="exercise">
-<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session06-git.ipynb" target="_blank">→ Practice notebook (session06-git.ipynb)</a></p>
+<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session06-git.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
 <ol type="1">
 <li>Create an empty repository on GitHub and push. Refresh the page — your files are there.</li>
 <li>Create a branch <code>deflection</code>, add a <code>deflection()</code> function, commit, merge into <code>main</code>.</li>
@@ -429,7 +427,7 @@ fillet          ●───●───●</code></pre>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p>ML for Engineers · kbrzezinska@kse.org.ua</p>
+<p>Session 6 · Version control with Git</p>
 </div>
 </div></div>
 
@@ -640,6 +638,90 @@ fillet          ●───●───●</code></pre>
           RevealZoom
         ]
       });
+    </script>
+    <script>
+    /* Layout v2 helpers.
+       1. Turns every "# Section {.divider}" slide into a small agenda:
+          "Part i of n", finished sections greyed with a tick, current one highlighted, the rest below.
+       2. fit(): shrinks code blocks and tables that are wider than the slide. */
+    (function () {
+      function build() {
+        var divs = Array.prototype.slice.call(document.querySelectorAll('.reveal .slides section.divider'));
+        if (!divs.length || divs[0].querySelector('.div-part')) return;
+        var titles = divs.map(function (d) {
+          var h = d.querySelector('h1');
+          return h ? h.textContent.trim() : '';
+        });
+        divs.forEach(function (d, i) {
+          var h = d.querySelector('h1');
+          if (!h) return;
+          var part = document.createElement('p');
+          part.className = 'div-part';
+          part.textContent = 'Part ' + (i + 1) + ' of ' + divs.length;
+          var done = document.createElement('div');
+          done.className = 'div-done';
+          titles.slice(0, i).forEach(function (t) {
+            var p = document.createElement('p');
+            p.textContent = '✓ ' + t;
+            done.appendChild(p);
+          });
+          var next = document.createElement('div');
+          next.className = 'div-next';
+          titles.slice(i + 1).forEach(function (t) {
+            var p = document.createElement('p');
+            p.textContent = t;
+            next.appendChild(p);
+          });
+          d.insertBefore(part, h);
+          d.insertBefore(done, h);
+          h.parentNode.insertBefore(next, h.nextSibling);
+        });
+      }
+      /* Code and tables that are wider than the slide: shrink just that block, step by step,
+         down to the old code size, so long lines are not cut off. Runs when a slide is shown. */
+      function fitNoLayout(s) {
+        s.querySelectorAll('pre').forEach(function (p) {
+          var el = p.querySelector('code') || p;
+          var f = 0.78;
+          while (el.scrollWidth > el.clientWidth + 1 && f > 0.6) {
+            f -= 0.04;
+            p.style.fontSize = f.toFixed(2) + 'em';
+          }
+        });
+      }
+      function fit(s) {
+        if (!s || s.dataset.fitted) return;
+        s.dataset.fitted = '1';
+        s.querySelectorAll('pre').forEach(function (p) {
+          var el = p.querySelector('code') || p;
+          var f = 0.78;
+          while (el.scrollWidth > el.clientWidth + 1 && f > 0.6) {
+            f -= 0.04;
+            p.style.fontSize = f.toFixed(2) + 'em';
+          }
+        });
+        s.querySelectorAll('table').forEach(function (t) {
+          var w = s.clientWidth;
+          if (t.scrollWidth > w) t.style.fontSize = Math.max(0.45, 0.72 * w / t.scrollWidth).toFixed(2) + 'em';
+        });
+        if (window.Reveal) Reveal.layout();
+      }
+      build();
+      if (window.Reveal && /print-pdf/.test(location.search)) {
+        /* PDF export: every slide is on the page at once; fit them all and never re-layout */
+        Reveal.on('ready', function () {
+          build();
+          document.querySelectorAll('.reveal .slides section').forEach(function (s) {
+            s.dataset.fitted = '';
+            fitNoLayout(s);
+          });
+        });
+      } else if (window.Reveal) {
+        Reveal.on('ready', function () { build(); Reveal.layout(); fit(Reveal.getCurrentSlide()); });
+        Reveal.on('slidechanged', function (e) { fit(e.currentSlide); });
+        if (Reveal.isReady && Reveal.isReady()) { Reveal.layout(); fit(Reveal.getCurrentSlide()); }
+      }
+    })();
     </script>
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {

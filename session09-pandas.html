@@ -86,7 +86,7 @@
     code span.va { color: #1e2329; } /* Variable */
     code span.vs { color: #2e6b4f; } /* VerbatimString */
   </style>
-  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-945af54a21f8da4e48c28dbc32812c49.css">
+  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-d87f1d8ce8d25d621f1555a9c3040bcf.css">
   <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -187,12 +187,10 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
+  <p class="module-pill">Module 2 · Data</p>
+  <p class="session-no">Session 9</p>
   <h1 class="title">pandas: loading and inspecting data</h1>
-  <p class="subtitle">Session 9 · Topic 2.4 · Tue 19 Jan</p>
-
-<div class="quarto-title-authors">
-</div>
-
+  <p class="subtitle">Topic 2.4 · Tue 19 Jan 2027 · 1.5 h</p>
 </section>
 <section id="today" class="slide level2">
 <h2>Today</h2>
@@ -215,9 +213,9 @@
 <ul>
 <li><strong>named columns</strong>, each with its own type (numbers, text, dates)</li>
 <li>a <strong>row index</strong> (labels for rows)</li>
-<li>reading / writing CSV, Excel, …; handling missing values (пропущені значення); grouping</li>
+<li>reading / writing CSV, Excel, …; handling missing values <span class="ua">(пропущені значення)</span>; grouping</li>
 </ul>
-<div id="759dafd9" class="cell" data-execution_count="1">
+<div id="95a81b17" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a aria-hidden="true" tabindex="-1"></a>pd.__version__</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -228,7 +226,7 @@
 </section>
 <section id="series-one-labelled-column" class="slide level2">
 <h2>Series: one labelled column</h2>
-<div id="84456631" class="cell" data-execution_count="2">
+<div id="01d14940" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> pd.Series([<span class="fl">170.4</span>, <span class="fl">527.5</span>, <span class="fl">297.9</span>], index<span class="op">=</span>[<span class="st">"R001"</span>, <span class="st">"R002"</span>, <span class="st">"R003"</span>], name<span class="op">=</span><span class="st">"max_stress_MPa"</span>)</span>
 <span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a>s</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="2">
@@ -238,7 +236,7 @@ R003    297.9
 Name: max_stress_MPa, dtype: float64</code></pre>
 </div>
 </div>
-<div id="b3cd9754" class="cell" data-execution_count="3">
+<div id="6329d354" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(s[<span class="st">"R002"</span>], s.mean())</span>
 <span id="cb5-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">355</span> <span class="op">/</span> s)          <span class="co"># vectorised, like NumPy</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -252,7 +250,7 @@ Name: max_stress_MPa, dtype: float64</code></pre>
 </section>
 <section id="dataframe-a-table" class="slide level2">
 <h2>DataFrame: a table</h2>
-<div id="ac96eee8" class="cell" data-execution_count="4">
+<div id="0e1d75de" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-hidden="true" tabindex="-1"></a>df_small <span class="op">=</span> pd.DataFrame({</span>
 <span id="cb7-2"><a aria-hidden="true" tabindex="-1"></a>    <span class="st">"thickness_mm"</span>: [<span class="fl">17.3</span>, <span class="fl">13.3</span>, <span class="fl">18.3</span>],</span>
 <span id="cb7-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="st">"load_N"</span>: [<span class="dv">1537</span>, <span class="dv">2332</span>, <span class="dv">2729</span>],</span>
@@ -320,7 +318,7 @@ Name: max_stress_MPa, dtype: float64</code></pre>
 </section>
 <section id="read_csv" class="slide level2">
 <h2><code>read_csv</code></h2>
-<div id="69105712" class="cell" data-execution_count="5">
+<div id="afb15d10" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/bracket.csv"</span>)</span>
 <span id="cb8-2"><a aria-hidden="true" tabindex="-1"></a>df.head()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="5">
@@ -441,7 +439,7 @@ Name: max_stress_MPa, dtype: float64</code></pre>
 </section>
 <section id="size-and-structure" class="slide level2 smaller">
 <h2>Size and structure</h2>
-<div id="9c97c907" class="cell" data-execution_count="6">
+<div id="f9a1fe8f" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.shape)</span>
 <span id="cb11-2"><a aria-hidden="true" tabindex="-1"></a>df.info(memory_usage<span class="op">=</span><span class="va">False</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -470,7 +468,7 @@ dtypes: float64(7), str(1)</code></pre>
 </section>
 <section id="describe-summary-statistics" class="slide level2">
 <h2><code>describe</code>: summary statistics</h2>
-<div id="df9e925d" class="cell" data-execution_count="7">
+<div id="82fb4bb8" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a aria-hidden="true" tabindex="-1"></a>df.describe().<span class="bu">round</span>(<span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="7">
 <div>
@@ -591,7 +589,7 @@ dtypes: float64(7), str(1)</code></pre>
 </section>
 <section id="quick-looks" class="slide level2">
 <h2>Quick looks</h2>
-<div id="35c6dd4c" class="cell" data-execution_count="8">
+<div id="5edd4f3b" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.columns.tolist())</span>
 <span id="cb14-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"thickness_mm"</span>].<span class="bu">min</span>(), df[<span class="st">"thickness_mm"</span>].<span class="bu">max</span>())</span>
 <span id="cb14-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"safety_factor"</span>].lt(<span class="dv">1</span>).<span class="bu">sum</span>(), <span class="st">"runs exceed yield"</span>)</span>
@@ -685,7 +683,7 @@ dtypes: float64(7), str(1)</code></pre>
 <li>missing values — <code>info()</code> non-null counts</li>
 <li>ID column — unique?</li>
 </ol>
-<div id="4b8d4ce7" class="cell" data-execution_count="9">
+<div id="0e6360a3" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"run_id"</span>].is_unique</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="9">
 <pre><code>True</code></pre>
@@ -699,7 +697,7 @@ dtypes: float64(7), str(1)</code></pre>
 </section>
 <section id="columns" class="slide level2">
 <h2>Columns</h2>
-<div id="37a8e393" class="cell" data-execution_count="10">
+<div id="318ed1da" class="cell" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"max_stress_MPa"</span>].head(<span class="dv">3</span>)          <span class="co"># one column → Series</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="10">
 <pre><code>0    170.4
@@ -708,7 +706,7 @@ dtypes: float64(7), str(1)</code></pre>
 Name: max_stress_MPa, dtype: float64</code></pre>
 </div>
 </div>
-<div id="b1a4438e" class="cell" data-execution_count="11">
+<div id="84fd1a80" class="cell" data-execution_count="11">
 <div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a aria-hidden="true" tabindex="-1"></a>df[[<span class="st">"thickness_mm"</span>, <span class="st">"load_N"</span>, <span class="st">"max_stress_MPa"</span>]].head(<span class="dv">3</span>)   <span class="co"># list → DataFrame</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="11">
 <div>
@@ -766,7 +764,7 @@ Name: max_stress_MPa, dtype: float64</code></pre>
 </section>
 <section id="rows-loc-labels-and-iloc-positions" class="slide level2">
 <h2>Rows: <code>loc</code> (labels) and <code>iloc</code> (positions)</h2>
-<div id="406cf594" class="cell" data-execution_count="12">
+<div id="ceeab014" class="cell" data-execution_count="12">
 <div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a aria-hidden="true" tabindex="-1"></a>runs <span class="op">=</span> df.set_index(<span class="st">"run_id"</span>)</span>
 <span id="cb21-2"><a aria-hidden="true" tabindex="-1"></a>runs.loc[<span class="st">"R002"</span>]                       <span class="co"># one run by its label</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="12">
@@ -783,7 +781,7 @@ Name: R002, dtype: float64</code></pre>
 </section>
 <section id="loc-with-ranges-iloc-by-position" class="slide level2">
 <h2><code>loc</code> with ranges, <code>iloc</code> by position</h2>
-<div id="7125e310" class="cell" data-execution_count="13">
+<div id="e6bfc1c4" class="cell" data-execution_count="13">
 <div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a aria-hidden="true" tabindex="-1"></a>runs.loc[<span class="st">"R001"</span>:<span class="st">"R003"</span>, [<span class="st">"thickness_mm"</span>, <span class="st">"max_stress_MPa"</span>]]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="13">
 <div>
@@ -836,7 +834,7 @@ Name: R002, dtype: float64</code></pre>
 </div>
 </div>
 </div>
-<div id="22003100" class="cell" data-execution_count="14">
+<div id="e552c160" class="cell" data-execution_count="14">
 <div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a aria-hidden="true" tabindex="-1"></a>runs.iloc[<span class="dv">0</span>:<span class="dv">2</span>, <span class="dv">0</span>:<span class="dv">3</span>]                    <span class="co"># by position, like NumPy</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="14">
 <div>
@@ -891,7 +889,7 @@ Name: R002, dtype: float64</code></pre>
 </section>
 <section id="filtering-boolean-masks-again" class="slide level2">
 <h2>Filtering: boolean masks again</h2>
-<div id="d04923c9" class="cell" data-execution_count="15">
+<div id="84d06912" class="cell" data-execution_count="15">
 <div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a aria-hidden="true" tabindex="-1"></a>thin <span class="op">=</span> df[df[<span class="st">"thickness_mm"</span>] <span class="op">&lt;</span> <span class="dv">10</span>]</span>
 <span id="cb25-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(thin))</span>
 <span id="cb25-3"><a aria-hidden="true" tabindex="-1"></a>failed <span class="op">=</span> df[(df[<span class="st">"safety_factor"</span>] <span class="op">&lt;</span> <span class="dv">1</span>) <span class="op">&amp;</span> (df[<span class="st">"load_N"</span>] <span class="op">&lt;</span> <span class="dv">1000</span>)]</span>
@@ -941,7 +939,7 @@ Name: R002, dtype: float64</code></pre>
 </div>
 </div>
 </div>
-<div id="206904da" class="cell" data-execution_count="16">
+<div id="93ddb1ff" class="cell" data-execution_count="16">
 <div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a aria-hidden="true" tabindex="-1"></a>df.query(<span class="st">"thickness_mm &gt; 18 and load_N &gt; 2500"</span>).shape</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="16">
 <pre><code>(10, 8)</code></pre>
@@ -950,7 +948,7 @@ Name: R002, dtype: float64</code></pre>
 </section>
 <section id="sorting" class="slide level2">
 <h2>Sorting</h2>
-<div id="df9ca1c1" class="cell" data-execution_count="17">
+<div id="932c4113" class="cell" data-execution_count="17">
 <div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a aria-hidden="true" tabindex="-1"></a>df.sort_values(<span class="st">"max_stress_MPa"</span>, ascending<span class="op">=</span><span class="va">False</span>).head(<span class="dv">5</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="17">
 <div>
@@ -1044,7 +1042,7 @@ Name: R002, dtype: float64</code></pre>
 </div>
 </div>
 </div>
-<div id="4e34c710" class="cell" data-execution_count="18">
+<div id="9ec05bfe" class="cell" data-execution_count="18">
 <div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a aria-hidden="true" tabindex="-1"></a>df.nlargest(<span class="dv">3</span>, <span class="st">"deflection_mm"</span>)[[<span class="st">"run_id"</span>, <span class="st">"thickness_mm"</span>, <span class="st">"load_N"</span>, <span class="st">"deflection_mm"</span>]]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="18">
 <div>
@@ -1108,7 +1106,7 @@ Name: R002, dtype: float64</code></pre>
 </section>
 <section id="new-columns" class="slide level2">
 <h2>New columns</h2>
-<div id="70f5a11b" class="cell" data-execution_count="19">
+<div id="e6599870" class="cell" data-execution_count="19">
 <div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"nominal_stress_MPa"</span>] <span class="op">=</span> <span class="dv">6</span> <span class="op">*</span> df[<span class="st">"load_N"</span>] <span class="op">*</span> <span class="dv">150</span> <span class="op">/</span> (<span class="dv">40</span> <span class="op">*</span> df[<span class="st">"thickness_mm"</span>] <span class="op">**</span> <span class="dv">2</span>)</span>
 <span id="cb31-2"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"Kt"</span>] <span class="op">=</span> df[<span class="st">"max_stress_MPa"</span>] <span class="op">/</span> df[<span class="st">"nominal_stress_MPa"</span>]</span>
 <span id="cb31-3"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"passes"</span>] <span class="op">=</span> df[<span class="st">"safety_factor"</span>] <span class="op">&gt;=</span> <span class="fl">1.5</span></span>
@@ -1184,12 +1182,12 @@ Name: R002, dtype: float64</code></pre>
 </div>
 <ul>
 <li>column arithmetic is vectorised, like NumPy</li>
-<li><code>Kt</code> — stress concentration (концентрація напружень) from the weld fillet, recovered from the data</li>
+<li><code>Kt</code> — stress concentration <span class="ua">(концентрація напружень)</span> from the weld fillet, recovered from the data</li>
 </ul>
 </section>
 <section id="renaming-dropping-apply" class="slide level2">
 <h2>Renaming, dropping, apply</h2>
-<div id="d2cd1a8d" class="cell" data-execution_count="20">
+<div id="0705dd5f" class="cell" data-execution_count="20">
 <div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a aria-hidden="true" tabindex="-1"></a>small <span class="op">=</span> (df</span>
 <span id="cb32-2"><a aria-hidden="true" tabindex="-1"></a>    .rename(columns<span class="op">=</span>{<span class="st">"fillet_radius_mm"</span>: <span class="st">"r_mm"</span>})</span>
 <span id="cb32-3"><a aria-hidden="true" tabindex="-1"></a>    .drop(columns<span class="op">=</span>[<span class="st">"E_MPa"</span>])</span>
@@ -1210,20 +1208,20 @@ Name: count, dtype: int64</code></pre>
 </section>
 <section id="saving" class="slide level2">
 <h2>Saving</h2>
-<div id="4e231239" class="cell" data-execution_count="21">
+<div id="feb81670" class="cell" data-execution_count="21">
 <div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a aria-hidden="true" tabindex="-1"></a>df.to_csv(<span class="st">"bracket_clean.csv"</span>, index<span class="op">=</span><span class="va">False</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="sourceCode" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a aria-hidden="true" tabindex="-1"></a>df.to_excel(<span class="st">"bracket.xlsx"</span>, index<span class="op">=</span><span class="va">False</span>)      <span class="co"># needs openpyxl</span></span>
 <span id="cb35-2"><a aria-hidden="true" tabindex="-1"></a>df.to_parquet(<span class="st">"bracket.parquet"</span>)              <span class="co"># fast binary, keeps types</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 <section id="your-turn-25-min" class="slide level2">
-<h2>Your turn (25 min)</h2>
+<h2>Your turn <span class="time">25 min</span></h2>
 <div class="exercise">
-<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session09-pandas.ipynb" target="_blank">→ Practice notebook (session09-pandas.ipynb)</a></p>
+<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session09-pandas.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
 <ol type="1">
 <li>Load <code>bracket.csv</code>; how many runs, which types, which ranges?</li>
 <li>How many runs exceed yield (SF &lt; 1)? What share is that?</li>
-<li>Show the 5 runs with the <strong>smallest</strong> safety factor (коефіцієнт запасу) — which inputs do they have in common?</li>
+<li>Show the 5 runs with the <strong>smallest</strong> safety factor <span class="ua">(коефіцієнт запасу)</span> — which inputs do they have in common?</li>
 <li>Add <code>nominal_stress_MPa</code> and <code>Kt</code>. Plot nothing yet — just check: is <code>Kt</code> larger for small or for large fillet radii? (Hint: compare means for <code>r &lt; 3</code> and <code>r &gt; 6</code>.)</li>
 <li>Save runs with SF between 1 and 1.5 (borderline designs) to <code>borderline.csv</code>.</li>
 </ol>
@@ -1238,7 +1236,7 @@ Name: count, dtype: int64</code></pre>
 <li>filter with masks or <code>query</code>; sort with <code>sort_values</code></li>
 <li>new columns by vectorised arithmetic; <code>to_csv</code> to save</li>
 </ul>
-<p><strong>Next session:</strong> data quality (якість даних) — what to do when the file is not clean.</p>
+<p><strong>Next session:</strong> data quality <span class="ua">(якість даних)</span> — what to do when the file is not clean.</p>
 </section>
 <section id="practice-at-home-1-h" class="slide level2">
 <h2>Practice at home (~1 h)</h2>
@@ -1252,7 +1250,7 @@ Name: count, dtype: int64</code></pre>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p>ML for Engineers · kbrzezinska@kse.org.ua</p>
+<p>Session 9 · pandas: loading and inspecting data</p>
 </div>
 </div></div>
 
@@ -1463,6 +1461,90 @@ Name: count, dtype: int64</code></pre>
           RevealZoom
         ]
       });
+    </script>
+    <script>
+    /* Layout v2 helpers.
+       1. Turns every "# Section {.divider}" slide into a small agenda:
+          "Part i of n", finished sections greyed with a tick, current one highlighted, the rest below.
+       2. fit(): shrinks code blocks and tables that are wider than the slide. */
+    (function () {
+      function build() {
+        var divs = Array.prototype.slice.call(document.querySelectorAll('.reveal .slides section.divider'));
+        if (!divs.length || divs[0].querySelector('.div-part')) return;
+        var titles = divs.map(function (d) {
+          var h = d.querySelector('h1');
+          return h ? h.textContent.trim() : '';
+        });
+        divs.forEach(function (d, i) {
+          var h = d.querySelector('h1');
+          if (!h) return;
+          var part = document.createElement('p');
+          part.className = 'div-part';
+          part.textContent = 'Part ' + (i + 1) + ' of ' + divs.length;
+          var done = document.createElement('div');
+          done.className = 'div-done';
+          titles.slice(0, i).forEach(function (t) {
+            var p = document.createElement('p');
+            p.textContent = '✓ ' + t;
+            done.appendChild(p);
+          });
+          var next = document.createElement('div');
+          next.className = 'div-next';
+          titles.slice(i + 1).forEach(function (t) {
+            var p = document.createElement('p');
+            p.textContent = t;
+            next.appendChild(p);
+          });
+          d.insertBefore(part, h);
+          d.insertBefore(done, h);
+          h.parentNode.insertBefore(next, h.nextSibling);
+        });
+      }
+      /* Code and tables that are wider than the slide: shrink just that block, step by step,
+         down to the old code size, so long lines are not cut off. Runs when a slide is shown. */
+      function fitNoLayout(s) {
+        s.querySelectorAll('pre').forEach(function (p) {
+          var el = p.querySelector('code') || p;
+          var f = 0.78;
+          while (el.scrollWidth > el.clientWidth + 1 && f > 0.6) {
+            f -= 0.04;
+            p.style.fontSize = f.toFixed(2) + 'em';
+          }
+        });
+      }
+      function fit(s) {
+        if (!s || s.dataset.fitted) return;
+        s.dataset.fitted = '1';
+        s.querySelectorAll('pre').forEach(function (p) {
+          var el = p.querySelector('code') || p;
+          var f = 0.78;
+          while (el.scrollWidth > el.clientWidth + 1 && f > 0.6) {
+            f -= 0.04;
+            p.style.fontSize = f.toFixed(2) + 'em';
+          }
+        });
+        s.querySelectorAll('table').forEach(function (t) {
+          var w = s.clientWidth;
+          if (t.scrollWidth > w) t.style.fontSize = Math.max(0.45, 0.72 * w / t.scrollWidth).toFixed(2) + 'em';
+        });
+        if (window.Reveal) Reveal.layout();
+      }
+      build();
+      if (window.Reveal && /print-pdf/.test(location.search)) {
+        /* PDF export: every slide is on the page at once; fit them all and never re-layout */
+        Reveal.on('ready', function () {
+          build();
+          document.querySelectorAll('.reveal .slides section').forEach(function (s) {
+            s.dataset.fitted = '';
+            fitNoLayout(s);
+          });
+        });
+      } else if (window.Reveal) {
+        Reveal.on('ready', function () { build(); Reveal.layout(); fit(Reveal.getCurrentSlide()); });
+        Reveal.on('slidechanged', function (e) { fit(e.currentSlide); });
+        if (Reveal.isReady && Reveal.isReady()) { Reveal.layout(); fit(Reveal.getCurrentSlide()); }
+      }
+    })();
     </script>
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {

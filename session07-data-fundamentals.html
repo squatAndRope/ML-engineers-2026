@@ -86,7 +86,7 @@
     code span.va { color: #1e2329; } /* Variable */
     code span.vs { color: #2e6b4f; } /* VerbatimString */
   </style>
-  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-945af54a21f8da4e48c28dbc32812c49.css">
+  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-d87f1d8ce8d25d621f1555a9c3040bcf.css">
   <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -184,12 +184,10 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
+  <p class="module-pill">Module 2 · Data</p>
+  <p class="session-no">Session 7</p>
   <h1 class="title">Data fundamentals</h1>
-  <p class="subtitle">Session 7 · Topic 2.2 · Tue 12 Jan</p>
-
-<div class="quarto-title-authors">
-</div>
-
+  <p class="subtitle">Topic 2.2 · Tue 12 Jan 2027 · 1.5 h</p>
 </section>
 <section id="welcome-back" class="slide level2 center">
 <h2>Welcome back</h2>
@@ -214,7 +212,7 @@
 </section>
 <section id="why-this-matters-for-ml" class="slide level2">
 <h2>Why this matters for ML</h2>
-<p>A surrogate model (сурогатна модель) learns <strong>output = f(inputs)</strong> from examples.</p>
+<p>A surrogate model <span class="ua">(сурогатна модель)</span> learns <strong>output = f(inputs)</strong> from examples.</p>
 <ul>
 <li>it can only be as good as the data: range, density, errors, units</li>
 <li>most of the time in a real ML project goes into data, not models</li>
@@ -297,7 +295,7 @@
 <p><strong>Inputs</strong> — you choose them</p>
 <ul>
 <li>thickness <em>t</em></li>
-<li>fillet radius (радіус галтелі) <em>r</em></li>
+<li>fillet radius <span class="ua">(радіус галтелі)</span> <em>r</em></li>
 <li>load <em>F</em></li>
 <li>modulus <em>E</em></li>
 </ul>
@@ -306,13 +304,13 @@
 <p><strong>Outputs</strong> — the solver computes them</p>
 <ul>
 <li>max stress</li>
-<li>deflection (прогин)</li>
-<li>safety factor (коефіцієнт запасу)</li>
+<li>deflection <span class="ua">(прогин)</span></li>
+<li>safety factor <span class="ua">(коефіцієнт запасу)</span></li>
 </ul>
 <p>In ML: <strong>targets</strong>, <em>y</em></p>
 </div></div>
 <div class="tip">
-<p>Safety factor = 355 / max stress. It is <em>derived</em> from another output, so it adds no new information. Knowing which columns are derived avoids surprises later (data leakage (витік даних), Module 3).</p>
+<p>Safety factor = 355 / max stress. It is <em>derived</em> from another output, so it adds no new information. Knowing which columns are derived avoids surprises later (data leakage <span class="ua">(витік даних)</span>, Module 3).</p>
 </div>
 </section>
 <section id="types-of-variables" class="slide level2">
@@ -470,7 +468,7 @@
 </section>
 <section id="full-factorial-grid" class="slide level2">
 <h2>Full factorial grid</h2>
-<div id="928b4428" class="cell" data-execution_count="1">
+<div id="c94b5f07" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">from</span> itertools <span class="im">import</span> product</span>
 <span id="cb2-2"><a aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-3"><a aria-hidden="true" tabindex="-1"></a>thickness <span class="op">=</span> [<span class="dv">8</span>, <span class="dv">12</span>, <span class="dv">16</span>, <span class="dv">20</span>]</span>
@@ -491,7 +489,7 @@
 </section>
 <section id="random-and-latin-hypercube-sampling" class="slide level2">
 <h2>Random and Latin hypercube sampling</h2>
-<div id="af6620a2" class="cell" data-fig-height="3.6" data-fig-width="11" data-execution_count="2">
+<div id="611f3014" class="cell" data-fig-height="3.6" data-fig-width="11" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -505,7 +503,7 @@
 <section id="practical-rules-for-a-calculation-plan" class="slide level2">
 <h2>Practical rules for a calculation plan</h2>
 <ul>
-<li>define the <strong>domain of applicability</strong> (область застосовності) first: min and max of every input</li>
+<li>define the <strong>domain of applicability</strong> <span class="ua">(область застосовності)</span> first: min and max of every input</li>
 <li>include the corners and the centre (extremes are where models fail)</li>
 <li>record everything: inputs, solver version, mesh, status, date</li>
 <li>keep some runs <strong>aside</strong> for testing (Module 3)</li>
@@ -513,9 +511,9 @@
 </ul>
 </section>
 <section id="your-turn-5-min" class="slide level2">
-<h2>Your turn (5 min)</h2>
+<h2>Your turn <span class="time">5 min</span></h2>
 <div class="exercise">
-<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session07-data-fundamentals.ipynb" target="_blank">→ Practice notebook (session07-data-fundamentals.ipynb)</a></p>
+<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session07-data-fundamentals.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
 <p>With <code>itertools.product</code>, build a full grid for thickness 8–20 mm (step 2), fillet radius {2, 5, 8} mm and load {1000, 2000, 3000} N.</p>
 <ol type="1">
 <li>How many runs is that?</li>
@@ -531,7 +529,7 @@
 </section>
 <section id="reading-a-csv-with-the-standard-library" class="slide level2">
 <h2>Reading a CSV with the standard library</h2>
-<div id="4f7ce6b0" class="cell" data-execution_count="3">
+<div id="4460696b" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
 <span id="cb4-2"><a aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"data/bracket.csv"</span>) <span class="im">as</span> f:</span>
@@ -551,7 +549,7 @@
 </section>
 <section id="computing-statistics-by-hand" class="slide level2">
 <h2>Computing statistics by hand</h2>
-<div id="b7d42ff3" class="cell" data-execution_count="4">
+<div id="73a04d7b" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a>stress <span class="op">=</span> [<span class="bu">float</span>(r[<span class="st">"max_stress_MPa"</span>]) <span class="cf">for</span> r <span class="kw">in</span> rows]</span>
 <span id="cb6-2"><a aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="bu">len</span>(stress)</span>
 <span id="cb6-3"><a aria-hidden="true" tabindex="-1"></a>mean <span class="op">=</span> <span class="bu">sum</span>(stress) <span class="op">/</span> n</span>
@@ -570,9 +568,9 @@
 </div>
 </section>
 <section id="your-turn-15-min" class="slide level2">
-<h2>Your turn (15 min)</h2>
+<h2>Your turn <span class="time">15 min</span></h2>
 <div class="exercise">
-<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session07-data-fundamentals.ipynb" target="_blank">→ Practice notebook (session07-data-fundamentals.ipynb)</a></p>
+<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session07-data-fundamentals.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
 <p>Using <code>bracket.csv</code> and plain Python:</p>
 <ol type="1">
 <li>Find the minimum and maximum of each input column (the domain of applicability).</li>
@@ -605,7 +603,7 @@
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p>ML for Engineers · kbrzezinska@kse.org.ua</p>
+<p>Session 7 · Data fundamentals</p>
 </div>
 </div></div>
 
@@ -816,6 +814,90 @@
           RevealZoom
         ]
       });
+    </script>
+    <script>
+    /* Layout v2 helpers.
+       1. Turns every "# Section {.divider}" slide into a small agenda:
+          "Part i of n", finished sections greyed with a tick, current one highlighted, the rest below.
+       2. fit(): shrinks code blocks and tables that are wider than the slide. */
+    (function () {
+      function build() {
+        var divs = Array.prototype.slice.call(document.querySelectorAll('.reveal .slides section.divider'));
+        if (!divs.length || divs[0].querySelector('.div-part')) return;
+        var titles = divs.map(function (d) {
+          var h = d.querySelector('h1');
+          return h ? h.textContent.trim() : '';
+        });
+        divs.forEach(function (d, i) {
+          var h = d.querySelector('h1');
+          if (!h) return;
+          var part = document.createElement('p');
+          part.className = 'div-part';
+          part.textContent = 'Part ' + (i + 1) + ' of ' + divs.length;
+          var done = document.createElement('div');
+          done.className = 'div-done';
+          titles.slice(0, i).forEach(function (t) {
+            var p = document.createElement('p');
+            p.textContent = '✓ ' + t;
+            done.appendChild(p);
+          });
+          var next = document.createElement('div');
+          next.className = 'div-next';
+          titles.slice(i + 1).forEach(function (t) {
+            var p = document.createElement('p');
+            p.textContent = t;
+            next.appendChild(p);
+          });
+          d.insertBefore(part, h);
+          d.insertBefore(done, h);
+          h.parentNode.insertBefore(next, h.nextSibling);
+        });
+      }
+      /* Code and tables that are wider than the slide: shrink just that block, step by step,
+         down to the old code size, so long lines are not cut off. Runs when a slide is shown. */
+      function fitNoLayout(s) {
+        s.querySelectorAll('pre').forEach(function (p) {
+          var el = p.querySelector('code') || p;
+          var f = 0.78;
+          while (el.scrollWidth > el.clientWidth + 1 && f > 0.6) {
+            f -= 0.04;
+            p.style.fontSize = f.toFixed(2) + 'em';
+          }
+        });
+      }
+      function fit(s) {
+        if (!s || s.dataset.fitted) return;
+        s.dataset.fitted = '1';
+        s.querySelectorAll('pre').forEach(function (p) {
+          var el = p.querySelector('code') || p;
+          var f = 0.78;
+          while (el.scrollWidth > el.clientWidth + 1 && f > 0.6) {
+            f -= 0.04;
+            p.style.fontSize = f.toFixed(2) + 'em';
+          }
+        });
+        s.querySelectorAll('table').forEach(function (t) {
+          var w = s.clientWidth;
+          if (t.scrollWidth > w) t.style.fontSize = Math.max(0.45, 0.72 * w / t.scrollWidth).toFixed(2) + 'em';
+        });
+        if (window.Reveal) Reveal.layout();
+      }
+      build();
+      if (window.Reveal && /print-pdf/.test(location.search)) {
+        /* PDF export: every slide is on the page at once; fit them all and never re-layout */
+        Reveal.on('ready', function () {
+          build();
+          document.querySelectorAll('.reveal .slides section').forEach(function (s) {
+            s.dataset.fitted = '';
+            fitNoLayout(s);
+          });
+        });
+      } else if (window.Reveal) {
+        Reveal.on('ready', function () { build(); Reveal.layout(); fit(Reveal.getCurrentSlide()); });
+        Reveal.on('slidechanged', function (e) { fit(e.currentSlide); });
+        if (Reveal.isReady && Reveal.isReady()) { Reveal.layout(); fit(Reveal.getCurrentSlide()); }
+      }
+    })();
     </script>
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {

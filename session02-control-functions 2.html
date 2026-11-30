@@ -86,7 +86,7 @@
     code span.va { color: #1e2329; } /* Variable */
     code span.vs { color: #2e6b4f; } /* VerbatimString */
   </style>
-  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-945af54a21f8da4e48c28dbc32812c49.css">
+  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-0ecd1c970f388e01eb8f125ba646da0d.css">
   <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -184,16 +184,14 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
+  <p class="module-pill">Module 1 · Python</p>
+  <p class="session-no">Session 2</p>
   <h1 class="title">Control flow and functions</h1>
-  <p class="subtitle">Session 2 · Topic 1.2 · Thu 3 Dec</p>
-
-<div class="quarto-title-authors">
-</div>
-
+  <p class="subtitle">Topic 1.2 · Thu 3 Dec 2026 · 1.5 h</p>
 </section>
 <section id="quick-recap" class="slide level2">
 <h2>Quick recap</h2>
-<div id="3dfee01a" class="cell" data-execution_count="1">
+<div id="dfd0302c" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a>F, L, b, t <span class="op">=</span> <span class="dv">1500</span>, <span class="dv">150</span>, <span class="dv">40</span>, <span class="dv">12</span>           <span class="co"># N, mm, mm, mm</span></span>
 <span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a>sigma_MPa <span class="op">=</span> <span class="dv">6</span> <span class="op">*</span> F <span class="op">*</span> L <span class="op">/</span> (b <span class="op">*</span> t <span class="op">**</span> <span class="dv">2</span>)</span>
 <span id="cb1-3"><a aria-hidden="true" tabindex="-1"></a>sf <span class="op">=</span> <span class="dv">355</span> <span class="op">/</span> sigma_MPa</span>
@@ -225,7 +223,7 @@
 </section>
 <section id="if-elif-else" class="slide level2">
 <h2><code>if</code> / <code>elif</code> / <code>else</code></h2>
-<div id="6862a3ed" class="cell" data-execution_count="2">
+<div id="f44b1b46" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>sf <span class="op">=</span> <span class="fl">1.32</span></span>
 <span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-3"><a aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> sf <span class="op">&gt;=</span> <span class="fl">2.0</span>:</span>
@@ -267,7 +265,7 @@
 </section>
 <section id="conditions-on-several-criteria" class="slide level2">
 <h2>Conditions on several criteria</h2>
-<div id="d0f88a05" class="cell" data-execution_count="3">
+<div id="41fa3e30" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-hidden="true" tabindex="-1"></a>sf, deflection_mm <span class="op">=</span> <span class="fl">1.62</span>, <span class="fl">1.4</span></span>
 <span id="cb7-2"><a aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-3"><a aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> sf <span class="op">&gt;=</span> <span class="fl">1.5</span> <span class="kw">and</span> deflection_mm <span class="op">&lt;=</span> <span class="fl">1.0</span>:</span>
@@ -292,7 +290,7 @@
 </section>
 <section id="for-repeat-for-every-item" class="slide level2">
 <h2><code>for</code>: repeat for every item</h2>
-<div id="74e69c80" class="cell" data-execution_count="4">
+<div id="17ef73b0" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> [<span class="dv">8</span>, <span class="dv">10</span>, <span class="dv">12</span>, <span class="dv">16</span>, <span class="dv">20</span>]:</span>
 <span id="cb9-2"><a aria-hidden="true" tabindex="-1"></a>    sigma <span class="op">=</span> <span class="dv">6</span> <span class="op">*</span> <span class="dv">1500</span> <span class="op">*</span> <span class="dv">150</span> <span class="op">/</span> (<span class="dv">40</span> <span class="op">*</span> t <span class="op">**</span> <span class="dv">2</span>)</span>
 <span id="cb9-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"t = </span><span class="sc">{</span>t<span class="sc">:2d}</span><span class="ss"> mm  -&gt;  sigma = </span><span class="sc">{</span>sigma<span class="sc">:6.1f}</span><span class="ss"> MPa"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -311,7 +309,7 @@ t = 20 mm  -&gt;  sigma =   84.4 MPa</code></pre>
 </section>
 <section id="range-sequences-of-numbers" class="slide level2">
 <h2><code>range()</code>: sequences of numbers</h2>
-<div id="0300dbc7" class="cell" data-execution_count="5">
+<div id="a5b6e91c" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">5</span>)))          <span class="co"># 0 .. 4</span></span>
 <span id="cb11-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">2</span>, <span class="dv">10</span>, <span class="dv">2</span>)))   <span class="co"># start, stop (excluded), step</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -319,7 +317,7 @@ t = 20 mm  -&gt;  sigma =   84.4 MPa</code></pre>
 [2, 4, 6, 8]</code></pre>
 </div>
 </div>
-<div id="82a8bad1" class="cell" data-execution_count="6">
+<div id="dadccdc6" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> <span class="dv">0</span></span>
 <span id="cb13-2"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> load <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">500</span>, <span class="dv">3001</span>, <span class="dv">500</span>):     <span class="co"># 500, 1000, ..., 3000 N</span></span>
 <span id="cb13-3"><a aria-hidden="true" tabindex="-1"></a>    total <span class="op">=</span> total <span class="op">+</span> load</span>
@@ -334,7 +332,7 @@ t = 20 mm  -&gt;  sigma =   84.4 MPa</code></pre>
 </section>
 <section id="counting-and-finding-the-worst-case" class="slide level2">
 <h2>Counting and finding the worst case</h2>
-<div id="f752cbb6" class="cell" data-execution_count="7">
+<div id="a3c1b045" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a aria-hidden="true" tabindex="-1"></a>n_fail <span class="op">=</span> <span class="dv">0</span></span>
 <span id="cb15-2"><a aria-hidden="true" tabindex="-1"></a>worst_sf <span class="op">=</span> <span class="bu">float</span>(<span class="st">"inf"</span>)</span>
 <span id="cb15-3"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> load <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">500</span>, <span class="dv">3001</span>, <span class="dv">250</span>):</span>
@@ -356,7 +354,7 @@ t = 20 mm  -&gt;  sigma =   84.4 MPa</code></pre>
 <section id="while-repeat-until-a-condition-changes" class="slide level2">
 <h2><code>while</code>: repeat until a condition changes</h2>
 <p>Find the smallest thickness (step 0.5 mm) that gives SF ≥ 1.5:</p>
-<div id="3d019a7c" class="cell" data-execution_count="8">
+<div id="bbcb2543" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> <span class="fl">6.0</span></span>
 <span id="cb17-2"><a aria-hidden="true" tabindex="-1"></a>sf <span class="op">=</span> <span class="dv">0</span></span>
 <span id="cb17-3"><a aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> sf <span class="op">&lt;</span> <span class="fl">1.5</span>:</span>
@@ -374,7 +372,7 @@ t = 20 mm  -&gt;  sigma =   84.4 MPa</code></pre>
 </section>
 <section id="break-and-continue" class="slide level2">
 <h2><code>break</code> and <code>continue</code></h2>
-<div id="a170be6d" class="cell" data-execution_count="9">
+<div id="146fe75f" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> [<span class="dv">8</span>, <span class="dv">10</span>, <span class="dv">12</span>, <span class="dv">14</span>, <span class="dv">16</span>]:</span>
 <span id="cb19-2"><a aria-hidden="true" tabindex="-1"></a>    sigma <span class="op">=</span> <span class="dv">6</span> <span class="op">*</span> <span class="dv">1500</span> <span class="op">*</span> <span class="dv">150</span> <span class="op">/</span> (<span class="dv">40</span> <span class="op">*</span> t <span class="op">**</span> <span class="dv">2</span>)</span>
 <span id="cb19-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> sigma <span class="op">&gt;</span> <span class="dv">355</span>:</span>
@@ -388,7 +386,7 @@ t = 20 mm  -&gt;  sigma =   84.4 MPa</code></pre>
 </section>
 <section id="a-safe-while-a-limit-on-iterations" class="slide level2">
 <h2>A safe <code>while</code>: a limit on iterations</h2>
-<div id="4a0c9746" class="cell" data-execution_count="10">
+<div id="828d5bbf" class="cell" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a aria-hidden="true" tabindex="-1"></a>t, sf, n_iter <span class="op">=</span> <span class="fl">6.0</span>, <span class="dv">0</span>, <span class="dv">0</span></span>
 <span id="cb21-2"><a aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> sf <span class="op">&lt;</span> <span class="fl">1.5</span>:</span>
 <span id="cb21-3"><a aria-hidden="true" tabindex="-1"></a>    n_iter <span class="op">+=</span> <span class="dv">1</span></span>
@@ -407,9 +405,9 @@ t = 20 mm  -&gt;  sigma =   84.4 MPa</code></pre>
 </ul>
 </section>
 <section id="your-turn-10-min" class="slide level2">
-<h2>Your turn (10 min)</h2>
+<h2>Your turn <span class="time">10 min</span></h2>
 <div class="exercise">
-<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session02-control-functions.ipynb" target="_blank">→ Practice notebook (session02-control-functions.ipynb)</a></p>
+<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session02-control-functions.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
 <p>Loads from 500 N to 3000 N in steps of 250 N, thickness 12 mm.</p>
 <ol type="1">
 <li>For each load print the stress and <code>"OK"</code> or <code>"FAIL"</code> (SF below 1.5 = fail).</li>
@@ -434,7 +432,7 @@ t = 20 mm  -&gt;  sigma =   84.4 MPa</code></pre>
 </section>
 <section id="defining-a-function" class="slide level2">
 <h2>Defining a function</h2>
-<div id="58206398" class="cell" data-execution_count="11">
+<div id="1e61afce" class="cell" data-execution_count="11">
 <div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> bending_stress(F, L, b, t):</span>
 <span id="cb23-2"><a aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Max bending stress of a rectangular cantilever, MPa (F in N, lengths in mm)."""</span></span>
 <span id="cb23-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">6</span> <span class="op">*</span> F <span class="op">*</span> L <span class="op">/</span> (b <span class="op">*</span> t <span class="op">**</span> <span class="dv">2</span>)</span>
@@ -453,7 +451,7 @@ t = 20 mm  -&gt;  sigma =   84.4 MPa</code></pre>
 </section>
 <section id="default-values-and-keyword-arguments" class="slide level2">
 <h2>Default values and keyword arguments</h2>
-<div id="b80df468" class="cell" data-execution_count="12">
+<div id="49f97d1e" class="cell" data-execution_count="12">
 <div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> bending_stress(F, t, L<span class="op">=</span><span class="dv">150</span>, b<span class="op">=</span><span class="dv">40</span>):</span>
 <span id="cb25-2"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">6</span> <span class="op">*</span> F <span class="op">*</span> L <span class="op">/</span> (b <span class="op">*</span> t <span class="op">**</span> <span class="dv">2</span>)</span>
 <span id="cb25-3"><a aria-hidden="true" tabindex="-1"></a></span>
@@ -473,7 +471,7 @@ t = 20 mm  -&gt;  sigma =   84.4 MPa</code></pre>
 </section>
 <section id="functions-calling-functions" class="slide level2">
 <h2>Functions calling functions</h2>
-<div id="d79a3dd4" class="cell" data-execution_count="13">
+<div id="40ed73bf" class="cell" data-execution_count="13">
 <div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> safety_factor(stress_MPa, yield_MPa<span class="op">=</span><span class="dv">355</span>):</span>
 <span id="cb27-2"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> yield_MPa <span class="op">/</span> stress_MPa</span>
 <span id="cb27-3"><a aria-hidden="true" tabindex="-1"></a></span>
@@ -495,7 +493,7 @@ F=2500 N, t=10 mm: SF=0.63 FAIL</code></pre>
 </section>
 <section id="returning-several-values" class="slide level2">
 <h2>Returning several values</h2>
-<div id="72f2f08d" class="cell" data-execution_count="14">
+<div id="94c21618" class="cell" data-execution_count="14">
 <div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> bracket_response(F, t, L<span class="op">=</span><span class="dv">150</span>, b<span class="op">=</span><span class="dv">40</span>, E<span class="op">=</span><span class="dv">200_000</span>):</span>
 <span id="cb29-2"><a aria-hidden="true" tabindex="-1"></a>    stress <span class="op">=</span> <span class="dv">6</span> <span class="op">*</span> F <span class="op">*</span> L <span class="op">/</span> (b <span class="op">*</span> t <span class="op">**</span> <span class="dv">2</span>)</span>
 <span id="cb29-3"><a aria-hidden="true" tabindex="-1"></a>    deflection <span class="op">=</span> <span class="dv">4</span> <span class="op">*</span> F <span class="op">*</span> L <span class="op">**</span> <span class="dv">3</span> <span class="op">/</span> (E <span class="op">*</span> b <span class="op">*</span> t <span class="op">**</span> <span class="dv">3</span>)</span>
@@ -514,7 +512,7 @@ F=2500 N, t=10 mm: SF=0.63 FAIL</code></pre>
 </section>
 <section id="variables-inside-functions-stay-inside" class="slide level2">
 <h2>Variables inside functions stay inside</h2>
-<div id="a2bb7919" class="cell" data-execution_count="15">
+<div id="4cdb4989" class="cell" data-execution_count="15">
 <div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> area(b, t):</span>
 <span id="cb31-2"><a aria-hidden="true" tabindex="-1"></a>    result <span class="op">=</span> b <span class="op">*</span> t</span>
 <span id="cb31-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> result</span>
@@ -532,7 +530,7 @@ F=2500 N, t=10 mm: SF=0.63 FAIL</code></pre>
 </section>
 <section id="checking-inputs-inside-a-function" class="slide level2">
 <h2>Checking inputs inside a function</h2>
-<div id="d28384cb" class="cell" data-execution_count="16">
+<div id="e13c6a09" class="cell" data-execution_count="16">
 <div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> bending_stress(F, t, L<span class="op">=</span><span class="dv">150</span>, b<span class="op">=</span><span class="dv">40</span>):</span>
 <span id="cb33-2"><a aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Max bending stress, MPa. F in N, t, L, b in mm."""</span></span>
 <span id="cb33-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> t <span class="op">&lt;=</span> <span class="dv">0</span> <span class="kw">or</span> b <span class="op">&lt;=</span> <span class="dv">0</span>:</span>
@@ -550,12 +548,12 @@ F=2500 N, t=10 mm: SF=0.63 FAIL</code></pre>
 </ul>
 </section>
 <section id="practice-25-min" class="slide level2">
-<h2>Practice (25 min)</h2>
+<h2>Practice <span class="time">25 min</span></h2>
 <div class="exercise">
-<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session02-control-functions.ipynb" target="_blank">→ Practice notebook (session02-control-functions.ipynb)</a></p>
+<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session02-control-functions.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
 <ol type="1">
 <li>Write <code>deflection(F, t, L=150, b=40, E=200_000)</code> with a docstring.</li>
-<li>Write <code>is_acceptable(F, t, sf_min=1.5, max_deflection=2.0)</code> that returns <code>True</code> only if <strong>both</strong> the stress and the deflection (прогин) criteria are met.</li>
+<li>Write <code>is_acceptable(F, t, sf_min=1.5, max_deflection=2.0)</code> that returns <code>True</code> only if <strong>both</strong> the stress and the deflection <span class="ua">(прогин)</span> criteria are met.</li>
 <li>Loop over thicknesses 8–20 mm (step 1) for F = 2000 N and print the first thickness that is acceptable.</li>
 <li>Write <code>min_thickness(F, step=0.5)</code> with a <code>while</code> loop and an iteration limit. Check it for F = 1000, 2000 and 3000 N.</li>
 </ol>
@@ -585,7 +583,7 @@ F=2500 N, t=10 mm: SF=0.63 FAIL</code></pre>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p>ML for Engineers · kbrzezinska@kse.org.ua</p>
+<p>Session 2 · Control flow and functions</p>
 </div>
 </div></div>
 
@@ -796,6 +794,90 @@ F=2500 N, t=10 mm: SF=0.63 FAIL</code></pre>
           RevealZoom
         ]
       });
+    </script>
+    <script>
+    /* Layout v2 helpers.
+       1. Turns every "# Section {.divider}" slide into a small agenda:
+          "Part i of n", finished sections greyed with a tick, current one highlighted, the rest below.
+       2. fit(): shrinks code blocks and tables that are wider than the slide. */
+    (function () {
+      function build() {
+        var divs = Array.prototype.slice.call(document.querySelectorAll('.reveal .slides section.divider'));
+        if (!divs.length || divs[0].querySelector('.div-part')) return;
+        var titles = divs.map(function (d) {
+          var h = d.querySelector('h1');
+          return h ? h.textContent.trim() : '';
+        });
+        divs.forEach(function (d, i) {
+          var h = d.querySelector('h1');
+          if (!h) return;
+          var part = document.createElement('p');
+          part.className = 'div-part';
+          part.textContent = 'Part ' + (i + 1) + ' of ' + divs.length;
+          var done = document.createElement('div');
+          done.className = 'div-done';
+          titles.slice(0, i).forEach(function (t) {
+            var p = document.createElement('p');
+            p.textContent = '✓ ' + t;
+            done.appendChild(p);
+          });
+          var next = document.createElement('div');
+          next.className = 'div-next';
+          titles.slice(i + 1).forEach(function (t) {
+            var p = document.createElement('p');
+            p.textContent = t;
+            next.appendChild(p);
+          });
+          d.insertBefore(part, h);
+          d.insertBefore(done, h);
+          h.parentNode.insertBefore(next, h.nextSibling);
+        });
+      }
+      /* Code and tables that are wider than the slide: shrink just that block, step by step,
+         down to the old code size, so long lines are not cut off. Runs when a slide is shown. */
+      function fitNoLayout(s) {
+        s.querySelectorAll('pre').forEach(function (p) {
+          var el = p.querySelector('code') || p;
+          var f = 0.78;
+          while (el.scrollWidth > el.clientWidth + 1 && f > 0.6) {
+            f -= 0.04;
+            p.style.fontSize = f.toFixed(2) + 'em';
+          }
+        });
+      }
+      function fit(s) {
+        if (!s || s.dataset.fitted) return;
+        s.dataset.fitted = '1';
+        s.querySelectorAll('pre').forEach(function (p) {
+          var el = p.querySelector('code') || p;
+          var f = 0.78;
+          while (el.scrollWidth > el.clientWidth + 1 && f > 0.6) {
+            f -= 0.04;
+            p.style.fontSize = f.toFixed(2) + 'em';
+          }
+        });
+        s.querySelectorAll('table').forEach(function (t) {
+          var w = s.clientWidth;
+          if (t.scrollWidth > w) t.style.fontSize = Math.max(0.45, 0.72 * w / t.scrollWidth).toFixed(2) + 'em';
+        });
+        if (window.Reveal) Reveal.layout();
+      }
+      build();
+      if (window.Reveal && /print-pdf/.test(location.search)) {
+        /* PDF export: every slide is on the page at once; fit them all and never re-layout */
+        Reveal.on('ready', function () {
+          build();
+          document.querySelectorAll('.reveal .slides section').forEach(function (s) {
+            s.dataset.fitted = '';
+            fitNoLayout(s);
+          });
+        });
+      } else if (window.Reveal) {
+        Reveal.on('ready', function () { build(); Reveal.layout(); fit(Reveal.getCurrentSlide()); });
+        Reveal.on('slidechanged', function (e) { fit(e.currentSlide); });
+        if (Reveal.isReady && Reveal.isReady()) { Reveal.layout(); fit(Reveal.getCurrentSlide()); }
+      }
+    })();
     </script>
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {

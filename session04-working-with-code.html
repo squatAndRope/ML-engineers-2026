@@ -86,7 +86,7 @@
     code span.va { color: #1e2329; } /* Variable */
     code span.vs { color: #2e6b4f; } /* VerbatimString */
   </style>
-  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-945af54a21f8da4e48c28dbc32812c49.css">
+  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-421b49b8a58e36772106addb66d89cbf.css">
   <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -184,16 +184,14 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
+  <p class="module-pill">Module 1 · Python</p>
+  <p class="session-no">Session 4</p>
   <h1 class="title">Working with code</h1>
-  <p class="subtitle">Session 4 · Topic 1.4 · Thu 10 Dec</p>
-
-<div class="quarto-title-authors">
-</div>
-
+  <p class="subtitle">Topic 1.4 · Thu 10 Dec 2026 · 1.5 h</p>
 </section>
 <section id="quick-recap" class="slide level2">
 <h2>Quick recap</h2>
-<div id="148cae6c" class="cell" data-execution_count="1">
+<div id="3b158f93" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> bending_stress(F, t, L<span class="op">=</span><span class="dv">150</span>, b<span class="op">=</span><span class="dv">40</span>):</span>
 <span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Max bending stress of a rectangular cantilever, MPa."""</span></span>
 <span id="cb1-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">6</span> <span class="op">*</span> F <span class="op">*</span> L <span class="op">/</span> (b <span class="op">*</span> t <span class="op">**</span> <span class="dv">2</span>)</span>
@@ -214,7 +212,7 @@
 <div class="agenda">
 <ol type="1">
 <li>f-strings for reports</li>
-<li>Errors: reading a traceback (трасування помилки)</li>
+<li>Errors: reading a traceback <span class="ua">(трасування помилки)</span></li>
 <li>Handling expected problems: <code>try</code> / <code>except</code></li>
 <li>Objects, attributes, methods</li>
 <li>Files and paths</li>
@@ -229,7 +227,7 @@
 </section>
 <section id="formatting-numbers" class="slide level2">
 <h2>Formatting numbers</h2>
-<div id="1fbef42b" class="cell" data-execution_count="2">
+<div id="4f39b9ac" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>sigma, sf, n <span class="op">=</span> <span class="fl">287.456</span>, <span class="fl">1.23456</span>, <span class="dv">7</span></span>
 <span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>sigma<span class="sc">:.1f}</span><span class="ss"> MPa | </span><span class="sc">{</span>sf<span class="sc">:.2f}</span><span class="ss"> | </span><span class="sc">{</span>sigma<span class="sc">:.3e}</span><span class="ss"> | </span><span class="sc">{</span>sf<span class="sc">:.0%}</span><span class="ss">"</span>)</span>
 <span id="cb3-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"[</span><span class="sc">{</span>n<span class="sc">:5d}</span><span class="ss">] [</span><span class="sc">{</span>n<span class="sc">:&lt;5d}</span><span class="ss">] [</span><span class="sc">{</span>n<span class="sc">:05d}</span><span class="ss">]"</span>)</span>
@@ -271,7 +269,7 @@ R001       287.5</code></pre>
 </section>
 <section id="debug-output-in-one-go" class="slide level2">
 <h2>Debug output in one go</h2>
-<div id="777df269" class="cell" data-execution_count="3">
+<div id="ff686bc0" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-hidden="true" tabindex="-1"></a>F, t <span class="op">=</span> <span class="dv">1500</span>, <span class="dv">12</span></span>
 <span id="cb5-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>F<span class="op">=</span><span class="sc">}</span><span class="ss">, </span><span class="sc">{</span>t<span class="op">=</span><span class="sc">}</span><span class="ss">, </span><span class="sc">{</span>bending_stress(F, t)<span class="op">=</span><span class="sc">:.1f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -289,7 +287,7 @@ R001       287.5</code></pre>
 </section>
 <section id="errors-are-normal" class="slide level2">
 <h2>Errors are normal</h2>
-<div id="ae599c54" class="cell" data-execution_count="4">
+<div id="cfc164e9" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-hidden="true" tabindex="-1"></a>loads <span class="op">=</span> [<span class="dv">500</span>, <span class="dv">1000</span>, <span class="dv">1500</span>]</span>
 <span id="cb7-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(loads[<span class="dv">3</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-error">
@@ -313,7 +311,7 @@ R001       287.5</code></pre>
 </section>
 <section id="a-traceback-through-functions" class="slide level2 smaller">
 <h2>A traceback through functions</h2>
-<div id="85cf8354" class="cell" data-execution_count="5">
+<div id="2860ab7b" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> safety_factor(F, t):</span>
 <span id="cb8-2"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">355</span> <span class="op">/</span> bending_stress(F, t)</span>
 <span id="cb8-3"><a aria-hidden="true" tabindex="-1"></a></span>
@@ -399,7 +397,7 @@ R001       287.5</code></pre>
 </section>
 <section id="debugging-tools-you-already-have" class="slide level2 smaller">
 <h2>Debugging tools you already have</h2>
-<div id="a087ebb5" class="cell" data-execution_count="6">
+<div id="eafad2cc" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> safety_factor(F, t):</span>
 <span id="cb9-2"><a aria-hidden="true" tabindex="-1"></a>    s <span class="op">=</span> bending_stress(F, t)</span>
 <span id="cb9-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"DEBUG stress ="</span>, s)          <span class="co"># look inside</span></span>
@@ -418,7 +416,7 @@ R001       287.5</code></pre>
 <li>test with simple numbers you can check by hand</li>
 <li><code>assert</code> — stop if something is not as expected:</li>
 </ul>
-<div id="e21afcd5" class="cell" data-execution_count="7">
+<div id="84ce3d29" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> <span class="op">-</span><span class="dv">12</span></span>
 <span id="cb12-2"><a aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> t <span class="op">&gt;</span> <span class="dv">0</span>, <span class="ss">f"thickness must be positive, got </span><span class="sc">{</span>t<span class="sc">}</span><span class="ss">"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-error">
@@ -436,7 +434,7 @@ R001       287.5</code></pre>
 </section>
 <section id="handling-expected-problems-try-except" class="slide level2">
 <h2>Handling expected problems: <code>try</code> / <code>except</code></h2>
-<div id="3f84d56a" class="cell" data-execution_count="8">
+<div id="e5fe213b" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a aria-hidden="true" tabindex="-1"></a>values <span class="op">=</span> [<span class="st">"12.5"</span>, <span class="st">"13"</span>, <span class="st">"n/a"</span>, <span class="st">"11.8"</span>]</span>
 <span id="cb13-2"><a aria-hidden="true" tabindex="-1"></a>clean <span class="op">=</span> []</span>
 <span id="cb13-3"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> v <span class="kw">in</span> values:</span>
@@ -456,7 +454,7 @@ R001       287.5</code></pre>
 </section>
 <section id="else-and-finally" class="slide level2">
 <h2><code>else</code> and <code>finally</code></h2>
-<div id="13bf1348" class="cell" data-execution_count="9">
+<div id="2f777ead" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> parse_load(text):</span>
 <span id="cb15-2"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
 <span id="cb15-3"><a aria-hidden="true" tabindex="-1"></a>        value <span class="op">=</span> <span class="bu">float</span>(text.replace(<span class="st">","</span>, <span class="st">"."</span>))</span>
@@ -482,7 +480,7 @@ R001       287.5</code></pre>
 </section>
 <section id="everything-is-an-object" class="slide level2">
 <h2>Everything is an object</h2>
-<div id="dc5c5f32" class="cell" data-execution_count="10">
+<div id="d1ffad51" class="cell" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a aria-hidden="true" tabindex="-1"></a>material <span class="op">=</span> <span class="st">"  S355 steel "</span></span>
 <span id="cb17-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(material.strip().upper())          <span class="co"># methods: functions attached to the value</span></span>
 <span id="cb17-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(material.count(<span class="st">"s"</span>), material.split())</span>
@@ -513,7 +511,7 @@ R001       287.5</code></pre>
 </section>
 <section id="paths-with-pathlib" class="slide level2">
 <h2>Paths with <code>pathlib</code></h2>
-<div id="11e7d907" class="cell" data-execution_count="11">
+<div id="37183dfe" class="cell" data-execution_count="11">
 <div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
 <span id="cb19-2"><a aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb19-3"><a aria-hidden="true" tabindex="-1"></a>data_dir <span class="op">=</span> Path(<span class="st">"data"</span>)</span>
@@ -532,7 +530,7 @@ R001       287.5</code></pre>
 </section>
 <section id="writing-and-reading-a-text-file" class="slide level2">
 <h2>Writing and reading a text file</h2>
-<div id="cbacc493" class="cell" data-execution_count="12">
+<div id="b5993848" class="cell" data-execution_count="12">
 <div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"results.txt"</span>, <span class="st">"w"</span>) <span class="im">as</span> f:</span>
 <span id="cb21-2"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> t <span class="kw">in</span> [<span class="dv">10</span>, <span class="dv">12</span>, <span class="dv">14</span>]:</span>
 <span id="cb21-3"><a aria-hidden="true" tabindex="-1"></a>        f.write(<span class="ss">f"</span><span class="sc">{</span>t<span class="sc">}</span><span class="ss">,</span><span class="sc">{</span>bending_stress(<span class="dv">1500</span>, t)<span class="sc">:.1f}</span><span class="ch">\n</span><span class="ss">"</span>)</span>
@@ -555,7 +553,7 @@ R001       287.5</code></pre>
 </section>
 <section id="csv-with-the-standard-library" class="slide level2">
 <h2>CSV with the standard library</h2>
-<div id="0deeda46" class="cell" data-execution_count="13">
+<div id="2ffd38ee" class="cell" data-execution_count="13">
 <div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
 <span id="cb23-2"><a aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-3"><a aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"data/bracket.csv"</span>, newline<span class="op">=</span><span class="st">""</span>) <span class="im">as</span> f:</span>
@@ -578,7 +576,7 @@ R001       287.5</code></pre>
 </section>
 <section id="import-use-code-written-by-others" class="slide level2">
 <h2><code>import</code>: use code written by others</h2>
-<div id="2f44a488" class="cell" data-execution_count="14">
+<div id="24b4915d" class="cell" data-execution_count="14">
 <div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
 <span id="cb25-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(math.pi, math.sqrt(<span class="dv">2</span>), math.radians(<span class="dv">30</span>))</span>
 <span id="cb25-3"><a aria-hidden="true" tabindex="-1"></a></span>
@@ -623,9 +621,9 @@ R001       287.5</code></pre>
 </ul>
 </section>
 <section id="practice-30-min" class="slide level2">
-<h2>Practice (30 min)</h2>
+<h2>Practice <span class="time">30 min</span></h2>
 <div class="exercise">
-<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session04-working-with-code.ipynb" target="_blank">→ Practice notebook (session04-working-with-code.ipynb)</a></p>
+<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session04-working-with-code.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
 <ol type="1">
 <li>Write five runs (<code>run_id</code>, <code>thickness_mm</code>, <code>load_N</code>, <code>stress_MPa</code>) to <code>runs.csv</code> (header line + one line per run).</li>
 <li>Read the file back, convert the numbers and compute the mean stress with <code>statistics.mean</code>.</li>
@@ -645,7 +643,7 @@ R001       287.5</code></pre>
 <li><code>pathlib</code> and relative paths; <code>with open(...)</code>, lines are strings</li>
 <li><code>import</code> modules; put checked functions in your own <code>.py</code> file</li>
 </ul>
-<p><strong>Next session:</strong> your own Python environment and reproducibility (відтворюваність).</p>
+<p><strong>Next session:</strong> your own Python environment and reproducibility <span class="ua">(відтворюваність)</span>.</p>
 </section>
 <section id="practice-at-home-1-h" class="slide level2">
 <h2>Practice at home (~1 h)</h2>
@@ -660,7 +658,7 @@ R001       287.5</code></pre>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p>ML for Engineers · kbrzezinska@kse.org.ua</p>
+<p>Session 4 · Working with code</p>
 </div>
 </div></div>
 
@@ -871,6 +869,90 @@ R001       287.5</code></pre>
           RevealZoom
         ]
       });
+    </script>
+    <script>
+    /* Layout v2 helpers.
+       1. Turns every "# Section {.divider}" slide into a small agenda:
+          "Part i of n", finished sections greyed with a tick, current one highlighted, the rest below.
+       2. fit(): shrinks code blocks and tables that are wider than the slide. */
+    (function () {
+      function build() {
+        var divs = Array.prototype.slice.call(document.querySelectorAll('.reveal .slides section.divider'));
+        if (!divs.length || divs[0].querySelector('.div-part')) return;
+        var titles = divs.map(function (d) {
+          var h = d.querySelector('h1');
+          return h ? h.textContent.trim() : '';
+        });
+        divs.forEach(function (d, i) {
+          var h = d.querySelector('h1');
+          if (!h) return;
+          var part = document.createElement('p');
+          part.className = 'div-part';
+          part.textContent = 'Part ' + (i + 1) + ' of ' + divs.length;
+          var done = document.createElement('div');
+          done.className = 'div-done';
+          titles.slice(0, i).forEach(function (t) {
+            var p = document.createElement('p');
+            p.textContent = '✓ ' + t;
+            done.appendChild(p);
+          });
+          var next = document.createElement('div');
+          next.className = 'div-next';
+          titles.slice(i + 1).forEach(function (t) {
+            var p = document.createElement('p');
+            p.textContent = t;
+            next.appendChild(p);
+          });
+          d.insertBefore(part, h);
+          d.insertBefore(done, h);
+          h.parentNode.insertBefore(next, h.nextSibling);
+        });
+      }
+      /* Code and tables that are wider than the slide: shrink just that block, step by step,
+         down to the old code size, so long lines are not cut off. Runs when a slide is shown. */
+      function fitNoLayout(s) {
+        s.querySelectorAll('pre').forEach(function (p) {
+          var el = p.querySelector('code') || p;
+          var f = 0.78;
+          while (el.scrollWidth > el.clientWidth + 1 && f > 0.6) {
+            f -= 0.04;
+            p.style.fontSize = f.toFixed(2) + 'em';
+          }
+        });
+      }
+      function fit(s) {
+        if (!s || s.dataset.fitted) return;
+        s.dataset.fitted = '1';
+        s.querySelectorAll('pre').forEach(function (p) {
+          var el = p.querySelector('code') || p;
+          var f = 0.78;
+          while (el.scrollWidth > el.clientWidth + 1 && f > 0.6) {
+            f -= 0.04;
+            p.style.fontSize = f.toFixed(2) + 'em';
+          }
+        });
+        s.querySelectorAll('table').forEach(function (t) {
+          var w = s.clientWidth;
+          if (t.scrollWidth > w) t.style.fontSize = Math.max(0.45, 0.72 * w / t.scrollWidth).toFixed(2) + 'em';
+        });
+        if (window.Reveal) Reveal.layout();
+      }
+      build();
+      if (window.Reveal && /print-pdf/.test(location.search)) {
+        /* PDF export: every slide is on the page at once; fit them all and never re-layout */
+        Reveal.on('ready', function () {
+          build();
+          document.querySelectorAll('.reveal .slides section').forEach(function (s) {
+            s.dataset.fitted = '';
+            fitNoLayout(s);
+          });
+        });
+      } else if (window.Reveal) {
+        Reveal.on('ready', function () { build(); Reveal.layout(); fit(Reveal.getCurrentSlide()); });
+        Reveal.on('slidechanged', function (e) { fit(e.currentSlide); });
+        if (Reveal.isReady && Reveal.isReady()) { Reveal.layout(); fit(Reveal.getCurrentSlide()); }
+      }
+    })();
     </script>
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {

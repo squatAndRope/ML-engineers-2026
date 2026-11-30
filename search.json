@@ -45,8 +45,8 @@
     "objectID": "session26-case2-defence.html#acceptance-criteria-критерії-приймання",
     "href": "session26-case2-defence.html#acceptance-criteria-критерії-приймання",
     "title": "Case 2 defence",
-    "section": "Acceptance criteria (критерії приймання)",
-    "text": "Acceptance criteria (критерії приймання)\nA case passes only if all four hold:\n\naccuracy is assessed on an independent test set, not the one used for tuning\nerror is in engineering terms — MaxAE as % of yield strength (or allowable deflection (прогин)), not only R²\nmodel behaviour outside the domain of applicability (область застосовності) is shown\nthe model passport (паспорт моделі) is complete: domain, data volume and source, accuracy, package versions\n\n\nA formal R² = 0.99 without these points is not an acceptance."
+    "section": "Acceptance criteria критерії приймання",
+    "text": "Acceptance criteria критерії приймання\nA case passes only if all four hold:\n\naccuracy is assessed on an independent test set, not the one used for tuning\nerror is in engineering terms — MaxAE as % of yield strength (or allowable deflection (прогин)), not only R²\nmodel behaviour outside the domain of applicability (область застосовності) is shown\nthe model passport (паспорт моделі) is complete: domain, data volume and source, accuracy, package versions\n\n\nA formal R² = 0.99 without these points is not an acceptance."
   },
   {
     "objectID": "session26-case2-defence.html#summary",
@@ -101,8 +101,8 @@
     "objectID": "session24-optimisation.html#practice-40-min",
     "href": "session24-optimisation.html#practice-40-min",
     "title": "Optimisation and training diagnostics",
-    "section": "Practice (40 min)",
-    "text": "Practice (40 min)\n\n\nTune training hyperparameters systematically\nDiagnose problems from loss curves\nBring the model to the required accuracy"
+    "section": "Practice 40 min",
+    "text": "Practice 40 min\n\n\nTune training hyperparameters systematically\nDiagnose problems from loss curves\nBring the model to the required accuracy"
   },
   {
     "objectID": "session24-optimisation.html#summary",
@@ -157,8 +157,8 @@
     "objectID": "session22-nn-intro.html#practice-40-min",
     "href": "session22-nn-intro.html#practice-40-min",
     "title": "Introduction to neural networks",
-    "section": "Practice (40 min)",
-    "text": "Practice (40 min)\n\n\nImplement the simplest network by hand in PyTorch\nFollow the forward and backward passes step by step"
+    "section": "Practice 40 min",
+    "text": "Practice 40 min\n\n\nImplement the simplest network by hand in PyTorch\nFollow the forward and backward passes step by step"
   },
   {
     "objectID": "session22-nn-intro.html#case-2-issued",
@@ -220,8 +220,8 @@
     "objectID": "session20-unsupervised.html#practice-40-min",
     "href": "session20-unsupervised.html#practice-40-min",
     "title": "Unsupervised learning",
-    "section": "Practice (40 min)",
-    "text": "Practice (40 min)\n\n\nPerform k-means clustering and evaluate the result\nVisualise the data with PCA and t-SNE\nDetect anomalies with Isolation forest and explain which records an expert should look at first"
+    "section": "Practice 40 min",
+    "text": "Practice 40 min\n\n\nPerform k-means clustering and evaluate the result\nVisualise the data with PCA and t-SNE\nDetect anomalies with Isolation forest and explain which records an expert should look at first"
   },
   {
     "objectID": "session20-unsupervised.html#summary",
@@ -276,8 +276,8 @@
     "objectID": "session18-validation.html#practice-40-min",
     "href": "session18-validation.html#practice-40-min",
     "title": "Model validation and regularisation",
-    "section": "Practice (40 min)",
-    "text": "Practice (40 min)\n\n\nShow overfitting and underfitting by varying model complexity\nReproduce a data-leakage example (same design variant in train and test) and fix it with group K-Fold\nEvaluate a model with K-Fold\nCompare Ridge, Lasso and ElasticNet"
+    "section": "Practice 40 min",
+    "text": "Practice 40 min\n\n\nShow overfitting and underfitting by varying model complexity\nReproduce a data-leakage example (same design variant in train and test) and fix it with group K-Fold\nEvaluate a model with K-Fold\nCompare Ridge, Lasso and ElasticNet"
   },
   {
     "objectID": "session18-validation.html#summary",
@@ -332,8 +332,8 @@
     "objectID": "session16-linear-regression.html#practice-40-min",
     "href": "session16-linear-regression.html#practice-40-min",
     "title": "Regression: linear regression",
-    "section": "Practice (40 min)",
-    "text": "Practice (40 min)\n\n\nBuild a linear regression on the bracket dataset and check the assumptions\nImplement gradient descent and compare with least squares\nCompute quality metrics"
+    "section": "Practice 40 min",
+    "text": "Practice 40 min\n\n\nBuild a linear regression on the bracket dataset and check the assumptions\nImplement gradient descent and compare with least squares\nCompute quality metrics"
   },
   {
     "objectID": "session16-linear-regression.html#summary",
@@ -367,8 +367,8 @@
     "objectID": "session14-workshop.html#task-60-min",
     "href": "session14-workshop.html#task-60-min",
     "title": "Modules 1–2 workshop: from raw export to findings",
-    "section": "Task (60 min)",
-    "text": "Task (60 min)\n\n→ Practice notebook (session14-workshop.ipynb)\nOption A — course data. Starting from bracket_raw.csv only:\n\nproduce a clean table identical in structure to bracket.csv; list every cleaning decision in a markdown cell\nanswer: which parameter has the strongest effect on the safety factor (коефіцієнт запасу)? Show it with one plot\nwhich runs are borderline (1 ≤ SF &lt; 1.5)? Save them to borderline.csv\nmake the 2 × 2 data sheet figure\n\nOption B — your own data. The same steps on results of your own calculations (if the data may leave your organisation; otherwise anonymise or use Option A)."
+    "section": "Task 60 min",
+    "text": "Task 60 min\n\nOpen in Colab\nOption A — course data. Starting from bracket_raw.csv only:\n\nproduce a clean table identical in structure to bracket.csv; list every cleaning decision in a markdown cell\nanswer: which parameter has the strongest effect on the safety factor (коефіцієнт запасу)? Show it with one plot\nwhich runs are borderline (1 ≤ SF &lt; 1.5)? Save them to borderline.csv\nmake the 2 × 2 data sheet figure\n\nOption B — your own data. The same steps on results of your own calculations (if the data may leave your organisation; otherwise anonymise or use Option A)."
   },
   {
     "objectID": "session14-workshop.html#acceptance-checklist",
@@ -507,8 +507,8 @@
     "objectID": "session12-eda.html#your-turn-30-min",
     "href": "session12-eda.html#your-turn-30-min",
     "title": "Exploratory data analysis",
-    "section": "Your turn (30 min)",
-    "text": "Your turn (30 min)\n\n→ Practice notebook (session12-eda.ipynb)\nFull EDA of bracket.csv — produce a notebook with a findings list at the end.\n\nDistributions of all columns; which are skewed?\nCoverage: is there any region of (thickness, fillet radius) with few runs?\nRelationships: which input has the strongest effect on stress? On deflection (прогин)?\nPhysics: find a combination of inputs that makes stress linear. (Hint: nominal stress (номінальне напруження) \\(6FL/(b t^2)\\), and the fillet effect.)\nWrite 5 findings with numbers. Commit the notebook."
+    "section": "Your turn 30 min",
+    "text": "Your turn 30 min\n\nOpen in Colab\nFull EDA of bracket.csv — produce a notebook with a findings list at the end.\n\nDistributions of all columns; which are skewed?\nCoverage: is there any region of (thickness, fillet radius) with few runs?\nRelationships: which input has the strongest effect on stress? On deflection (прогин)?\nPhysics: find a combination of inputs that makes stress linear. (Hint: nominal stress (номінальне напруження) \\(6FL/(b t^2)\\), and the fillet effect.)\nWrite 5 findings with numbers. Commit the notebook."
   },
   {
     "objectID": "session12-eda.html#summary",
@@ -535,8 +535,8 @@
     "objectID": "session10-data-quality.html#recap-your-turn-5-min",
     "href": "session10-data-quality.html#recap-your-turn-5-min",
     "title": "Data quality",
-    "section": "Recap: your turn (5 min)",
-    "text": "Recap: your turn (5 min)\n\n→ Practice notebook (session10-data-quality.ipynb)\nWithout looking at the old slides:\n\nHow many runs have thickness above 15 mm and SF below 1.5?\nAdd a column deflection_um (micrometres).\nWhich run has the largest deflection (прогин)?"
+    "section": "Recap: your turn 5 min",
+    "text": "Recap: your turn 5 min\n\nOpen in Colab\nWithout looking at the old slides:\n\nHow many runs have thickness above 15 mm and SF below 1.5?\nAdd a column deflection_um (micrometres).\nWhich run has the largest deflection (прогин)?"
   },
   {
     "objectID": "session10-data-quality.html#today",
@@ -623,11 +623,11 @@
     "text": "Fixing what we understand\n\nin_kN = clean[\"load_N\"] &lt; 10\nprint(in_kN.sum(), \"loads look like kN\")\nclean.loc[in_kN, \"load_N\"] = clean.loc[in_kN, \"load_N\"] * 1000\n\nbad_t = ~clean[\"thickness_mm\"].between(8, 20)\nclean.loc[bad_t, [\"run_id\", \"thickness_mm\"]]\n\n6 loads look like kN\n\n\n\n\n\n\n\n\n\nrun_id\nthickness_mm\n\n\n\n\n86\nR107\n-13.4\n\n\n121\nR032\n196.0\n\n\n\n\n\n\n\n\nclean = clean[~bad_t]      # unclear what the right value was -&gt; remove and report\nprint(len(clean), \"runs left\")\n\n292 runs left\n\n\n\nFix only what you can explain (kN → N is certain). If you would have to guess: exclude and flag for re-calculation."
   },
   {
-    "objectID": "session10-data-quality.html#outliers-викиди-suspicious-not-automatically-wrong",
-    "href": "session10-data-quality.html#outliers-викиди-suspicious-not-automatically-wrong",
+    "objectID": "session10-data-quality.html#outliers-suspicious-not-automatically-wrong-викиди",
+    "href": "session10-data-quality.html#outliers-suspicious-not-automatically-wrong-викиди",
     "title": "Data quality",
-    "section": "Outliers (викиди): suspicious, not automatically wrong",
-    "text": "Outliers (викиди): suspicious, not automatically wrong\n\nq1, q3 = clean[\"max_stress_MPa\"].quantile([0.25, 0.75])\niqr = q3 - q1\nfar = clean[clean[\"max_stress_MPa\"] &gt; q3 + 1.5 * iqr]      # classic 1.5 × IQR rule\nprint(len(far), \"runs far above the rest\")\nfar[[\"run_id\", \"thickness_mm\", \"fillet_radius_mm\", \"load_N\", \"max_stress_MPa\"]].head()\n\n13 runs far above the rest\n\n\n\n\n\n\n\n\n\nrun_id\nthickness_mm\nfillet_radius_mm\nload_N\nmax_stress_MPa\n\n\n\n\n10\nR052\n8.1\n2.2\n2708.0\n1443.1\n\n\n34\nR258\n9.3\n4.4\n2659.0\n991.3\n\n\n46\nR290\n9.2\n1.2\n2117.0\n1026.2\n\n\n47\nR005\n9.1\n7.0\n2897.0\n1052.0\n\n\n89\nR292\n8.6\n4.1\n2874.0\n1252.8\n\n\n\n\n\n\n\n\nstatistical rule (IQR) finds candidates; physics decides\nthin plate + small radius + high load → high stress is real, keep it"
+    "section": "Outliers: suspicious, not automatically wrong викиди",
+    "text": "Outliers: suspicious, not automatically wrong викиди\n\nq1, q3 = clean[\"max_stress_MPa\"].quantile([0.25, 0.75])\niqr = q3 - q1\nfar = clean[clean[\"max_stress_MPa\"] &gt; q3 + 1.5 * iqr]      # classic 1.5 × IQR rule\nprint(len(far), \"runs far above the rest\")\nfar[[\"run_id\", \"thickness_mm\", \"fillet_radius_mm\", \"load_N\", \"max_stress_MPa\"]].head()\n\n13 runs far above the rest\n\n\n\n\n\n\n\n\n\nrun_id\nthickness_mm\nfillet_radius_mm\nload_N\nmax_stress_MPa\n\n\n\n\n10\nR052\n8.1\n2.2\n2708.0\n1443.1\n\n\n34\nR258\n9.3\n4.4\n2659.0\n991.3\n\n\n46\nR290\n9.2\n1.2\n2117.0\n1026.2\n\n\n47\nR005\n9.1\n7.0\n2897.0\n1052.0\n\n\n89\nR292\n8.6\n4.1\n2874.0\n1252.8\n\n\n\n\n\n\n\n\nstatistical rule (IQR) finds candidates; physics decides\nthin plate + small radius + high load → high stress is real, keep it"
   },
   {
     "objectID": "session10-data-quality.html#solver-status-and-zero-results",
@@ -661,8 +661,8 @@
     "objectID": "session10-data-quality.html#your-turn-25-min",
     "href": "session10-data-quality.html#your-turn-25-min",
     "title": "Data quality",
-    "section": "Your turn (25 min)",
-    "text": "Your turn (25 min)\n\n→ Practice notebook (session10-data-quality.ipynb)\nStart from bracket_raw.csv yourself (do not copy the slides):\n\nRead it correctly and list every problem you find (types, gaps, duplicates, ranges, status).\nFor each problem, decide: fix, drop, or flag — and write why in a comment.\nWrite clean_bracket(path) returning the clean data and a report of how many rows were removed for which reason.\nCompare your clean data with bracket.csv (the reference): same number of rows? Same mean stress?"
+    "section": "Your turn 25 min",
+    "text": "Your turn 25 min\n\nOpen in Colab\nStart from bracket_raw.csv yourself (do not copy the slides):\n\nRead it correctly and list every problem you find (types, gaps, duplicates, ranges, status).\nFor each problem, decide: fix, drop, or flag — and write why in a comment.\nWrite clean_bracket(path) returning the clean data and a report of how many rows were removed for which reason.\nCompare your clean data with bracket.csv (the reference): same number of rows? Same mean stress?"
   },
   {
     "objectID": "session10-data-quality.html#summary",
@@ -690,7 +690,7 @@
     "href": "session08-numpy.html#why-numpy",
     "title": "NumPy: calculations on whole arrays",
     "section": "Why NumPy?",
-    "text": "Why NumPy?\n\nimport numpy as np\nimport time\n\nt = list(range(1, 1_000_001))\nstart = time.perf_counter()\ns_list = [6 * 1500 * 150 / (40 * x ** 2) for x in t]\nt_list = time.perf_counter() - start\n\nt_arr = np.arange(1, 1_000_001)\nstart = time.perf_counter()\ns_arr = 6 * 1500 * 150 / (40 * t_arr ** 2.0)\nt_np = time.perf_counter() - start\nprint(f\"list: {t_list*1000:.0f} ms   numpy: {t_np*1000:.0f} ms   ({t_list/t_np:.0f}× faster)\")\n\nlist: 43 ms   numpy: 4 ms   (10× faster)\n\n\n\none operation on the whole array, executed in compiled code\nthe basis of pandas, scikit-learn and PyTorch"
+    "text": "Why NumPy?\n\nimport numpy as np\nimport time\n\nt = list(range(1, 1_000_001))\nstart = time.perf_counter()\ns_list = [6 * 1500 * 150 / (40 * x ** 2) for x in t]\nt_list = time.perf_counter() - start\n\nt_arr = np.arange(1, 1_000_001)\nstart = time.perf_counter()\ns_arr = 6 * 1500 * 150 / (40 * t_arr ** 2.0)\nt_np = time.perf_counter() - start\nprint(f\"list: {t_list*1000:.0f} ms   numpy: {t_np*1000:.0f} ms   ({t_list/t_np:.0f}× faster)\")\n\nlist: 44 ms   numpy: 5 ms   (9× faster)\n\n\n\none operation on the whole array, executed in compiled code\nthe basis of pandas, scikit-learn and PyTorch"
   },
   {
     "objectID": "session08-numpy.html#creating-arrays",
@@ -801,8 +801,8 @@
     "objectID": "session08-numpy.html#your-turn-25-min",
     "href": "session08-numpy.html#your-turn-25-min",
     "title": "NumPy: calculations on whole arrays",
-    "section": "Your turn (25 min)",
-    "text": "Your turn (25 min)\n\n→ Practice notebook (session08-numpy.ipynb)\n\nLoad columns 1–7 of bracket.csv with np.loadtxt into D (300 × 7).\nRecompute the nominal bending stress (номінальне напруження при згині) for all 300 runs from columns load_N and thickness_mm — no loop.\nWith a mask, find how many runs have SF &lt; 1 and their mean thickness.\nCompute mean and std of every column with one call (axis=).\nBroadcasting: a table of SF for t = 8…20 mm (step 2) × F = 500…3000 N (step 500). Which combinations pass SF ≥ 1.5?"
+    "section": "Your turn 25 min",
+    "text": "Your turn 25 min\n\nOpen in Colab\n\nLoad columns 1–7 of bracket.csv with np.loadtxt into D (300 × 7).\nRecompute the nominal bending stress (номінальне напруження при згині) for all 300 runs from columns load_N and thickness_mm — no loop.\nWith a mask, find how many runs have SF &lt; 1 and their mean thickness.\nCompute mean and std of every column with one call (axis=).\nBroadcasting: a table of SF for t = 8…20 mm (step 2) × F = 500…3000 N (step 500). Which combinations pass SF ≥ 1.5?"
   },
   {
     "objectID": "session08-numpy.html#summary",
@@ -885,8 +885,8 @@
     "objectID": "session06-git.html#your-turn-15-min",
     "href": "session06-git.html#your-turn-15-min",
     "title": "Version control with Git",
-    "section": "Your turn (15 min)",
-    "text": "Your turn (15 min)\n\n→ Practice notebook (session06-git.ipynb)\n\nConfigure your name and e-mail in Git.\ngit init your course folder, add a .gitignore with .venv/.\nCommit bracket.py, requirements.txt and your notebook.\nChange the docstring of a function, look at git diff, commit again.\ngit log --oneline — two commits?"
+    "section": "Your turn 15 min",
+    "text": "Your turn 15 min\n\nOpen in Colab\n\nConfigure your name and e-mail in Git.\ngit init your course folder, add a .gitignore with .venv/.\nCommit bracket.py, requirements.txt and your notebook.\nChange the docstring of a function, look at git diff, commit again.\ngit log --oneline — two commits?"
   },
   {
     "objectID": "session06-git.html#github-your-repository-online",
@@ -920,8 +920,8 @@
     "objectID": "session06-git.html#practice-25-min",
     "href": "session06-git.html#practice-25-min",
     "title": "Version control with Git",
-    "section": "Practice (25 min)",
-    "text": "Practice (25 min)\n\n→ Practice notebook (session06-git.ipynb)\n\nCreate an empty repository on GitHub and push. Refresh the page — your files are there.\nCreate a branch deflection, add a deflection() function, commit, merge into main.\nSimulate a conflict: on a branch change the default L to 200, on main change it to 180, then merge. Resolve the conflict and commit.\nPush and look at the history on GitHub."
+    "section": "Practice 25 min",
+    "text": "Practice 25 min\n\nOpen in Colab\n\nCreate an empty repository on GitHub and push. Refresh the page — your files are there.\nCreate a branch deflection, add a deflection() function, commit, merge into main.\nSimulate a conflict: on a branch change the default L to 200, on main change it to 180, then merge. Resolve the conflict and commit.\nPush and look at the history on GitHub."
   },
   {
     "objectID": "session06-git.html#summary",
@@ -1060,8 +1060,8 @@
     "objectID": "session04-working-with-code.html#practice-30-min",
     "href": "session04-working-with-code.html#practice-30-min",
     "title": "Working with code",
-    "section": "Practice (30 min)",
-    "text": "Practice (30 min)\n\n→ Practice notebook (session04-working-with-code.ipynb)\n\nWrite five runs (run_id, thickness_mm, load_N, stress_MPa) to runs.csv (header line + one line per run).\nRead the file back, convert the numbers and compute the mean stress with statistics.mean.\nAdd one broken line (R099,abc,1500) to the file and make your reader skip it with try / except, printing a warning with the line number.\nPrint a neat aligned report table with f-strings.\nMove your functions into bracket.py and import them."
+    "section": "Practice 30 min",
+    "text": "Practice 30 min\n\nOpen in Colab\n\nWrite five runs (run_id, thickness_mm, load_N, stress_MPa) to runs.csv (header line + one line per run).\nRead the file back, convert the numbers and compute the mean stress with statistics.mean.\nAdd one broken line (R099,abc,1500) to the file and make your reader skip it with try / except, printing a warning with the line number.\nPrint a neat aligned report table with f-strings.\nMove your functions into bracket.py and import them."
   },
   {
     "objectID": "session04-working-with-code.html#summary",
@@ -1158,8 +1158,8 @@
     "objectID": "session02-control-functions.html#your-turn-10-min",
     "href": "session02-control-functions.html#your-turn-10-min",
     "title": "Control flow and functions",
-    "section": "Your turn (10 min)",
-    "text": "Your turn (10 min)\n\n→ Practice notebook (session02-control-functions.ipynb)\nLoads from 500 N to 3000 N in steps of 250 N, thickness 12 mm.\n\nFor each load print the stress and \"OK\" or \"FAIL\" (SF below 1.5 = fail).\nCount how many loads pass.\nBonus: with while, find the largest load (step 10 N) that still gives SF ≥ 1.5."
+    "section": "Your turn 10 min",
+    "text": "Your turn 10 min\n\nOpen in Colab\nLoads from 500 N to 3000 N in steps of 250 N, thickness 12 mm.\n\nFor each load print the stress and \"OK\" or \"FAIL\" (SF below 1.5 = fail).\nCount how many loads pass.\nBonus: with while, find the largest load (step 10 N) that still gives SF ≥ 1.5."
   },
   {
     "objectID": "session02-control-functions.html#why-functions",
@@ -1214,8 +1214,8 @@
     "objectID": "session02-control-functions.html#practice-25-min",
     "href": "session02-control-functions.html#practice-25-min",
     "title": "Control flow and functions",
-    "section": "Practice (25 min)",
-    "text": "Practice (25 min)\n\n→ Practice notebook (session02-control-functions.ipynb)\n\nWrite deflection(F, t, L=150, b=40, E=200_000) with a docstring.\nWrite is_acceptable(F, t, sf_min=1.5, max_deflection=2.0) that returns True only if both the stress and the deflection (прогин) criteria are met.\nLoop over thicknesses 8–20 mm (step 1) for F = 2000 N and print the first thickness that is acceptable.\nWrite min_thickness(F, step=0.5) with a while loop and an iteration limit. Check it for F = 1000, 2000 and 3000 N."
+    "section": "Practice 25 min",
+    "text": "Practice 25 min\n\nOpen in Colab\n\nWrite deflection(F, t, L=150, b=40, E=200_000) with a docstring.\nWrite is_acceptable(F, t, sf_min=1.5, max_deflection=2.0) that returns True only if both the stress and the deflection (прогин) criteria are met.\nLoop over thicknesses 8–20 mm (step 1) for F = 2000 N and print the first thickness that is acceptable.\nWrite min_thickness(F, step=0.5) with a while loop and an iteration limit. Check it for F = 1000, 2000 and 3000 N."
   },
   {
     "objectID": "session02-control-functions.html#summary",
@@ -1586,7 +1586,7 @@
     "href": "session03-data-structures.html#sets-unique-values",
     "title": "Data structures",
     "section": "Sets: unique values",
-    "text": "Sets: unique values\n\nmaterials_used = [\"S355\", \"S235\", \"S355\", \"S355\", \"S460\"]\nunique = set(materials_used)\nprint(unique, len(unique))\nprint(\"S690\" in unique)\nprint({\"S355\", \"S460\"} - unique, unique & {\"S235\", \"S690\"})\n\n{'S235', 'S460', 'S355'} 3\nFalse\nset() {'S235'}\n\n\n\nno duplicates, no order\nfast in checks; useful for “which different values do I have?”\nset operations: - difference, & common, | all"
+    "text": "Sets: unique values\n\nmaterials_used = [\"S355\", \"S235\", \"S355\", \"S355\", \"S460\"]\nunique = set(materials_used)\nprint(unique, len(unique))\nprint(\"S690\" in unique)\nprint({\"S355\", \"S460\"} - unique, unique & {\"S235\", \"S690\"})\n\n{'S355', 'S235', 'S460'} 3\nFalse\nset() {'S235'}\n\n\n\nno duplicates, no order\nfast in checks; useful for “which different values do I have?”\nset operations: - difference, & common, | all"
   },
   {
     "objectID": "session03-data-structures.html#which-structure-when",
@@ -1606,8 +1606,8 @@
     "objectID": "session03-data-structures.html#practice-30-min",
     "href": "session03-data-structures.html#practice-30-min",
     "title": "Data structures",
-    "section": "Practice (30 min)",
-    "text": "Practice (30 min)\n\n→ Practice notebook (session03-data-structures.ipynb)\n\nCreate a list of five (thickness, load) tuples of your choice.\nFor each, compute the stress and store the results in a list of dictionaries with keys thickness_mm, load_N, stress_MPa, sf.\nWith a list comprehension, keep only the runs with sf &lt; 1.5.\nWith a dictionary of steel grades, find the cheapest grade (lowest yield) that makes every run pass.\nWith a set, list the distinct thicknesses used; with slicing, print the three runs with the highest stress (hint: sorted(..., key=lambda r: r[\"stress_MPa\"]))."
+    "section": "Practice 30 min",
+    "text": "Practice 30 min\n\nOpen in Colab\n\nCreate a list of five (thickness, load) tuples of your choice.\nFor each, compute the stress and store the results in a list of dictionaries with keys thickness_mm, load_N, stress_MPa, sf.\nWith a list comprehension, keep only the runs with sf &lt; 1.5.\nWith a dictionary of steel grades, find the cheapest grade (lowest yield) that makes every run pass.\nWith a set, list the distinct thicknesses used; with slicing, print the three runs with the highest stress (hint: sorted(..., key=lambda r: r[\"stress_MPa\"]))."
   },
   {
     "objectID": "session03-data-structures.html#summary",
@@ -1683,8 +1683,8 @@
     "objectID": "session05-environment.html#your-turn-10-min",
     "href": "session05-environment.html#your-turn-10-min",
     "title": "Your Python environment and reproducibility",
-    "section": "Your turn (10 min)",
-    "text": "Your turn (10 min)\n\n→ Practice notebook (session05-environment.ipynb)\n\nInstall Python 3.12 and run the setup script (or open Colab if this fails — we fix installations after the session).\nStart jupyter lab, create a notebook, select the kernel Python (ML engineers).\nRun import numpy, pandas, matplotlib; print(pandas.__version__).\nCopy your bracket.py into the course folder and import it in the notebook."
+    "section": "Your turn 10 min",
+    "text": "Your turn 10 min\n\nOpen in Colab\n\nInstall Python 3.12 and run the setup script (or open Colab if this fails — we fix installations after the session).\nStart jupyter lab, create a notebook, select the kernel Python (ML engineers).\nRun import numpy, pandas, matplotlib; print(pandas.__version__).\nCopy your bracket.py into the course folder and import it in the notebook."
   },
   {
     "objectID": "session05-environment.html#pinned-versions",
@@ -1698,14 +1698,14 @@
     "href": "session05-environment.html#random-seeds",
     "title": "Your Python environment and reproducibility",
     "section": "2. Random seeds",
-    "text": "2. Random seeds\n\nimport numpy as np\n\nprint(np.random.default_rng().normal(size=3).round(3))   # different every run\nrng = np.random.default_rng(42)\nprint(rng.normal(size=3).round(3))                       # the same every run\n\n[-0.551  1.702 -1.171]\n[ 0.305 -1.04   0.75 ]\n\n\n\ntrain / test splits, sampling and neural-network training all use random numbers\nfix the seed and record it — otherwise nobody (you included) can repeat the result"
+    "text": "2. Random seeds\n\nimport numpy as np\n\nprint(np.random.default_rng().normal(size=3).round(3))   # different every run\nrng = np.random.default_rng(42)\nprint(rng.normal(size=3).round(3))                       # the same every run\n\n[-1.634  0.312  0.799]\n[ 0.305 -1.04   0.75 ]\n\n\n\ntrain / test splits, sampling and neural-network training all use random numbers\nfix the seed and record it — otherwise nobody (you included) can repeat the result"
   },
   {
     "objectID": "session05-environment.html#relative-paths",
     "href": "session05-environment.html#relative-paths",
     "title": "Your Python environment and reproducibility",
     "section": "3. Relative paths",
-    "text": "3. Relative paths\n\n\n✗\npd.read_csv(r\"C:\\Users\\Olena\\Desktop\\new\\bracket_final2.csv\")\n\n✓\npd.read_csv(\"data/bracket.csv\")\n\n\nkeep one project folder: data/, notebooks/, bracket.py, requirements.txt\npaths relative to the project folder work on any computer"
+    "text": "3. Relative paths\npd.read_csv(r\"C:\\Users\\Olena\\Desktop\\new\\bracket_final2.csv\")  # only on this PC\npd.read_csv(\"data/bracket.csv\")                                 # any computer\n\nkeep one project folder: data/, notebooks/, bracket.py, requirements.txt\npaths relative to the project folder work on any computer"
   },
   {
     "objectID": "session05-environment.html#restart-and-run-all",
@@ -1725,8 +1725,8 @@
     "objectID": "session05-environment.html#practice-25-min",
     "href": "session05-environment.html#practice-25-min",
     "title": "Your Python environment and reproducibility",
-    "section": "Practice (25 min)",
-    "text": "Practice (25 min)\n\n→ Practice notebook (session05-environment.ipynb)\n\nCreate the project structure data/, notebooks/, bracket.py.\nIn a notebook: load data/bracket.csv with the csv module (Session 4) using a relative path.\nDraw 20 random loads between 500 and 3000 N with np.random.default_rng(seed); compute the mean stress. Run twice with and without a seed — compare.\npip freeze &gt; requirements.txt.\nRestart and run all. Fix whatever breaks."
+    "section": "Practice 25 min",
+    "text": "Practice 25 min\n\nOpen in Colab\n\nCreate the project structure data/, notebooks/, bracket.py.\nIn a notebook: load data/bracket.csv with the csv module (Session 4) using a relative path.\nDraw 20 random loads between 500 and 3000 N with np.random.default_rng(seed); compute the mean stress. Run twice with and without a seed — compare.\npip freeze &gt; requirements.txt.\nRestart and run all. Fix whatever breaks."
   },
   {
     "objectID": "session05-environment.html#summary",
@@ -1837,8 +1837,8 @@
     "objectID": "session07-data-fundamentals.html#your-turn-5-min",
     "href": "session07-data-fundamentals.html#your-turn-5-min",
     "title": "Data fundamentals",
-    "section": "Your turn (5 min)",
-    "text": "Your turn (5 min)\n\n→ Practice notebook (session07-data-fundamentals.ipynb)\nWith itertools.product, build a full grid for thickness 8–20 mm (step 2), fillet radius {2, 5, 8} mm and load {1000, 2000, 3000} N.\n\nHow many runs is that?\nHow many would it be with 10 levels for each of the four inputs?\nWrite the plan to plan.csv with a header and a run_id column."
+    "section": "Your turn 5 min",
+    "text": "Your turn 5 min\n\nOpen in Colab\nWith itertools.product, build a full grid for thickness 8–20 mm (step 2), fillet radius {2, 5, 8} mm and load {1000, 2000, 3000} N.\n\nHow many runs is that?\nHow many would it be with 10 levels for each of the four inputs?\nWrite the plan to plan.csv with a header and a run_id column."
   },
   {
     "objectID": "session07-data-fundamentals.html#reading-a-csv-with-the-standard-library",
@@ -1858,8 +1858,8 @@
     "objectID": "session07-data-fundamentals.html#your-turn-15-min",
     "href": "session07-data-fundamentals.html#your-turn-15-min",
     "title": "Data fundamentals",
-    "section": "Your turn (15 min)",
-    "text": "Your turn (15 min)\n\n→ Practice notebook (session07-data-fundamentals.ipynb)\nUsing bracket.csv and plain Python:\n\nFind the minimum and maximum of each input column (the domain of applicability).\nWhich run has the largest deflection? Print its full row.\nCompute the mean stress separately for thickness &lt; 12 mm and ≥ 12 mm.\nCheck: is safety_factor really 355 / max_stress_MPa in every row (to 0.01)?"
+    "section": "Your turn 15 min",
+    "text": "Your turn 15 min\n\nOpen in Colab\nUsing bracket.csv and plain Python:\n\nFind the minimum and maximum of each input column (the domain of applicability).\nWhich run has the largest deflection? Print its full row.\nCompute the mean stress separately for thickness &lt; 12 mm and ≥ 12 mm.\nCheck: is safety_factor really 355 / max_stress_MPa in every row (to 0.01)?"
   },
   {
     "objectID": "session07-data-fundamentals.html#summary",
@@ -2005,8 +2005,8 @@
     "objectID": "session09-pandas.html#your-turn-25-min",
     "href": "session09-pandas.html#your-turn-25-min",
     "title": "pandas: loading and inspecting data",
-    "section": "Your turn (25 min)",
-    "text": "Your turn (25 min)\n\n→ Practice notebook (session09-pandas.ipynb)\n\nLoad bracket.csv; how many runs, which types, which ranges?\nHow many runs exceed yield (SF &lt; 1)? What share is that?\nShow the 5 runs with the smallest safety factor (коефіцієнт запасу) — which inputs do they have in common?\nAdd nominal_stress_MPa and Kt. Plot nothing yet — just check: is Kt larger for small or for large fillet radii? (Hint: compare means for r &lt; 3 and r &gt; 6.)\nSave runs with SF between 1 and 1.5 (borderline designs) to borderline.csv."
+    "section": "Your turn 25 min",
+    "text": "Your turn 25 min\n\nOpen in Colab\n\nLoad bracket.csv; how many runs, which types, which ranges?\nHow many runs exceed yield (SF &lt; 1)? What share is that?\nShow the 5 runs with the smallest safety factor (коефіцієнт запасу) — which inputs do they have in common?\nAdd nominal_stress_MPa and Kt. Plot nothing yet — just check: is Kt larger for small or for large fillet radii? (Hint: compare means for r &lt; 3 and r &gt; 6.)\nSave runs with SF between 1 and 1.5 (borderline designs) to borderline.csv."
   },
   {
     "objectID": "session09-pandas.html#summary",
@@ -2145,8 +2145,8 @@
     "objectID": "session11-reshaping.html#your-turn-30-min",
     "href": "session11-reshaping.html#your-turn-30-min",
     "title": "Reshaping and aggregation",
-    "section": "Your turn (30 min)",
-    "text": "Your turn (30 min)\n\n→ Practice notebook (session11-reshaping.ipynb)\n\nClassify load into 3 classes with pd.qcut. For each load class × thickness class: number of runs, mean stress, share of runs with SF &lt; 1.5 (one pivot_table per statistic).\nFrom bracket_loadcases.csv: melt to long format, find the governing load case per run, and its safety factor (коефіцієнт запасу) for S355.\nUsing a \"cross\" merge with materials.csv: for every run, which is the cheapest steel grade (lowest yield) that gives SF ≥ 1.5? How many runs need S460? How many cannot be saved by any grade?"
+    "section": "Your turn 30 min",
+    "text": "Your turn 30 min\n\nOpen in Colab\n\nClassify load into 3 classes with pd.qcut. For each load class × thickness class: number of runs, mean stress, share of runs with SF &lt; 1.5 (one pivot_table per statistic).\nFrom bracket_loadcases.csv: melt to long format, find the governing load case per run, and its safety factor (коефіцієнт запасу) for S355.\nUsing a \"cross\" merge with materials.csv: for every run, which is the cheapest steel grade (lowest yield) that gives SF ≥ 1.5? How many runs need S460? How many cannot be saved by any grade?"
   },
   {
     "objectID": "session11-reshaping.html#summary",
@@ -2278,8 +2278,8 @@
     "objectID": "session13-visualisation.html#your-turn-30-min",
     "href": "session13-visualisation.html#your-turn-30-min",
     "title": "Visualisation",
-    "section": "Your turn (30 min)",
-    "text": "Your turn (30 min)\n\n→ Practice notebook (session13-visualisation.ipynb)\nMake a one-page “data sheet” figure for bracket.csv (2 × 2 subplots, saved as PNG and PDF):\n\nhistogram of safety factor (коефіцієнт запасу) with the line SF = 1\nbox plots of max stress per thickness class\nscatter thickness vs load, coloured by SF, with the SF = 1.5 contour of the nominal formula\npredicted (nominal formula) vs calculated stress with the 1:1 line\n\nAll axes with units; one title for the whole figure. Commit the figure and the code."
+    "section": "Your turn 30 min",
+    "text": "Your turn 30 min\n\nOpen in Colab\nMake a one-page “data sheet” figure for bracket.csv (2 × 2 subplots, saved as PNG and PDF):\n\nhistogram of safety factor (коефіцієнт запасу) with the line SF = 1\nbox plots of max stress per thickness class\nscatter thickness vs load, coloured by SF, with the SF = 1.5 contour of the nominal formula\npredicted (nominal formula) vs calculated stress with the 1:1 line\n\nAll axes with units; one title for the whole figure. Commit the figure and the code."
   },
   {
     "objectID": "session13-visualisation.html#summary",
@@ -2341,8 +2341,8 @@
     "objectID": "session15-ml-intro.html#practice-40-min",
     "href": "session15-ml-intro.html#practice-40-min",
     "title": "Introduction to machine learning",
-    "section": "Practice (40 min)",
-    "text": "Practice (40 min)\n\n\nFor several tasks, define the features and target and represent the data as X and y\nPerform a train / validation / test split\nBuild a baseline"
+    "section": "Practice 40 min",
+    "text": "Practice 40 min\n\n\nFor several tasks, define the features and target and represent the data as X and y\nPerform a train / validation / test split\nBuild a baseline"
   },
   {
     "objectID": "session15-ml-intro.html#summary",
@@ -2397,8 +2397,8 @@
     "objectID": "session17-classification.html#practice-40-min",
     "href": "session17-classification.html#practice-40-min",
     "title": "Classification: logistic regression",
-    "section": "Practice (40 min)",
-    "text": "Practice (40 min)\n\n\nTrain logistic regression for binary and multiclass tasks\nBuild a confusion matrix and a ROC curve\nCompute the metrics, choose a conservative threshold and explain when accuracy is misleading"
+    "section": "Practice 40 min",
+    "text": "Practice 40 min\n\n\nTrain logistic regression for binary and multiclass tasks\nBuild a confusion matrix and a ROC curve\nCompute the metrics, choose a conservative threshold and explain when accuracy is misleading"
   },
   {
     "objectID": "session17-classification.html#case-1-issued",
@@ -2460,8 +2460,8 @@
     "objectID": "session19-trees-ensembles.html#practice-40-min",
     "href": "session19-trees-ensembles.html#practice-40-min",
     "title": "Decision trees and ensembles",
-    "section": "Practice (40 min)",
-    "text": "Practice (40 min)\n\n\nTrain a decision tree, a Random Forest and a boosting model on the same dataset and compare them\nTune hyperparameters and assess their effect on quality"
+    "section": "Practice 40 min",
+    "text": "Practice 40 min\n\n\nTrain a decision tree, a Random Forest and a boosting model on the same dataset and compare them\nTune hyperparameters and assess their effect on quality"
   },
   {
     "objectID": "session19-trees-ensembles.html#summary",
@@ -2509,8 +2509,8 @@
     "objectID": "session21-case1-review.html#acceptance-criteria-критерії-приймання",
     "href": "session21-case1-review.html#acceptance-criteria-критерії-приймання",
     "title": "Case 1 review",
-    "section": "Acceptance criteria (критерії приймання)",
-    "text": "Acceptance criteria (критерії приймання)\nA case passes only if all four hold:\n\naccuracy is assessed on an independent test set, not the one used for tuning\nerror is in engineering terms — MaxAE as % of yield strength (or allowable deflection (прогин)), not only R²\nmodel behaviour outside the domain of applicability is shown\nthe model passport (паспорт моделі) is complete: domain, data volume and source, accuracy, package versions\n\n\nA formal R² = 0.99 without these points is not an acceptance."
+    "section": "Acceptance criteria критерії приймання",
+    "text": "Acceptance criteria критерії приймання\nA case passes only if all four hold:\n\naccuracy is assessed on an independent test set, not the one used for tuning\nerror is in engineering terms — MaxAE as % of yield strength (or allowable deflection (прогин)), not only R²\nmodel behaviour outside the domain of applicability is shown\nthe model passport (паспорт моделі) is complete: domain, data volume and source, accuracy, package versions\n\n\nA formal R² = 0.99 without these points is not an acceptance."
   },
   {
     "objectID": "session21-case1-review.html#summary",
@@ -2565,8 +2565,8 @@
     "objectID": "session23-nn-architectures.html#practice-40-min",
     "href": "session23-nn-architectures.html#practice-40-min",
     "title": "Neural network architectures and layers",
-    "section": "Practice (40 min)",
-    "text": "Practice (40 min)\n\n\nWalk through and run a CNN example"
+    "section": "Practice 40 min",
+    "text": "Practice 40 min\n\n\nWalk through and run a CNN example"
   },
   {
     "objectID": "session23-nn-architectures.html#summary",
@@ -2621,8 +2621,8 @@
     "objectID": "session25-pinns.html#practice-40-min",
     "href": "session25-pinns.html#practice-40-min",
     "title": "Physics-informed ML (PINNs)",
-    "section": "Practice (40 min)",
-    "text": "Practice (40 min)\n\n\nA PINN from scratch in PyTorch for a simple equation (1D heat conduction or beam bending)\nCompare with the analytical solution"
+    "section": "Practice 40 min",
+    "text": "Practice 40 min\n\n\nA PINN from scratch in PyTorch for a simple equation (1D heat conduction or beam bending)\nCompare with the analytical solution"
   },
   {
     "objectID": "session25-pinns.html#case-3-optional",

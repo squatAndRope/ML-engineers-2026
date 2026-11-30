@@ -9,7 +9,7 @@
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-2a590c65dd780d72b3f42eaa1bcb4705.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.7.33">
 
-  <title>Python &amp; Data for Engineers – Introduction to machine learning</title>
+  <title>Python &amp; Data for Engineers – Neural network architectures and layers</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -28,7 +28,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-945af54a21f8da4e48c28dbc32812c49.css">
+  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-f458c9505bfb87d165b1a34230d43ca1.css">
   <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -126,12 +126,10 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Introduction to machine learning</h1>
-  <p class="subtitle">Session 15 · Topic 3.1 · Tue 9 Feb</p>
-
-<div class="quarto-title-authors">
-</div>
-
+  <p class="module-pill">Module 4 · Neural networks</p>
+  <p class="session-no">Session 23</p>
+  <h1 class="title">Neural network architectures and layers</h1>
+  <p class="subtitle">Topic 4.2 · Tue 9 Mar 2027 · 1.5 h</p>
 </section>
 <section id="draft" class="slide level2 center">
 <h2>Draft</h2>
@@ -143,54 +141,53 @@
 <h2>Today</h2>
 <div class="agenda">
 <ol type="1">
-<li>What ML is</li>
-<li>Data for a model</li>
-<li>The ML project pipeline</li>
+<li>Fully connected networks</li>
+<li>Regularisation and normalisation</li>
+<li>Beyond fully connected</li>
 <li>Practice</li>
 </ol>
 </div>
 </section>
 <section>
-<section id="what-ml-is" class="title-slide slide level1 divider center">
-<h1>What ML is</h1>
+<section id="fully-connected-networks" class="title-slide slide level1 divider center">
+<h1>Fully connected networks</h1>
 
 </section>
-<section id="what-ml-is-1" class="slide level2">
-<h2>What ML is</h2>
+<section id="fully-connected-networks-1" class="slide level2">
+<h2>Fully connected networks</h2>
 <ul>
-<li>How ML differs from classical programming (MNIST or another example)</li>
-<li>Supervised vs unsupervised learning, use cases</li>
+<li>Depth, width, choice of architecture</li>
+<li>Weight initialisation</li>
 </ul>
 <div class="muted">
 <p>TODO: slides</p>
 </div>
 </section></section>
 <section>
-<section id="data-for-a-model" class="title-slide slide level1 divider center">
-<h1>Data for a model</h1>
+<section id="regularisation-and-normalisation" class="title-slide slide level1 divider center">
+<h1>Regularisation and normalisation</h1>
 
 </section>
-<section id="data-for-a-model-1" class="slide level2">
-<h2>Data for a model</h2>
+<section id="regularisation-and-normalisation-1" class="slide level2">
+<h2>Regularisation and normalisation</h2>
 <ul>
-<li>Features (ознаки) and target</li>
-<li>The format a model takes: matrix X, vector y</li>
+<li>Dropout, weight decay</li>
+<li>Batch and layer normalisation</li>
 </ul>
 <div class="muted">
 <p>TODO: slides</p>
 </div>
 </section></section>
 <section>
-<section id="the-ml-project-pipeline" class="title-slide slide level1 divider center">
-<h1>The ML project pipeline</h1>
+<section id="beyond-fully-connected" class="title-slide slide level1 divider center">
+<h1>Beyond fully connected</h1>
 
 </section>
-<section id="the-ml-project-pipeline-1" class="slide level2">
-<h2>The ML project pipeline</h2>
+<section id="beyond-fully-connected-1" class="slide level2">
+<h2>Beyond fully connected</h2>
 <ul>
-<li>Problem formulation, defining features &amp; target</li>
-<li>Data preparation → train / validation / test split</li>
-<li>Baseline model → evaluation → improvement or alternative → evaluation</li>
+<li>Overview of convolutional networks (CNNs)</li>
+<li>Overview of the Transformer architecture</li>
 </ul>
 <div class="muted">
 <p>TODO: slides</p>
@@ -200,20 +197,17 @@
 <h2>In our context</h2>
 <div class="tip">
 <ul>
-<li><strong>Regression:</strong> max stress in a bracket or pipe support from geometry and load — a surrogate for a strength calculation (розрахунок на міцність)</li>
-<li><strong>Classification:</strong> does a calculated case meet the acceptance criterion (stress below allowable)?</li>
-<li><strong>Unsupervised:</strong> grouping operating regimes, flagging unusual records in monitoring data</li>
-<li>ML does not replace a qualified calculation code: it speeds up screening and parametric studies</li>
+<li>Fully connected networks: tabular calculation inputs → outputs (the Case 2 surrogate)</li>
+<li>CNNs: images and fields — inspection images, stress or temperature fields on a grid</li>
+<li>Transformers: sequences and text — overview only, e.g.&nbsp;searching large sets of technical documents</li>
 </ul>
 </div>
 </section>
 <section id="practice-40-min" class="slide level2">
-<h2>Practice (40 min)</h2>
+<h2>Practice <span class="time">40 min</span></h2>
 <div class="exercise">
 <ol type="1">
-<li>For several tasks, define the features and target and represent the data as X and y</li>
-<li>Perform a train / validation / test split</li>
-<li>Build a baseline</li>
+<li>Walk through and run a CNN example</li>
 </ol>
 </div>
 </section>
@@ -228,7 +222,7 @@
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p>ML for Engineers · kbrzezinska@kse.org.ua</p>
+<p>Session 23 · Neural network architectures and layers</p>
 </div>
 </div></div>
 
@@ -439,6 +433,90 @@
           RevealZoom
         ]
       });
+    </script>
+    <script>
+    /* Layout v2 helpers.
+       1. Turns every "# Section {.divider}" slide into a small agenda:
+          "Part i of n", finished sections greyed with a tick, current one highlighted, the rest below.
+       2. fit(): shrinks code blocks and tables that are wider than the slide. */
+    (function () {
+      function build() {
+        var divs = Array.prototype.slice.call(document.querySelectorAll('.reveal .slides section.divider'));
+        if (!divs.length || divs[0].querySelector('.div-part')) return;
+        var titles = divs.map(function (d) {
+          var h = d.querySelector('h1');
+          return h ? h.textContent.trim() : '';
+        });
+        divs.forEach(function (d, i) {
+          var h = d.querySelector('h1');
+          if (!h) return;
+          var part = document.createElement('p');
+          part.className = 'div-part';
+          part.textContent = 'Part ' + (i + 1) + ' of ' + divs.length;
+          var done = document.createElement('div');
+          done.className = 'div-done';
+          titles.slice(0, i).forEach(function (t) {
+            var p = document.createElement('p');
+            p.textContent = '✓ ' + t;
+            done.appendChild(p);
+          });
+          var next = document.createElement('div');
+          next.className = 'div-next';
+          titles.slice(i + 1).forEach(function (t) {
+            var p = document.createElement('p');
+            p.textContent = t;
+            next.appendChild(p);
+          });
+          d.insertBefore(part, h);
+          d.insertBefore(done, h);
+          h.parentNode.insertBefore(next, h.nextSibling);
+        });
+      }
+      /* Code and tables that are wider than the slide: shrink just that block, step by step,
+         down to the old code size, so long lines are not cut off. Runs when a slide is shown. */
+      function fitNoLayout(s) {
+        s.querySelectorAll('pre').forEach(function (p) {
+          var el = p.querySelector('code') || p;
+          var f = 0.78;
+          while (el.scrollWidth > el.clientWidth + 1 && f > 0.6) {
+            f -= 0.04;
+            p.style.fontSize = f.toFixed(2) + 'em';
+          }
+        });
+      }
+      function fit(s) {
+        if (!s || s.dataset.fitted) return;
+        s.dataset.fitted = '1';
+        s.querySelectorAll('pre').forEach(function (p) {
+          var el = p.querySelector('code') || p;
+          var f = 0.78;
+          while (el.scrollWidth > el.clientWidth + 1 && f > 0.6) {
+            f -= 0.04;
+            p.style.fontSize = f.toFixed(2) + 'em';
+          }
+        });
+        s.querySelectorAll('table').forEach(function (t) {
+          var w = s.clientWidth;
+          if (t.scrollWidth > w) t.style.fontSize = Math.max(0.45, 0.72 * w / t.scrollWidth).toFixed(2) + 'em';
+        });
+        if (window.Reveal) Reveal.layout();
+      }
+      build();
+      if (window.Reveal && /print-pdf/.test(location.search)) {
+        /* PDF export: every slide is on the page at once; fit them all and never re-layout */
+        Reveal.on('ready', function () {
+          build();
+          document.querySelectorAll('.reveal .slides section').forEach(function (s) {
+            s.dataset.fitted = '';
+            fitNoLayout(s);
+          });
+        });
+      } else if (window.Reveal) {
+        Reveal.on('ready', function () { build(); Reveal.layout(); fit(Reveal.getCurrentSlide()); });
+        Reveal.on('slidechanged', function (e) { fit(e.currentSlide); });
+        if (Reveal.isReady && Reveal.isReady()) { Reveal.layout(); fit(Reveal.getCurrentSlide()); }
+      }
+    })();
     </script>
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {

@@ -9,7 +9,7 @@
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-2a590c65dd780d72b3f42eaa1bcb4705.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.7.33">
 
-  <title>Python &amp; Data for Engineers – Classification: logistic regression</title>
+  <title>Python &amp; Data for Engineers – Optimisation and training diagnostics</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -28,7 +28,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-945af54a21f8da4e48c28dbc32812c49.css">
+  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-f458c9505bfb87d165b1a34230d43ca1.css">
   <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -126,12 +126,10 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Classification: logistic regression</h1>
-  <p class="subtitle">Session 17 · Topic 3.3 · Tue 16 Feb</p>
-
-<div class="quarto-title-authors">
-</div>
-
+  <p class="module-pill">Module 4 · Neural networks</p>
+  <p class="session-no">Session 24</p>
+  <h1 class="title">Optimisation and training diagnostics</h1>
+  <p class="subtitle">Topic 4.3 · Thu 11 Mar 2027 · 1.5 h</p>
 </section>
 <section id="draft" class="slide level2 center">
 <h2>Draft</h2>
@@ -143,54 +141,54 @@
 <h2>Today</h2>
 <div class="agenda">
 <ol type="1">
-<li>Logistic regression</li>
-<li>Multiclass classification</li>
-<li>Evaluation</li>
+<li>Optimisers</li>
+<li>Scaling</li>
+<li>Diagnostics</li>
 <li>Practice</li>
 </ol>
 </div>
 </section>
 <section>
-<section id="logistic-regression" class="title-slide slide level1 divider center">
-<h1>Logistic regression</h1>
+<section id="optimisers" class="title-slide slide level1 divider center">
+<h1>Optimisers</h1>
 
 </section>
-<section id="logistic-regression-1" class="slide level2">
-<h2>Logistic regression</h2>
+<section id="optimisers-1" class="slide level2">
+<h2>Optimisers</h2>
 <ul>
-<li>Assumptions</li>
-<li>Sigmoid, logits</li>
+<li>Gradient descent, SGD, momentum, Adam</li>
+<li>Learning rate <span class="ua">(швидкість навчання)</span> and schedulers</li>
+<li>Batch size</li>
 </ul>
 <div class="muted">
 <p>TODO: slides</p>
 </div>
 </section></section>
 <section>
-<section id="multiclass-classification" class="title-slide slide level1 divider center">
-<h1>Multiclass classification</h1>
+<section id="scaling" class="title-slide slide level1 divider center">
+<h1>Scaling</h1>
 
 </section>
-<section id="multiclass-classification-1" class="slide level2">
-<h2>Multiclass classification</h2>
+<section id="scaling-1" class="slide level2">
+<h2>Scaling</h2>
 <ul>
-<li>One-vs-Rest</li>
-<li>Softmax</li>
+<li>Normalising inputs and outputs — critical for engineering quantities of different scales</li>
 </ul>
 <div class="muted">
 <p>TODO: slides</p>
 </div>
 </section></section>
 <section>
-<section id="evaluation" class="title-slide slide level1 divider center">
-<h1>Evaluation</h1>
+<section id="diagnostics" class="title-slide slide level1 divider center">
+<h1>Diagnostics</h1>
 
 </section>
-<section id="evaluation-1" class="slide level2">
-<h2>Evaluation</h2>
+<section id="diagnostics-1" class="slide level2">
+<h2>Diagnostics</h2>
 <ul>
-<li>Confusion matrix (матриця помилок)</li>
-<li>Accuracy, precision, recall, F1</li>
-<li>ROC-AUC</li>
+<li>Learning curves: overfitting <span class="ua">(перенавчання)</span>, underfitting <span class="ua">(недонавчання)</span>, “stalling”</li>
+<li>Early stopping</li>
+<li>Practical techniques for stabilising training</li>
 </ul>
 <div class="muted">
 <p>TODO: slides</p>
@@ -200,27 +198,20 @@
 <h2>In our context</h2>
 <div class="tip">
 <ul>
-<li>Target: case <strong>passes / fails</strong> the acceptance criterion</li>
-<li>The two errors are not equal: calling an unacceptable case acceptable is <strong>non-conservative</strong></li>
-<li>So look at recall of the “fails” class and choose the decision threshold deliberately — not the default 0.5</li>
-<li>Accuracy hides this when failing cases are rare</li>
+<li>Inputs and outputs in MPa, mm, °C and cycles differ by orders of magnitude: scale them, or training stalls</li>
+<li>Fix random seeds and record package versions: a result that cannot be reproduced cannot be reviewed</li>
+<li>Stop training on a validation set, never on the test set</li>
 </ul>
 </div>
 </section>
 <section id="practice-40-min" class="slide level2">
-<h2>Practice (40 min)</h2>
+<h2>Practice <span class="time">40 min</span></h2>
 <div class="exercise">
 <ol type="1">
-<li>Train logistic regression for binary and multiclass tasks</li>
-<li>Build a confusion matrix and a ROC curve</li>
-<li>Compute the metrics, choose a conservative threshold and explain when accuracy is misleading</li>
+<li>Tune training hyperparameters systematically</li>
+<li>Diagnose problems from loss curves</li>
+<li>Bring the model to the required accuracy</li>
 </ol>
-</div>
-</section>
-<section id="case-1-issued" class="slide level2 smaller">
-<h2>Case 1 issued</h2>
-<div class="case">
-<p><strong>Machine learning: an engineering ML model with NumPy and scikit-learn.</strong> Full cycle from calculation results to a model choice. Review: Session 21 (Tue 2 Mar). Estimated work: 6–8 h between sessions.</p>
 </div>
 </section>
 <section id="summary" class="slide level2">
@@ -234,7 +225,7 @@
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p>ML for Engineers · kbrzezinska@kse.org.ua</p>
+<p>Session 24 · Optimisation and training diagnostics</p>
 </div>
 </div></div>
 
@@ -445,6 +436,90 @@
           RevealZoom
         ]
       });
+    </script>
+    <script>
+    /* Layout v2 helpers.
+       1. Turns every "# Section {.divider}" slide into a small agenda:
+          "Part i of n", finished sections greyed with a tick, current one highlighted, the rest below.
+       2. fit(): shrinks code blocks and tables that are wider than the slide. */
+    (function () {
+      function build() {
+        var divs = Array.prototype.slice.call(document.querySelectorAll('.reveal .slides section.divider'));
+        if (!divs.length || divs[0].querySelector('.div-part')) return;
+        var titles = divs.map(function (d) {
+          var h = d.querySelector('h1');
+          return h ? h.textContent.trim() : '';
+        });
+        divs.forEach(function (d, i) {
+          var h = d.querySelector('h1');
+          if (!h) return;
+          var part = document.createElement('p');
+          part.className = 'div-part';
+          part.textContent = 'Part ' + (i + 1) + ' of ' + divs.length;
+          var done = document.createElement('div');
+          done.className = 'div-done';
+          titles.slice(0, i).forEach(function (t) {
+            var p = document.createElement('p');
+            p.textContent = '✓ ' + t;
+            done.appendChild(p);
+          });
+          var next = document.createElement('div');
+          next.className = 'div-next';
+          titles.slice(i + 1).forEach(function (t) {
+            var p = document.createElement('p');
+            p.textContent = t;
+            next.appendChild(p);
+          });
+          d.insertBefore(part, h);
+          d.insertBefore(done, h);
+          h.parentNode.insertBefore(next, h.nextSibling);
+        });
+      }
+      /* Code and tables that are wider than the slide: shrink just that block, step by step,
+         down to the old code size, so long lines are not cut off. Runs when a slide is shown. */
+      function fitNoLayout(s) {
+        s.querySelectorAll('pre').forEach(function (p) {
+          var el = p.querySelector('code') || p;
+          var f = 0.78;
+          while (el.scrollWidth > el.clientWidth + 1 && f > 0.6) {
+            f -= 0.04;
+            p.style.fontSize = f.toFixed(2) + 'em';
+          }
+        });
+      }
+      function fit(s) {
+        if (!s || s.dataset.fitted) return;
+        s.dataset.fitted = '1';
+        s.querySelectorAll('pre').forEach(function (p) {
+          var el = p.querySelector('code') || p;
+          var f = 0.78;
+          while (el.scrollWidth > el.clientWidth + 1 && f > 0.6) {
+            f -= 0.04;
+            p.style.fontSize = f.toFixed(2) + 'em';
+          }
+        });
+        s.querySelectorAll('table').forEach(function (t) {
+          var w = s.clientWidth;
+          if (t.scrollWidth > w) t.style.fontSize = Math.max(0.45, 0.72 * w / t.scrollWidth).toFixed(2) + 'em';
+        });
+        if (window.Reveal) Reveal.layout();
+      }
+      build();
+      if (window.Reveal && /print-pdf/.test(location.search)) {
+        /* PDF export: every slide is on the page at once; fit them all and never re-layout */
+        Reveal.on('ready', function () {
+          build();
+          document.querySelectorAll('.reveal .slides section').forEach(function (s) {
+            s.dataset.fitted = '';
+            fitNoLayout(s);
+          });
+        });
+      } else if (window.Reveal) {
+        Reveal.on('ready', function () { build(); Reveal.layout(); fit(Reveal.getCurrentSlide()); });
+        Reveal.on('slidechanged', function (e) { fit(e.currentSlide); });
+        if (Reveal.isReady && Reveal.isReady()) { Reveal.layout(); fit(Reveal.getCurrentSlide()); }
+      }
+    })();
     </script>
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {

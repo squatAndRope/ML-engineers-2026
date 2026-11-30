@@ -86,7 +86,7 @@
     code span.va { color: #1e2329; } /* Variable */
     code span.vs { color: #2e6b4f; } /* VerbatimString */
   </style>
-  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-945af54a21f8da4e48c28dbc32812c49.css">
+  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-d87f1d8ce8d25d621f1555a9c3040bcf.css">
   <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -187,12 +187,10 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
+  <p class="module-pill">Module 2 · Data</p>
+  <p class="session-no">Session 12</p>
   <h1 class="title">Exploratory data analysis</h1>
-  <p class="subtitle">Session 12 · Topic 2.7 · Thu 28 Jan</p>
-
-<div class="quarto-title-authors">
-</div>
-
+  <p class="subtitle">Topic 2.7 · Thu 28 Jan 2027 · 1.5 h</p>
 </section>
 <section id="today" class="slide level2">
 <h2>Today</h2>
@@ -202,7 +200,7 @@
 <li>A checklist for a calculation dataset</li>
 <li>One variable at a time: distributions</li>
 <li>Design-space coverage</li>
-<li>Relationships: scatter plots (діаграми розсіювання) and correlation</li>
+<li>Relationships: scatter plots <span class="ua">(діаграми розсіювання)</span> and correlation</li>
 <li>Checking physics in the data</li>
 <li>Writing down the findings</li>
 </ol>
@@ -210,7 +208,7 @@
 </section>
 <section id="setup-for-today" class="slide level2">
 <h2>Setup for today</h2>
-<div id="1ee488f0" class="cell" data-execution_count="2">
+<div id="6cd2a0f6" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/bracket.csv"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -228,7 +226,7 @@
 <li>set expectations: what accuracy is realistic, which model family fits</li>
 </ul>
 <div class="tip">
-<p>EDA is also the start of the model passport (паспорт моделі): domain of applicability (область застосовності), data volume, sources.</p>
+<p>EDA is also the start of the model passport <span class="ua">(паспорт моделі)</span>: domain of applicability <span class="ua">(область застосовності)</span>, data volume, sources.</p>
 </div>
 </section>
 <section id="eda-checklist" class="slide level2">
@@ -250,7 +248,7 @@
 </section>
 <section id="numbers-first" class="slide level2">
 <h2>Numbers first</h2>
-<div id="8470d45c" class="cell" data-execution_count="3">
+<div id="1bd791ae" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a>df.describe().T[[<span class="st">"mean"</span>, <span class="st">"std"</span>, <span class="st">"min"</span>, <span class="st">"50%"</span>, <span class="st">"max"</span>]].<span class="bu">round</span>(<span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
 <div>
@@ -349,7 +347,7 @@
 </section>
 <section id="histograms" class="slide level2 smaller">
 <h2>Histograms</h2>
-<div id="9fc7c4c1" class="cell" data-fig-height="4.5" data-fig-width="12" data-execution_count="4">
+<div id="92dd349f" class="cell" data-fig-height="4.5" data-fig-width="12" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>df.drop(columns<span class="op">=</span><span class="st">"run_id"</span>).hist(bins<span class="op">=</span><span class="dv">25</span>, figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="fl">4.5</span>), layout<span class="op">=</span>(<span class="dv">2</span>, <span class="dv">4</span>), color<span class="op">=</span><span class="st">"#1F3A5F"</span>)</span>
 <span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
@@ -367,7 +365,7 @@
 </section>
 <section id="skewed-outputs-try-a-log-scale" class="slide level2">
 <h2>Skewed outputs: try a log scale</h2>
-<div id="c0ed4206" class="cell" data-fig-height="3.6" data-fig-width="11" data-execution_count="5">
+<div id="66a1dec9" class="cell" data-fig-height="3.6" data-fig-width="11" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">11</span>, <span class="fl">3.6</span>))</span>
 <span id="cb4-2"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"deflection_mm"</span>].hist(bins<span class="op">=</span><span class="dv">30</span>, ax<span class="op">=</span>ax[<span class="dv">0</span>])<span class="op">;</span> ax[<span class="dv">0</span>].set_title(<span class="st">"deflection, mm"</span>)</span>
 <span id="cb4-3"><a aria-hidden="true" tabindex="-1"></a>np.log10(df[<span class="st">"deflection_mm"</span>]).hist(bins<span class="op">=</span><span class="dv">30</span>, ax<span class="op">=</span>ax[<span class="dv">1</span>])<span class="op">;</span> ax[<span class="dv">1</span>].set_title(<span class="st">"log10(deflection)"</span>)</span>
@@ -391,7 +389,7 @@
 </section>
 <section id="inputs-against-each-other" class="slide level2">
 <h2>Inputs against each other</h2>
-<div id="9eb197fc" class="cell" data-fig-height="5.2" data-fig-width="9" data-execution_count="6">
+<div id="08cef8d5" class="cell" data-fig-height="5.2" data-fig-width="9" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pandas.plotting <span class="im">import</span> scatter_matrix</span>
 <span id="cb5-2"><a aria-hidden="true" tabindex="-1"></a>inputs <span class="op">=</span> [<span class="st">"thickness_mm"</span>, <span class="st">"fillet_radius_mm"</span>, <span class="st">"load_N"</span>, <span class="st">"E_GPa"</span>]</span>
 <span id="cb5-3"><a aria-hidden="true" tabindex="-1"></a>scatter_matrix(df[inputs], figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="fl">5.2</span>), alpha<span class="op">=</span><span class="fl">0.5</span>, color<span class="op">=</span><span class="st">"#1F3A5F"</span>, hist_kwds<span class="op">=</span>{<span class="st">"color"</span>: <span class="st">"#5B7DB1"</span>})</span>
@@ -412,7 +410,7 @@
 <li>inputs correlated with each other → hard to separate their effects</li>
 <li>clusters → the plan was not uniform</li>
 </ul>
-<div id="47bc9b46" class="cell" data-execution_count="7">
+<div id="43b801c8" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a>df[inputs].corr().<span class="bu">round</span>(<span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="7">
 <div>
@@ -486,7 +484,7 @@
 </section>
 <section id="output-vs-each-input" class="slide level2 smaller">
 <h2>Output vs each input</h2>
-<div id="e3c6cabe" class="cell" data-fig-height="3.4" data-fig-width="12" data-execution_count="8">
+<div id="21ba94f1" class="cell" data-fig-height="3.4" data-fig-width="12" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">4</span>, figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="fl">3.4</span>), sharey<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb7-2"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> a, c <span class="kw">in</span> <span class="bu">zip</span>(ax, inputs):</span>
 <span id="cb7-3"><a aria-hidden="true" tabindex="-1"></a>    a.scatter(df[c], df[<span class="st">"max_stress_MPa"</span>], s<span class="op">=</span><span class="dv">8</span>, alpha<span class="op">=</span><span class="fl">.6</span>)</span>
@@ -501,13 +499,13 @@
 </div>
 </div>
 <ul>
-<li>strong trends with thickness and load; weaker with fillet radius (радіус галтелі); none with <em>E</em></li>
+<li>strong trends with thickness and load; weaker with fillet radius <span class="ua">(радіус галтелі)</span>; none with <em>E</em></li>
 <li>large scatter in each plot — the other inputs also vary</li>
 </ul>
 </section>
 <section id="correlation-with-the-outputs" class="slide level2">
 <h2>Correlation with the outputs</h2>
-<div id="1b5ab0e6" class="cell" data-execution_count="9">
+<div id="b17688c1" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-hidden="true" tabindex="-1"></a>cols <span class="op">=</span> inputs <span class="op">+</span> [<span class="st">"max_stress_MPa"</span>, <span class="st">"deflection_mm"</span>]</span>
 <span id="cb8-2"><a aria-hidden="true" tabindex="-1"></a>pd.DataFrame({</span>
 <span id="cb8-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="st">"pearson"</span>: df[cols].corr()[<span class="st">"max_stress_MPa"</span>],</span>
@@ -576,7 +574,7 @@
 </section>
 <section id="correlation-heatmap" class="slide level2">
 <h2>Correlation heatmap</h2>
-<div id="11506a14" class="cell" data-fig-height="5" data-fig-width="7" data-execution_count="10">
+<div id="83cd8439" class="cell" data-fig-height="5" data-fig-width="7" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> df[cols].corr()</span>
 <span id="cb9-2"><a aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">5</span>))</span>
 <span id="cb9-3"><a aria-hidden="true" tabindex="-1"></a>im <span class="op">=</span> ax.imshow(c, cmap<span class="op">=</span><span class="st">"RdBu_r"</span>, vmin<span class="op">=-</span><span class="dv">1</span>, vmax<span class="op">=</span><span class="dv">1</span>)</span>
@@ -596,7 +594,7 @@
 </section>
 <section id="two-inputs-at-once-colour-as-third-dimension" class="slide level2 smaller">
 <h2>Two inputs at once: colour as third dimension</h2>
-<div id="bb0b669d" class="cell" data-fig-height="4.5" data-execution_count="11">
+<div id="8bfe4bae" class="cell" data-fig-height="4.5" data-execution_count="11">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="fl">4.5</span>))</span>
 <span id="cb10-2"><a aria-hidden="true" tabindex="-1"></a>sc <span class="op">=</span> ax.scatter(df[<span class="st">"thickness_mm"</span>], df[<span class="st">"load_N"</span>], c<span class="op">=</span>df[<span class="st">"safety_factor"</span>].clip(upper<span class="op">=</span><span class="dv">3</span>),</span>
 <span id="cb10-3"><a aria-hidden="true" tabindex="-1"></a>                cmap<span class="op">=</span><span class="st">"viridis"</span>, s<span class="op">=</span><span class="dv">25</span>)</span>
@@ -620,7 +618,7 @@
 <section id="does-the-data-follow-beam-theory" class="slide level2 smaller">
 <h2>Does the data follow beam theory?</h2>
 <p>Beam theory: <span class="math inline">\(\delta \propto \dfrac{F}{E\,t^3}\)</span>. Combine the inputs into one variable:</p>
-<div id="a6692c95" class="cell" data-fig-height="3.8" data-execution_count="12">
+<div id="29a446e8" class="cell" data-fig-height="3.8" data-execution_count="12">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"F_over_Et3"</span>] <span class="op">=</span> df[<span class="st">"load_N"</span>] <span class="op">/</span> (df[<span class="st">"E_GPa"</span>] <span class="op">*</span> df[<span class="st">"thickness_mm"</span>] <span class="op">**</span> <span class="dv">3</span>)</span>
 <span id="cb11-2"><a aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="fl">3.8</span>))</span>
 <span id="cb11-3"><a aria-hidden="true" tabindex="-1"></a>ax.scatter(df[<span class="st">"F_over_Et3"</span>], df[<span class="st">"deflection_mm"</span>], s<span class="op">=</span><span class="dv">10</span>)</span>
@@ -651,7 +649,7 @@
 </section>
 <section id="writing-down-findings" class="slide level2">
 <h2>Writing down findings</h2>
-<div id="80ee58dc" class="cell" data-execution_count="13">
+<div id="36944d6a" class="cell" data-execution_count="13">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="bu">len</span>(df)</span>
 <span id="cb13-2"><a aria-hidden="true" tabindex="-1"></a>findings <span class="op">=</span> [</span>
 <span id="cb13-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="ss">f"</span><span class="sc">{</span>n<span class="sc">}</span><span class="ss"> converged runs; inputs uniformly cover t 8–20 mm, r 1–8 mm, F 200–3000 N, E 190–210 GPa"</span>,</span>
@@ -671,15 +669,15 @@
 </div>
 </section>
 <section id="your-turn-30-min" class="slide level2">
-<h2>Your turn (30 min)</h2>
+<h2>Your turn <span class="time">30 min</span></h2>
 <div class="exercise">
-<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session12-eda.ipynb" target="_blank">→ Practice notebook (session12-eda.ipynb)</a></p>
+<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session12-eda.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
 <p>Full EDA of <code>bracket.csv</code> — produce a notebook with a findings list at the end.</p>
 <ol type="1">
 <li>Distributions of all columns; which are skewed?</li>
 <li>Coverage: is there any region of (thickness, fillet radius) with few runs?</li>
-<li>Relationships: which input has the strongest effect on stress? On deflection (прогин)?</li>
-<li>Physics: find a combination of inputs that makes <strong>stress</strong> linear. (Hint: nominal stress (номінальне напруження) <span class="math inline">\(6FL/(b t^2)\)</span>, and the fillet effect.)</li>
+<li>Relationships: which input has the strongest effect on stress? On deflection <span class="ua">(прогин)</span>?</li>
+<li>Physics: find a combination of inputs that makes <strong>stress</strong> linear. (Hint: nominal stress <span class="ua">(номінальне напруження)</span> <span class="math inline">\(6FL/(b t^2)\)</span>, and the fillet effect.)</li>
 <li>Write 5 findings with numbers. Commit the notebook.</li>
 </ol>
 </div>
@@ -707,7 +705,7 @@
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p>ML for Engineers · kbrzezinska@kse.org.ua</p>
+<p>Session 12 · Exploratory data analysis</p>
 </div>
 </div></div>
 
@@ -918,6 +916,90 @@
           RevealZoom
         ]
       });
+    </script>
+    <script>
+    /* Layout v2 helpers.
+       1. Turns every "# Section {.divider}" slide into a small agenda:
+          "Part i of n", finished sections greyed with a tick, current one highlighted, the rest below.
+       2. fit(): shrinks code blocks and tables that are wider than the slide. */
+    (function () {
+      function build() {
+        var divs = Array.prototype.slice.call(document.querySelectorAll('.reveal .slides section.divider'));
+        if (!divs.length || divs[0].querySelector('.div-part')) return;
+        var titles = divs.map(function (d) {
+          var h = d.querySelector('h1');
+          return h ? h.textContent.trim() : '';
+        });
+        divs.forEach(function (d, i) {
+          var h = d.querySelector('h1');
+          if (!h) return;
+          var part = document.createElement('p');
+          part.className = 'div-part';
+          part.textContent = 'Part ' + (i + 1) + ' of ' + divs.length;
+          var done = document.createElement('div');
+          done.className = 'div-done';
+          titles.slice(0, i).forEach(function (t) {
+            var p = document.createElement('p');
+            p.textContent = '✓ ' + t;
+            done.appendChild(p);
+          });
+          var next = document.createElement('div');
+          next.className = 'div-next';
+          titles.slice(i + 1).forEach(function (t) {
+            var p = document.createElement('p');
+            p.textContent = t;
+            next.appendChild(p);
+          });
+          d.insertBefore(part, h);
+          d.insertBefore(done, h);
+          h.parentNode.insertBefore(next, h.nextSibling);
+        });
+      }
+      /* Code and tables that are wider than the slide: shrink just that block, step by step,
+         down to the old code size, so long lines are not cut off. Runs when a slide is shown. */
+      function fitNoLayout(s) {
+        s.querySelectorAll('pre').forEach(function (p) {
+          var el = p.querySelector('code') || p;
+          var f = 0.78;
+          while (el.scrollWidth > el.clientWidth + 1 && f > 0.6) {
+            f -= 0.04;
+            p.style.fontSize = f.toFixed(2) + 'em';
+          }
+        });
+      }
+      function fit(s) {
+        if (!s || s.dataset.fitted) return;
+        s.dataset.fitted = '1';
+        s.querySelectorAll('pre').forEach(function (p) {
+          var el = p.querySelector('code') || p;
+          var f = 0.78;
+          while (el.scrollWidth > el.clientWidth + 1 && f > 0.6) {
+            f -= 0.04;
+            p.style.fontSize = f.toFixed(2) + 'em';
+          }
+        });
+        s.querySelectorAll('table').forEach(function (t) {
+          var w = s.clientWidth;
+          if (t.scrollWidth > w) t.style.fontSize = Math.max(0.45, 0.72 * w / t.scrollWidth).toFixed(2) + 'em';
+        });
+        if (window.Reveal) Reveal.layout();
+      }
+      build();
+      if (window.Reveal && /print-pdf/.test(location.search)) {
+        /* PDF export: every slide is on the page at once; fit them all and never re-layout */
+        Reveal.on('ready', function () {
+          build();
+          document.querySelectorAll('.reveal .slides section').forEach(function (s) {
+            s.dataset.fitted = '';
+            fitNoLayout(s);
+          });
+        });
+      } else if (window.Reveal) {
+        Reveal.on('ready', function () { build(); Reveal.layout(); fit(Reveal.getCurrentSlide()); });
+        Reveal.on('slidechanged', function (e) { fit(e.currentSlide); });
+        if (Reveal.isReady && Reveal.isReady()) { Reveal.layout(); fit(Reveal.getCurrentSlide()); }
+      }
+    })();
     </script>
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {

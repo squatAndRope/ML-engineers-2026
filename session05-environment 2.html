@@ -86,7 +86,7 @@
     code span.va { color: #1e2329; } /* Variable */
     code span.vs { color: #2e6b4f; } /* VerbatimString */
   </style>
-  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-945af54a21f8da4e48c28dbc32812c49.css">
+  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-0ecd1c970f388e01eb8f125ba646da0d.css">
   <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -184,12 +184,10 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
+  <p class="module-pill">Module 1 · Python</p>
+  <p class="session-no">Session 5</p>
   <h1 class="title">Your Python environment and reproducibility</h1>
-  <p class="subtitle">Session 5 · Topic 1.5 · Tue 15 Dec</p>
-
-<div class="quarto-title-authors">
-</div>
-
+  <p class="subtitle">Topic 1.5 · Tue 15 Dec 2026 · 1.5 h</p>
 </section>
 <section id="today" class="slide level2">
 <h2>Today</h2>
@@ -199,7 +197,7 @@
 <li>The terminal</li>
 <li>Setting up the course environment (one script)</li>
 <li>Notebooks vs scripts, Jupyter Lab and VS Code</li>
-<li>Reproducibility (відтворюваність): versions, seeds, paths, restart-and-run-all</li>
+<li>Reproducibility <span class="ua">(відтворюваність)</span>: versions, seeds, paths, restart-and-run-all</li>
 </ol>
 </div>
 </section>
@@ -223,7 +221,7 @@
 <li><strong>Python interpreter</strong> — the program that runs your code (<code>python</code>)</li>
 <li><strong>packages</strong> — extra libraries: NumPy, pandas, Matplotlib, scikit-learn, …</li>
 <li><strong>pip</strong> — installs packages: <code>pip install pandas</code></li>
-<li><strong>virtual environment</strong> (віртуальне середовище) — a separate folder with its own Python + packages for one project</li>
+<li><strong>virtual environment</strong> <span class="ua">(віртуальне середовище)</span> — a separate folder with its own Python + packages for one project</li>
 </ul>
 <div class="tip">
 <p>Why separate environments? Project A needs pandas 2.1, project B needs 2.2. Without environments one of them breaks. With them, each project has exactly what it was tested with — the same idea as recording the solver version in a calculation report.</p>
@@ -333,9 +331,9 @@
 <p><strong>Editors:</strong> Jupyter Lab (notebooks) · VS Code (both, with Python and Jupyter extensions)</p>
 </section>
 <section id="your-turn-10-min" class="slide level2">
-<h2>Your turn (10 min)</h2>
+<h2>Your turn <span class="time">10 min</span></h2>
 <div class="exercise">
-<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session05-environment.ipynb" target="_blank">→ Practice notebook (session05-environment.ipynb)</a></p>
+<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session05-environment.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
 <ol type="1">
 <li>Install Python 3.12 and run the setup script (or open Colab if this fails — we fix installations after the session).</li>
 <li>Start <code>jupyter lab</code>, create a notebook, select the kernel <strong>Python (ML engineers)</strong>.</li>
@@ -353,7 +351,7 @@
 <h2>1. Pinned versions</h2>
 <div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> freeze <span class="op">&gt;</span> requirements.txt     <span class="co"># exact versions of everything installed</span></span>
 <span id="cb4-2"><a aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-r</span> requirements.txt   <span class="co"># recreate on another machine</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div id="d7c0d540" class="cell" data-execution_count="1">
+<div id="2d0aae49" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys, numpy, pandas</span>
 <span id="cb5-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sys.version.split()[<span class="dv">0</span>], numpy.__version__, pandas.__version__)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -361,19 +359,19 @@
 </div>
 </div>
 <div class="tip">
-<p>The case “model passport (паспорт моделі)” in Module 3 asks for package versions. <code>pip freeze</code> is where you get them.</p>
+<p>The case “model passport <span class="ua">(паспорт моделі)</span>” in Module 3 asks for package versions. <code>pip freeze</code> is where you get them.</p>
 </div>
 </section>
 <section id="random-seeds" class="slide level2">
 <h2>2. Random seeds</h2>
-<div id="0f2c3836" class="cell" data-execution_count="2">
+<div id="a46f4aae" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb7-2"><a aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.random.default_rng().normal(size<span class="op">=</span><span class="dv">3</span>).<span class="bu">round</span>(<span class="dv">3</span>))   <span class="co"># different every run</span></span>
 <span id="cb7-4"><a aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">42</span>)</span>
 <span id="cb7-5"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(rng.normal(size<span class="op">=</span><span class="dv">3</span>).<span class="bu">round</span>(<span class="dv">3</span>))                       <span class="co"># the same every run</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[-0.551  1.702 -1.171]
+<pre><code>[-1.634  0.312  0.799]
 [ 0.305 -1.04   0.75 ]</code></pre>
 </div>
 </div>
@@ -384,14 +382,8 @@
 </section>
 <section id="relative-paths" class="slide level2">
 <h2>3. Relative paths</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<p>✗</p>
-<div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a>pd.read_csv(<span class="vs">r"C:</span><span class="er">\</span><span class="vs">Users</span><span class="er">\</span><span class="vs">Olena</span><span class="dv">\D</span><span class="vs">esktop</span><span class="ch">\n</span><span class="vs">ew</span><span class="dv">\b</span><span class="vs">racket_final2</span><span class="dv">.</span><span class="vs">csv"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div><div class="column" style="width:50%;">
-<p>✓</p>
-<div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-hidden="true" tabindex="-1"></a>pd.read_csv(<span class="st">"data/bracket.csv"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div></div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a>pd.read_csv(<span class="vs">r"C:</span><span class="er">\</span><span class="vs">Users</span><span class="er">\</span><span class="vs">Olena</span><span class="dv">\D</span><span class="vs">esktop</span><span class="ch">\n</span><span class="vs">ew</span><span class="dv">\b</span><span class="vs">racket_final2</span><span class="dv">.</span><span class="vs">csv"</span>)  <span class="co"># only on this PC</span></span>
+<span id="cb9-2"><a aria-hidden="true" tabindex="-1"></a>pd.read_csv(<span class="st">"data/bracket.csv"</span>)                                 <span class="co"># any computer</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <ul>
 <li>keep one project folder: <code>data/</code>, <code>notebooks/</code>, <code>bracket.py</code>, <code>requirements.txt</code></li>
 <li>paths relative to the project folder work on any computer</li>
@@ -404,10 +396,10 @@
 <li>before you trust or share a result: <em>Kernel → Restart Kernel and Run All Cells</em> (Colab: <em>Runtime → Restart and run all</em>)</li>
 <li>if it fails or gives different numbers — the notebook was not reproducible</li>
 </ul>
-<div id="d3f72134" class="cell" data-execution_count="3">
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a aria-hidden="true" tabindex="-1"></a><span class="co"># after a restart: `yield_MPa` came from a cell that was deleted long ago</span></span>
-<span id="cb11-2"><a aria-hidden="true" tabindex="-1"></a>stress_MPa <span class="op">=</span> <span class="dv">6</span> <span class="op">*</span> <span class="dv">1500</span> <span class="op">*</span> <span class="dv">150</span> <span class="op">/</span> (<span class="dv">40</span> <span class="op">*</span> <span class="dv">12</span> <span class="op">**</span> <span class="dv">2</span>)</span>
-<span id="cb11-3"><a aria-hidden="true" tabindex="-1"></a>sf <span class="op">=</span> yield_MPa <span class="op">/</span> stress_MPa</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="786993be" class="cell" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-hidden="true" tabindex="-1"></a><span class="co"># after a restart: `yield_MPa` came from a cell that was deleted long ago</span></span>
+<span id="cb10-2"><a aria-hidden="true" tabindex="-1"></a>stress_MPa <span class="op">=</span> <span class="dv">6</span> <span class="op">*</span> <span class="dv">1500</span> <span class="op">*</span> <span class="dv">150</span> <span class="op">/</span> (<span class="dv">40</span> <span class="op">*</span> <span class="dv">12</span> <span class="op">**</span> <span class="dv">2</span>)</span>
+<span id="cb10-3"><a aria-hidden="true" tabindex="-1"></a>sf <span class="op">=</span> yield_MPa <span class="op">/</span> stress_MPa</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-error">
 <div class="ansi-escaped-output">
 <pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
@@ -456,9 +448,9 @@
 </table>
 </section>
 <section id="practice-25-min" class="slide level2">
-<h2>Practice (25 min)</h2>
+<h2>Practice <span class="time">25 min</span></h2>
 <div class="exercise">
-<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session05-environment.ipynb" target="_blank">→ Practice notebook (session05-environment.ipynb)</a></p>
+<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session05-environment.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
 <ol type="1">
 <li>Create the project structure <code>data/</code>, <code>notebooks/</code>, <code>bracket.py</code>.</li>
 <li>In a notebook: load <code>data/bracket.csv</code> with the <code>csv</code> module (Session 4) using a relative path.</li>
@@ -476,7 +468,7 @@
 <li>fix random seeds, use relative paths</li>
 <li><em>Restart and run all</em> before you trust a notebook</li>
 </ul>
-<p><strong>Next session:</strong> version control (контроль версій) with Git.</p>
+<p><strong>Next session:</strong> version control <span class="ua">(контроль версій)</span> with Git.</p>
 </section>
 <section id="practice-at-home-1-h" class="slide level2">
 <h2>Practice at home (~1 h)</h2>
@@ -491,7 +483,7 @@
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p>ML for Engineers · kbrzezinska@kse.org.ua</p>
+<p>Session 5 · Your Python environment and reproducibility</p>
 </div>
 </div></div>
 
@@ -702,6 +694,90 @@
           RevealZoom
         ]
       });
+    </script>
+    <script>
+    /* Layout v2 helpers.
+       1. Turns every "# Section {.divider}" slide into a small agenda:
+          "Part i of n", finished sections greyed with a tick, current one highlighted, the rest below.
+       2. fit(): shrinks code blocks and tables that are wider than the slide. */
+    (function () {
+      function build() {
+        var divs = Array.prototype.slice.call(document.querySelectorAll('.reveal .slides section.divider'));
+        if (!divs.length || divs[0].querySelector('.div-part')) return;
+        var titles = divs.map(function (d) {
+          var h = d.querySelector('h1');
+          return h ? h.textContent.trim() : '';
+        });
+        divs.forEach(function (d, i) {
+          var h = d.querySelector('h1');
+          if (!h) return;
+          var part = document.createElement('p');
+          part.className = 'div-part';
+          part.textContent = 'Part ' + (i + 1) + ' of ' + divs.length;
+          var done = document.createElement('div');
+          done.className = 'div-done';
+          titles.slice(0, i).forEach(function (t) {
+            var p = document.createElement('p');
+            p.textContent = '✓ ' + t;
+            done.appendChild(p);
+          });
+          var next = document.createElement('div');
+          next.className = 'div-next';
+          titles.slice(i + 1).forEach(function (t) {
+            var p = document.createElement('p');
+            p.textContent = t;
+            next.appendChild(p);
+          });
+          d.insertBefore(part, h);
+          d.insertBefore(done, h);
+          h.parentNode.insertBefore(next, h.nextSibling);
+        });
+      }
+      /* Code and tables that are wider than the slide: shrink just that block, step by step,
+         down to the old code size, so long lines are not cut off. Runs when a slide is shown. */
+      function fitNoLayout(s) {
+        s.querySelectorAll('pre').forEach(function (p) {
+          var el = p.querySelector('code') || p;
+          var f = 0.78;
+          while (el.scrollWidth > el.clientWidth + 1 && f > 0.6) {
+            f -= 0.04;
+            p.style.fontSize = f.toFixed(2) + 'em';
+          }
+        });
+      }
+      function fit(s) {
+        if (!s || s.dataset.fitted) return;
+        s.dataset.fitted = '1';
+        s.querySelectorAll('pre').forEach(function (p) {
+          var el = p.querySelector('code') || p;
+          var f = 0.78;
+          while (el.scrollWidth > el.clientWidth + 1 && f > 0.6) {
+            f -= 0.04;
+            p.style.fontSize = f.toFixed(2) + 'em';
+          }
+        });
+        s.querySelectorAll('table').forEach(function (t) {
+          var w = s.clientWidth;
+          if (t.scrollWidth > w) t.style.fontSize = Math.max(0.45, 0.72 * w / t.scrollWidth).toFixed(2) + 'em';
+        });
+        if (window.Reveal) Reveal.layout();
+      }
+      build();
+      if (window.Reveal && /print-pdf/.test(location.search)) {
+        /* PDF export: every slide is on the page at once; fit them all and never re-layout */
+        Reveal.on('ready', function () {
+          build();
+          document.querySelectorAll('.reveal .slides section').forEach(function (s) {
+            s.dataset.fitted = '';
+            fitNoLayout(s);
+          });
+        });
+      } else if (window.Reveal) {
+        Reveal.on('ready', function () { build(); Reveal.layout(); fit(Reveal.getCurrentSlide()); });
+        Reveal.on('slidechanged', function (e) { fit(e.currentSlide); });
+        if (Reveal.isReady && Reveal.isReady()) { Reveal.layout(); fit(Reveal.getCurrentSlide()); }
+      }
+    })();
     </script>
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {

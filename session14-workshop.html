@@ -86,7 +86,7 @@
     code span.va { color: #1e2329; } /* Variable */
     code span.vs { color: #2e6b4f; } /* VerbatimString */
   </style>
-  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-945af54a21f8da4e48c28dbc32812c49.css">
+  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-d87f1d8ce8d25d621f1555a9c3040bcf.css">
   <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -184,12 +184,10 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
+  <p class="module-pill">Module 2 · Data</p>
+  <p class="session-no">Session 14</p>
   <h1 class="title">Modules 1–2 workshop: from raw export to findings</h1>
-  <p class="subtitle">Session 14 · Modules 1–2 · Thu 4 Feb</p>
-
-<div class="quarto-title-authors">
-</div>
-
+  <p class="subtitle">Modules 1–2 · Thu 4 Feb 2027 · 1.5 h</p>
 </section>
 <section id="today" class="slide level2 center">
 <h2>Today</h2>
@@ -231,13 +229,13 @@
 </div>
 </section>
 <section id="task-60-min" class="slide level2">
-<h2>Task (60 min)</h2>
+<h2>Task <span class="time">60 min</span></h2>
 <div class="exercise">
-<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session14-workshop.ipynb" target="_blank">→ Practice notebook (session14-workshop.ipynb)</a></p>
+<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session14-workshop.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
 <p><strong>Option A — course data.</strong> Starting from <code>bracket_raw.csv</code> only:</p>
 <ol type="1">
 <li>produce a clean table identical in structure to <code>bracket.csv</code>; list every cleaning decision in a markdown cell</li>
-<li>answer: which parameter has the strongest effect on the safety factor (коефіцієнт запасу)? Show it with one plot</li>
+<li>answer: which parameter has the strongest effect on the safety factor <span class="ua">(коефіцієнт запасу)</span>? Show it with one plot</li>
 <li>which runs are borderline (1 ≤ SF &lt; 1.5)? Save them to <code>borderline.csv</code></li>
 <li>make the 2 × 2 data sheet figure</li>
 </ol>
@@ -275,7 +273,7 @@
 </tbody>
 </table>
 <div class="tip">
-<p>The same checklist — extended with model accuracy and the domain of applicability (область застосовності) — becomes the acceptance criteria (критерії приймання) of Case 1.</p>
+<p>The same checklist — extended with model accuracy and the domain of applicability <span class="ua">(область застосовності)</span> — becomes the acceptance criteria <span class="ua">(критерії приймання)</span> of Case 1.</p>
 </div>
 </section>
 <section id="modules-12-what-you-can-do-now" class="slide level2">
@@ -294,7 +292,7 @@
 <ul>
 <li>finish the workshop notebook and push your repository; send me the link</li>
 <li>keep <code>clean_bracket</code>, <code>validate</code> and your EDA notebook — you will use them in Case 1</li>
-<li>if you have results of your own strength calculations (розрахунки на міцність): prepare them as a clean CSV</li>
+<li>if you have results of your own strength calculations <span class="ua">(розрахунки на міцність)</span>: prepare them as a clean CSV</li>
 </ul>
 
 
@@ -302,7 +300,7 @@
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p>ML for Engineers · kbrzezinska@kse.org.ua</p>
+<p>Session 14 · Modules 1–2 workshop: from raw export to findings</p>
 </div>
 </div></div>
 
@@ -513,6 +511,90 @@
           RevealZoom
         ]
       });
+    </script>
+    <script>
+    /* Layout v2 helpers.
+       1. Turns every "# Section {.divider}" slide into a small agenda:
+          "Part i of n", finished sections greyed with a tick, current one highlighted, the rest below.
+       2. fit(): shrinks code blocks and tables that are wider than the slide. */
+    (function () {
+      function build() {
+        var divs = Array.prototype.slice.call(document.querySelectorAll('.reveal .slides section.divider'));
+        if (!divs.length || divs[0].querySelector('.div-part')) return;
+        var titles = divs.map(function (d) {
+          var h = d.querySelector('h1');
+          return h ? h.textContent.trim() : '';
+        });
+        divs.forEach(function (d, i) {
+          var h = d.querySelector('h1');
+          if (!h) return;
+          var part = document.createElement('p');
+          part.className = 'div-part';
+          part.textContent = 'Part ' + (i + 1) + ' of ' + divs.length;
+          var done = document.createElement('div');
+          done.className = 'div-done';
+          titles.slice(0, i).forEach(function (t) {
+            var p = document.createElement('p');
+            p.textContent = '✓ ' + t;
+            done.appendChild(p);
+          });
+          var next = document.createElement('div');
+          next.className = 'div-next';
+          titles.slice(i + 1).forEach(function (t) {
+            var p = document.createElement('p');
+            p.textContent = t;
+            next.appendChild(p);
+          });
+          d.insertBefore(part, h);
+          d.insertBefore(done, h);
+          h.parentNode.insertBefore(next, h.nextSibling);
+        });
+      }
+      /* Code and tables that are wider than the slide: shrink just that block, step by step,
+         down to the old code size, so long lines are not cut off. Runs when a slide is shown. */
+      function fitNoLayout(s) {
+        s.querySelectorAll('pre').forEach(function (p) {
+          var el = p.querySelector('code') || p;
+          var f = 0.78;
+          while (el.scrollWidth > el.clientWidth + 1 && f > 0.6) {
+            f -= 0.04;
+            p.style.fontSize = f.toFixed(2) + 'em';
+          }
+        });
+      }
+      function fit(s) {
+        if (!s || s.dataset.fitted) return;
+        s.dataset.fitted = '1';
+        s.querySelectorAll('pre').forEach(function (p) {
+          var el = p.querySelector('code') || p;
+          var f = 0.78;
+          while (el.scrollWidth > el.clientWidth + 1 && f > 0.6) {
+            f -= 0.04;
+            p.style.fontSize = f.toFixed(2) + 'em';
+          }
+        });
+        s.querySelectorAll('table').forEach(function (t) {
+          var w = s.clientWidth;
+          if (t.scrollWidth > w) t.style.fontSize = Math.max(0.45, 0.72 * w / t.scrollWidth).toFixed(2) + 'em';
+        });
+        if (window.Reveal) Reveal.layout();
+      }
+      build();
+      if (window.Reveal && /print-pdf/.test(location.search)) {
+        /* PDF export: every slide is on the page at once; fit them all and never re-layout */
+        Reveal.on('ready', function () {
+          build();
+          document.querySelectorAll('.reveal .slides section').forEach(function (s) {
+            s.dataset.fitted = '';
+            fitNoLayout(s);
+          });
+        });
+      } else if (window.Reveal) {
+        Reveal.on('ready', function () { build(); Reveal.layout(); fit(Reveal.getCurrentSlide()); });
+        Reveal.on('slidechanged', function (e) { fit(e.currentSlide); });
+        if (Reveal.isReady && Reveal.isReady()) { Reveal.layout(); fit(Reveal.getCurrentSlide()); }
+      }
+    })();
     </script>
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
