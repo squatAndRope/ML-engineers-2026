@@ -1,14 +1,21 @@
 ---
 title: "Python language basics"
-subtitle: "Session 1 · Topic 1.1 · Tue 1 Dec"
-format: revealjs
+subtitle: "Topic 1.1 · Tue 1 Dec 2026 · 1.5 h"
+session: "Session 1"
+module: "Module 1 · Python"
+format:
+  revealjs:
+    theme: [default, assets/slides.scss, assets/slides-v2.scss]
+    template-partials: [assets/title-slide.html]
+    include-after-body: assets/dividers.html
+    footer: "Session 1 · Python language basics"
 ---
 
 ## Welcome {.center}
 
-- 26 sessions: Modules 1–2 **Python and data analysis**, Modules 3–4 machine learning and neural networks (нейронні мережі)
+- 26 sessions: Modules 1–2 **Python and data analysis**, Modules 3–4 machine learning and neural networks [(нейронні мережі)]{.ua}
 - every session: ~50 min theory + ~40 min hands-on
-- one engineering object through the whole course: a **welded cantilever bracket** (зварний консольний кронштейн)
+- one engineering object through the whole course: a **welded cantilever bracket** [(зварний консольний кронштейн)]{.ua}
 
 ::: {.muted}
 Goal of Modules 1–2: by early February you can load the results of your own calculations,
@@ -200,7 +207,8 @@ print(F1, F2)
 
 ## Labels, not boxes
 
-Predict in the chat — what does this print?
+::: {.predict}
+What does this print? Write your answer in the chat.
 
 ```python
 x = 5
@@ -208,6 +216,7 @@ y = x
 x = 10
 print(y)
 ```
+:::
 
 ## Labels, not boxes: the answer is `5` {.smaller}
 
@@ -259,8 +268,14 @@ print(loads_a is loads_b)   # the same object (one value, two labels)?
 | `==` | are the **values** equal? | almost always |
 | `is` | are both labels on **the same object**? | in practice only `x is None` |
 
+::: {.mistake}
+Comparing numbers with `is`: `x is 257` can be `False` even when `x == 257`.
+Use `==` for values, `is` only for `None`.
+:::
+
 ## Curiosity: 256 vs 257 {.smaller}
 
+::: {.predict}
 Predict first, then run each line in its own cell in Colab:
 
 ```{python}
@@ -272,6 +287,7 @@ a = 256; b = 256;  a is b
 #| output: false
 a = 257; b = 257;  a is b
 ```
+:::
 
 ::: {.fragment}
 **Answer:** `True`, then `False`.
@@ -334,29 +350,38 @@ print(f"Max stress: {stress:.1f} MPa, safety factor: {sf:.2f}")
 - `f"..."` with `{expression}` inside
 - `:.1f` = one decimal place, `:.2f` = two, `:.2e` = scientific notation
 
-## Bending stress (напруження при згині) — our first engineering formula
+## Bending stress — our first engineering formula [напруження при згині]{.ua}
 
 For a rectangular cantilever (width *b*, thickness *t*, length *L*, load *F*):
 
-$$\sigma = \frac{6 F L}{b\,t^2}$$
-
+::: {.columns}
+::: {.column width="58%"}
 ```{python}
 F = 1500      # N
 L = 150       # mm
 b = 40        # mm
 t = 12        # mm
-sigma_MPa = 6 * F * L / (b * t ** 2)     # N/mm² = MPa
+sigma_MPa = 6 * F * L / (b * t ** 2)
 print(f"sigma = {sigma_MPa:.1f} MPa")
 ```
+:::
+::: {.column width="42%"}
+$$\sigma = \frac{6 F L}{b\,t^2}$$
 
-## Your turn (5 min)
+- units in the comments — Python does not check them
+- N/mm² = MPa: no conversion needed
+- `:.1f` — one decimal place
+:::
+:::
+
+## Your turn [5 min]{.time}
 
 ::: {.exercise}
-[→ Practice notebook (session01-basics.ipynb)](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session01-basics.ipynb){target="_blank"}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session01-basics.ipynb){.colab-btn target="_blank"}
 
-1. Compute the tip deflection (прогин на кінці) of the same bracket:
+1. Compute the tip deflection [(прогин на кінці)]{.ua} of the same bracket:
    $\delta = \dfrac{4 F L^3}{E\,b\,t^3}$ with $E = 200\,000$ MPa.
-2. Compute the safety factor (коефіцієнт запасу) `sf = 355 / sigma_MPa`.
+2. Compute the safety factor [(коефіцієнт запасу)]{.ua} `sf = 355 / sigma_MPa`.
 3. Print both with an f-string, deflection with 3 decimals.
 :::
 
@@ -373,7 +398,9 @@ print(sf > 1.5, sf <= 1.5, sf == 1.32, sf != 2)
 |---|---|---|---|---|---|
 | equal | not equal | less | less or equal | greater | greater or equal |
 
-- `=` assigns, `==` compares — a very common typo
+::: {.mistake}
+`if sf = 1.5:` — one `=` assigns, two `==` compare. Python stops with a `SyntaxError`.
+:::
 
 ## Logical operators: `and`, `or`, `not`
 
@@ -466,10 +493,10 @@ This is the source of many "my original data changed by itself" surprises — in
 When you want an independent copy, say so with `.copy()`.
 :::
 
-## Practice (15 min)
+## Practice [15 min]{.time}
 
 ::: {.exercise}
-[→ Practice notebook (session01-basics.ipynb)](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session01-basics.ipynb){target="_blank"}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session01-basics.ipynb){.colab-btn target="_blank"}
 
 A bracket with $b = 40$ mm, $L = 150$ mm, $E = 200\,000$ MPa, steel S355.
 

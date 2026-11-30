@@ -1,0 +1,12 @@
+<section id="$idprefix$title-slide"$for(title-slide-attributes/pairs)$ $it.key$="$it.value$"$endfor$ class="quarto-title-block">
+$if(module)$
+  <p class="module-pill">$module$</p>
+$endif$
+$if(session)$
+  <p class="session-no">$session$</p>
+$endif$
+  <h1 class="title">$title$</h1>
+$if(subtitle)$
+  <p class="subtitle">$subtitle$</p>
+$endif$
+</section>

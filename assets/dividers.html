@@ -1,0 +1,43 @@
+<script>
+/* Turns every "# Section {.divider}" slide into a small agenda:
+   "Part i of n", finished sections greyed with a tick, current one highlighted, the rest below. */
+(function () {
+  function build() {
+    var divs = Array.prototype.slice.call(document.querySelectorAll('.reveal .slides section.divider'));
+    if (!divs.length || divs[0].querySelector('.div-part')) return;
+    var titles = divs.map(function (d) {
+      var h = d.querySelector('h1');
+      return h ? h.textContent.trim() : '';
+    });
+    divs.forEach(function (d, i) {
+      var h = d.querySelector('h1');
+      if (!h) return;
+      var part = document.createElement('p');
+      part.className = 'div-part';
+      part.textContent = 'Part ' + (i + 1) + ' of ' + divs.length;
+      var done = document.createElement('div');
+      done.className = 'div-done';
+      titles.slice(0, i).forEach(function (t) {
+        var p = document.createElement('p');
+        p.textContent = '✓ ' + t;
+        done.appendChild(p);
+      });
+      var next = document.createElement('div');
+      next.className = 'div-next';
+      titles.slice(i + 1).forEach(function (t) {
+        var p = document.createElement('p');
+        p.textContent = t;
+        next.appendChild(p);
+      });
+      d.insertBefore(part, h);
+      d.insertBefore(done, h);
+      h.parentNode.insertBefore(next, h.nextSibling);
+    });
+  }
+  build();
+  if (window.Reveal) {
+    Reveal.on('ready', function () { build(); Reveal.layout(); });
+    if (Reveal.isReady && Reveal.isReady()) Reveal.layout();
+  }
+})();
+</script>

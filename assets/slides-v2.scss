@@ -1,0 +1,83 @@
+/* Layout v2 — trial on Session 1. Loaded after slides.scss.
+   Module colour: override $module* before this file for other modules. */
+
+/*-- scss:defaults --*/
+$module: #185FA5 !default;        // Module 1 · Python
+$module-light: #E6F1FB !default;
+$module-dark: #0C447C !default;
+$muted: #6B7280;
+
+/*-- scss:rules --*/
+
+/* bigger code: readable after screen sharing */
+.reveal div.sourceCode pre,
+.reveal pre { font-size: 0.78em; }
+.reveal pre code { max-height: 600px; }
+
+/* headings and progress bar in the module colour; progress bar moves to the top */
+.reveal h2 { color: $module-dark; }
+.reveal .progress { top: 0; bottom: auto; height: 6px; background: $module-light; color: $module; }
+
+/* Ukrainian term: a quiet second line under a heading, lighter text in the body */
+.reveal .ua { color: $muted; font-size: 0.85em; }
+.reveal h2 .ua { display: block; font-size: 0.55em; font-weight: 400; margin-top: 0.1em; }
+
+/* tables and data frames aligned with the code, not centred */
+.reveal table { margin-left: 0; margin-right: auto; }
+
+/* title slide */
+.reveal .slides section#title-slide {
+  height: 100%; box-sizing: border-box; text-align: left;
+  border-left: 18px solid $module; padding: 150px 40px 0 60px;
+}
+.reveal #title-slide .module-pill {
+  display: inline-block; margin: 0; padding: 0.15em 0.7em; border-radius: 6px;
+  background: $module-light; color: $module-dark; font-size: 0.75em;
+}
+.reveal #title-slide .session-no {
+  margin: 0.3em 0 0; font-size: 3.2em; font-weight: 600; line-height: 1.05; color: $module;
+}
+.reveal #title-slide h1.title { margin: 0.15em 0 0; font-size: 1.7em; color: #1E2329; }
+.reveal #title-slide .subtitle { margin-top: 0.9em; font-size: 0.9em; color: $muted; }
+
+/* section dividers with a small agenda (filled in by dividers.html) */
+.reveal section.divider { border-left: none; padding-left: 40px; }
+.reveal section.divider h1 {
+  margin: 0.25em 0; font-size: 1.6em; color: $module-dark;
+  border-left: 8px solid $module; padding-left: 0.4em;
+}
+.reveal section.divider .div-part { margin: 0 0 0.8em; font-size: 0.65em; color: $muted; }
+.reveal section.divider .div-done p,
+.reveal section.divider .div-next p { margin: 0.2em 0; font-size: 0.8em; }
+.reveal section.divider .div-done p { color: #9CA3AF; }
+.reveal section.divider .div-next p { color: $muted; }
+
+/* new boxes */
+.reveal .predict {
+  background: #EEEDFE; border-radius: 6px; padding: 0.5em 1em; border-left: 6px solid #534AB7;
+}
+.reveal .predict::before {
+  content: "Predict"; display: block; font-weight: 700; color: #3C3489; margin-bottom: 0.2em;
+}
+.reveal .mistake {
+  background: #FCEBEB; border-radius: 6px; padding: 0.5em 1em; border-left: 6px solid #A32D2D;
+  color: #5C1A1A;
+}
+.reveal .mistake::before {
+  content: "Common mistake"; display: block; font-weight: 700; color: #791F1F; margin-bottom: 0.2em;
+}
+.reveal .mistake code { color: #791F1F; }
+
+/* practice slides: time badge in the heading, Colab button in the exercise box */
+.reveal .time {
+  display: inline-block; margin-left: 0.6em; padding: 0.15em 0.7em; border-radius: 6px;
+  background: #FAEEDA; color: #633806; font-size: 0.5em; font-weight: 500; vertical-align: middle;
+}
+.reveal .exercise { position: relative; }
+.reveal .exercise p:has(> a.colab-btn:only-child) { margin: 0; }
+.reveal a.colab-btn {
+  position: absolute; top: 0.45em; right: 0.8em;
+  padding: 0.2em 0.9em; border-radius: 6px; background: $module;
+  color: #fff; font-size: 0.75em; font-weight: 600; text-decoration: none;
+}
+.reveal a.colab-btn:hover { background: $module-dark; color: #fff; }
