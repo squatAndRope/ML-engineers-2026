@@ -1355,7 +1355,7 @@
     "href": "session01-basics.html#labels-not-boxes",
     "title": "Python language basics",
     "section": "Labels, not boxes",
-    "text": "Labels, not boxes\nPredict in the chat — what does this print?\nx = 5\ny = x\nx = 10\nprint(y)"
+    "text": "Labels, not boxes\n\nWhat does this print? Write your answer in the chat.\nx = 5\ny = x\nx = 10\nprint(y)"
   },
   {
     "objectID": "session01-basics.html#labels-not-boxes-the-answer-is-5",
@@ -1369,14 +1369,14 @@
     "href": "session01-basics.html#or-is",
     "title": "Python language basics",
     "section": "== or is?",
-    "text": "== or is?\n\nloads_a = [500, 1000]\nloads_b = [500, 1000]\nprint(loads_a == loads_b)   # the same values?\nprint(loads_a is loads_b)   # the same object (one value, two labels)?\n\nTrue\nFalse\n\n\n\n\n\n\n\n\n\n\n\nasks\nuse it for\n\n\n\n\n==\nare the values equal?\nalmost always\n\n\nis\nare both labels on the same object?\nin practice only x is None"
+    "text": "== or is?\n\nloads_a = [500, 1000]\nloads_b = [500, 1000]\nprint(loads_a == loads_b)   # the same values?\nprint(loads_a is loads_b)   # the same object (one value, two labels)?\n\nTrue\nFalse\n\n\n\n\n\n\n\n\n\n\n\nasks\nuse it for\n\n\n\n\n==\nare the values equal?\nalmost always\n\n\nis\nare both labels on the same object?\nin practice only x is None\n\n\n\n\nComparing numbers with is: x is 257 can be False even when x == 257. Use == for values, is only for None."
   },
   {
     "objectID": "session01-basics.html#curiosity-256-vs-257",
     "href": "session01-basics.html#curiosity-256-vs-257",
     "title": "Python language basics",
     "section": "Curiosity: 256 vs 257",
-    "text": "Curiosity: 256 vs 257\nPredict first, then run each line in its own cell in Colab:\n\na = 256; b = 256;  a is b\n\n\na = 257; b = 257;  a is b\n\n\nAnswer: True, then False.\n\nPython keeps the small whole numbers −5 … 256 ready in memory: every 256 is the same object\n257 is created anew each time: two objects with equal values\nthis is an internal optimisation, not a rule of the language — in a .py script the second line can print True\n\n\nThat is exactly why numbers are compared with ==, never with is."
+    "text": "Curiosity: 256 vs 257\n\nPredict first, then run each line in its own cell in Colab:\n\na = 256; b = 256;  a is b\n\n\na = 257; b = 257;  a is b\n\n\n\nAnswer: True, then False.\n\nPython keeps the small whole numbers −5 … 256 ready in memory: every 256 is the same object\n257 is created anew each time: two objects with equal values\nthis is an internal optimisation, not a rule of the language — in a .py script the second line can print True\n\n\nThat is exactly why numbers are compared with ==, never with is."
   },
   {
     "objectID": "session01-basics.html#basic-types",
@@ -1407,25 +1407,25 @@
     "text": "f-strings: readable output\n\nstress = 287.456\nsf = 355 / stress\nprint(f\"Max stress: {stress:.1f} MPa, safety factor: {sf:.2f}\")\n\nMax stress: 287.5 MPa, safety factor: 1.23\n\n\n\nf\"...\" with {expression} inside\n:.1f = one decimal place, :.2f = two, :.2e = scientific notation"
   },
   {
-    "objectID": "session01-basics.html#bending-stress-напруження-при-згині-our-first-engineering-formula",
-    "href": "session01-basics.html#bending-stress-напруження-при-згині-our-first-engineering-formula",
+    "objectID": "session01-basics.html#bending-stress-our-first-engineering-formula-напруження-при-згині",
+    "href": "session01-basics.html#bending-stress-our-first-engineering-formula-напруження-при-згині",
     "title": "Python language basics",
-    "section": "Bending stress (напруження при згині) — our first engineering formula",
-    "text": "Bending stress (напруження при згині) — our first engineering formula\nFor a rectangular cantilever (width b, thickness t, length L, load F):\n\\[\\sigma = \\frac{6 F L}{b\\,t^2}\\]\n\nF = 1500      # N\nL = 150       # mm\nb = 40        # mm\nt = 12        # mm\nsigma_MPa = 6 * F * L / (b * t ** 2)     # N/mm² = MPa\nprint(f\"sigma = {sigma_MPa:.1f} MPa\")\n\nsigma = 234.4 MPa"
+    "section": "Bending stress — our first engineering formula напруження при згині",
+    "text": "Bending stress — our first engineering formula напруження при згині\nFor a rectangular cantilever (width b, thickness t, length L, load F):\n\n\n\nF = 1500      # N\nL = 150       # mm\nb = 40        # mm\nt = 12        # mm\nsigma_MPa = 6 * F * L / (b * t ** 2)\nprint(f\"sigma = {sigma_MPa:.1f} MPa\")\n\nsigma = 234.4 MPa\n\n\n\n\\[\\sigma = \\frac{6 F L}{b\\,t^2}\\]\n\nunits in the comments — Python does not check them\nN/mm² = MPa: no conversion needed\n:.1f — one decimal place"
   },
   {
     "objectID": "session01-basics.html#your-turn-5-min",
     "href": "session01-basics.html#your-turn-5-min",
     "title": "Python language basics",
-    "section": "Your turn (5 min)",
-    "text": "Your turn (5 min)\n\n→ Practice notebook (session01-basics.ipynb)\n\nCompute the tip deflection (прогин на кінці) of the same bracket: \\(\\delta = \\dfrac{4 F L^3}{E\\,b\\,t^3}\\) with \\(E = 200\\,000\\) MPa.\nCompute the safety factor (коефіцієнт запасу) sf = 355 / sigma_MPa.\nPrint both with an f-string, deflection with 3 decimals."
+    "section": "Your turn 5 min",
+    "text": "Your turn 5 min\n\nOpen in Colab\n\nCompute the tip deflection (прогин на кінці) of the same bracket: \\(\\delta = \\dfrac{4 F L^3}{E\\,b\\,t^3}\\) with \\(E = 200\\,000\\) MPa.\nCompute the safety factor (коефіцієнт запасу) sf = 355 / sigma_MPa.\nPrint both with an f-string, deflection with 3 decimals."
   },
   {
     "objectID": "session01-basics.html#comparisons-give-true-or-false",
     "href": "session01-basics.html#comparisons-give-true-or-false",
     "title": "Python language basics",
     "section": "Comparisons give True or False",
-    "text": "Comparisons give True or False\n\nsf = 1.32\nprint(sf &gt; 1.5, sf &lt;= 1.5, sf == 1.32, sf != 2)\n\nFalse True True True\n\n\n\n\n\n\n\n\n\n\n\n\n\n==\n!=\n&lt;\n&lt;=\n&gt;\n&gt;=\n\n\n\n\nequal\nnot equal\nless\nless or equal\ngreater\ngreater or equal\n\n\n\n\n= assigns, == compares — a very common typo"
+    "text": "Comparisons give True or False\n\nsf = 1.32\nprint(sf &gt; 1.5, sf &lt;= 1.5, sf == 1.32, sf != 2)\n\nFalse True True True\n\n\n\n\n\n\n\n\n\n\n\n\n\n==\n!=\n&lt;\n&lt;=\n&gt;\n&gt;=\n\n\n\n\nequal\nnot equal\nless\nless or equal\ngreater\ngreater or equal\n\n\n\n\nif sf = 1.5: — one = assigns, two == compare. Python stops with a SyntaxError."
   },
   {
     "objectID": "session01-basics.html#logical-operators-and-or-not",
@@ -1466,8 +1466,8 @@
     "objectID": "session01-basics.html#practice-15-min",
     "href": "session01-basics.html#practice-15-min",
     "title": "Python language basics",
-    "section": "Practice (15 min)",
-    "text": "Practice (15 min)\n\n→ Practice notebook (session01-basics.ipynb)\nA bracket with \\(b = 40\\) mm, \\(L = 150\\) mm, \\(E = 200\\,000\\) MPa, steel S355.\n\nRead the thickness as text \"12\" and the load as text \"1,5 kN\". Convert both to numbers in mm and N (hint: .replace(\",\", \".\"), then * 1000).\nCompute stress, deflection and safety factor; print them with units and sensible decimals.\nWrite one boolean acceptable that is True only if SF ≥ 1.5 and deflection ≤ 1 mm.\nCheck that sigma_MPa * b * t**2 / (6 * L) gives back the load, using a tolerance, not ==.\nWhich of the lines you wrote are expressions, which are statements?\n\nItems you do not finish today: at home."
+    "section": "Practice 15 min",
+    "text": "Practice 15 min\n\nOpen in Colab\nA bracket with \\(b = 40\\) mm, \\(L = 150\\) mm, \\(E = 200\\,000\\) MPa, steel S355.\n\nRead the thickness as text \"12\" and the load as text \"1,5 kN\". Convert both to numbers in mm and N (hint: .replace(\",\", \".\"), then * 1000).\nCompute stress, deflection and safety factor; print them with units and sensible decimals.\nWrite one boolean acceptable that is True only if SF ≥ 1.5 and deflection ≤ 1 mm.\nCheck that sigma_MPa * b * t**2 / (6 * L) gives back the load, using a tolerance, not ==.\nWhich of the lines you wrote are expressions, which are statements?\n\nItems you do not finish today: at home."
   },
   {
     "objectID": "session01-basics.html#summary",
