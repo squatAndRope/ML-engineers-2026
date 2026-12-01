@@ -1,6 +1,6 @@
 ---
 title: "Data quality"
-subtitle: "Topic 2.5 · Thu 21 Jan 2027 · 1.5 h"
+subtitle: "Topic 2.5 · Thu 14 Jan 2027 · 1.5 h"
 session: "Session 10"
 module: "Module 2 · Data"
 format:

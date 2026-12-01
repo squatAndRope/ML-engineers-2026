@@ -1,6 +1,6 @@
 ---
 title: "Case 2 defence"
-subtitle: "Thu 18 Mar 2027 · 1.5 h"
+subtitle: "Thu 11 Mar 2027 · 1.5 h"
 session: "Session 26"
 module: "Module 4 · Neural networks"
 format:

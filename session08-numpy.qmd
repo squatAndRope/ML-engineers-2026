@@ -1,6 +1,6 @@
 ---
 title: "NumPy: calculations on whole arrays"
-subtitle: "Topic 2.3 · Thu 14 Jan 2027 · 1.5 h"
+subtitle: "Topic 2.3 · Thu 7 Jan 2027 · 1.5 h"
 session: "Session 8"
 module: "Module 2 · Data"
 format:

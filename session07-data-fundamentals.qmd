@@ -1,6 +1,6 @@
 ---
 title: "Data fundamentals"
-subtitle: "Topic 2.2 · Tue 12 Jan 2027 · 1.5 h"
+subtitle: "Topic 2.2 · Tue 5 Jan 2027 · 1.5 h"
 session: "Session 7"
 module: "Module 2 · Data"
 format:

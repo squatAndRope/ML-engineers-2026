@@ -1,6 +1,6 @@
 ---
 title: "Visualisation"
-subtitle: "Topic 2.8 · Tue 2 Feb 2027 · 1.5 h"
+subtitle: "Topic 2.8 · Tue 26 Jan 2027 · 1.5 h"
 session: "Session 13"
 module: "Module 2 · Data"
 format:
@@ -260,7 +260,7 @@ All axes with units; one title for the whole figure. Commit the figure and the c
 - `fig, ax = plt.subplots(...)` for anything you will show to others
 - predicted vs actual with the 1:1 line — the plot of Module 3
 
-**Next session (Thu 4 Feb):** Modules 1–2 workshop — the whole workflow on one dataset.
+**Next session (Thu 28 Jan):** Modules 1–2 workshop — the whole workflow on one dataset.
 
 ## Practice at home (~1 h)
 

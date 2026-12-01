@@ -1,6 +1,6 @@
 ---
 title: "Reshaping and aggregation"
-subtitle: "Topic 2.6 · Tue 26 Jan 2027 · 1.5 h"
+subtitle: "Topic 2.6 · Tue 19 Jan 2027 · 1.5 h"
 session: "Session 11"
 module: "Module 2 · Data"
 format:

@@ -1,6 +1,6 @@
 ---
 title: "Regression: linear regression"
-subtitle: "Topic 3.2 · Thu 11 Feb 2027 · 1.5 h"
+subtitle: "Topic 3.2 · Thu 4 Feb 2027 · 1.5 h"
 session: "Session 16"
 module: "Module 3 · Machine learning"
 format:

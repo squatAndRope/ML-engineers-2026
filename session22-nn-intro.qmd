@@ -1,6 +1,6 @@
 ---
 title: "Introduction to neural networks"
-subtitle: "Topic 4.1 · Thu 4 Mar 2027 · 1.5 h"
+subtitle: "Topic 4.1 · Thu 25 Feb 2027 · 1.5 h"
 session: "Session 22"
 module: "Module 4 · Neural networks"
 format:
@@ -78,7 +78,7 @@ TODO: slides
 ::: {.case}
 **Deep learning: a neural-network surrogate in PyTorch.**
 Custom Dataset, training loop, tuning and diagnostics, comparison with Case 1.
-Defence: Session 26 (Thu 18 Mar). Estimated work: 6–8 h between sessions.
+Defence: Session 26 (Thu 11 Mar). Estimated work: 6–8 h between sessions.
 :::
 
 ## Summary

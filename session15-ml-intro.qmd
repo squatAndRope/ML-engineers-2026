@@ -1,6 +1,6 @@
 ---
 title: "Introduction to machine learning"
-subtitle: "Topic 3.1 · Tue 9 Feb 2027 · 1.5 h"
+subtitle: "Topic 3.1 · Tue 2 Feb 2027 · 1.5 h"
 session: "Session 15"
 module: "Module 3 · Machine learning"
 format:

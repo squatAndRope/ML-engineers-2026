@@ -1,6 +1,6 @@
 ---
 title: "pandas: loading and inspecting data"
-subtitle: "Topic 2.4 · Tue 19 Jan 2027 · 1.5 h"
+subtitle: "Topic 2.4 · Tue 12 Jan 2027 · 1.5 h"
 session: "Session 9"
 module: "Module 2 · Data"
 format:

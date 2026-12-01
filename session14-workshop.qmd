@@ -1,6 +1,6 @@
 ---
 title: "Modules 1–2 workshop: from raw export to findings"
-subtitle: "Modules 1–2 · Thu 4 Feb 2027 · 1.5 h"
+subtitle: "Modules 1–2 · Thu 28 Jan 2027 · 1.5 h"
 session: "Session 14"
 module: "Module 2 · Data"
 format:
@@ -88,7 +88,7 @@ becomes the acceptance criteria [(критерії приймання)]{.ua} of 
 - NumPy for array calculations, pandas to load, clean, reshape and summarise
 - explore a dataset systematically and show the findings in clear plots
 
-**From Tuesday 9 Feb:** Module 3 — machine learning fundamentals, on the same bracket data.
+**From Tuesday 2 Feb:** Module 3 — machine learning fundamentals, on the same bracket data.
 
 ## Before Module 3
 

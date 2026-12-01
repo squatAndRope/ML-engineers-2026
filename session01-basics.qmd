@@ -15,7 +15,7 @@ format:
 - one engineering object through the whole course: a **welded cantilever bracket** [(зварний консольний кронштейн)]{.ua}
 
 ::: {.muted}
-Goal of Modules 1–2: by early February you can load the results of your own calculations,
+Goal of Modules 1–2: by the end of January you can load the results of your own calculations,
 clean them, analyse them and plot them, in Python.
 :::
 
@@ -56,17 +56,16 @@ write to me by e-mail.
 - slides and PDFs: the course site · materials and assignments: **Moodle**
 - practice at home: about 1 h after each session
 
-## Let's decide: a break around New Year?
+## Christmas break and key dates
 
-| Option | No sessions |
-|---|---|
-| **A** no break | — |
-| **B** short break | 24 Dec – 6 Jan |
-| **C** long break (current plan) | 18 Dec – 11 Jan |
+- last session before the break: **Thu 17 Dec** (Session 6)
+- break: **20 Dec – 4 Jan**
+- first session after the break: **Tue 5 Jan** (Session 7)
+- last session of the course: **Thu 11 Mar** (Session 26)
 
 ::: {.muted}
-Your work calendar decides, not mine. If some dates are impossible for many of you
-(reporting deadlines, duty schedules), tell me now — we move single sessions too.
+If some dates are impossible for many of you (reporting deadlines, duty schedules),
+tell me now — we can move single sessions.
 :::
 
 ## Let's decide: how we stay in touch

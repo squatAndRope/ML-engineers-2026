@@ -1,6 +1,6 @@
 ---
 title: "Exploratory data analysis"
-subtitle: "Topic 2.7 · Thu 28 Jan 2027 · 1.5 h"
+subtitle: "Topic 2.7 · Thu 21 Jan 2027 · 1.5 h"
 session: "Session 12"
 module: "Module 2 · Data"
 format:

@@ -1,6 +1,6 @@
 ---
 title: "Case 1 review"
-subtitle: "Tue 2 Mar 2027 · 1.5 h"
+subtitle: "Tue 23 Feb 2027 · 1.5 h"
 session: "Session 21"
 module: "Module 3 · Machine learning"
 format:

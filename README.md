@@ -1,7 +1,7 @@
 # Python & Data for Engineers
 
 Quarto slides for the 22 sessions of *Fundamentals of Machine Learning for Engineers*
-(1 Dec 2026 – 18 Mar 2027). Sessions 15–26 (Modules 3–4) are placeholder outlines. Published with GitHub Pages.
+(1 Dec 2026 – 11 Mar 2027). Sessions 15–26 (Modules 3–4) are placeholder outlines. Published with GitHub Pages.
 
 ## Structure
 

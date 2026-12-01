@@ -1,6 +1,6 @@
 ---
 title: "Neural network architectures and layers"
-subtitle: "Topic 4.2 · Tue 9 Mar 2027 · 1.5 h"
+subtitle: "Topic 4.2 · Tue 2 Mar 2027 · 1.5 h"
 session: "Session 23"
 module: "Module 4 · Neural networks"
 format:
