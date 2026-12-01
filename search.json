@@ -165,7 +165,7 @@
     "href": "session22-nn-intro.html#case-2-issued",
     "title": "Introduction to neural networks",
     "section": "Case 2 issued",
-    "text": "Case 2 issued\n\nDeep learning: a neural-network surrogate in PyTorch. Custom Dataset, training loop, tuning and diagnostics, comparison with Case 1. Defence: Session 26 (Thu 18 Mar). Estimated work: 6–8 h between sessions."
+    "text": "Case 2 issued\n\nDeep learning: a neural-network surrogate in PyTorch. Custom Dataset, training loop, tuning and diagnostics, comparison with Case 1. Defence: Session 26 (Thu 11 Mar). Estimated work: 6–8 h between sessions."
   },
   {
     "objectID": "session22-nn-intro.html#summary",
@@ -382,7 +382,7 @@
     "href": "session14-workshop.html#modules-12-what-you-can-do-now",
     "title": "Modules 1–2 workshop: from raw export to findings",
     "section": "Modules 1–2: what you can do now",
-    "text": "Modules 1–2: what you can do now\n\nwrite Python: types, control flow, functions, data structures, modules\nwork in your own environment, version your work with Git\nplan a series of calculations and understand its structure\nNumPy for array calculations, pandas to load, clean, reshape and summarise\nexplore a dataset systematically and show the findings in clear plots\n\nFrom Tuesday 9 Feb: Module 3 — machine learning fundamentals, on the same bracket data."
+    "text": "Modules 1–2: what you can do now\n\nwrite Python: types, control flow, functions, data structures, modules\nwork in your own environment, version your work with Git\nplan a series of calculations and understand its structure\nNumPy for array calculations, pandas to load, clean, reshape and summarise\nexplore a dataset systematically and show the findings in clear plots\n\nFrom Tuesday 2 Feb: Module 3 — machine learning fundamentals, on the same bracket data."
   },
   {
     "objectID": "session14-workshop.html#before-module-3",
@@ -690,7 +690,7 @@
     "href": "session08-numpy.html#why-numpy",
     "title": "NumPy: calculations on whole arrays",
     "section": "Why NumPy?",
-    "text": "Why NumPy?\n\nimport numpy as np\nimport time\n\nt = list(range(1, 1_000_001))\nstart = time.perf_counter()\ns_list = [6 * 1500 * 150 / (40 * x ** 2) for x in t]\nt_list = time.perf_counter() - start\n\nt_arr = np.arange(1, 1_000_001)\nstart = time.perf_counter()\ns_arr = 6 * 1500 * 150 / (40 * t_arr ** 2.0)\nt_np = time.perf_counter() - start\nprint(f\"list: {t_list*1000:.0f} ms   numpy: {t_np*1000:.0f} ms   ({t_list/t_np:.0f}× faster)\")\n\nlist: 44 ms   numpy: 5 ms   (9× faster)\n\n\n\none operation on the whole array, executed in compiled code\nthe basis of pandas, scikit-learn and PyTorch"
+    "text": "Why NumPy?\n\nimport numpy as np\nimport time\n\nt = list(range(1, 1_000_001))\nstart = time.perf_counter()\ns_list = [6 * 1500 * 150 / (40 * x ** 2) for x in t]\nt_list = time.perf_counter() - start\n\nt_arr = np.arange(1, 1_000_001)\nstart = time.perf_counter()\ns_arr = 6 * 1500 * 150 / (40 * t_arr ** 2.0)\nt_np = time.perf_counter() - start\nprint(f\"list: {t_list*1000:.0f} ms   numpy: {t_np*1000:.0f} ms   ({t_list/t_np:.0f}× faster)\")\n\nlist: 46 ms   numpy: 7 ms   (6× faster)\n\n\n\none operation on the whole array, executed in compiled code\nthe basis of pandas, scikit-learn and PyTorch"
   },
   {
     "objectID": "session08-numpy.html#creating-arrays",
@@ -1236,14 +1236,14 @@
     "href": "index.html",
     "title": "Python & Data for Engineers",
     "section": "",
-    "text": "Klaudia Brzezińska kbrzezinska@kse.org.ua\nQuestions about the material, exercises or setup: write to me by email.\n\n\n\n1 Dec 2026 – 18 Mar 2027 Break around New Year: to be agreed in Session 1(current plan 18 Dec – 11 Jan)\n26 sessions online · Tuesdays and Thursdays · 1.5 h each (about 50 min theory + 40 min practice)"
+    "text": "Klaudia Brzezińska kbrzezinska@kse.org.ua\nQuestions about the material, exercises or setup: write to me by email.\n\n\n\n1 Dec 2026 – 11 Mar 2027 Christmas break: 20 Dec – 4 Jan\n26 sessions online · Tuesdays and Thursdays · 1.5 h each (about 50 min theory + 40 min practice)"
   },
   {
     "objectID": "index.html#calendar",
     "href": "index.html#calendar",
     "title": "Python & Data for Engineers",
     "section": "Calendar",
-    "text": "Calendar\n\n\n\n#\nDate\nTopic\nSlides\nNotebook\n\n\n\n\n1\nTue 1 Dec 2026\n1.1 Language basics\nopen PDF\nColab .ipynb solutions\n\n\n2\nThu 3 Dec 2026\n1.2 Control flow and functions\nopen PDF\nColab .ipynb solutions\n\n\n3\nTue 8 Dec 2026\n1.3 Data structures\nopen PDF\nColab .ipynb solutions\n\n\n4\nThu 10 Dec 2026\n1.4 Working with code\nopen PDF\nColab .ipynb solutions\n\n\n5\nTue 15 Dec 2026\n1.5 Environment and reproducibility\nopen PDF\nColab .ipynb solutions\n\n\n6\nThu 17 Dec 2026\n2.1 Version control (Git)\nopen PDF\nColab .ipynb solutions\n\n\n\n18 Dec – 11 Jan\nBreak (to be agreed in Session 1)\n\n\n\n\n7\nTue 12 Jan 2027\n2.2 Data fundamentals\nopen PDF\nColab .ipynb solutions\n\n\n8\nThu 14 Jan 2027\n2.3 NumPy\nopen PDF\nColab .ipynb solutions\n\n\n9\nTue 19 Jan 2027\n2.4 pandas: loading and inspecting data\nopen PDF\nColab .ipynb solutions\n\n\n10\nThu 21 Jan 2027\n2.5 Data quality\nopen PDF\nColab .ipynb solutions\n\n\n11\nTue 26 Jan 2027\n2.6 Reshaping and aggregation\nopen PDF\nColab .ipynb solutions\n\n\n12\nThu 28 Jan 2027\n2.7 Exploratory analysis\nopen PDF\nColab .ipynb solutions\n\n\n13\nTue 2 Feb 2027\n2.8 Visualisation\nopen PDF\nColab .ipynb solutions\n\n\n14\nThu 4 Feb 2027\nModules 1–2 workshop: from raw export to findings\nopen PDF\nColab .ipynb solutions\n\n\n15\nTue 9 Feb 2027\n3.1 Introduction to machine learning\ndraft PDF\n\n\n\n16\nThu 11 Feb 2027\n3.2 Regression, linear regression\ndraft PDF\n\n\n\n17\nTue 16 Feb 2027\n3.3 Classification, logistic regression · Case 1 issued\ndraft PDF\n\n\n\n18\nThu 18 Feb 2027\n3.4 Model validation, regularisation\ndraft PDF\n\n\n\n19\nTue 23 Feb 2027\n3.5 Decision trees and ensembles\ndraft PDF\n\n\n\n20\nThu 25 Feb 2027\n3.6 Unsupervised learning\ndraft PDF\n\n\n\n21\nTue 2 Mar 2027\nCase 1 review\ndraft PDF\n\n\n\n22\nThu 4 Mar 2027\n4.1 Introduction to neural networks · Case 2 issued\ndraft PDF\n\n\n\n23\nTue 9 Mar 2027\n4.2 Neural network architectures and layers\ndraft PDF\n\n\n\n24\nThu 11 Mar 2027\n4.3 Optimisation and training diagnostics\ndraft PDF\n\n\n\n25\nTue 16 Mar 2027\n4.4 Physics-informed ML (PINNs)\ndraft PDF\n\n\n\n26\nThu 18 Mar 2027\nCase 2 defence\ndraft PDF\n\n\n\n\nCourse datasets are described on the Data page."
+    "text": "Calendar\n\n\n\n#\nDate\nTopic\nSlides\nNotebook\n\n\n\n\n1\nTue 1 Dec 2026\n1.1 Language basics\nopen PDF\nColab .ipynb solutions\n\n\n2\nThu 3 Dec 2026\n1.2 Control flow and functions\nopen PDF\nColab .ipynb solutions\n\n\n3\nTue 8 Dec 2026\n1.3 Data structures\nopen PDF\nColab .ipynb solutions\n\n\n4\nThu 10 Dec 2026\n1.4 Working with code\nopen PDF\nColab .ipynb solutions\n\n\n5\nTue 15 Dec 2026\n1.5 Environment and reproducibility\nopen PDF\nColab .ipynb solutions\n\n\n6\nThu 17 Dec 2026\n2.1 Version control (Git)\nopen PDF\nColab .ipynb solutions\n\n\n\n20 Dec – 4 Jan\nChristmas break\n\n\n\n\n7\nTue 5 Jan 2027\n2.2 Data fundamentals\nopen PDF\nColab .ipynb solutions\n\n\n8\nThu 7 Jan 2027\n2.3 NumPy\nopen PDF\nColab .ipynb solutions\n\n\n9\nTue 12 Jan 2027\n2.4 pandas: loading and inspecting data\nopen PDF\nColab .ipynb solutions\n\n\n10\nThu 14 Jan 2027\n2.5 Data quality\nopen PDF\nColab .ipynb solutions\n\n\n11\nTue 19 Jan 2027\n2.6 Reshaping and aggregation\nopen PDF\nColab .ipynb solutions\n\n\n12\nThu 21 Jan 2027\n2.7 Exploratory analysis\nopen PDF\nColab .ipynb solutions\n\n\n13\nTue 26 Jan 2027\n2.8 Visualisation\nopen PDF\nColab .ipynb solutions\n\n\n14\nThu 28 Jan 2027\nModules 1–2 workshop: from raw export to findings\nopen PDF\nColab .ipynb solutions\n\n\n15\nTue 2 Feb 2027\n3.1 Introduction to machine learning\ndraft PDF\n\n\n\n16\nThu 4 Feb 2027\n3.2 Regression, linear regression\ndraft PDF\n\n\n\n17\nTue 9 Feb 2027\n3.3 Classification, logistic regression · Case 1 issued\ndraft PDF\n\n\n\n18\nThu 11 Feb 2027\n3.4 Model validation, regularisation\ndraft PDF\n\n\n\n19\nTue 16 Feb 2027\n3.5 Decision trees and ensembles\ndraft PDF\n\n\n\n20\nThu 18 Feb 2027\n3.6 Unsupervised learning\ndraft PDF\n\n\n\n21\nTue 23 Feb 2027\nCase 1 review\ndraft PDF\n\n\n\n22\nThu 25 Feb 2027\n4.1 Introduction to neural networks · Case 2 issued\ndraft PDF\n\n\n\n23\nTue 2 Mar 2027\n4.2 Neural network architectures and layers\ndraft PDF\n\n\n\n24\nThu 4 Mar 2027\n4.3 Optimisation and training diagnostics\ndraft PDF\n\n\n\n25\nTue 9 Mar 2027\n4.4 Physics-informed ML (PINNs)\ndraft PDF\n\n\n\n26\nThu 11 Mar 2027\nCase 2 defence\ndraft PDF\n\n\n\n\nCourse datasets are described on the Data page."
   },
   {
     "objectID": "data.html",
@@ -1257,7 +1257,7 @@
     "href": "session01-basics.html#welcome",
     "title": "Python language basics",
     "section": "Welcome",
-    "text": "Welcome\n\n26 sessions: Modules 1–2 Python and data analysis, Modules 3–4 machine learning and neural networks (нейронні мережі)\nevery session: ~50 min theory + ~40 min hands-on\none engineering object through the whole course: a welded cantilever bracket (зварний консольний кронштейн)\n\n\nGoal of Modules 1–2: by early February you can load the results of your own calculations, clean them, analyse them and plot them, in Python."
+    "text": "Welcome\n\n26 sessions: Modules 1–2 Python and data analysis, Modules 3–4 machine learning and neural networks (нейронні мережі)\nevery session: ~50 min theory + ~40 min hands-on\none engineering object through the whole course: a welded cantilever bracket (зварний консольний кронштейн)\n\n\nGoal of Modules 1–2: by the end of January you can load the results of your own calculations, clean them, analyse them and plot them, in Python."
   },
   {
     "objectID": "session01-basics.html#about-me",
@@ -1281,11 +1281,11 @@
     "text": "How the course works\n\n26 sessions online, Tuesdays and Thursdays, 1.5 h each: ~50 min theory + ~40 min practice\nModules 1–2: Python and data analysis (Sessions 1–14)\nModules 3–4: machine learning and neural networks (Sessions 15–26)\nTwo cases done between sessions (Case 1 and Case 2) + an optional Case 3\nslides and PDFs: the course site · materials and assignments: Moodle\npractice at home: about 1 h after each session"
   },
   {
-    "objectID": "session01-basics.html#lets-decide-a-break-around-new-year",
-    "href": "session01-basics.html#lets-decide-a-break-around-new-year",
+    "objectID": "session01-basics.html#christmas-break-and-key-dates",
+    "href": "session01-basics.html#christmas-break-and-key-dates",
     "title": "Python language basics",
-    "section": "Let’s decide: a break around New Year?",
-    "text": "Let’s decide: a break around New Year?\n\n\n\nOption\nNo sessions\n\n\n\n\nA no break\n—\n\n\nB short break\n24 Dec – 6 Jan\n\n\nC long break (current plan)\n18 Dec – 11 Jan\n\n\n\n\nYour work calendar decides, not mine. If some dates are impossible for many of you (reporting deadlines, duty schedules), tell me now — we move single sessions too."
+    "section": "Christmas break and key dates",
+    "text": "Christmas break and key dates\n\nlast session before the break: Thu 17 Dec (Session 6)\nbreak: 20 Dec – 4 Jan\nfirst session after the break: Tue 5 Jan (Session 7)\nlast session of the course: Thu 11 Mar (Session 26)\n\n\nIf some dates are impossible for many of you (reporting deadlines, duty schedules), tell me now — we can move single sessions."
   },
   {
     "objectID": "session01-basics.html#lets-decide-how-we-stay-in-touch",
@@ -2286,7 +2286,7 @@
     "href": "session13-visualisation.html#summary",
     "title": "Visualisation",
     "section": "Summary",
-    "text": "Summary\n\nchoose the plot for the question: distribution, relationship, comparison, trend\nevery axis with a quantity and a unit; honest scales\nfig, ax = plt.subplots(...) for anything you will show to others\npredicted vs actual with the 1:1 line — the plot of Module 3\n\nNext session (Thu 4 Feb): Modules 1–2 workshop — the whole workflow on one dataset."
+    "text": "Summary\n\nchoose the plot for the question: distribution, relationship, comparison, trend\nevery axis with a quantity and a unit; honest scales\nfig, ax = plt.subplots(...) for anything you will show to others\npredicted vs actual with the 1:1 line — the plot of Module 3\n\nNext session (Thu 28 Jan): Modules 1–2 workshop — the whole workflow on one dataset."
   },
   {
     "objectID": "session13-visualisation.html#practice-at-home-1-h",
@@ -2405,7 +2405,7 @@
     "href": "session17-classification.html#case-1-issued",
     "title": "Classification: logistic regression",
     "section": "Case 1 issued",
-    "text": "Case 1 issued\n\nMachine learning: an engineering ML model with NumPy and scikit-learn. Full cycle from calculation results to a model choice. Review: Session 21 (Tue 2 Mar). Estimated work: 6–8 h between sessions."
+    "text": "Case 1 issued\n\nMachine learning: an engineering ML model with NumPy and scikit-learn. Full cycle from calculation results to a model choice. Review: Session 21 (Tue 23 Feb). Estimated work: 6–8 h between sessions."
   },
   {
     "objectID": "session17-classification.html#summary",
