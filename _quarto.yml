@@ -19,6 +19,8 @@ website:
     left:
       - href: index.qmd
         text: Schedule
+      - href: toolbox.qmd
+        text: Tools & terms
       - href: data.qmd
         text: Data
     right:

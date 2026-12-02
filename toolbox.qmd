@@ -1,0 +1,143 @@
+---
+title: "Tools and terms"
+subtitle: "Python, VS Code, the terminal — and the commands you need in this course, for Windows, macOS and Linux"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+---
+
+## The words we use
+
+| Term | What it is |
+|---|---|
+| **Python** | A programming language **and** the program (the *interpreter* [(інтерпретатор)]{.ua}) that runs code written in it. When we say "install Python", we mean this program. |
+| **script** (`.py`) [(скрипт)]{.ua} | A plain text file with Python code. You run it as a whole: `python bracket.py`. |
+| **notebook** (`.ipynb`) [(блокнот)]{.ua} | A file with cells of code, text and results saved together. Opens in Google Colab, Jupyter Lab and VS Code. Our practice files are notebooks. |
+| **Jupyter / Jupyter Lab** | A program that opens notebooks in your browser and runs them on your own computer. |
+| **Google Colab** | Google's website for notebooks: Python runs on Google's computers, you install nothing. Needs a Google account. |
+| **VS Code** (Visual Studio Code) | A free **code editor** [(редактор коду)]{.ua}: you write `.py` files and notebooks in it, and it has a built-in terminal. VS Code is *not* Python — it uses the Python installed on your computer. |
+| **terminal** [(термінал)]{.ua} | A window where you type commands instead of clicking. Also called *command line* [(командний рядок)]{.ua}. |
+| **shell** [(командна оболонка)]{.ua} | The program inside the terminal that understands your commands. Different systems use different shells (below). |
+| **bash** / **zsh** | The usual shells on Linux (bash) and macOS (zsh). Their basic commands are the same. |
+| **PowerShell** | The usual shell on Windows. Many commands look like bash (`cd`, `ls`, `pwd`), some differ — see the table below. |
+| **Command Prompt** (`cmd`) | The old Windows shell. In this course use **PowerShell** instead. |
+| **folder / directory** [(каталог)]{.ua} | The same thing. In the terminal you are always "in" one folder: the *working directory* [(робочий каталог)]{.ua}. |
+| **path** [(шлях)]{.ua} | The address of a file: `data/bracket.csv` (relative to the working directory) or `C:\Users\olena\ml-course\data\bracket.csv` (absolute). |
+| **package** [(пакет)]{.ua} | An add-on for Python, e.g. NumPy, pandas, Matplotlib. Installed with **pip**. |
+| **virtual environment** [(віртуальне середовище)]{.ua} | A folder (`.venv`) with its own Python and packages for one project (Session 5). |
+| **Git** / **GitHub** | Version control [(контроль версій)]{.ua} for your code (Session 6); GitHub keeps a copy online. |
+
+## Which terminal do I have?
+
+| | Windows | macOS | Linux |
+|---|---|---|---|
+| shell | **PowerShell** | **zsh** (bash-like) | **bash** |
+| how to open | Start → type *PowerShell* (or *Terminal*) | Spotlight (⌘ Space) → *Terminal* | *Terminal* in the applications menu, or Ctrl + Alt + T |
+| prompt looks like | `PS C:\Users\olena>` | `olena@mac ~ %` | `olena@pc:~$` |
+| in VS Code | *Terminal → New Terminal* (Ctrl + \`) opens PowerShell | same, opens zsh | same, opens bash |
+
+::: {.callout-tip}
+## Bash on Windows
+*Git for Windows* (Session 6) also installs **Git Bash** — a bash terminal on Windows.
+With it you can use the macOS / Linux column below. Either is fine; just do not mix
+the two columns in one terminal.
+:::
+
+You type the command **after** the prompt (`>`, `%` or `$`) and press Enter.
+In the tables below the prompt is not shown.
+
+## Basic commands
+
+### Finding your way
+
+| What you want | Windows (PowerShell) | macOS / Linux (zsh, bash) |
+|---|---|---|
+| where am I? | `pwd` | `pwd` |
+| list files in this folder | `ls` | `ls` · details: `ls -la` |
+| go into a folder | `cd ml-course` | `cd ml-course` |
+| one folder up | `cd ..` | `cd ..` |
+| go to your home folder | `cd ~` | `cd ~` |
+| create a folder | `mkdir data` | `mkdir data` |
+| open this folder in the file manager | `explorer .` | macOS: `open .` · Linux: `xdg-open .` |
+| open this folder in VS Code | `code .` | `code .` |
+| clear the screen | `cls` | `clear` |
+
+### Files
+
+| What you want | Windows (PowerShell) | macOS / Linux (zsh, bash) |
+|---|---|---|
+| show a whole file | `cat data\bracket.csv` | `cat data/bracket.csv` |
+| show the first 5 lines | `Get-Content data\bracket.csv -TotalCount 5` | `head -n 5 data/bracket.csv` |
+| count lines | `(Get-Content data\bracket.csv).Count` | `wc -l data/bracket.csv` |
+| find lines containing a text | `Select-String "S355" data\materials.csv` | `grep "S355" data/materials.csv` |
+| copy a file | `cp bracket.csv backup.csv` | `cp bracket.csv backup.csv` |
+| move or rename | `mv old.csv new.csv` | `mv old.csv new.csv` |
+| delete a file | `rm old.csv` | `rm old.csv` |
+| delete a folder with everything inside | `Remove-Item old_folder -Recurse` | `rm -r old_folder` |
+| download a file | `Invoke-WebRequest <url> -OutFile bracket.csv` | `curl -o bracket.csv <url>` |
+
+::: {.callout-warning}
+`rm` deletes immediately — there is **no Recycle Bin / Trash** in the terminal.
+:::
+
+### Python and packages
+
+| What you want | Windows (PowerShell) | macOS / Linux (zsh, bash) |
+|---|---|---|
+| which Python is installed? | `py --version` | `python3 --version` |
+| run a script | `py bracket.py` | `python3 bracket.py` |
+| create a virtual environment | `py -3.12 -m venv .venv` | `python3 -m venv .venv` |
+| activate it (every new terminal) | `.venv\Scripts\Activate.ps1` | `source .venv/bin/activate` |
+| … then, in the active environment | `python`, `pip` | `python`, `pip` |
+| install the course packages | `pip install -r requirements.txt` | `pip install -r requirements.txt` |
+| install one package | `pip install scipy` | `pip install scipy` |
+| what is installed? | `pip list` | `pip list` |
+| start Jupyter Lab | `jupyter lab` | `jupyter lab` |
+| leave the environment | `deactivate` | `deactivate` |
+| stop a running program | Ctrl + C | Ctrl + C |
+
+`(.venv)` at the start of the prompt means the environment is active. Inside it, the
+command is simply `python` on every system.
+
+### Git (the same everywhere)
+
+| What you want | Command |
+|---|---|
+| what changed? | `git status` |
+| choose files for the next snapshot | `git add bracket.py` |
+| save a snapshot | `git commit -m "Add deflection function"` |
+| history | `git log --oneline` |
+| send to GitHub / get from GitHub | `git push` / `git pull` |
+
+## Typical Windows problems
+
+| You see | What to do |
+|---|---|
+| `python` opens the Microsoft Store, or "Python was not found" | Use `py` instead of `python` (until the environment is active). |
+| *running scripts is disabled on this system* when activating `.venv` | Run once: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` — **only if your IT rules allow it**. Otherwise use Colab, or ask IT. |
+| a path with spaces does not work | Put it in quotes: `cd "C:\Users\olena\My Documents"` |
+| `\` or `/`? | Windows shows `\`, but `/` also works in PowerShell — and inside Python always use `/`: `pd.read_csv("data/bracket.csv")` |
+
+## In Google Colab
+
+Colab runs on Linux, so it understands the **macOS / Linux** commands — inside a code cell,
+with `!` in front:
+
+```python
+!ls                              # files in the current folder
+!head -n 5 data/bracket.csv      # first lines of a file
+!pip install scipy               # install a package
+%cd data                         # change folder (use % here, not !)
+```
+
+Files you create in Colab disappear when the session ends — download what you want to keep
+(*Files* panel on the left → right-click → *Download*).
+
+## Time savers
+
+- **Tab** completes file and folder names — type `cd ml-` and press Tab.
+- **↑ / ↓** bring back earlier commands.
+- **Ctrl + C** stops a program that is running (or hanging).
+- Copy and paste: in PowerShell and VS Code Ctrl + C / Ctrl + V work as usual;
+  in the macOS Terminal ⌘ C / ⌘ V; in a Linux terminal Ctrl + Shift + C / V.

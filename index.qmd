@@ -25,6 +25,13 @@ Christmas break: 20 Dec – 4 Jan
 (about 50 min theory + 40 min practice)
 :::
 
+::: {.front-card .tools-card}
+#### Getting started
+
+[Tools and terms](toolbox.qmd) — what Python, VS Code and the terminal are, and the
+commands for Windows (PowerShell), macOS and Linux.
+:::
+
 :::
 
 ## Calendar
