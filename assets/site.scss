@@ -38,3 +38,10 @@ table.calendar tr:not(.past-row) a.sol-btn { display: none; }
 
 /* Ukrainian equivalents of terms */
 .ua { color: #6B7280; }
+
+/* language switch on the Tools and terms page */
+.lang-switch { margin: 0 0 1.5rem; }
+.lang-switch p { display: inline-flex; border: 1px solid #C3CCD8; border-radius: 6px; overflow: hidden; margin: 0; }
+.lang-switch a { padding: .3rem .9rem; text-decoration: none; color: #4B5563; font-size: .9rem; }
+.lang-switch a + a { border-left: 1px solid #C3CCD8; }
+.lang-switch a.active { background: $primary; color: #fff; font-weight: 600; }

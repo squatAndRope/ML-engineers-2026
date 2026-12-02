@@ -1,0 +1,148 @@
+---
+title: "Інструменти та терміни"
+subtitle: "Python, VS Code, термінал — і команди, потрібні на курсі, для Windows, macOS і Linux"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    toc-title: "Зміст"
+---
+
+::: {.lang-switch}
+[English](toolbox.qmd) [Українська](toolbox-uk.qmd){.active}
+:::
+
+## Терміни, які ми використовуємо
+
+| Термін | Що це |
+|---|---|
+| **Python** | Мова програмування **і** програма (*інтерпретатор*, [interpreter]{.ua}), яка виконує написаний нею код. Коли ми кажемо «встановити Python», маємо на увазі саме цю програму. |
+| **скрипт** [(script)]{.ua}, `.py` | Звичайний текстовий файл із кодом Python. Його запускають цілком: `python bracket.py`. |
+| **блокнот** [(notebook)]{.ua}, `.ipynb` | Файл, у якому разом зберігаються комірки з кодом, текстом і результатами. Відкривається в Google Colab, Jupyter Lab і VS Code. Наші практичні завдання — це блокноти. |
+| **Jupyter / Jupyter Lab** | Програма, яка відкриває блокноти у браузері й виконує їх на вашому комп'ютері. |
+| **Google Colab** | Вебсайт Google для блокнотів: Python працює на комп'ютерах Google, нічого встановлювати не потрібно. Потрібен обліковий запис Google. |
+| **VS Code** (Visual Studio Code) | Безкоштовний **редактор коду** [(code editor)]{.ua}: у ньому пишуть файли `.py` і блокноти, він має вбудований термінал. VS Code — *не* Python: він використовує Python, встановлений на вашому комп'ютері. |
+| **термінал** [(terminal)]{.ua} | Вікно, де ви вводите команди замість того, щоб клацати мишею. Інша назва — *командний рядок* [(command line)]{.ua}. |
+| **командна оболонка** [(shell)]{.ua} | Програма всередині термінала, яка розуміє ваші команди. У різних системах — різні оболонки (див. нижче). |
+| **bash** / **zsh** | Стандартні оболонки в Linux (bash) і macOS (zsh). Основні команди в них однакові. |
+| **PowerShell** | Стандартна оболонка в Windows. Багато команд схожі на bash (`cd`, `ls`, `pwd`), деякі відрізняються — див. таблиці нижче. |
+| **Командний рядок** [(Command Prompt, `cmd`)]{.ua} | Стара оболонка Windows. На курсі використовуйте **PowerShell**. |
+| **папка / каталог** [(folder / directory)]{.ua} | Одне й те саме. У терміналі ви завжди «перебуваєте» в одній папці — це *робочий каталог* [(working directory)]{.ua}. |
+| **шлях** [(path)]{.ua} | Адреса файлу: `data/bracket.csv` (відносно робочого каталогу) або `C:\Users\olena\ml-course\data\bracket.csv` (абсолютний шлях). |
+| **пакет** [(package)]{.ua} | Доповнення для Python, наприклад NumPy, pandas, Matplotlib. Встановлюється за допомогою **pip**. |
+| **віртуальне середовище** [(virtual environment)]{.ua} | Папка (`.venv`) з власним Python і пакетами для одного проєкту (заняття 5). |
+| **Git** / **GitHub** | Контроль версій [(version control)]{.ua} для вашого коду (заняття 6); GitHub зберігає копію онлайн. |
+
+## Який у мене термінал?
+
+| | Windows | macOS | Linux |
+|---|---|---|---|
+| оболонка | **PowerShell** | **zsh** (схожа на bash) | **bash** |
+| як відкрити | Пуск → введіть *PowerShell* (або *Terminal*) | Spotlight (⌘ Space) → *Terminal* | *Terminal* у меню програм або Ctrl + Alt + T |
+| запрошення [(prompt)]{.ua} виглядає так | `PS C:\Users\olena>` | `olena@mac ~ %` | `olena@pc:~$` |
+| у VS Code | *Terminal → New Terminal* (Ctrl + \`) відкриває PowerShell | так само, відкриває zsh | так само, відкриває bash |
+
+::: {.callout-tip}
+## Bash у Windows
+*Git for Windows* (заняття 6) встановлює також **Git Bash** — термінал bash у Windows.
+У ньому можна користуватися стовпцем macOS / Linux нижче. Підходить будь-який варіант —
+тільки не змішуйте два стовпці в одному терміналі.
+:::
+
+Команду вводять **після** запрошення (`>`, `%` або `$`) і натискають Enter.
+У таблицях нижче запрошення не показано.
+
+## Основні команди
+
+### Орієнтування в папках
+
+| Що потрібно | Windows (PowerShell) | macOS / Linux (zsh, bash) |
+|---|---|---|
+| де я зараз? | `pwd` | `pwd` |
+| показати файли в цій папці | `ls` | `ls` · докладно: `ls -la` |
+| перейти в папку | `cd ml-course` | `cd ml-course` |
+| на рівень вище | `cd ..` | `cd ..` |
+| перейти до домашньої папки | `cd ~` | `cd ~` |
+| створити папку | `mkdir data` | `mkdir data` |
+| відкрити цю папку у файловому менеджері | `explorer .` | macOS: `open .` · Linux: `xdg-open .` |
+| відкрити цю папку у VS Code | `code .` | `code .` |
+| очистити екран | `cls` | `clear` |
+
+### Файли
+
+| Що потрібно | Windows (PowerShell) | macOS / Linux (zsh, bash) |
+|---|---|---|
+| показати весь файл | `cat data\bracket.csv` | `cat data/bracket.csv` |
+| показати перші 5 рядків | `Get-Content data\bracket.csv -TotalCount 5` | `head -n 5 data/bracket.csv` |
+| порахувати рядки | `(Get-Content data\bracket.csv).Count` | `wc -l data/bracket.csv` |
+| знайти рядки з певним текстом | `Select-String "S355" data\materials.csv` | `grep "S355" data/materials.csv` |
+| скопіювати файл | `cp bracket.csv backup.csv` | `cp bracket.csv backup.csv` |
+| перемістити або перейменувати | `mv old.csv new.csv` | `mv old.csv new.csv` |
+| видалити файл | `rm old.csv` | `rm old.csv` |
+| видалити папку з усім вмістом | `Remove-Item old_folder -Recurse` | `rm -r old_folder` |
+| завантажити файл з інтернету | `Invoke-WebRequest <url> -OutFile bracket.csv` | `curl -o bracket.csv <url>` |
+
+::: {.callout-warning}
+`rm` видаляє одразу — у терміналі **немає Кошика**.
+:::
+
+### Python і пакети
+
+| Що потрібно | Windows (PowerShell) | macOS / Linux (zsh, bash) |
+|---|---|---|
+| який Python встановлено? | `py --version` | `python3 --version` |
+| запустити скрипт | `py bracket.py` | `python3 bracket.py` |
+| створити віртуальне середовище | `py -3.12 -m venv .venv` | `python3 -m venv .venv` |
+| активувати його (у кожному новому терміналі) | `.venv\Scripts\Activate.ps1` | `source .venv/bin/activate` |
+| … далі, в активному середовищі | `python`, `pip` | `python`, `pip` |
+| встановити пакети курсу | `pip install -r requirements.txt` | `pip install -r requirements.txt` |
+| встановити один пакет | `pip install scipy` | `pip install scipy` |
+| що встановлено? | `pip list` | `pip list` |
+| запустити Jupyter Lab | `jupyter lab` | `jupyter lab` |
+| вийти із середовища | `deactivate` | `deactivate` |
+| зупинити запущену програму | Ctrl + C | Ctrl + C |
+
+`(.venv)` на початку запрошення означає, що середовище активне. У ньому команда —
+просто `python` у будь-якій системі.
+
+### Git (однаково всюди)
+
+| Що потрібно | Команда |
+|---|---|
+| що змінилося? | `git status` |
+| вибрати файли для наступного знімка | `git add bracket.py` |
+| зберегти знімок | `git commit -m "Add deflection function"` |
+| історія | `git log --oneline` |
+| надіслати на GitHub / отримати з GitHub | `git push` / `git pull` |
+
+## Типові проблеми у Windows
+
+| Ви бачите | Що робити |
+|---|---|
+| `python` відкриває Microsoft Store або з'являється «Python was not found» | Використовуйте `py` замість `python` (поки середовище не активоване). |
+| *running scripts is disabled on this system* під час активації `.venv` | Виконайте один раз: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` — **лише якщо це дозволяють правила вашого ІТ-відділу**. Інакше працюйте в Colab або зверніться до ІТ. |
+| шлях із пробілами не працює | Візьміть його в лапки: `cd "C:\Users\olena\My Documents"` |
+| `\` чи `/`? | Windows показує `\`, але `/` теж працює в PowerShell, а в Python завжди пишіть `/`: `pd.read_csv("data/bracket.csv")` |
+
+## У Google Colab
+
+Colab працює на Linux, тому розуміє команди **macOS / Linux** — у комірці коду, зі знаком `!`
+попереду:
+
+```python
+!ls                              # файли в поточній папці
+!head -n 5 data/bracket.csv      # перші рядки файлу
+!pip install scipy               # встановити пакет
+%cd data                         # змінити папку (тут %, а не !)
+```
+
+Файли, створені в Colab, зникають після завершення сеансу — завантажте те, що хочете
+зберегти (панель *Files* ліворуч → правий клік → *Download*).
+
+## Корисні прийоми
+
+- **Tab** доповнює назви файлів і папок — введіть `cd ml-` і натисніть Tab.
+- **↑ / ↓** повертають попередні команди.
+- **Ctrl + C** зупиняє програму, яка працює (або зависла).
+- Копіювання й вставлення: у PowerShell і VS Code — як звичайно, Ctrl + C / Ctrl + V;
+  у Terminal на macOS — ⌘ C / ⌘ V; у терміналі Linux — Ctrl + Shift + C / V.

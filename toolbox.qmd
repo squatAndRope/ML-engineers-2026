@@ -7,6 +7,10 @@ format:
     toc-depth: 2
 ---
 
+::: {.lang-switch}
+[English](toolbox.qmd){.active} [Українська](toolbox-uk.qmd)
+:::
+
 ## The words we use
 
 | Term | What it is |
