@@ -334,10 +334,11 @@
 <li>Getting to know each other and organisation</li>
 <li>Why Python for engineers</li>
 <li>Running code in Google Colab</li>
-<li>Values, types and variables</li>
-<li>Operators: arithmetic, comparison, logical</li>
-<li>Expressions and statements</li>
+<li>Values and variables</li>
+<li>Data types and what you can do with them</li>
 <li>Changeable and unchangeable values</li>
+<li>Operators: comparison, logic, <code>in</code>, <code>is</code></li>
+<li>Expressions and statements</li>
 </ol>
 </div>
 </section>
@@ -369,7 +370,7 @@
 </section>
 <section id="your-first-line" class="slide level2">
 <h2>Your first line</h2>
-<div id="fe901f81" class="cell" data-execution_count="1">
+<div id="787fa8e0" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Hello, engineers!"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Hello, engineers!</code></pre>
@@ -379,7 +380,7 @@
 <li><code>print(...)</code> is a <strong>function</strong>: it takes something and shows it</li>
 <li>text goes in quotes: <code>"..."</code> or <code>'...'</code></li>
 </ul>
-<div id="3e3e3c6e" class="cell" data-execution_count="2">
+<div id="72178f4f" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a><span class="dv">2</span> <span class="op">+</span> <span class="dv">3</span> <span class="op">*</span> <span class="dv">4</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="2">
 <pre><code>14</code></pre>
@@ -390,13 +391,13 @@
 </ul>
 </section>
 <section>
-<section id="values-types-and-variables" class="title-slide slide level1 divider center">
-<h1>Values, types and variables</h1>
+<section id="values-and-variables" class="title-slide slide level1 divider center">
+<h1>Values and variables</h1>
 
 </section>
 <section id="python-as-a-calculator" class="slide level2">
 <h2>Python as a calculator</h2>
-<div id="6ec6906a" class="cell" data-execution_count="3">
+<div id="789cdc1e" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">7</span> <span class="op">+</span> <span class="dv">2</span>, <span class="dv">7</span> <span class="op">-</span> <span class="dv">2</span>, <span class="dv">7</span> <span class="op">*</span> <span class="dv">2</span>, <span class="dv">7</span> <span class="op">/</span> <span class="dv">2</span>)</span>
 <span id="cb6-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">7</span> <span class="op">//</span> <span class="dv">2</span>, <span class="dv">7</span> <span class="op">%</span> <span class="dv">2</span>, <span class="dv">7</span> <span class="op">**</span> <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -438,7 +439,7 @@
 </section>
 <section id="variables-names-for-values" class="slide level2">
 <h2>Variables: names for values</h2>
-<div id="02989ede" class="cell" data-execution_count="4">
+<div id="ebbcb814" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-hidden="true" tabindex="-1"></a>load_N <span class="op">=</span> <span class="dv">1500</span>          <span class="co"># tip load, N</span></span>
 <span id="cb8-2"><a aria-hidden="true" tabindex="-1"></a>length_mm <span class="op">=</span> <span class="dv">150</span>        <span class="co"># bracket length, mm</span></span>
 <span id="cb8-3"><a aria-hidden="true" tabindex="-1"></a>moment_Nmm <span class="op">=</span> load_N <span class="op">*</span> length_mm</span>
@@ -458,7 +459,7 @@
 </section>
 <section id="assignment-step-by-step" class="slide level2">
 <h2>Assignment step by step</h2>
-<div id="c5764446" class="cell" data-execution_count="5">
+<div id="28969085" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-hidden="true" tabindex="-1"></a>load_N <span class="op">=</span> <span class="dv">1500</span></span>
 <span id="cb10-2"><a aria-hidden="true" tabindex="-1"></a>load_N <span class="op">=</span> load_N <span class="op">+</span> <span class="dv">250</span>      <span class="co"># right side first, then store</span></span>
 <span id="cb10-3"><a aria-hidden="true" tabindex="-1"></a>load_N <span class="op">+=</span> <span class="dv">250</span>              <span class="co"># the same, shorter</span></span>
@@ -506,7 +507,7 @@ x = 10     x ──► 10
 <li>assignment never changes a value, it only moves a name</li>
 </ul>
 </div></div>
-<div id="5b90c10a" class="cell" data-execution_count="6">
+<div id="d6ba71aa" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">5</span></span>
 <span id="cb14-2"><a aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> x</span>
 <span id="cb14-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(y <span class="kw">is</span> x)     <span class="co"># True: two labels on one value</span></span>
@@ -520,118 +521,75 @@ x = 10     x ──► 10
 <div class="tip">
 <p>Remember this picture — later today it explains why changing a <strong>list</strong> through one name changes it “for the other name too”.</p>
 </div>
+</section></section>
+<section>
+<section id="data-types-and-what-you-can-do-with-them" class="title-slide slide level1 divider center">
+<h1>Data types and what you can do with them</h1>
+
 </section>
-<section id="or-is" class="slide level2">
-<h2><code>==</code> or <code>is</code>?</h2>
-<div id="5b49bcb0" class="cell" data-execution_count="7">
-<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a aria-hidden="true" tabindex="-1"></a>loads_a <span class="op">=</span> [<span class="dv">500</span>, <span class="dv">1000</span>]</span>
-<span id="cb16-2"><a aria-hidden="true" tabindex="-1"></a>loads_b <span class="op">=</span> [<span class="dv">500</span>, <span class="dv">1000</span>]</span>
-<span id="cb16-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(loads_a <span class="op">==</span> loads_b)   <span class="co"># the same values?</span></span>
-<span id="cb16-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(loads_a <span class="kw">is</span> loads_b)   <span class="co"># the same object (one value, two labels)?</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<section id="basic-types-типи-даних" class="slide level2">
+<h2>Basic types <span class="ua">типи даних</span></h2>
+<div id="be1edc82" class="cell" data-execution_count="7">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a aria-hidden="true" tabindex="-1"></a>thickness <span class="op">=</span> <span class="fl">12.5</span>        <span class="co"># float  – decimal number</span></span>
+<span id="cb16-2"><a aria-hidden="true" tabindex="-1"></a>n_runs <span class="op">=</span> <span class="dv">300</span>            <span class="co"># int    – whole number</span></span>
+<span id="cb16-3"><a aria-hidden="true" tabindex="-1"></a>material <span class="op">=</span> <span class="st">"S355"</span>       <span class="co"># str    – text</span></span>
+<span id="cb16-4"><a aria-hidden="true" tabindex="-1"></a>is_welded <span class="op">=</span> <span class="va">True</span>        <span class="co"># bool   – True / False</span></span>
+<span id="cb16-5"><a aria-hidden="true" tabindex="-1"></a>loads <span class="op">=</span> [<span class="dv">500</span>, <span class="dv">1000</span>]     <span class="co"># list   – several values, can change</span></span>
+<span id="cb16-6"><a aria-hidden="true" tabindex="-1"></a>dims <span class="op">=</span> (<span class="dv">40</span>, <span class="dv">12</span>, <span class="dv">150</span>)    <span class="co"># tuple  – several values, fixed</span></span>
+<span id="cb16-7"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-8"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(thickness), <span class="bu">type</span>(material), <span class="bu">type</span>(loads))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>True
-False</code></pre>
-</div>
-</div>
-<table class="caption-top">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th></th>
-<th>asks</th>
-<th>use it for</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>==</code></td>
-<td>are the <strong>values</strong> equal?</td>
-<td>almost always</td>
-</tr>
-<tr class="even">
-<td><code>is</code></td>
-<td>are both labels on <strong>the same object</strong>?</td>
-<td>in practice only <code>x is None</code></td>
-</tr>
-</tbody>
-</table>
-<div class="mistake">
-<p>Comparing numbers with <code>is</code>: <code>x is 257</code> can be <code>False</code> even when <code>x == 257</code>. Use <code>==</code> for values, <code>is</code> only for <code>None</code>.</p>
-</div>
-</section>
-<section id="curiosity-256-vs-257" class="slide level2 smaller">
-<h2>Curiosity: 256 vs 257</h2>
-<div class="predict">
-<p>Predict first, then run each line in its own cell in Colab:</p>
-<div id="65e06ba8" class="cell" data-execution_count="8">
-<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="dv">256</span><span class="op">;</span> b <span class="op">=</span> <span class="dv">256</span><span class="op">;</span>  a <span class="kw">is</span> b</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<div id="2c923a86" class="cell" data-execution_count="9">
-<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="dv">257</span><span class="op">;</span> b <span class="op">=</span> <span class="dv">257</span><span class="op">;</span>  a <span class="kw">is</span> b</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</div>
-<div class="fragment">
-<p><strong>Answer:</strong> <code>True</code>, then <code>False</code>.</p>
-<ul>
-<li>Python keeps the small whole numbers −5 … 256 ready in memory: every <code>256</code> is <strong>the same object</strong></li>
-<li><code>257</code> is created anew each time: two objects with <strong>equal values</strong></li>
-<li>this is an internal optimisation, not a rule of the language — in a <code>.py</code> script the second line can print <code>True</code></li>
-</ul>
-<div class="tip">
-<p>That is exactly why numbers are compared with <code>==</code>, never with <code>is</code>.</p>
-</div>
-</div>
-</section>
-<section id="basic-types" class="slide level2">
-<h2>Basic types</h2>
-<div id="3f5406d6" class="cell" data-execution_count="10">
-<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a aria-hidden="true" tabindex="-1"></a>thickness <span class="op">=</span> <span class="fl">12.5</span>        <span class="co"># float  – decimal number</span></span>
-<span id="cb20-2"><a aria-hidden="true" tabindex="-1"></a>n_runs <span class="op">=</span> <span class="dv">300</span>            <span class="co"># int    – whole number</span></span>
-<span id="cb20-3"><a aria-hidden="true" tabindex="-1"></a>material <span class="op">=</span> <span class="st">"S355"</span>       <span class="co"># str    – text</span></span>
-<span id="cb20-4"><a aria-hidden="true" tabindex="-1"></a>is_welded <span class="op">=</span> <span class="va">True</span>        <span class="co"># bool   – True / False</span></span>
-<span id="cb20-5"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-6"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(thickness), <span class="bu">type</span>(n_runs), <span class="bu">type</span>(material), <span class="bu">type</span>(is_welded))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>&lt;class 'float'&gt; &lt;class 'int'&gt; &lt;class 'str'&gt; &lt;class 'bool'&gt;</code></pre>
+<pre><code>&lt;class 'float'&gt; &lt;class 'str'&gt; &lt;class 'list'&gt;</code></pre>
 </div>
 </div>
 <ul>
-<li>the type decides what you can do with the value</li>
-<li><code>"12" + "3"</code> gives <code>"123"</code>; <code>12 + 3</code> gives <code>15</code></li>
+<li>the <strong>type decides what you can do</strong> with a value</li>
+<li><code>12 + 3</code> gives <code>15</code>; <code>"12" + "3"</code> gives <code>"123"</code>; <code>"12" + 3</code> is an error</li>
 </ul>
 </section>
-<section id="converting-between-types" class="slide level2">
-<h2>Converting between types</h2>
-<div id="9c34816c" class="cell" data-execution_count="11">
-<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a aria-hidden="true" tabindex="-1"></a>value_from_file <span class="op">=</span> <span class="st">"355"</span>         <span class="co"># text, e.g. read from a file</span></span>
-<span id="cb22-2"><a aria-hidden="true" tabindex="-1"></a>yield_MPa <span class="op">=</span> <span class="bu">float</span>(value_from_file)</span>
-<span id="cb22-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(yield_MPa <span class="op">*</span> <span class="dv">2</span>)</span>
-<span id="cb22-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">int</span>(<span class="fl">7.9</span>), <span class="bu">round</span>(<span class="fl">7.9</span>), <span class="bu">str</span>(<span class="dv">42</span>) <span class="op">+</span> <span class="st">" runs"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<section id="numbers-int-and-float" class="slide level2">
+<h2>Numbers: <code>int</code> and <code>float</code></h2>
+<div class="columns">
+<div class="column" style="width:62%;">
+<div id="ff6d8352" class="cell" data-execution_count="8">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="op">-</span><span class="fl">7.456</span></span>
+<span id="cb18-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">abs</span>(x))             <span class="co"># absolute value</span></span>
+<span id="cb18-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(x, <span class="dv">1</span>))        <span class="co"># round to 1 decimal</span></span>
+<span id="cb18-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">min</span>(<span class="dv">3</span>, <span class="dv">8</span>, <span class="dv">1</span>), <span class="bu">max</span>(<span class="dv">3</span>, <span class="dv">8</span>, <span class="dv">1</span>))</span>
+<span id="cb18-5"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">17</span> <span class="op">//</span> <span class="dv">5</span>, <span class="dv">17</span> <span class="op">%</span> <span class="dv">5</span>)    <span class="co"># 3 rest 2</span></span>
+<span id="cb18-6"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">2</span> <span class="op">+</span> <span class="fl">0.5</span>)            <span class="co"># int + float → float</span></span>
+<span id="cb18-7"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-8"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
+<span id="cb18-9"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(math.sqrt(<span class="dv">144</span>), math.pi)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>710.0
-7 8 42 runs</code></pre>
+<pre><code>7.456
+-7.5
+1 8
+3 2
+2.5
+12.0 3.141592653589793</code></pre>
 </div>
 </div>
+</div><div class="column" style="width:38%;">
 <ul>
-<li><code>int()</code>, <code>float()</code>, <code>str()</code>, <code>bool()</code> convert values</li>
-<li><code>int()</code> cuts the decimals off, <code>round()</code> rounds</li>
+<li><code>int</code>: whole numbers <span class="ua">(цілі числа)</span></li>
+<li><code>float</code>: decimals <span class="ua">(дійсні числа)</span></li>
+<li>built-in: <code>abs()</code>, <code>round()</code>, <code>min()</code>, <code>max()</code></li>
+<li>more in <code>math</code>: <code>sqrt</code>, <code>pi</code>, <code>sin</code>, <code>log</code> …</li>
 </ul>
+</div></div>
 </section>
 <section id="decimal-numbers-are-approximate" class="slide level2">
 <h2>Decimal numbers are approximate</h2>
 <div class="columns">
 <div class="column" style="width:48%;">
-<div id="9a3c2405" class="cell" data-execution_count="12">
-<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span>)</span>
-<span id="cb24-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span> <span class="op">==</span> <span class="fl">0.3</span>)</span>
-<span id="cb24-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">abs</span>((<span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span>) <span class="op">-</span> <span class="fl">0.3</span>) <span class="op">&lt;</span> <span class="fl">1e-9</span>)</span>
-<span id="cb24-4"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-5"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
-<span id="cb24-6"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(math.isclose(<span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span>, <span class="fl">0.3</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="2773fd71" class="cell" data-execution_count="9">
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span>)</span>
+<span id="cb20-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span> <span class="op">==</span> <span class="fl">0.3</span>)</span>
+<span id="cb20-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">abs</span>((<span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span>) <span class="op">-</span> <span class="fl">0.3</span>) <span class="op">&lt;</span> <span class="fl">1e-9</span>)</span>
+<span id="cb20-4"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-5"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
+<span id="cb20-6"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(math.isclose(<span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span>, <span class="fl">0.3</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>0.30000000000000004
 False
@@ -651,12 +609,111 @@ True</code></pre>
 <p>Like a dimensional tolerance on a drawing: a shaft is not checked for exactly 20.000 mm, but for 20 ± 0.01 mm.</p>
 </div>
 </section>
+<section id="booleans-bool" class="slide level2">
+<h2>Booleans: <code>bool</code></h2>
+<div id="4b3c89ae" class="cell" data-execution_count="10">
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a aria-hidden="true" tabindex="-1"></a>sf_ok <span class="op">=</span> <span class="fl">1.32</span> <span class="op">&gt;=</span> <span class="fl">1.5</span>           <span class="co"># a comparison gives a bool</span></span>
+<span id="cb22-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sf_ok, <span class="bu">type</span>(sf_ok))</span>
+<span id="cb22-3"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="va">True</span> <span class="op">+</span> <span class="va">True</span> <span class="op">+</span> <span class="va">False</span>)    <span class="co"># True counts as 1, False as 0</span></span>
+<span id="cb22-5"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">bool</span>(<span class="dv">0</span>), <span class="bu">bool</span>(<span class="fl">3.5</span>))     <span class="co"># zero → False, other numbers → True</span></span>
+<span id="cb22-6"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">bool</span>(<span class="st">""</span>), <span class="bu">bool</span>(<span class="st">"no"</span>))   <span class="co"># empty text → False, any text → True</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>False &lt;class 'bool'&gt;
+2
+False True
+False True</code></pre>
+</div>
+</div>
+<ul>
+<li>only two values: <code>True</code> and <code>False</code> — with a capital letter</li>
+<li>they come from comparisons (later today) and drive <code>if</code> decisions (Session 2)</li>
+<li>adding them <strong>counts</strong> how many checks passed — handy for counting bad rows in data</li>
+</ul>
+</section>
+<section id="strings-str" class="slide level2">
+<h2>Strings: <code>str</code></h2>
+<div id="470d92b1" class="cell" data-execution_count="11">
+<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a aria-hidden="true" tabindex="-1"></a>material <span class="op">=</span> <span class="st">"  s355 steel "</span></span>
+<span id="cb24-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(material))                <span class="co"># number of characters</span></span>
+<span id="cb24-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(material.strip())             <span class="co"># remove spaces at both ends</span></span>
+<span id="cb24-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(material.strip().upper())     <span class="co"># methods can be chained</span></span>
+<span id="cb24-5"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(material.replace(<span class="st">"steel"</span>, <span class="st">"plate"</span>))</span>
+<span id="cb24-6"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"S355;12;1500"</span>.split(<span class="st">";"</span>))    <span class="co"># cut into pieces → a list</span></span>
+<span id="cb24-7"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"355"</span> <span class="kw">in</span> <span class="st">"S355"</span>, <span class="st">"S"</span> <span class="op">+</span> <span class="st">"355"</span>, <span class="st">"-"</span> <span class="op">*</span> <span class="dv">10</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>13
+s355 steel
+S355 STEEL
+  s355 plate 
+['S355', '12', '1500']
+True S355 ----------</code></pre>
+</div>
+</div>
+<ul>
+<li>a <strong>method</strong> is a function attached to a value: <code>value.method()</code></li>
+<li>string methods <strong>return a new string</strong> — the original stays as it was</li>
+<li><code>in</code> checks if a text is inside; <code>+</code> joins, <code>*</code> repeats</li>
+</ul>
+</section>
+<section id="indexing-and-slicing-індексація-та-зрізи" class="slide level2">
+<h2>Indexing and slicing <span class="ua">індексація та зрізи</span></h2>
+<div class="columns">
+<div class="column" style="width:62%;">
+<div id="150775be" class="cell" data-execution_count="12">
+<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a aria-hidden="true" tabindex="-1"></a>code <span class="op">=</span> <span class="st">"S355J2"</span></span>
+<span id="cb26-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#  S  3  5  5  J  2</span></span>
+<span id="cb26-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#  0  1  2  3  4  5  ← from 0!</span></span>
+<span id="cb26-4"><a aria-hidden="true" tabindex="-1"></a><span class="co"># -6 -5 -4 -3 -2 -1</span></span>
+<span id="cb26-5"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-6"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(code[<span class="dv">0</span>], code[<span class="op">-</span><span class="dv">1</span>])  <span class="co"># first, last</span></span>
+<span id="cb26-7"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(code[<span class="dv">0</span>:<span class="dv">4</span>])          <span class="co"># stop not included</span></span>
+<span id="cb26-8"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(code[<span class="dv">4</span>:])           <span class="co"># 4 to the end</span></span>
+<span id="cb26-9"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(code[:<span class="dv">4</span>])           <span class="co"># same as [0:4]</span></span>
+<span id="cb26-10"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(code[::<span class="op">-</span><span class="dv">1</span>])         <span class="co"># reversed</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>S 2
+S355
+J2
+S355
+2J553S</code></pre>
+</div>
+</div>
+</div><div class="column" style="width:38%;">
+<ul>
+<li><code>code[i]</code> — one character; the first is <code>[0]</code></li>
+<li><code>code[start:stop]</code> — <code>stop</code> is <strong>not included</strong></li>
+<li><code>[-1]</code> — the last one</li>
+<li>the same for <strong>lists</strong> and <strong>tuples</strong></li>
+</ul>
+<div class="predict">
+<p>Which slice gives the yield strength <code>"355"</code>?</p>
+</div>
+</div></div>
+</section>
+<section id="converting-between-types" class="slide level2">
+<h2>Converting between types</h2>
+<div id="bdaafb31" class="cell" data-execution_count="13">
+<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a aria-hidden="true" tabindex="-1"></a>value_from_file <span class="op">=</span> <span class="st">"355"</span>         <span class="co"># text, e.g. read from a file</span></span>
+<span id="cb28-2"><a aria-hidden="true" tabindex="-1"></a>yield_MPa <span class="op">=</span> <span class="bu">float</span>(value_from_file)</span>
+<span id="cb28-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(yield_MPa <span class="op">*</span> <span class="dv">2</span>)</span>
+<span id="cb28-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">int</span>(<span class="fl">7.9</span>), <span class="bu">round</span>(<span class="fl">7.9</span>), <span class="bu">str</span>(<span class="dv">42</span>) <span class="op">+</span> <span class="st">" runs"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>710.0
+7 8 42 runs</code></pre>
+</div>
+</div>
+<ul>
+<li><code>int()</code>, <code>float()</code>, <code>str()</code>, <code>bool()</code> convert values</li>
+<li><code>int()</code> cuts the decimals off, <code>round()</code> rounds</li>
+</ul>
+</section>
 <section id="f-strings-readable-output" class="slide level2">
 <h2>f-strings: readable output</h2>
-<div id="b5b2733f" class="cell" data-execution_count="13">
-<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a aria-hidden="true" tabindex="-1"></a>stress <span class="op">=</span> <span class="fl">287.456</span></span>
-<span id="cb26-2"><a aria-hidden="true" tabindex="-1"></a>sf <span class="op">=</span> <span class="dv">355</span> <span class="op">/</span> stress</span>
-<span id="cb26-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Max stress: </span><span class="sc">{</span>stress<span class="sc">:.1f}</span><span class="ss"> MPa, safety factor: </span><span class="sc">{</span>sf<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="8b96fad3" class="cell" data-execution_count="14">
+<div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a aria-hidden="true" tabindex="-1"></a>stress <span class="op">=</span> <span class="fl">287.456</span></span>
+<span id="cb30-2"><a aria-hidden="true" tabindex="-1"></a>sf <span class="op">=</span> <span class="dv">355</span> <span class="op">/</span> stress</span>
+<span id="cb30-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Max stress: </span><span class="sc">{</span>stress<span class="sc">:.1f}</span><span class="ss"> MPa, safety factor: </span><span class="sc">{</span>sf<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Max stress: 287.5 MPa, safety factor: 1.23</code></pre>
 </div>
@@ -666,18 +723,61 @@ True</code></pre>
 <li><code>:.1f</code> = one decimal place, <code>:.2f</code> = two, <code>:.2e</code> = scientific notation</li>
 </ul>
 </section>
+<section id="lists-list" class="slide level2">
+<h2>Lists: <code>list</code></h2>
+<div id="a66105b9" class="cell" data-execution_count="15">
+<div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a aria-hidden="true" tabindex="-1"></a>loads <span class="op">=</span> [<span class="dv">500</span>, <span class="dv">1000</span>, <span class="dv">1500</span>]           <span class="co"># square brackets</span></span>
+<span id="cb32-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(loads), loads[<span class="dv">0</span>], loads[<span class="op">-</span><span class="dv">1</span>], loads[<span class="dv">1</span>:])</span>
+<span id="cb32-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">sum</span>(loads), <span class="bu">min</span>(loads), <span class="bu">max</span>(loads))</span>
+<span id="cb32-4"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-5"><a aria-hidden="true" tabindex="-1"></a>loads.append(<span class="dv">2000</span>)                  <span class="co"># add at the end</span></span>
+<span id="cb32-6"><a aria-hidden="true" tabindex="-1"></a>loads[<span class="dv">0</span>] <span class="op">=</span> <span class="dv">600</span>                      <span class="co"># replace one element</span></span>
+<span id="cb32-7"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(loads, <span class="bu">sorted</span>(loads, reverse<span class="op">=</span><span class="va">True</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>3 500 1500 [1000, 1500]
+3000 500 1500
+[600, 1000, 1500, 2000] [2000, 1500, 1000, 600]</code></pre>
+</div>
+</div>
+<ul>
+<li>an ordered collection <span class="ua">(список)</span> of values, any length</li>
+<li>indexing and slicing exactly as for strings</li>
+<li><code>len()</code>, <code>sum()</code>, <code>min()</code>, <code>max()</code>, <code>sorted()</code> work on any list of numbers</li>
+<li><code>.append()</code> and <code>loads[0] = …</code> <strong>change the list itself</strong> — more in Session 3</li>
+</ul>
+</section>
+<section id="tuples-tuple" class="slide level2">
+<h2>Tuples: <code>tuple</code></h2>
+<div id="5ed705e4" class="cell" data-execution_count="16">
+<div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a aria-hidden="true" tabindex="-1"></a>dims <span class="op">=</span> (<span class="dv">40</span>, <span class="dv">12</span>, <span class="dv">150</span>)          <span class="co"># round brackets: b, t, L in mm</span></span>
+<span id="cb34-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(dims[<span class="dv">1</span>], <span class="bu">len</span>(dims))</span>
+<span id="cb34-3"><a aria-hidden="true" tabindex="-1"></a>b, t, L <span class="op">=</span> dims                <span class="co"># unpacking: three names at once</span></span>
+<span id="cb34-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(b, t, L)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>12 3
+40 12 150</code></pre>
+</div>
+</div>
+<div class="sourceCode" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a aria-hidden="true" tabindex="-1"></a>dims[<span class="dv">1</span>] <span class="op">=</span> <span class="dv">15</span></span>
+<span id="cb36-2"><a aria-hidden="true" tabindex="-1"></a><span class="co"># TypeError: 'tuple' object does not support item assignment</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<ul>
+<li>like a list, but <strong>fixed</strong> <span class="ua">(кортеж)</span> after it is created</li>
+<li>for values that belong together and must not change: dimensions, coordinates</li>
+<li>you have seen one already: <code>F1, F2 = F2, F1</code></li>
+</ul>
+</section>
 <section id="bending-stress-our-first-engineering-formula-напруження-при-згині" class="slide level2">
 <h2>Bending stress — our first engineering formula <span class="ua">напруження при згині</span></h2>
 <p>For a rectangular cantilever (width <em>b</em>, thickness <em>t</em>, length <em>L</em>, load <em>F</em>):</p>
 <div class="columns">
 <div class="column" style="width:58%;">
-<div id="ab191d9c" class="cell" data-execution_count="14">
-<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a aria-hidden="true" tabindex="-1"></a>F <span class="op">=</span> <span class="dv">1500</span>      <span class="co"># N</span></span>
-<span id="cb28-2"><a aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> <span class="dv">150</span>       <span class="co"># mm</span></span>
-<span id="cb28-3"><a aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> <span class="dv">40</span>        <span class="co"># mm</span></span>
-<span id="cb28-4"><a aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> <span class="dv">12</span>        <span class="co"># mm</span></span>
-<span id="cb28-5"><a aria-hidden="true" tabindex="-1"></a>sigma_MPa <span class="op">=</span> <span class="dv">6</span> <span class="op">*</span> F <span class="op">*</span> L <span class="op">/</span> (b <span class="op">*</span> t <span class="op">**</span> <span class="dv">2</span>)</span>
-<span id="cb28-6"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"sigma = </span><span class="sc">{</span>sigma_MPa<span class="sc">:.1f}</span><span class="ss"> MPa"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="2ded8b1a" class="cell" data-execution_count="17">
+<div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a aria-hidden="true" tabindex="-1"></a>F <span class="op">=</span> <span class="dv">1500</span>      <span class="co"># N</span></span>
+<span id="cb37-2"><a aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> <span class="dv">150</span>       <span class="co"># mm</span></span>
+<span id="cb37-3"><a aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> <span class="dv">40</span>        <span class="co"># mm</span></span>
+<span id="cb37-4"><a aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> <span class="dv">12</span>        <span class="co"># mm</span></span>
+<span id="cb37-5"><a aria-hidden="true" tabindex="-1"></a>sigma_MPa <span class="op">=</span> <span class="dv">6</span> <span class="op">*</span> F <span class="op">*</span> L <span class="op">/</span> (b <span class="op">*</span> t <span class="op">**</span> <span class="dv">2</span>)</span>
+<span id="cb37-6"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"sigma = </span><span class="sc">{</span>sigma_MPa<span class="sc">:.1f}</span><span class="ss"> MPa"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>sigma = 234.4 MPa</code></pre>
 </div>
@@ -703,15 +803,64 @@ True</code></pre>
 </div>
 </section></section>
 <section>
+<section id="changeable-and-unchangeable-values" class="title-slide slide level1 divider center">
+<h1>Changeable and unchangeable values</h1>
+
+</section>
+<section id="mutability" class="slide level2">
+<h2>Mutability</h2>
+<div id="dbad4718" class="cell" data-execution_count="18">
+<div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a aria-hidden="true" tabindex="-1"></a>material <span class="op">=</span> <span class="st">"S355"</span></span>
+<span id="cb39-2"><a aria-hidden="true" tabindex="-1"></a>material.lower()            <span class="co"># gives a NEW string</span></span>
+<span id="cb39-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(material)             <span class="co"># the original is unchanged</span></span>
+<span id="cb39-4"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-5"><a aria-hidden="true" tabindex="-1"></a>loads <span class="op">=</span> [<span class="dv">500</span>, <span class="dv">1000</span>, <span class="dv">1500</span>]   <span class="co"># a list (Session 3)</span></span>
+<span id="cb39-6"><a aria-hidden="true" tabindex="-1"></a>loads.append(<span class="dv">2000</span>)          <span class="co"># changes the list itself</span></span>
+<span id="cb39-7"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(loads)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>S355
+[500, 1000, 1500, 2000]</code></pre>
+</div>
+</div>
+<ul>
+<li><strong>immutable</strong>: <code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code>, <code>tuple</code> — operations produce new values</li>
+<li><strong>mutable</strong>: <code>list</code>, <code>dict</code>, <code>set</code> — can be changed in place</li>
+</ul>
+</section>
+<section id="why-it-matters-two-labels-one-object" class="slide level2">
+<h2>Why it matters: two labels, one object</h2>
+<div id="556b9cbb" class="cell" data-execution_count="19">
+<div class="sourceCode cell-code" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a aria-hidden="true" tabindex="-1"></a>loads_a <span class="op">=</span> [<span class="dv">500</span>, <span class="dv">1000</span>]</span>
+<span id="cb41-2"><a aria-hidden="true" tabindex="-1"></a>loads_b <span class="op">=</span> loads_a           <span class="co"># NOT a copy: a second label on the same list</span></span>
+<span id="cb41-3"><a aria-hidden="true" tabindex="-1"></a>loads_b.append(<span class="dv">9999</span>)</span>
+<span id="cb41-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(loads_a)</span>
+<span id="cb41-5"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-6"><a aria-hidden="true" tabindex="-1"></a>loads_c <span class="op">=</span> loads_a.copy()    <span class="co"># a real copy</span></span>
+<span id="cb41-7"><a aria-hidden="true" tabindex="-1"></a>loads_c.append(<span class="dv">1</span>)</span>
+<span id="cb41-8"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(loads_a, loads_c)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[500, 1000, 9999]
+[500, 1000, 9999] [500, 1000, 9999, 1]</code></pre>
+</div>
+</div>
+<div class="tip">
+<p>This is the source of many “my original data changed by itself” surprises — in pandas too. When you want an independent copy, say so with <code>.copy()</code>.</p>
+</div>
+</section>
+<section id="what-happened-move-the-label-or-change-the-object-пересунути-мітку-чи-змінити-обєкт" class="slide level2">
+<h2>What happened: move the label or change the object? <span class="ua">пересунути мітку чи змінити об’єкт?</span></h2>
+
+<img data-src="images/s01-labels-objects.svg" style="width:100.0%" alt="Step 1: loads_a and loads_b point to one list. Step 2: append through loads_b changes that list, so loads_a sees 9999. Step 3: loads_c is a copy, a separate list. Below: with numbers, b = 10 moves the label b to a new value; a still points to 5." class="r-stretch"></section></section>
+<section>
 <section id="operators-comparison-and-logic" class="title-slide slide level1 divider center">
 <h1>Operators: comparison and logic</h1>
 
 </section>
 <section id="comparisons-give-true-or-false" class="slide level2">
 <h2>Comparisons give <code>True</code> or <code>False</code></h2>
-<div id="918e9510" class="cell" data-execution_count="15">
-<div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a aria-hidden="true" tabindex="-1"></a>sf <span class="op">=</span> <span class="fl">1.32</span></span>
-<span id="cb30-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sf <span class="op">&gt;</span> <span class="fl">1.5</span>, sf <span class="op">&lt;=</span> <span class="fl">1.5</span>, sf <span class="op">==</span> <span class="fl">1.32</span>, sf <span class="op">!=</span> <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="fe8c9cd4" class="cell" data-execution_count="20">
+<div class="sourceCode cell-code" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a aria-hidden="true" tabindex="-1"></a>sf <span class="op">=</span> <span class="fl">1.32</span></span>
+<span id="cb43-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sf <span class="op">&gt;</span> <span class="fl">1.5</span>, sf <span class="op">&lt;=</span> <span class="fl">1.5</span>, sf <span class="op">==</span> <span class="fl">1.32</span>, sf <span class="op">!=</span> <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>False True True True</code></pre>
 </div>
@@ -752,15 +901,16 @@ True</code></pre>
 </section>
 <section id="logical-operators-and-or-not" class="slide level2">
 <h2>Logical operators: <code>and</code>, <code>or</code>, <code>not</code></h2>
-<div id="caf0fc3d" class="cell" data-execution_count="16">
-<div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a aria-hidden="true" tabindex="-1"></a>thickness <span class="op">=</span> <span class="dv">12</span></span>
-<span id="cb32-2"><a aria-hidden="true" tabindex="-1"></a>sf <span class="op">=</span> <span class="fl">1.32</span></span>
-<span id="cb32-3"><a aria-hidden="true" tabindex="-1"></a>deflection_mm <span class="op">=</span> <span class="fl">0.9</span></span>
-<span id="cb32-4"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb32-5"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(thickness <span class="op">&gt;=</span> <span class="dv">8</span> <span class="kw">and</span> thickness <span class="op">&lt;=</span> <span class="dv">20</span>)</span>
-<span id="cb32-6"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">8</span> <span class="op">&lt;=</span> thickness <span class="op">&lt;=</span> <span class="dv">20</span>)                    <span class="co"># same, shorter</span></span>
-<span id="cb32-7"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sf <span class="op">&gt;=</span> <span class="fl">1.5</span> <span class="kw">or</span> deflection_mm <span class="op">&lt;</span> <span class="fl">1.0</span>)</span>
-<span id="cb32-8"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="kw">not</span> is_welded)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="963e397a" class="cell" data-execution_count="21">
+<div class="sourceCode cell-code" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a aria-hidden="true" tabindex="-1"></a>thickness <span class="op">=</span> <span class="dv">12</span></span>
+<span id="cb45-2"><a aria-hidden="true" tabindex="-1"></a>sf <span class="op">=</span> <span class="fl">1.32</span></span>
+<span id="cb45-3"><a aria-hidden="true" tabindex="-1"></a>deflection_mm <span class="op">=</span> <span class="fl">0.9</span></span>
+<span id="cb45-4"><a aria-hidden="true" tabindex="-1"></a>is_welded <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb45-5"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-6"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(thickness <span class="op">&gt;=</span> <span class="dv">8</span> <span class="kw">and</span> thickness <span class="op">&lt;=</span> <span class="dv">20</span>)</span>
+<span id="cb45-7"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">8</span> <span class="op">&lt;=</span> thickness <span class="op">&lt;=</span> <span class="dv">20</span>)                    <span class="co"># same, shorter</span></span>
+<span id="cb45-8"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sf <span class="op">&gt;=</span> <span class="fl">1.5</span> <span class="kw">or</span> deflection_mm <span class="op">&lt;</span> <span class="fl">1.0</span>)</span>
+<span id="cb45-9"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="kw">not</span> is_welded)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>True
 True
@@ -785,12 +935,122 @@ False</code></pre>
 </tbody>
 </table>
 </section>
+<section id="more-operators-in-is-not" class="slide level2">
+<h2>More operators: <code>in</code>, <code>is</code>, <code>not</code></h2>
+<div id="7e7a9ee1" class="cell" data-execution_count="22">
+<div class="sourceCode cell-code" id="cb47"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a aria-hidden="true" tabindex="-1"></a>material <span class="op">=</span> <span class="st">"S355"</span></span>
+<span id="cb47-2"><a aria-hidden="true" tabindex="-1"></a>grades <span class="op">=</span> [<span class="st">"S235"</span>, <span class="st">"S275"</span>, <span class="st">"S355"</span>]</span>
+<span id="cb47-3"><a aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> <span class="va">None</span>                       <span class="co"># None = "no value yet"</span></span>
+<span id="cb47-4"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-5"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"355"</span> <span class="kw">in</span> material)            <span class="co"># membership: is it inside?</span></span>
+<span id="cb47-6"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(material <span class="kw">in</span> grades, <span class="st">"S420"</span> <span class="kw">not</span> <span class="kw">in</span> grades)</span>
+<span id="cb47-7"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(result <span class="kw">is</span> <span class="va">None</span>, result <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>)   <span class="co"># identity: the same object?</span></span>
+<span id="cb47-8"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="kw">not</span> material <span class="op">==</span> <span class="st">"S235"</span>)       <span class="co"># not flips True ↔ False</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>True
+True True
+True False
+True</code></pre>
+</div>
+</div>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>operator</th>
+<th>asks</th>
+<th>example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>in</code>, <code>not in</code></td>
+<td>is it inside a text or a list?</td>
+<td><code>"S355" in grades</code></td>
+</tr>
+<tr class="even">
+<td><code>is</code>, <code>is not</code></td>
+<td>is it the very same object?</td>
+<td><code>result is None</code></td>
+</tr>
+<tr class="odd">
+<td><code>not</code></td>
+<td>the opposite</td>
+<td><code>not is_welded</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="or-is" class="slide level2">
+<h2><code>==</code> or <code>is</code>?</h2>
+<div id="7a02893a" class="cell" data-execution_count="23">
+<div class="sourceCode cell-code" id="cb49"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb49-1"><a aria-hidden="true" tabindex="-1"></a>loads_a <span class="op">=</span> [<span class="dv">500</span>, <span class="dv">1000</span>]</span>
+<span id="cb49-2"><a aria-hidden="true" tabindex="-1"></a>loads_b <span class="op">=</span> [<span class="dv">500</span>, <span class="dv">1000</span>]</span>
+<span id="cb49-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(loads_a <span class="op">==</span> loads_b)   <span class="co"># the same values?</span></span>
+<span id="cb49-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(loads_a <span class="kw">is</span> loads_b)   <span class="co"># the same object (one value, two labels)?</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>True
+False</code></pre>
+</div>
+</div>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>asks</th>
+<th>use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>==</code></td>
+<td>are the <strong>values</strong> equal?</td>
+<td>almost always</td>
+</tr>
+<tr class="even">
+<td><code>is</code></td>
+<td>are both labels on <strong>the same object</strong>?</td>
+<td>in practice only <code>x is None</code></td>
+</tr>
+</tbody>
+</table>
+<div class="mistake">
+<p>Comparing numbers with <code>is</code>: <code>x is 257</code> can be <code>False</code> even when <code>x == 257</code>. Use <code>==</code> for values, <code>is</code> only for <code>None</code>.</p>
+</div>
+</section>
+<section id="curiosity-256-vs-257" class="slide level2 smaller">
+<h2>Curiosity: 256 vs 257</h2>
+<div class="predict">
+<p>Predict first, then run each line in its own cell in Colab:</p>
+<div id="f3d56a52" class="cell" data-execution_count="24">
+<div class="sourceCode cell-code" id="cb51"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="dv">256</span><span class="op">;</span> b <span class="op">=</span> <span class="dv">256</span><span class="op">;</span>  a <span class="kw">is</span> b</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="ebb191ca" class="cell" data-execution_count="25">
+<div class="sourceCode cell-code" id="cb52"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="dv">257</span><span class="op">;</span> b <span class="op">=</span> <span class="dv">257</span><span class="op">;</span>  a <span class="kw">is</span> b</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div>
+<div class="fragment">
+<p><strong>Answer:</strong> <code>True</code>, then <code>False</code>.</p>
+<ul>
+<li>Python keeps the small whole numbers −5 … 256 ready in memory: every <code>256</code> is <strong>the same object</strong></li>
+<li><code>257</code> is created anew each time: two objects with <strong>equal values</strong></li>
+<li>this is an internal optimisation, not a rule of the language — in a <code>.py</code> script the second line can print <code>True</code></li>
+</ul>
+<div class="tip">
+<p>That is exactly why numbers are compared with <code>==</code>, never with <code>is</code>.</p>
+</div>
+</div>
+</section>
 <section id="order-of-operations" class="slide level2">
 <h2>Order of operations</h2>
-<div id="aa51e591" class="cell" data-execution_count="17">
-<div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">2</span> <span class="op">+</span> <span class="dv">3</span> <span class="op">*</span> <span class="dv">4</span>, (<span class="dv">2</span> <span class="op">+</span> <span class="dv">3</span>) <span class="op">*</span> <span class="dv">4</span>)</span>
-<span id="cb34-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="op">-</span><span class="dv">2</span> <span class="op">**</span> <span class="dv">2</span>, (<span class="op">-</span><span class="dv">2</span>) <span class="op">**</span> <span class="dv">2</span>)</span>
-<span id="cb34-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">1</span> <span class="op">&lt;</span> <span class="dv">2</span> <span class="kw">and</span> <span class="dv">3</span> <span class="op">&gt;</span> <span class="dv">4</span> <span class="kw">or</span> <span class="va">True</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="30de4c41" class="cell" data-execution_count="26">
+<div class="sourceCode cell-code" id="cb53"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb53-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">2</span> <span class="op">+</span> <span class="dv">3</span> <span class="op">*</span> <span class="dv">4</span>, (<span class="dv">2</span> <span class="op">+</span> <span class="dv">3</span>) <span class="op">*</span> <span class="dv">4</span>)</span>
+<span id="cb53-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="op">-</span><span class="dv">2</span> <span class="op">**</span> <span class="dv">2</span>, (<span class="op">-</span><span class="dv">2</span>) <span class="op">**</span> <span class="dv">2</span>)</span>
+<span id="cb53-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">1</span> <span class="op">&lt;</span> <span class="dv">2</span> <span class="kw">and</span> <span class="dv">3</span> <span class="op">&gt;</span> <span class="dv">4</span> <span class="kw">or</span> <span class="va">True</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>14 20
 -4 4
@@ -812,69 +1072,20 @@ True</code></pre>
 <div class="columns">
 <div class="column" style="width:50%;">
 <p><strong>Expression</strong> — has a value</p>
-<div class="sourceCode" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a aria-hidden="true" tabindex="-1"></a><span class="dv">6</span> <span class="op">*</span> F <span class="op">*</span> L <span class="op">/</span> (b <span class="op">*</span> t <span class="op">**</span> <span class="dv">2</span>)</span>
-<span id="cb36-2"><a aria-hidden="true" tabindex="-1"></a>sf <span class="op">&gt;=</span> <span class="fl">1.5</span></span>
-<span id="cb36-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">"S"</span> <span class="op">+</span> <span class="st">"355"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb55"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb55-1"><a aria-hidden="true" tabindex="-1"></a><span class="dv">6</span> <span class="op">*</span> F <span class="op">*</span> L <span class="op">/</span> (b <span class="op">*</span> t <span class="op">**</span> <span class="dv">2</span>)</span>
+<span id="cb55-2"><a aria-hidden="true" tabindex="-1"></a>sf <span class="op">&gt;=</span> <span class="fl">1.5</span></span>
+<span id="cb55-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">"S"</span> <span class="op">+</span> <span class="st">"355"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column" style="width:50%;">
 <p><strong>Statement</strong> — does something</p>
-<div class="sourceCode" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a aria-hidden="true" tabindex="-1"></a>sigma <span class="op">=</span> <span class="dv">6</span> <span class="op">*</span> F <span class="op">*</span> L <span class="op">/</span> (b <span class="op">*</span> t <span class="op">**</span> <span class="dv">2</span>)</span>
-<span id="cb37-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sigma)</span>
-<span id="cb37-3"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb56"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb56-1"><a aria-hidden="true" tabindex="-1"></a>sigma <span class="op">=</span> <span class="dv">6</span> <span class="op">*</span> F <span class="op">*</span> L <span class="op">/</span> (b <span class="op">*</span> t <span class="op">**</span> <span class="dv">2</span>)</span>
+<span id="cb56-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sigma)</span>
+<span id="cb56-3"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div></div>
 <ul>
 <li>an expression can be put anywhere a value is expected: in <code>print()</code>, in a formula, in an f-string</li>
 <li>an assignment is a statement: it <strong>stores</strong> a value but has no value itself</li>
 </ul>
-</section></section>
-<section>
-<section id="changeable-and-unchangeable-values" class="title-slide slide level1 divider center">
-<h1>Changeable and unchangeable values</h1>
-
 </section>
-<section id="mutability" class="slide level2">
-<h2>Mutability</h2>
-<div id="a8d75037" class="cell" data-execution_count="18">
-<div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a aria-hidden="true" tabindex="-1"></a>material <span class="op">=</span> <span class="st">"S355"</span></span>
-<span id="cb38-2"><a aria-hidden="true" tabindex="-1"></a>material.lower()            <span class="co"># gives a NEW string</span></span>
-<span id="cb38-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(material)             <span class="co"># the original is unchanged</span></span>
-<span id="cb38-4"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb38-5"><a aria-hidden="true" tabindex="-1"></a>loads <span class="op">=</span> [<span class="dv">500</span>, <span class="dv">1000</span>, <span class="dv">1500</span>]   <span class="co"># a list (Session 3)</span></span>
-<span id="cb38-6"><a aria-hidden="true" tabindex="-1"></a>loads.append(<span class="dv">2000</span>)          <span class="co"># changes the list itself</span></span>
-<span id="cb38-7"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(loads)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>S355
-[500, 1000, 1500, 2000]</code></pre>
-</div>
-</div>
-<ul>
-<li><strong>immutable</strong>: <code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code>, <code>tuple</code> — operations produce new values</li>
-<li><strong>mutable</strong>: <code>list</code>, <code>dict</code>, <code>set</code> — can be changed in place</li>
-</ul>
-</section>
-<section id="why-it-matters-two-labels-one-object" class="slide level2">
-<h2>Why it matters: two labels, one object</h2>
-<div id="7ce5fe1a" class="cell" data-execution_count="19">
-<div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a aria-hidden="true" tabindex="-1"></a>loads_a <span class="op">=</span> [<span class="dv">500</span>, <span class="dv">1000</span>]</span>
-<span id="cb40-2"><a aria-hidden="true" tabindex="-1"></a>loads_b <span class="op">=</span> loads_a           <span class="co"># NOT a copy: a second label on the same list</span></span>
-<span id="cb40-3"><a aria-hidden="true" tabindex="-1"></a>loads_b.append(<span class="dv">9999</span>)</span>
-<span id="cb40-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(loads_a)</span>
-<span id="cb40-5"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb40-6"><a aria-hidden="true" tabindex="-1"></a>loads_c <span class="op">=</span> loads_a.copy()    <span class="co"># a real copy</span></span>
-<span id="cb40-7"><a aria-hidden="true" tabindex="-1"></a>loads_c.append(<span class="dv">1</span>)</span>
-<span id="cb40-8"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(loads_a, loads_c)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[500, 1000, 9999]
-[500, 1000, 9999] [500, 1000, 9999, 1]</code></pre>
-</div>
-</div>
-<div class="tip">
-<p>This is the source of many “my original data changed by itself” surprises — in pandas too. When you want an independent copy, say so with <code>.copy()</code>.</p>
-</div>
-</section>
-<section id="what-happened-move-the-label-or-change-the-object-пересунути-мітку-чи-змінити-обєкт" class="slide level2">
-<h2>What happened: move the label or change the object? <span class="ua">пересунути мітку чи змінити об’єкт?</span></h2>
-
-<img data-src="images/s01-labels-objects.svg" style="width:100.0%" alt="Step 1: loads_a and loads_b point to one list. Step 2: append through loads_b changes that list, so loads_a sees 9999. Step 3: loads_c is a copy, a separate list. Below: with numbers, b = 10 moves the label b to a new value; a still points to 5." class="r-stretch"></section>
 <section id="practice-15-min" class="slide level2">
 <h2>Practice <span class="time">15 min</span></h2>
 <div class="exercise">
@@ -903,9 +1114,10 @@ True</code></pre>
 <section id="summary" class="slide level2">
 <h2>Summary</h2>
 <ul>
-<li>values have <strong>types</strong>: <code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code>; convert with <code>int()</code>, <code>float()</code>, <code>str()</code></li>
+<li>values have <strong>types</strong>: <code>int</code>, <code>float</code>, <code>bool</code>, <code>str</code>, <code>list</code>, <code>tuple</code> — the type decides what you can do</li>
+<li>convert with <code>int()</code>, <code>float()</code>, <code>str()</code>; index and slice from <strong>0</strong>: <code>code[0:4]</code></li>
 <li><strong>variables</strong> store values — put units in the names</li>
-<li>arithmetic, comparison and logical operators; brackets when in doubt</li>
+<li>arithmetic, comparison and logical operators, <code>in</code> and <code>is</code>; brackets when in doubt</li>
 <li>floats are approximate: compare with a tolerance</li>
 <li>expressions have values; statements do things</li>
 <li>strings and numbers are immutable; lists are mutable — <code>.copy()</code> when you need a copy</li>

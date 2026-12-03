@@ -1355,7 +1355,7 @@
     "href": "session01-basics.html#today",
     "title": "Python language basics",
     "section": "Today",
-    "text": "Today\n\n\nGetting to know each other and organisation\nWhy Python for engineers\nRunning code in Google Colab\nValues, types and variables\nOperators: arithmetic, comparison, logical\nExpressions and statements\nChangeable and unchangeable values"
+    "text": "Today\n\n\nGetting to know each other and organisation\nWhy Python for engineers\nRunning code in Google Colab\nValues and variables\nData types and what you can do with them\nChangeable and unchangeable values\nOperators: comparison, logic, in, is\nExpressions and statements"
   },
   {
     "objectID": "session01-basics.html#why-python",
@@ -1414,32 +1414,18 @@
     "text": "Labels, not boxes: the answer is 5\nA variable is not a box that holds a value. It is a label (name tag) attached to a value.\n\n\nx = 5      x ──► 5\n\ny = x      x ──► 5 ◄── y\n\nx = 10     x ──► 10\n           y ──► 5\n\n\ny = x puts a second label on the same value — nothing is copied\nx = 10 moves the label x to a new value\ny still points to 5\nassignment never changes a value, it only moves a name\n\n\n\nx = 5\ny = x\nprint(y is x)     # True: two labels on one value\nx = 10\nprint(y, y is x)\n\nTrue\n5 False\n\n\n\nRemember this picture — later today it explains why changing a list through one name changes it “for the other name too”."
   },
   {
-    "objectID": "session01-basics.html#or-is",
-    "href": "session01-basics.html#or-is",
+    "objectID": "session01-basics.html#basic-types-типи-даних",
+    "href": "session01-basics.html#basic-types-типи-даних",
     "title": "Python language basics",
-    "section": "== or is?",
-    "text": "== or is?\n\nloads_a = [500, 1000]\nloads_b = [500, 1000]\nprint(loads_a == loads_b)   # the same values?\nprint(loads_a is loads_b)   # the same object (one value, two labels)?\n\nTrue\nFalse\n\n\n\n\n\n\n\n\n\n\n\nasks\nuse it for\n\n\n\n\n==\nare the values equal?\nalmost always\n\n\nis\nare both labels on the same object?\nin practice only x is None\n\n\n\n\nComparing numbers with is: x is 257 can be False even when x == 257. Use == for values, is only for None."
+    "section": "Basic types типи даних",
+    "text": "Basic types типи даних\n\nthickness = 12.5        # float  – decimal number\nn_runs = 300            # int    – whole number\nmaterial = \"S355\"       # str    – text\nis_welded = True        # bool   – True / False\nloads = [500, 1000]     # list   – several values, can change\ndims = (40, 12, 150)    # tuple  – several values, fixed\n\nprint(type(thickness), type(material), type(loads))\n\n&lt;class 'float'&gt; &lt;class 'str'&gt; &lt;class 'list'&gt;\n\n\n\nthe type decides what you can do with a value\n12 + 3 gives 15; \"12\" + \"3\" gives \"123\"; \"12\" + 3 is an error"
   },
   {
-    "objectID": "session01-basics.html#curiosity-256-vs-257",
-    "href": "session01-basics.html#curiosity-256-vs-257",
+    "objectID": "session01-basics.html#numbers-int-and-float",
+    "href": "session01-basics.html#numbers-int-and-float",
     "title": "Python language basics",
-    "section": "Curiosity: 256 vs 257",
-    "text": "Curiosity: 256 vs 257\n\nPredict first, then run each line in its own cell in Colab:\n\na = 256; b = 256;  a is b\n\n\na = 257; b = 257;  a is b\n\n\n\nAnswer: True, then False.\n\nPython keeps the small whole numbers −5 … 256 ready in memory: every 256 is the same object\n257 is created anew each time: two objects with equal values\nthis is an internal optimisation, not a rule of the language — in a .py script the second line can print True\n\n\nThat is exactly why numbers are compared with ==, never with is."
-  },
-  {
-    "objectID": "session01-basics.html#basic-types",
-    "href": "session01-basics.html#basic-types",
-    "title": "Python language basics",
-    "section": "Basic types",
-    "text": "Basic types\n\nthickness = 12.5        # float  – decimal number\nn_runs = 300            # int    – whole number\nmaterial = \"S355\"       # str    – text\nis_welded = True        # bool   – True / False\n\nprint(type(thickness), type(n_runs), type(material), type(is_welded))\n\n&lt;class 'float'&gt; &lt;class 'int'&gt; &lt;class 'str'&gt; &lt;class 'bool'&gt;\n\n\n\nthe type decides what you can do with the value\n\"12\" + \"3\" gives \"123\"; 12 + 3 gives 15"
-  },
-  {
-    "objectID": "session01-basics.html#converting-between-types",
-    "href": "session01-basics.html#converting-between-types",
-    "title": "Python language basics",
-    "section": "Converting between types",
-    "text": "Converting between types\n\nvalue_from_file = \"355\"         # text, e.g. read from a file\nyield_MPa = float(value_from_file)\nprint(yield_MPa * 2)\nprint(int(7.9), round(7.9), str(42) + \" runs\")\n\n710.0\n7 8 42 runs\n\n\n\nint(), float(), str(), bool() convert values\nint() cuts the decimals off, round() rounds"
+    "section": "Numbers: int and float",
+    "text": "Numbers: int and float\n\n\n\nx = -7.456\nprint(abs(x))             # absolute value\nprint(round(x, 1))        # round to 1 decimal\nprint(min(3, 8, 1), max(3, 8, 1))\nprint(17 // 5, 17 % 5)    # 3 rest 2\nprint(2 + 0.5)            # int + float → float\n\nimport math\nprint(math.sqrt(144), math.pi)\n\n7.456\n-7.5\n1 8\n3 2\n2.5\n12.0 3.141592653589793\n\n\n\n\nint: whole numbers (цілі числа)\nfloat: decimals (дійсні числа)\nbuilt-in: abs(), round(), min(), max()\nmore in math: sqrt, pi, sin, log …"
   },
   {
     "objectID": "session01-basics.html#decimal-numbers-are-approximate",
@@ -1449,11 +1435,53 @@
     "text": "Decimal numbers are approximate\n\n\n\nprint(0.1 + 0.2)\nprint(0.1 + 0.2 == 0.3)\nprint(abs((0.1 + 0.2) - 0.3) &lt; 1e-9)\n\nimport math\nprint(math.isclose(0.1 + 0.2, 0.3))\n\n0.30000000000000004\nFalse\nTrue\nTrue\n\n\n\n\na float is stored in binary: 0.1 cannot be stored exactly (like 1/3 = 0.333…), so tiny rounding errors (похибки округлення) appear\nso == can say False for values that “should” be equal\ninstead check that the difference is smaller than a tolerance (допуск): abs(a - b) &lt; 1e-9 or math.isclose(a, b)\n1e-9 = \\(1 \\times 10^{-9}\\)\n\n\n\nLike a dimensional tolerance on a drawing: a shaft is not checked for exactly 20.000 mm, but for 20 ± 0.01 mm."
   },
   {
+    "objectID": "session01-basics.html#booleans-bool",
+    "href": "session01-basics.html#booleans-bool",
+    "title": "Python language basics",
+    "section": "Booleans: bool",
+    "text": "Booleans: bool\n\nsf_ok = 1.32 &gt;= 1.5           # a comparison gives a bool\nprint(sf_ok, type(sf_ok))\n\nprint(True + True + False)    # True counts as 1, False as 0\nprint(bool(0), bool(3.5))     # zero → False, other numbers → True\nprint(bool(\"\"), bool(\"no\"))   # empty text → False, any text → True\n\nFalse &lt;class 'bool'&gt;\n2\nFalse True\nFalse True\n\n\n\nonly two values: True and False — with a capital letter\nthey come from comparisons (later today) and drive if decisions (Session 2)\nadding them counts how many checks passed — handy for counting bad rows in data"
+  },
+  {
+    "objectID": "session01-basics.html#strings-str",
+    "href": "session01-basics.html#strings-str",
+    "title": "Python language basics",
+    "section": "Strings: str",
+    "text": "Strings: str\n\nmaterial = \"  s355 steel \"\nprint(len(material))                # number of characters\nprint(material.strip())             # remove spaces at both ends\nprint(material.strip().upper())     # methods can be chained\nprint(material.replace(\"steel\", \"plate\"))\nprint(\"S355;12;1500\".split(\";\"))    # cut into pieces → a list\nprint(\"355\" in \"S355\", \"S\" + \"355\", \"-\" * 10)\n\n13\ns355 steel\nS355 STEEL\n  s355 plate \n['S355', '12', '1500']\nTrue S355 ----------\n\n\n\na method is a function attached to a value: value.method()\nstring methods return a new string — the original stays as it was\nin checks if a text is inside; + joins, * repeats"
+  },
+  {
+    "objectID": "session01-basics.html#indexing-and-slicing-індексація-та-зрізи",
+    "href": "session01-basics.html#indexing-and-slicing-індексація-та-зрізи",
+    "title": "Python language basics",
+    "section": "Indexing and slicing індексація та зрізи",
+    "text": "Indexing and slicing індексація та зрізи\n\n\n\ncode = \"S355J2\"\n#  S  3  5  5  J  2\n#  0  1  2  3  4  5  ← from 0!\n# -6 -5 -4 -3 -2 -1\n\nprint(code[0], code[-1])  # first, last\nprint(code[0:4])          # stop not included\nprint(code[4:])           # 4 to the end\nprint(code[:4])           # same as [0:4]\nprint(code[::-1])         # reversed\n\nS 2\nS355\nJ2\nS355\n2J553S\n\n\n\n\ncode[i] — one character; the first is [0]\ncode[start:stop] — stop is not included\n[-1] — the last one\nthe same for lists and tuples\n\n\nWhich slice gives the yield strength \"355\"?"
+  },
+  {
+    "objectID": "session01-basics.html#converting-between-types",
+    "href": "session01-basics.html#converting-between-types",
+    "title": "Python language basics",
+    "section": "Converting between types",
+    "text": "Converting between types\n\nvalue_from_file = \"355\"         # text, e.g. read from a file\nyield_MPa = float(value_from_file)\nprint(yield_MPa * 2)\nprint(int(7.9), round(7.9), str(42) + \" runs\")\n\n710.0\n7 8 42 runs\n\n\n\nint(), float(), str(), bool() convert values\nint() cuts the decimals off, round() rounds"
+  },
+  {
     "objectID": "session01-basics.html#f-strings-readable-output",
     "href": "session01-basics.html#f-strings-readable-output",
     "title": "Python language basics",
     "section": "f-strings: readable output",
     "text": "f-strings: readable output\n\nstress = 287.456\nsf = 355 / stress\nprint(f\"Max stress: {stress:.1f} MPa, safety factor: {sf:.2f}\")\n\nMax stress: 287.5 MPa, safety factor: 1.23\n\n\n\nf\"...\" with {expression} inside\n:.1f = one decimal place, :.2f = two, :.2e = scientific notation"
+  },
+  {
+    "objectID": "session01-basics.html#lists-list",
+    "href": "session01-basics.html#lists-list",
+    "title": "Python language basics",
+    "section": "Lists: list",
+    "text": "Lists: list\n\nloads = [500, 1000, 1500]           # square brackets\nprint(len(loads), loads[0], loads[-1], loads[1:])\nprint(sum(loads), min(loads), max(loads))\n\nloads.append(2000)                  # add at the end\nloads[0] = 600                      # replace one element\nprint(loads, sorted(loads, reverse=True))\n\n3 500 1500 [1000, 1500]\n3000 500 1500\n[600, 1000, 1500, 2000] [2000, 1500, 1000, 600]\n\n\n\nan ordered collection (список) of values, any length\nindexing and slicing exactly as for strings\nlen(), sum(), min(), max(), sorted() work on any list of numbers\n.append() and loads[0] = … change the list itself — more in Session 3"
+  },
+  {
+    "objectID": "session01-basics.html#tuples-tuple",
+    "href": "session01-basics.html#tuples-tuple",
+    "title": "Python language basics",
+    "section": "Tuples: tuple",
+    "text": "Tuples: tuple\n\ndims = (40, 12, 150)          # round brackets: b, t, L in mm\nprint(dims[1], len(dims))\nb, t, L = dims                # unpacking: three names at once\nprint(b, t, L)\n\n12 3\n40 12 150\n\n\ndims[1] = 15\n# TypeError: 'tuple' object does not support item assignment\n\nlike a list, but fixed (кортеж) after it is created\nfor values that belong together and must not change: dimensions, coordinates\nyou have seen one already: F1, F2 = F2, F1"
   },
   {
     "objectID": "session01-basics.html#bending-stress-our-first-engineering-formula-напруження-при-згині",
@@ -1468,34 +1496,6 @@
     "title": "Python language basics",
     "section": "Your turn 5 min",
     "text": "Your turn 5 min\n\nOpen in Colab\n\nCompute the tip deflection (прогин на кінці) of the same bracket: \\(\\delta = \\dfrac{4 F L^3}{E\\,b\\,t^3}\\) with \\(E = 200\\,000\\) MPa.\nCompute the safety factor (коефіцієнт запасу) sf = 355 / sigma_MPa.\nPrint both with an f-string, deflection with 3 decimals."
-  },
-  {
-    "objectID": "session01-basics.html#comparisons-give-true-or-false",
-    "href": "session01-basics.html#comparisons-give-true-or-false",
-    "title": "Python language basics",
-    "section": "Comparisons give True or False",
-    "text": "Comparisons give True or False\n\nsf = 1.32\nprint(sf &gt; 1.5, sf &lt;= 1.5, sf == 1.32, sf != 2)\n\nFalse True True True\n\n\n\n\n\n\n\n\n\n\n\n\n\n==\n!=\n&lt;\n&lt;=\n&gt;\n&gt;=\n\n\n\n\nequal\nnot equal\nless\nless or equal\ngreater\ngreater or equal\n\n\n\n\nif sf = 1.5: — one = assigns, two == compare. Python stops with a SyntaxError."
-  },
-  {
-    "objectID": "session01-basics.html#logical-operators-and-or-not",
-    "href": "session01-basics.html#logical-operators-and-or-not",
-    "title": "Python language basics",
-    "section": "Logical operators: and, or, not",
-    "text": "Logical operators: and, or, not\n\nthickness = 12\nsf = 1.32\ndeflection_mm = 0.9\n\nprint(thickness &gt;= 8 and thickness &lt;= 20)\nprint(8 &lt;= thickness &lt;= 20)                    # same, shorter\nprint(sf &gt;= 1.5 or deflection_mm &lt; 1.0)\nprint(not is_welded)\n\nTrue\nTrue\nTrue\nFalse\n\n\n\n\n\na and b\na or b\nnot a\n\n\n\n\nboth true\nat least one true\nthe opposite"
-  },
-  {
-    "objectID": "session01-basics.html#order-of-operations",
-    "href": "session01-basics.html#order-of-operations",
-    "title": "Python language basics",
-    "section": "Order of operations",
-    "text": "Order of operations\n\nprint(2 + 3 * 4, (2 + 3) * 4)\nprint(-2 ** 2, (-2) ** 2)\nprint(1 &lt; 2 and 3 &gt; 4 or True)\n\n14 20\n-4 4\nTrue\n\n\n\n** → * / // % → + - → comparisons → not → and → or\nwhen in doubt, add brackets — they cost nothing and help the reader"
-  },
-  {
-    "objectID": "session01-basics.html#expression-vs-statement",
-    "href": "session01-basics.html#expression-vs-statement",
-    "title": "Python language basics",
-    "section": "Expression vs statement",
-    "text": "Expression vs statement\n\n\nExpression — has a value\n6 * F * L / (b * t ** 2)\nsf &gt;= 1.5\n\"S\" + \"355\"\n\nStatement — does something\nsigma = 6 * F * L / (b * t ** 2)\nprint(sigma)\nimport math\n\n\nan expression can be put anywhere a value is expected: in print(), in a formula, in an f-string\nan assignment is a statement: it stores a value but has no value itself"
   },
   {
     "objectID": "session01-basics.html#mutability",
@@ -1519,6 +1519,55 @@
     "text": "What happened: move the label or change the object? пересунути мітку чи змінити об’єкт?"
   },
   {
+    "objectID": "session01-basics.html#comparisons-give-true-or-false",
+    "href": "session01-basics.html#comparisons-give-true-or-false",
+    "title": "Python language basics",
+    "section": "Comparisons give True or False",
+    "text": "Comparisons give True or False\n\nsf = 1.32\nprint(sf &gt; 1.5, sf &lt;= 1.5, sf == 1.32, sf != 2)\n\nFalse True True True\n\n\n\n\n\n\n\n\n\n\n\n\n\n==\n!=\n&lt;\n&lt;=\n&gt;\n&gt;=\n\n\n\n\nequal\nnot equal\nless\nless or equal\ngreater\ngreater or equal\n\n\n\n\nif sf = 1.5: — one = assigns, two == compare. Python stops with a SyntaxError."
+  },
+  {
+    "objectID": "session01-basics.html#logical-operators-and-or-not",
+    "href": "session01-basics.html#logical-operators-and-or-not",
+    "title": "Python language basics",
+    "section": "Logical operators: and, or, not",
+    "text": "Logical operators: and, or, not\n\nthickness = 12\nsf = 1.32\ndeflection_mm = 0.9\nis_welded = True\n\nprint(thickness &gt;= 8 and thickness &lt;= 20)\nprint(8 &lt;= thickness &lt;= 20)                    # same, shorter\nprint(sf &gt;= 1.5 or deflection_mm &lt; 1.0)\nprint(not is_welded)\n\nTrue\nTrue\nTrue\nFalse\n\n\n\n\n\na and b\na or b\nnot a\n\n\n\n\nboth true\nat least one true\nthe opposite"
+  },
+  {
+    "objectID": "session01-basics.html#more-operators-in-is-not",
+    "href": "session01-basics.html#more-operators-in-is-not",
+    "title": "Python language basics",
+    "section": "More operators: in, is, not",
+    "text": "More operators: in, is, not\n\nmaterial = \"S355\"\ngrades = [\"S235\", \"S275\", \"S355\"]\nresult = None                       # None = \"no value yet\"\n\nprint(\"355\" in material)            # membership: is it inside?\nprint(material in grades, \"S420\" not in grades)\nprint(result is None, result is not None)   # identity: the same object?\nprint(not material == \"S235\")       # not flips True ↔ False\n\nTrue\nTrue True\nTrue False\nTrue\n\n\n\n\n\noperator\nasks\nexample\n\n\n\n\nin, not in\nis it inside a text or a list?\n\"S355\" in grades\n\n\nis, is not\nis it the very same object?\nresult is None\n\n\nnot\nthe opposite\nnot is_welded"
+  },
+  {
+    "objectID": "session01-basics.html#or-is",
+    "href": "session01-basics.html#or-is",
+    "title": "Python language basics",
+    "section": "== or is?",
+    "text": "== or is?\n\nloads_a = [500, 1000]\nloads_b = [500, 1000]\nprint(loads_a == loads_b)   # the same values?\nprint(loads_a is loads_b)   # the same object (one value, two labels)?\n\nTrue\nFalse\n\n\n\n\n\n\n\n\n\n\n\nasks\nuse it for\n\n\n\n\n==\nare the values equal?\nalmost always\n\n\nis\nare both labels on the same object?\nin practice only x is None\n\n\n\n\nComparing numbers with is: x is 257 can be False even when x == 257. Use == for values, is only for None."
+  },
+  {
+    "objectID": "session01-basics.html#curiosity-256-vs-257",
+    "href": "session01-basics.html#curiosity-256-vs-257",
+    "title": "Python language basics",
+    "section": "Curiosity: 256 vs 257",
+    "text": "Curiosity: 256 vs 257\n\nPredict first, then run each line in its own cell in Colab:\n\na = 256; b = 256;  a is b\n\n\na = 257; b = 257;  a is b\n\n\n\nAnswer: True, then False.\n\nPython keeps the small whole numbers −5 … 256 ready in memory: every 256 is the same object\n257 is created anew each time: two objects with equal values\nthis is an internal optimisation, not a rule of the language — in a .py script the second line can print True\n\n\nThat is exactly why numbers are compared with ==, never with is."
+  },
+  {
+    "objectID": "session01-basics.html#order-of-operations",
+    "href": "session01-basics.html#order-of-operations",
+    "title": "Python language basics",
+    "section": "Order of operations",
+    "text": "Order of operations\n\nprint(2 + 3 * 4, (2 + 3) * 4)\nprint(-2 ** 2, (-2) ** 2)\nprint(1 &lt; 2 and 3 &gt; 4 or True)\n\n14 20\n-4 4\nTrue\n\n\n\n** → * / // % → + - → comparisons → not → and → or\nwhen in doubt, add brackets — they cost nothing and help the reader"
+  },
+  {
+    "objectID": "session01-basics.html#expression-vs-statement",
+    "href": "session01-basics.html#expression-vs-statement",
+    "title": "Python language basics",
+    "section": "Expression vs statement",
+    "text": "Expression vs statement\n\n\nExpression — has a value\n6 * F * L / (b * t ** 2)\nsf &gt;= 1.5\n\"S\" + \"355\"\n\nStatement — does something\nsigma = 6 * F * L / (b * t ** 2)\nprint(sigma)\nimport math\n\n\nan expression can be put anywhere a value is expected: in print(), in a formula, in an f-string\nan assignment is a statement: it stores a value but has no value itself"
+  },
+  {
     "objectID": "session01-basics.html#practice-15-min",
     "href": "session01-basics.html#practice-15-min",
     "title": "Python language basics",
@@ -1530,7 +1579,7 @@
     "href": "session01-basics.html#summary",
     "title": "Python language basics",
     "section": "Summary",
-    "text": "Summary\n\nvalues have types: int, float, str, bool; convert with int(), float(), str()\nvariables store values — put units in the names\narithmetic, comparison and logical operators; brackets when in doubt\nfloats are approximate: compare with a tolerance\nexpressions have values; statements do things\nstrings and numbers are immutable; lists are mutable — .copy() when you need a copy\n\nNext session: decisions, loops and functions."
+    "text": "Summary\n\nvalues have types: int, float, bool, str, list, tuple — the type decides what you can do\nconvert with int(), float(), str(); index and slice from 0: code[0:4]\nvariables store values — put units in the names\narithmetic, comparison and logical operators, in and is; brackets when in doubt\nfloats are approximate: compare with a tolerance\nexpressions have values; statements do things\nstrings and numbers are immutable; lists are mutable — .copy() when you need a copy\n\nNext session: decisions, loops and functions."
   },
   {
     "objectID": "session01-basics.html#practice-at-home-1-h",
