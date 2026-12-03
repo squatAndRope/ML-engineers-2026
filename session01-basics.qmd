@@ -104,10 +104,11 @@ and VS Code — so we can switch later without losing anything.
 1. Getting to know each other and organisation
 2. Why Python for engineers
 3. Running code in Google Colab
-4. Values, types and variables
-5. Operators: arithmetic, comparison, logical
-6. Expressions and statements
-7. Changeable and unchangeable values
+4. Values and variables
+5. Data types and what you can do with them
+6. Changeable and unchangeable values
+7. Operators: comparison, logic, `in`, `is`
+8. Expressions and statements
 :::
 
 ## Why Python?
@@ -151,7 +152,7 @@ print("Hello, engineers!")
 
 - in a notebook, the value of the **last line** in a cell is shown automatically
 
-# Values, types and variables {.divider}
+# Values and variables {.divider}
 
 ## Python as a calculator
 
@@ -250,6 +251,322 @@ Remember this picture — later today it explains why changing a **list** throug
 changes it "for the other name too".
 :::
 
+# Data types and what you can do with them {.divider}
+
+## Basic types [типи даних]{.ua}
+
+```{python}
+thickness = 12.5        # float  – decimal number
+n_runs = 300            # int    – whole number
+material = "S355"       # str    – text
+is_welded = True        # bool   – True / False
+loads = [500, 1000]     # list   – several values, can change
+dims = (40, 12, 150)    # tuple  – several values, fixed
+
+print(type(thickness), type(material), type(loads))
+```
+
+- the **type decides what you can do** with a value
+- `12 + 3` gives `15`; `"12" + "3"` gives `"123"`; `"12" + 3` is an error
+
+## Numbers: `int` and `float`
+
+::: {.columns}
+::: {.column width="62%"}
+```{python}
+x = -7.456
+print(abs(x))             # absolute value
+print(round(x, 1))        # round to 1 decimal
+print(min(3, 8, 1), max(3, 8, 1))
+print(17 // 5, 17 % 5)    # 3 rest 2
+print(2 + 0.5)            # int + float → float
+
+import math
+print(math.sqrt(144), math.pi)
+```
+:::
+::: {.column width="38%"}
+- `int`: whole numbers [(цілі числа)]{.ua}
+- `float`: decimals [(дійсні числа)]{.ua}
+- built-in: `abs()`, `round()`, `min()`, `max()`
+- more in `math`: `sqrt`, `pi`, `sin`, `log` …
+:::
+:::
+
+## Decimal numbers are approximate
+
+::: {.columns}
+::: {.column width="48%"}
+```{python}
+print(0.1 + 0.2)
+print(0.1 + 0.2 == 0.3)
+print(abs((0.1 + 0.2) - 0.3) < 1e-9)
+
+import math
+print(math.isclose(0.1 + 0.2, 0.3))
+```
+:::
+::: {.column width="52%"}
+- a `float` is stored in binary: `0.1` cannot be stored exactly (like 1/3 = 0.333…),
+  so tiny rounding errors [(похибки округлення)]{.ua} appear
+- so `==` can say `False` for values that "should" be equal
+- instead check that the **difference is smaller than a tolerance** [(допуск)]{.ua}:
+  `abs(a - b) < 1e-9` or `math.isclose(a, b)`
+- `1e-9` = $1 \times 10^{-9}$
+:::
+:::
+
+::: {.tip}
+Like a dimensional tolerance on a drawing: a shaft is not checked for exactly 20.000 mm,
+but for 20 ± 0.01 mm.
+:::
+
+## Booleans: `bool`
+
+```{python}
+sf_ok = 1.32 >= 1.5           # a comparison gives a bool
+print(sf_ok, type(sf_ok))
+
+print(True + True + False)    # True counts as 1, False as 0
+print(bool(0), bool(3.5))     # zero → False, other numbers → True
+print(bool(""), bool("no"))   # empty text → False, any text → True
+```
+
+- only two values: `True` and `False` — with a capital letter
+- they come from comparisons (later today) and drive `if` decisions (Session 2)
+- adding them **counts** how many checks passed — handy for counting bad rows in data
+
+## Strings: `str`
+
+```{python}
+material = "  s355 steel "
+print(len(material))                # number of characters
+print(material.strip())             # remove spaces at both ends
+print(material.strip().upper())     # methods can be chained
+print(material.replace("steel", "plate"))
+print("S355;12;1500".split(";"))    # cut into pieces → a list
+print("355" in "S355", "S" + "355", "-" * 10)
+```
+
+- a **method** is a function attached to a value: `value.method()`
+- string methods **return a new string** — the original stays as it was
+- `in` checks if a text is inside; `+` joins, `*` repeats
+
+## Indexing and slicing [індексація та зрізи]{.ua}
+
+::: {.columns}
+::: {.column width="62%"}
+```{python}
+code = "S355J2"
+#  S  3  5  5  J  2
+#  0  1  2  3  4  5  ← from 0!
+# -6 -5 -4 -3 -2 -1
+
+print(code[0], code[-1])  # first, last
+print(code[0:4])          # stop not included
+print(code[4:])           # 4 to the end
+print(code[:4])           # same as [0:4]
+print(code[::-1])         # reversed
+```
+:::
+::: {.column width="38%"}
+- `code[i]` — one character; the first is `[0]`
+- `code[start:stop]` — `stop` is **not included**
+- `[-1]` — the last one
+- the same for **lists** and **tuples**
+
+::: {.predict}
+Which slice gives the yield strength `"355"`?
+:::
+:::
+:::
+
+## Converting between types
+
+```{python}
+value_from_file = "355"         # text, e.g. read from a file
+yield_MPa = float(value_from_file)
+print(yield_MPa * 2)
+print(int(7.9), round(7.9), str(42) + " runs")
+```
+
+- `int()`, `float()`, `str()`, `bool()` convert values
+- `int()` cuts the decimals off, `round()` rounds
+
+## f-strings: readable output
+
+```{python}
+stress = 287.456
+sf = 355 / stress
+print(f"Max stress: {stress:.1f} MPa, safety factor: {sf:.2f}")
+```
+
+- `f"..."` with `{expression}` inside
+- `:.1f` = one decimal place, `:.2f` = two, `:.2e` = scientific notation
+
+## Lists: `list`
+
+```{python}
+loads = [500, 1000, 1500]           # square brackets
+print(len(loads), loads[0], loads[-1], loads[1:])
+print(sum(loads), min(loads), max(loads))
+
+loads.append(2000)                  # add at the end
+loads[0] = 600                      # replace one element
+print(loads, sorted(loads, reverse=True))
+```
+
+- an ordered collection [(список)]{.ua} of values, any length
+- indexing and slicing exactly as for strings
+- `len()`, `sum()`, `min()`, `max()`, `sorted()` work on any list of numbers
+- `.append()` and `loads[0] = …` **change the list itself** — more in Session 3
+
+## Tuples: `tuple`
+
+```{python}
+dims = (40, 12, 150)          # round brackets: b, t, L in mm
+print(dims[1], len(dims))
+b, t, L = dims                # unpacking: three names at once
+print(b, t, L)
+```
+
+```python
+dims[1] = 15
+# TypeError: 'tuple' object does not support item assignment
+```
+
+- like a list, but **fixed** [(кортеж)]{.ua} after it is created
+- for values that belong together and must not change: dimensions, coordinates
+- you have seen one already: `F1, F2 = F2, F1`
+
+## Bending stress — our first engineering formula [напруження при згині]{.ua}
+
+For a rectangular cantilever (width *b*, thickness *t*, length *L*, load *F*):
+
+::: {.columns}
+::: {.column width="58%"}
+```{python}
+F = 1500      # N
+L = 150       # mm
+b = 40        # mm
+t = 12        # mm
+sigma_MPa = 6 * F * L / (b * t ** 2)
+print(f"sigma = {sigma_MPa:.1f} MPa")
+```
+:::
+::: {.column width="42%"}
+$$\sigma = \frac{6 F L}{b\,t^2}$$
+
+- units in the comments — Python does not check them
+- N/mm² = MPa: no conversion needed
+- `:.1f` — one decimal place
+:::
+:::
+
+## Your turn [5 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session01-basics.ipynb){.colab-btn target="_blank"}
+
+1. Compute the tip deflection [(прогин на кінці)]{.ua} of the same bracket:
+   $\delta = \dfrac{4 F L^3}{E\,b\,t^3}$ with $E = 200\,000$ MPa.
+2. Compute the safety factor [(коефіцієнт запасу)]{.ua} `sf = 355 / sigma_MPa`.
+3. Print both with an f-string, deflection with 3 decimals.
+:::
+
+# Changeable and unchangeable values {.divider}
+
+## Mutability
+
+```{python}
+material = "S355"
+material.lower()            # gives a NEW string
+print(material)             # the original is unchanged
+
+loads = [500, 1000, 1500]   # a list (Session 3)
+loads.append(2000)          # changes the list itself
+print(loads)
+```
+
+- **immutable**: `int`, `float`, `str`, `bool`, `tuple` — operations produce new values
+- **mutable**: `list`, `dict`, `set` — can be changed in place
+
+## Why it matters: two labels, one object
+
+```{python}
+loads_a = [500, 1000]
+loads_b = loads_a           # NOT a copy: a second label on the same list
+loads_b.append(9999)
+print(loads_a)
+
+loads_c = loads_a.copy()    # a real copy
+loads_c.append(1)
+print(loads_a, loads_c)
+```
+
+::: {.tip}
+This is the source of many "my original data changed by itself" surprises — in pandas too.
+When you want an independent copy, say so with `.copy()`.
+:::
+
+## What happened: move the label or change the object? [пересунути мітку чи змінити об'єкт?]{.ua}
+
+![](images/s01-labels-objects.svg){fig-alt="Step 1: loads_a and loads_b point to one list. Step 2: append through loads_b changes that list, so loads_a sees 9999. Step 3: loads_c is a copy, a separate list. Below: with numbers, b = 10 moves the label b to a new value; a still points to 5." width="100%"}
+
+# Operators: comparison and logic {.divider}
+
+## Comparisons give `True` or `False`
+
+```{python}
+sf = 1.32
+print(sf > 1.5, sf <= 1.5, sf == 1.32, sf != 2)
+```
+
+| `==` | `!=` | `<` | `<=` | `>` | `>=` |
+|---|---|---|---|---|---|
+| equal | not equal | less | less or equal | greater | greater or equal |
+
+::: {.mistake}
+`if sf = 1.5:` — one `=` assigns, two `==` compare. Python stops with a `SyntaxError`.
+:::
+
+## Logical operators: `and`, `or`, `not`
+
+```{python}
+thickness = 12
+sf = 1.32
+deflection_mm = 0.9
+is_welded = True
+
+print(thickness >= 8 and thickness <= 20)
+print(8 <= thickness <= 20)                    # same, shorter
+print(sf >= 1.5 or deflection_mm < 1.0)
+print(not is_welded)
+```
+
+| `a and b` | `a or b` | `not a` |
+|---|---|---|
+| both true | at least one true | the opposite |
+
+## More operators: `in`, `is`, `not`
+
+```{python}
+material = "S355"
+grades = ["S235", "S275", "S355"]
+result = None                       # None = "no value yet"
+
+print("355" in material)            # membership: is it inside?
+print(material in grades, "S420" not in grades)
+print(result is None, result is not None)   # identity: the same object?
+print(not material == "S235")       # not flips True ↔ False
+```
+
+| operator | asks | example |
+|---|---|---|
+| `in`, `not in` | is it inside a text or a list? | `"S355" in grades` |
+| `is`, `is not` | is it the very same object? | `result is None` |
+| `not` | the opposite | `not is_welded` |
+
 ## `==` or `is`?
 
 ```{python}
@@ -297,140 +614,6 @@ That is exactly why numbers are compared with `==`, never with `is`.
 :::
 :::
 
-## Basic types
-
-```{python}
-thickness = 12.5        # float  – decimal number
-n_runs = 300            # int    – whole number
-material = "S355"       # str    – text
-is_welded = True        # bool   – True / False
-
-print(type(thickness), type(n_runs), type(material), type(is_welded))
-```
-
-- the type decides what you can do with the value
-- `"12" + "3"` gives `"123"`; `12 + 3` gives `15`
-
-## Converting between types
-
-```{python}
-value_from_file = "355"         # text, e.g. read from a file
-yield_MPa = float(value_from_file)
-print(yield_MPa * 2)
-print(int(7.9), round(7.9), str(42) + " runs")
-```
-
-- `int()`, `float()`, `str()`, `bool()` convert values
-- `int()` cuts the decimals off, `round()` rounds
-
-## Decimal numbers are approximate
-
-::: {.columns}
-::: {.column width="48%"}
-```{python}
-print(0.1 + 0.2)
-print(0.1 + 0.2 == 0.3)
-print(abs((0.1 + 0.2) - 0.3) < 1e-9)
-
-import math
-print(math.isclose(0.1 + 0.2, 0.3))
-```
-:::
-::: {.column width="52%"}
-- a `float` is stored in binary: `0.1` cannot be stored exactly (like 1/3 = 0.333…),
-  so tiny rounding errors [(похибки округлення)]{.ua} appear
-- so `==` can say `False` for values that "should" be equal
-- instead check that the **difference is smaller than a tolerance** [(допуск)]{.ua}:
-  `abs(a - b) < 1e-9` or `math.isclose(a, b)`
-- `1e-9` = $1 \times 10^{-9}$
-:::
-:::
-
-::: {.tip}
-Like a dimensional tolerance on a drawing: a shaft is not checked for exactly 20.000 mm,
-but for 20 ± 0.01 mm.
-:::
-
-## f-strings: readable output
-
-```{python}
-stress = 287.456
-sf = 355 / stress
-print(f"Max stress: {stress:.1f} MPa, safety factor: {sf:.2f}")
-```
-
-- `f"..."` with `{expression}` inside
-- `:.1f` = one decimal place, `:.2f` = two, `:.2e` = scientific notation
-
-## Bending stress — our first engineering formula [напруження при згині]{.ua}
-
-For a rectangular cantilever (width *b*, thickness *t*, length *L*, load *F*):
-
-::: {.columns}
-::: {.column width="58%"}
-```{python}
-F = 1500      # N
-L = 150       # mm
-b = 40        # mm
-t = 12        # mm
-sigma_MPa = 6 * F * L / (b * t ** 2)
-print(f"sigma = {sigma_MPa:.1f} MPa")
-```
-:::
-::: {.column width="42%"}
-$$\sigma = \frac{6 F L}{b\,t^2}$$
-
-- units in the comments — Python does not check them
-- N/mm² = MPa: no conversion needed
-- `:.1f` — one decimal place
-:::
-:::
-
-## Your turn [5 min]{.time}
-
-::: {.exercise}
-[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session01-basics.ipynb){.colab-btn target="_blank"}
-
-1. Compute the tip deflection [(прогин на кінці)]{.ua} of the same bracket:
-   $\delta = \dfrac{4 F L^3}{E\,b\,t^3}$ with $E = 200\,000$ MPa.
-2. Compute the safety factor [(коефіцієнт запасу)]{.ua} `sf = 355 / sigma_MPa`.
-3. Print both with an f-string, deflection with 3 decimals.
-:::
-
-# Operators: comparison and logic {.divider}
-
-## Comparisons give `True` or `False`
-
-```{python}
-sf = 1.32
-print(sf > 1.5, sf <= 1.5, sf == 1.32, sf != 2)
-```
-
-| `==` | `!=` | `<` | `<=` | `>` | `>=` |
-|---|---|---|---|---|---|
-| equal | not equal | less | less or equal | greater | greater or equal |
-
-::: {.mistake}
-`if sf = 1.5:` — one `=` assigns, two `==` compare. Python stops with a `SyntaxError`.
-:::
-
-## Logical operators: `and`, `or`, `not`
-
-```{python}
-thickness = 12
-sf = 1.32
-deflection_mm = 0.9
-
-print(thickness >= 8 and thickness <= 20)
-print(8 <= thickness <= 20)                    # same, shorter
-print(sf >= 1.5 or deflection_mm < 1.0)
-print(not is_welded)
-```
-
-| `a and b` | `a or b` | `not a` |
-|---|---|---|
-| both true | at least one true | the opposite |
-
 ## Order of operations
 
 ```{python}
@@ -470,45 +653,6 @@ import math
 - an expression can be put anywhere a value is expected: in `print()`, in a formula, in an f-string
 - an assignment is a statement: it **stores** a value but has no value itself
 
-# Changeable and unchangeable values {.divider}
-
-## Mutability
-
-```{python}
-material = "S355"
-material.lower()            # gives a NEW string
-print(material)             # the original is unchanged
-
-loads = [500, 1000, 1500]   # a list (Session 3)
-loads.append(2000)          # changes the list itself
-print(loads)
-```
-
-- **immutable**: `int`, `float`, `str`, `bool`, `tuple` — operations produce new values
-- **mutable**: `list`, `dict`, `set` — can be changed in place
-
-## Why it matters: two labels, one object
-
-```{python}
-loads_a = [500, 1000]
-loads_b = loads_a           # NOT a copy: a second label on the same list
-loads_b.append(9999)
-print(loads_a)
-
-loads_c = loads_a.copy()    # a real copy
-loads_c.append(1)
-print(loads_a, loads_c)
-```
-
-::: {.tip}
-This is the source of many "my original data changed by itself" surprises — in pandas too.
-When you want an independent copy, say so with `.copy()`.
-:::
-
-## What happened: move the label or change the object? [пересунути мітку чи змінити об'єкт?]{.ua}
-
-![](images/s01-labels-objects.svg){fig-alt="Step 1: loads_a and loads_b point to one list. Step 2: append through loads_b changes that list, so loads_a sees 9999. Step 3: loads_c is a copy, a separate list. Below: with numbers, b = 10 moves the label b to a new value; a still points to 5." width="100%"}
-
 ## Practice [15 min]{.time}
 
 ::: {.exercise}
@@ -547,9 +691,10 @@ N and mm in → MPa and mm out.
 
 ## Summary
 
-- values have **types**: `int`, `float`, `str`, `bool`; convert with `int()`, `float()`, `str()`
+- values have **types**: `int`, `float`, `bool`, `str`, `list`, `tuple` — the type decides what you can do
+- convert with `int()`, `float()`, `str()`; index and slice from **0**: `code[0:4]`
 - **variables** store values — put units in the names
-- arithmetic, comparison and logical operators; brackets when in doubt
+- arithmetic, comparison and logical operators, `in` and `is`; brackets when in doubt
 - floats are approximate: compare with a tolerance
 - expressions have values; statements do things
 - strings and numbers are immutable; lists are mutable — `.copy()` when you need a copy
