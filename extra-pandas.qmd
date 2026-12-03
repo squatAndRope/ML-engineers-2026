@@ -1,12 +1,12 @@
 ---
-title: "pandas: loading and inspecting data"
-subtitle: "Topic 2.4 · Tue 12 Jan 2027 · 1.5 h"
-session: "Session 9"
+title: "pandas reference: Series, loc and iloc, Excel"
+subtitle: "Extra material, outside the session plan · after Sessions 6–8"
+session: "Extra"
 module: "Module 2 · Data"
 format:
   revealjs:
     theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module2.scss]
-    footer: "Session 9 · pandas: loading and inspecting data"
+    footer: "Extra · pandas reference"
 ---
 
 ## Today
@@ -239,7 +239,7 @@ df.to_parquet("bracket.parquet")              # fast binary, keeps types
 ## Your turn [25 min]{.time}
 
 ::: {.exercise}
-[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session09-pandas.ipynb){.colab-btn target="_blank"}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/extra-pandas.ipynb){.colab-btn target="_blank"}
 
 1. Load `bracket.csv`; how many runs, which types, which ranges?
 2. How many runs exceed yield (SF < 1)? What share is that?
@@ -257,9 +257,9 @@ df.to_parquet("bracket.parquet")              # fast binary, keeps types
 - filter with masks or `query`; sort with `sort_values`
 - new columns by vectorised arithmetic; `to_csv` to save
 
-**Next session:** data quality [(якість даних)]{.ua} — what to do when the file is not clean.
+**See also:** Sessions 6–8 for the step-by-step version; Session 9 for messy files.
 
 ## Practice at home (~1 h)
 
 - load a table from your own work (CSV or Excel) with pandas, run the 5 checks
-- write down anything that went wrong — we start Session 10 with your examples
+- write down anything that went wrong and bring it to the next session

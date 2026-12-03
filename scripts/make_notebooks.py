@@ -1494,7 +1494,162 @@ S.append(("extra-numpy", "NumPy", [
 ]))
 
 # --------------------------------------------------------------------------- Session 9
-S.append(("session09-pandas", "pandas: loading and inspecting data", [
+# Data quality 1 in small steps: reading a messy export, types, missing values, duplicates.
+RAW_SETUP = ('# Setup: run this cell first\nimport pandas as pd\n\n'
+             'raw_url = "https://squatandrope.github.io/ML-engineers-2026/data/bracket_raw.csv"')
+
+S.append(("session09-data-quality1", "Data quality 1: types, missing values, duplicates", [
+    ("md", "**How this notebook works.** Each step has an **example** (just run it: Shift + Enter) "
+           "and a **task** (write 1–3 lines in the empty cell). Compare your result with **✓ Expected**.\n\n"
+           "**Run the setup cell first.** The steps build on each other: run them from the top.\n\n"
+           "The file `bracket_raw.csv` contains the same 300 bracket runs as `bracket.csv`, exported badly."),
+    ("code", RAW_SETUP),
+
+    # ---------------------------------------------------------------- Part 1: reading and types
+    ("md", "## Part 1 — reading and types\n\n### Step 1. A first attempt"),
+    ("code", "first = pd.read_csv(raw_url)\nfirst.head(2)"),
+    ("task", "**Task 1.** Print the shape of `first` and the number of columns. What went wrong?\n\n"
+             "✓ Expected: `(303, 1)`: everything in **one** column",
+     "# your code here\n",
+     "print(first.shape)\nprint(len(first.columns))"),
+    ("answer", "The values are separated by `;`, not by `,` — pandas found no commas and put each line in one column."),
+
+    ("md", "### Step 2. Telling pandas the format\n\n`sep=\";\"`: the separator. `decimal=\",\"`: a decimal comma."),
+    ("task", "**Task 2.** Read the file again into `raw` with `sep=\";\"` and `decimal=\",\"`. Print the shape "
+             "and show the first 3 rows.\n\n✓ Expected: `(303, 9)`",
+     "# your code here\n",
+     'raw = pd.read_csv(raw_url, sep=";", decimal=",")\nprint(raw.shape)\nraw.head(3)'),
+
+    ("md", "### Step 3. The types\n\n`float64` = numbers; `object` or `str` = text."),
+    ("task", "**Task 3.** Print `raw.dtypes`. Which columns are text although they should be numbers?\n\n"
+             "✓ Expected: `load_N` and `max_stress_MPa` (`run_id` and `solver_status` are text on purpose)",
+     "# your code here\n",
+     "print(raw.dtypes)"),
+
+    ("md", "### Step 4. Text → numbers\n\nWork on a **copy**: `raw` stays as it came. `errors=\"coerce\"`: "
+           "what is not a number becomes missing (`NaN`)."),
+    ("code", 'clean = raw.copy()\nclean["load_N"] = pd.to_numeric(clean["load_N"], errors="coerce")\nprint(clean["load_N"].dtype)'),
+    ("task", "**Task 4.** Convert `max_stress_MPa` the same way and print its type.\n\n✓ Expected: `float64`",
+     "# your code here\n",
+     'clean["max_stress_MPa"] = pd.to_numeric(clean["max_stress_MPa"], errors="coerce")\nprint(clean["max_stress_MPa"].dtype)'),
+
+    ("md", "### Step 5. A small example: commas and text\n\n`to_numeric` does not understand a decimal comma. "
+           "Replace it first: `.str.replace(\",\", \".\")`."),
+    ("code", 'values = pd.Series(["12.5", "n/a", "13,1"])\nprint(pd.to_numeric(values, errors="coerce"))'),
+    ("task", "**Task 5.** Convert `values` so that `13,1` becomes `13.1` (and `n/a` stays missing).\n\n"
+             "✓ Expected: `12.5`, `NaN`, `13.1`",
+     "# your code here\n",
+     'print(pd.to_numeric(values.str.replace(",", "."), errors="coerce"))'),
+
+    # ---------------------------------------------------------------- Part 2: missing values
+    ("md", "## Part 2 — missing values\n\n### Step 6. Counting them\n\n`.isna()`: `True` for a missing cell. "
+           "`.sum()` counts per column."),
+    ("code", "clean.isna().sum()"),
+    ("task", "**Task 6.** How many missing cells are there **in total**? (Hint: `.sum()` twice.)\n\n✓ Expected: `17`",
+     "# your code here\n",
+     "print(clean.isna().sum().sum())"),
+
+    ("md", "### Step 7. Which rows?"),
+    ("code", 'clean[clean["deflection_mm"].isna()][["run_id", "deflection_mm"]]'),
+    ("task", "**Task 7.** Show the `run_id` of the rows where `E_GPa` is missing.\n\n"
+             "✓ Expected: `R083`, `R196`, `R116`, `R210`",
+     "# your code here\n",
+     'clean[clean["E_GPa"].isna()][["run_id", "E_GPa"]]'),
+
+    ("md", "### Step 8. Filling an input\n\nE is an **input**. All runs use the same steel; the nominal value "
+           "200 GPa is a defensible choice."),
+    ("task", "**Task 8.** Fill the missing `E_GPa` with `200.0` and check that none are missing.\n\n✓ Expected: `0`",
+     "# your code here\n",
+     'clean["E_GPa"] = clean["E_GPa"].fillna(200.0)\nprint(clean["E_GPa"].isna().sum())'),
+
+    ("md", "### Step 9. Dropping rows without an output\n\nStress and deflection are **outputs**: we cannot invent them."),
+    ("task", "**Task 9.** Drop the rows where `deflection_mm` **or** `max_stress_MPa` is missing "
+             "(`dropna(subset=[...])`). How many rows are left?\n\n✓ Expected: `294`",
+     "# your code here\n",
+     'clean = clean.dropna(subset=["deflection_mm", "max_stress_MPa"])\nprint(len(clean))'),
+
+    ("md", "### Step 10. What is still missing?"),
+    ("task", "**Task 10.** Count the missing values again. Then show `run_id`, `max_stress_MPa` and "
+             "`solver_status` of the rows that still have a missing value. What happened in these runs?\n\n"
+             "✓ Expected: 4 missing `safety_factor`; `solver_status` = `diverged`",
+     "# your code here\n",
+     'print(clean.isna().sum())\nclean[clean["safety_factor"].isna()][["run_id", "max_stress_MPa", "solver_status"]]'),
+    ("answer", "The solver did not converge: the stress is 0 and there is no safety factor. These are failed "
+               "calculations — we deal with them in Session 10."),
+
+    # ---------------------------------------------------------------- Part 3: duplicates
+    ("md", "## Part 3 — duplicates\n\n### Step 11. Counting identical rows"),
+    ("task", "**Task 11.** How many rows are exact copies of an earlier row?\n\n✓ Expected: `3`",
+     "# your code here\n",
+     "print(clean.duplicated().sum())"),
+
+    ("md", "### Step 12. Looking at one"),
+    ("code", 'clean[clean["run_id"] == "R006"]'),
+    ("task", "**Task 12.** Show the rows of the run `R078`.\n\n✓ Expected: two identical rows",
+     "# your code here\n",
+     'clean[clean["run_id"] == "R078"]'),
+
+    ("md", "### Step 13. Removing and checking"),
+    ("task", "**Task 13.** Remove the duplicates, print the number of rows, and check that every `run_id` "
+             "appears only once (`.is_unique`).\n\n✓ Expected: `291` and `True`",
+     "# your code here\n",
+     'clean = clean.drop_duplicates()\nprint(len(clean))\nprint(clean["run_id"].is_unique)'),
+
+    # ---------------------------------------------------------------- Part 4: with a log
+    ("md", "## Part 4 — clean it again, step by step, with a log\n\nThe same cleaning from the start, but every "
+           "step writes one line into a list `log`: **what**, **how many rows**. This is the record you can "
+           "show to a colleague."),
+    ("task", "**Step 14.** Start with `log = []` and `data = raw.copy()`. Convert `load_N` and `max_stress_MPa` "
+             "to numbers and add a line to the log.\n\n✓ Expected: `['converted load_N and max_stress_MPa to numbers']`",
+     "# your code here\n",
+     'log = []\ndata = raw.copy()\nfor col in ["load_N", "max_stress_MPa"]:\n'
+     '    data[col] = pd.to_numeric(data[col], errors="coerce")\nlog.append("converted load_N and max_stress_MPa to numbers")\nprint(log)'),
+    ("task", "**Step 15.** Count the missing `E_GPa` values, fill them with 200, and log it with the number.\n\n"
+             "✓ Expected: `E_GPa: filled 4 missing values with 200 GPa`",
+     "# your code here\n",
+     'n = data["E_GPa"].isna().sum()\ndata["E_GPa"] = data["E_GPa"].fillna(200.0)\n'
+     'log.append(f"E_GPa: filled {n} missing values with 200 GPa")\nprint(log[-1])'),
+    ("task", "**Step 16.** Drop the rows without stress or deflection and log how many were dropped "
+             "(rows before − rows after).\n\n✓ Expected: `dropped 9 runs without stress or deflection`",
+     "# your code here\n",
+     'before = len(data)\ndata = data.dropna(subset=["deflection_mm", "max_stress_MPa"])\n'
+     'log.append(f"dropped {before - len(data)} runs without stress or deflection")\nprint(log[-1])'),
+    ("task", "**Step 17.** Drop the duplicates and log how many.\n\n✓ Expected: `dropped 3 duplicated rows`",
+     "# your code here\n",
+     'before = len(data)\ndata = data.drop_duplicates()\nlog.append(f"dropped {before - len(data)} duplicated rows")\nprint(log[-1])'),
+    ("task", "**Step 18.** Print the whole log, one line per step, and the final number of runs.\n\n"
+             "✓ Expected: 4 lines, then `291 runs`",
+     "# your code here\n",
+     'for line in log:\n    print("-", line)\nprint(len(data), "runs")'),
+    ("task", "**Step 19.** Save `data` as `bracket_step1.csv` (a normal comma file, `index=False`) and check "
+             "its shape by reading it back.\n\n✓ Expected: `(291, 9)`",
+     "# your code here\n",
+     'data.to_csv("bracket_step1.csv", index=False)\nprint(pd.read_csv("bracket_step1.csv").shape)'),
+
+    # ---------------------------------------------------------------- Part 5: extra
+    ("md", "## Part 5 — extra (optional)"),
+    ("task", "**Extra 1.** `.isna().mean()` gives the **share** of missing values per column. Print it for `raw` "
+             "after the type conversion (use a fresh copy), as percent with 1 decimal (`* 100`, `.round(1)`).\n\n"
+             "✓ Expected: `deflection_mm 2.0`, `E_GPa 1.3`, `safety_factor 1.3`, `max_stress_MPa 1.0`",
+     "# your code here\n",
+     'tmp = raw.copy()\nfor col in ["load_N", "max_stress_MPa"]:\n    tmp[col] = pd.to_numeric(tmp[col], errors="coerce")\n'
+     'print((tmp.isna().mean() * 100).round(1))'),
+    ("task", "**Extra 2.** How many rows have **at least one** missing value? (`.isna().any(axis=1)` gives one "
+             "`True`/`False` per row.)\n\n✓ Expected: `17`",
+     "# your code here\n",
+     'print(tmp.isna().any(axis=1).sum())'),
+    ("task", "**Extra 3.** Why is filling a missing deflection with the mean a bad idea? Compute the mean "
+             "deflection and look at the thickness of run `R175` (one of the rows without deflection). "
+             "Would the mean fit this run?",
+     "# your code here\n",
+     'print(data["deflection_mm"].mean().round(2))\nraw[raw["run_id"] == "R175"][["run_id", "thickness_mm", "load_N"]]'),
+    ("answer", "The mean deflection is about 1.5 mm, but R175 has a 10 mm plate and only about 210 N: its real "
+               "deflection is far smaller. A filled mean would be a made-up result — and a model trained on it "
+               "would learn it."),
+]))
+
+# --------------------------------------------------------------------------- Extra: pandas reference (outside the plan)
+S.append(("extra-pandas", "pandas: loading and inspecting data", [
     ("code", PANDAS_SETUP),
     ("task", "**1.** How many runs, which types, which ranges?",
      "# your code here\n",

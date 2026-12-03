@@ -1,0 +1,210 @@
+---
+title: "Data quality 1: types, missing values, duplicates"
+subtitle: "Topic 2.4 · Tue 12 Jan 2027 · 1.5 h"
+session: "Session 9"
+module: "Module 2 · Data"
+format:
+  revealjs:
+    theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module2.scss]
+    footer: "Session 9 · Data quality 1"
+---
+
+## Quick recap
+
+```{python}
+#| echo: false
+url = "data/bracket.csv"
+```
+
+```{python}
+import pandas as pd
+
+df = pd.read_csv(url)
+df["utilisation"] = df["max_stress_MPa"] / 355       # a new column
+df["utilisation"].describe().round(2)
+```
+
+::: {.muted}
+Sessions 6–8 used a **clean** file. Real exports are not clean. Today: the same 300 runs,
+exported badly.
+:::
+
+## Today
+
+::: {.agenda}
+1. Reading a messy file and fixing the types
+2. Missing values
+3. Duplicates
+:::
+
+**Garbage in, garbage out** [(сміття на вході — сміття на виході)]{.ua}: a model is only as good
+as its data. Cleaning is most of the work in Module 3.
+
+# Reading a messy file {.divider}
+
+## First attempt
+
+```{python}
+#| echo: false
+raw_url = "data/bracket_raw.csv"
+```
+
+```python
+raw_url = "https://squatandrope.github.io/ML-engineers-2026/data/bracket_raw.csv"
+```
+
+```{python}
+raw = pd.read_csv(raw_url)
+print(raw.shape)
+raw.head(2)
+```
+
+**One** column: the values are separated by `;`, not by `,`.
+
+## Second attempt: tell pandas the format [формат файлу]{.ua}
+
+```{python}
+raw = pd.read_csv(raw_url, sep=";", decimal=",")
+print(raw.shape)
+raw.head(3)
+```
+
+- `sep=";"`: the separator; `decimal=","`: a decimal **comma** (a European spreadsheet)
+- 303 rows: three more than the clean file. We will find out why.
+
+## What types did we get? [тип даних]{.ua}
+
+```{python}
+raw.dtypes
+```
+
+- `float64` = numbers; `object` or `str` = **text**
+- `load_N` and `max_stress_MPa` are text: in these two columns the export used a decimal **dot**
+
+## Text → numbers: `pd.to_numeric`
+
+```{python}
+clean = raw.copy()                       # keep the raw data untouched
+clean["load_N"] = pd.to_numeric(clean["load_N"], errors="coerce")
+clean["max_stress_MPa"] = pd.to_numeric(clean["max_stress_MPa"], errors="coerce")
+clean[["load_N", "max_stress_MPa"]].dtypes
+```
+
+- `errors="coerce"`: anything that is not a number becomes **missing** (`NaN`) instead of an error
+- `.copy()`: we change `clean`, `raw` stays as it came (Session 1: two names, one object!)
+
+## Your turn [10 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session09-data-quality1.ipynb){.colab-btn target="_blank"}
+
+**Part 1 — reading and types**: steps 1–5.
+:::
+
+# Missing values {.divider}
+
+## Finding them [пропущені значення]{.ua}
+
+```{python}
+clean.isna().sum()
+```
+
+- `NaN` = "not a number": an empty cell, or a text like `n/a`
+- `.isna()` gives `True` / `False` per cell; `.sum()` counts per column
+
+## Which rows?
+
+```{python}
+cols = ["run_id", "E_GPa", "max_stress_MPa", "deflection_mm", "solver_status"]
+clean[clean["deflection_mm"].isna()][cols]
+```
+
+- the same row selection as in Session 7, with the condition `.isna()`
+
+## What to do with missing values?
+
+| Option | When | pandas |
+|---|---|---|
+| **drop** the row | an **output** is missing (stress, deflection) | `dropna(subset=["col"])` |
+| **fill** with a known value | an **input** with a defensible default | `fillna(value)` |
+| re-run the calculation | best, if you can | — |
+
+::: {.mistake}
+Never fill a missing **output** with a mean. That invents a calculation result, and a model
+trained on it learns something that was never calculated.
+:::
+
+## In our data
+
+```{python}
+# input: same steel, 200 GPa is the nominal value
+clean["E_GPa"] = clean["E_GPa"].fillna(200.0)
+
+# outputs: we cannot invent them
+before = len(clean)
+clean = clean.dropna(subset=["deflection_mm", "max_stress_MPa"])
+print(before - len(clean), "runs dropped")
+```
+
+::: {.tip}
+Write every decision down, in a comment or a list: **what**, **how many rows**, **why**.
+Someone will ask you later.
+:::
+
+## Your turn [10 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session09-data-quality1.ipynb){.colab-btn target="_blank"}
+
+**Part 2 — missing values**: steps 6–10.
+:::
+
+# Duplicates {.divider}
+
+## The same run twice [дублікати]{.ua}
+
+```{python}
+print(clean.duplicated().sum(), "identical rows")
+clean[clean["run_id"] == "R006"]
+```
+
+- `.duplicated()`: `True` for a row that is an exact copy of an **earlier** row
+- an export that was appended twice, a copy-paste: it happens
+
+## Removing them, and checking
+
+```{python}
+clean = clean.drop_duplicates()
+print(len(clean), "runs")
+print(clean["run_id"].is_unique)          # every run ID only once?
+```
+
+::: {.muted}
+Same ID but **different** values? That is not a duplicate but a conflict: find out which one is right.
+:::
+
+## Practice [25 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session09-data-quality1.ipynb){.colab-btn target="_blank"}
+
+**Part 3 — duplicates** (steps 11–13) and **Part 4 — clean it again, step by step, with a log** (steps 14–19).
+
+Finished early? **Part 5 — extra**.
+:::
+
+## Summary
+
+- `read_csv(..., sep=";", decimal=",")` for a European export; check `.shape` and `.dtypes`
+- text → numbers: `pd.to_numeric(col, errors="coerce")`; work on `raw.copy()`
+- `isna().sum()` finds missing values; **drop** missing outputs, **fill** inputs only with a defensible value
+- `duplicated().sum()`, `drop_duplicates()`, `run_id.is_unique`
+- write down every decision
+
+**Next session:** data quality 2: units, impossible values, failed calculations, one cleaning function.
+
+## Practice at home (~45 min)
+
+- finish the notebook; Part 5 if you like
+- 4 runs still have no safety factor. Look at their `solver_status`: what happened?
+- think of a data export from your own work: which of today's problems could it have?
