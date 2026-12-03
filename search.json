@@ -1131,154 +1131,147 @@
     "href": "session02-control-functions.html#quick-recap",
     "title": "Control flow and functions",
     "section": "Quick recap",
-    "text": "Quick recap\n\nF, L, b, t = 1500, 150, 40, 12           # N, mm, mm, mm\nsigma_MPa = 6 * F * L / (b * t ** 2)\nsf = 355 / sigma_MPa\nprint(f\"sigma = {sigma_MPa:.1f} MPa, SF = {sf:.2f}, OK: {sf &gt;= 1.5}\")\n\nsigma = 234.4 MPa, SF = 1.51, OK: True\n\n\n\nTypes, variables, operators. Today: let the program decide and repeat, and package a calculation so you write it only once."
+    "text": "Quick recap\n\nloads = [800, 1200, 1500, 2100]     # a list of loads, N\nsf = 1.32                           # a float\nprint(sf &gt;= 1.5)                    # a comparison gives True or False\n\nFalse\n\n\n\nLast time: values, types, comparisons. Today: the program decides, repeats, and we give a calculation a name."
   },
   {
     "objectID": "session02-control-functions.html#today",
     "href": "session02-control-functions.html#today",
     "title": "Control flow and functions",
     "section": "Today",
-    "text": "Today\n\n\nDecisions: if / elif / else\nRepetition: for and while\nStopping a loop: break, continue\nFunctions: arguments and return values\nVariable scope"
+    "text": "Today\n\n\nDecisions: if / else\nRepetition: for\nYour own functions: def\n\n\nThree ideas, many small exercises. Each idea: a short demo, then you try it in Colab."
   },
   {
-    "objectID": "session02-control-functions.html#if-elif-else",
-    "href": "session02-control-functions.html#if-elif-else",
+    "objectID": "session02-control-functions.html#if-do-something-only-when-it-is-true-умова",
+    "href": "session02-control-functions.html#if-do-something-only-when-it-is-true-умова",
     "title": "Control flow and functions",
-    "section": "if / elif / else",
-    "text": "if / elif / else\n\nsf = 1.32\n\nif sf &gt;= 2.0:\n    print(\"OK, with margin\")\nelif sf &gt;= 1.5:\n    print(\"OK\")\nelif sf &gt;= 1.0:\n    print(\"Below required margin – check the design\")\nelse:\n    print(\"FAILURE: yield stress exceeded\")\n\nBelow required margin – check the design\n\n\n\nthe colon : opens a block; the block is indented (4 spaces)\nPython checks the conditions from top to bottom and runs the first that is true"
+    "section": "if: do something only when it is true умова",
+    "text": "if: do something only when it is true умова\n\nsf = 1.2\n\nif sf &lt; 1.5:\n    print(\"Safety factor too low\")\n\nSafety factor too low\n\n\n\nafter the condition: a colon :\nthe next line is indented (4 spaces, Colab does it for you)\nif the condition is False, the indented line is skipped\n\n\nWhat is printed when sf = 2.0?"
   },
   {
-    "objectID": "session02-control-functions.html#indentation-matters",
-    "href": "session02-control-functions.html#indentation-matters",
+    "objectID": "session02-control-functions.html#if-else-one-of-two",
+    "href": "session02-control-functions.html#if-else-one-of-two",
     "title": "Control flow and functions",
-    "section": "Indentation matters",
-    "text": "Indentation matters\n\n\nif sf &lt; 1.5:\n    print(\"Rejected\")\n    print(\"Increase thickness\")\nprint(\"Check finished\")\nLast line always runs.\n\nif sf &lt; 1.5:\n    print(\"Rejected\")\nprint(\"Increase thickness\")\nprint(\"Check finished\")\nNow “Increase thickness” is printed every time.\n\n\nOther languages use { } for blocks. Python uses indentation — it is part of the syntax."
+    "section": "if / else: one of two",
+    "text": "if / else: one of two\n\nload_N = 2500\n\nif load_N &gt; 2000:\n    print(\"high load\")\nelse:\n    print(\"normal load\")\n\nhigh load\n\n\n\nelse has no condition: it catches everything else\nexactly one of the two blocks runs"
   },
   {
-    "objectID": "session02-control-functions.html#conditions-on-several-criteria",
-    "href": "session02-control-functions.html#conditions-on-several-criteria",
+    "objectID": "session02-control-functions.html#if-elif-else-more-than-two-cases",
+    "href": "session02-control-functions.html#if-elif-else-more-than-two-cases",
     "title": "Control flow and functions",
-    "section": "Conditions on several criteria",
-    "text": "Conditions on several criteria\n\nsf, deflection_mm = 1.62, 1.4\n\nif sf &gt;= 1.5 and deflection_mm &lt;= 1.0:\n    verdict = \"accepted\"\nelif sf &gt;= 1.5:\n    verdict = \"strength OK, too flexible\"\nelse:\n    verdict = \"rejected\"\nprint(verdict)\n\nstrength OK, too flexible\n\n\n\nWrite the strictest or most dangerous case so it cannot be skipped by an earlier branch. Read the chain top to bottom and ask: which branch catches SF = 0.9?"
+    "section": "if / elif / else: more than two cases",
+    "text": "if / elif / else: more than two cases\n\nsf = 1.7\n\nif sf &gt;= 2.0:\n    print(\"OK, with margin\")\nelif sf &gt;= 1.5:\n    print(\"OK\")\nelse:\n    print(\"too low\")\n\nOK\n\n\n\nPython checks from top to bottom and runs the first true branch\nelif = “else if”; you can have as many as you need"
   },
   {
-    "objectID": "session02-control-functions.html#for-repeat-for-every-item",
-    "href": "session02-control-functions.html#for-repeat-for-every-item",
+    "objectID": "session02-control-functions.html#indentation-matters-відступ",
+    "href": "session02-control-functions.html#indentation-matters-відступ",
     "title": "Control flow and functions",
-    "section": "for: repeat for every item",
-    "text": "for: repeat for every item\n\nfor t in [8, 10, 12, 16, 20]:\n    sigma = 6 * 1500 * 150 / (40 * t ** 2)\n    print(f\"t = {t:2d} mm  -&gt;  sigma = {sigma:6.1f} MPa\")\n\nt =  8 mm  -&gt;  sigma =  527.3 MPa\nt = 10 mm  -&gt;  sigma =  337.5 MPa\nt = 12 mm  -&gt;  sigma =  234.4 MPa\nt = 16 mm  -&gt;  sigma =  131.8 MPa\nt = 20 mm  -&gt;  sigma =   84.4 MPa\n\n\n\nt takes each value in turn; the indented block runs once per value\n[8, 10, ...] is a list — more about lists in Session 3"
-  },
-  {
-    "objectID": "session02-control-functions.html#range-sequences-of-numbers",
-    "href": "session02-control-functions.html#range-sequences-of-numbers",
-    "title": "Control flow and functions",
-    "section": "range(): sequences of numbers",
-    "text": "range(): sequences of numbers\n\nprint(list(range(5)))          # 0 .. 4\nprint(list(range(2, 10, 2)))   # start, stop (excluded), step\n\n[0, 1, 2, 3, 4]\n[2, 4, 6, 8]\n\n\n\ntotal = 0\nfor load in range(500, 3001, 500):     # 500, 1000, ..., 3000 N\n    total = total + load\nprint(\"sum of loads:\", total)\n\nsum of loads: 10500\n\n\n\nthe accumulator pattern: start with 0, add in each step"
-  },
-  {
-    "objectID": "session02-control-functions.html#counting-and-finding-the-worst-case",
-    "href": "session02-control-functions.html#counting-and-finding-the-worst-case",
-    "title": "Control flow and functions",
-    "section": "Counting and finding the worst case",
-    "text": "Counting and finding the worst case\n\nn_fail = 0\nworst_sf = float(\"inf\")\nfor load in range(500, 3001, 250):\n    sf = 355 / (6 * load * 150 / (40 * 12 ** 2))\n    if sf &lt; 1.5:\n        n_fail += 1\n    if sf &lt; worst_sf:\n        worst_sf, worst_load = sf, load\nprint(n_fail, \"loads fail;\", f\"worst SF {worst_sf:.2f} at {worst_load} N\")\n\n6 loads fail; worst SF 0.76 at 3000 N\n\n\n\ncounters and “best so far” are accumulators too\nfloat(\"inf\") — a start value larger than anything you will meet"
-  },
-  {
-    "objectID": "session02-control-functions.html#while-repeat-until-a-condition-changes",
-    "href": "session02-control-functions.html#while-repeat-until-a-condition-changes",
-    "title": "Control flow and functions",
-    "section": "while: repeat until a condition changes",
-    "text": "while: repeat until a condition changes\nFind the smallest thickness (step 0.5 mm) that gives SF ≥ 1.5:\n\nt = 6.0\nsf = 0\nwhile sf &lt; 1.5:\n    t = t + 0.5\n    sigma = 6 * 1500 * 150 / (40 * t ** 2)\n    sf = 355 / sigma\nprint(f\"minimum thickness: {t} mm (SF = {sf:.2f})\")\n\nminimum thickness: 12.0 mm (SF = 1.51)\n\n\n\nUse for when you know what to loop over, while when you only know when to stop. Make sure the condition can become false, or the loop never ends (in Colab: ■ stop button)."
-  },
-  {
-    "objectID": "session02-control-functions.html#break-and-continue",
-    "href": "session02-control-functions.html#break-and-continue",
-    "title": "Control flow and functions",
-    "section": "break and continue",
-    "text": "break and continue\n\nfor t in [8, 10, 12, 14, 16]:\n    sigma = 6 * 1500 * 150 / (40 * t ** 2)\n    if sigma &gt; 355:\n        continue            # skip this one, go to the next t\n    print(f\"first acceptable thickness: {t} mm\")\n    break                   # leave the loop\n\nfirst acceptable thickness: 10 mm"
-  },
-  {
-    "objectID": "session02-control-functions.html#a-safe-while-a-limit-on-iterations",
-    "href": "session02-control-functions.html#a-safe-while-a-limit-on-iterations",
-    "title": "Control flow and functions",
-    "section": "A safe while: a limit on iterations",
-    "text": "A safe while: a limit on iterations\n\nt, sf, n_iter = 6.0, 0, 0\nwhile sf &lt; 1.5:\n    n_iter += 1\n    if n_iter &gt; 100:\n        print(\"no solution found within 100 steps\")\n        break\n    t += 0.5\n    sf = 355 / (6 * 3000 * 150 / (40 * t ** 2))\nprint(t, round(sf, 2), n_iter)\n\n17.0 1.52 22\n\n\n\niterative engineering calculations always need a maximum number of iterations"
+    "section": "Indentation matters відступ",
+    "text": "Indentation matters відступ\n\n\nif sf &lt; 1.5:\n    print(\"Rejected\")\n    print(\"Increase thickness\")\nprint(\"Check finished\")\nThe last line always runs.\n\nif sf &lt; 1.5:\n    print(\"Rejected\")\nprint(\"Increase thickness\")\nprint(\"Check finished\")\nNow “Increase thickness” is printed every time.\n\n\nif sf = 1.5 → SyntaxError. One = assigns, two == compare. Forgot the :? Also a SyntaxError."
   },
   {
     "objectID": "session02-control-functions.html#your-turn-10-min",
     "href": "session02-control-functions.html#your-turn-10-min",
     "title": "Control flow and functions",
     "section": "Your turn 10 min",
-    "text": "Your turn 10 min\n\nOpen in Colab\nLoads from 500 N to 3000 N in steps of 250 N, thickness 12 mm.\n\nFor each load print the stress and \"OK\" or \"FAIL\" (SF below 1.5 = fail).\nCount how many loads pass.\nBonus: with while, find the largest load (step 10 N) that still gives SF ≥ 1.5."
+    "text": "Your turn 10 min\n\nOpen in Colab\nPart 1 — if in the notebook: steps 1–5.\nEvery step: run the example, then write 1–3 lines yourself. The expected result is written under each task."
   },
   {
-    "objectID": "session02-control-functions.html#why-functions",
-    "href": "session02-control-functions.html#why-functions",
+    "objectID": "session02-control-functions.html#for-repeat-for-every-item-цикл",
+    "href": "session02-control-functions.html#for-repeat-for-every-item-цикл",
     "title": "Control flow and functions",
-    "section": "Why functions?",
-    "text": "Why functions?\nWe already typed 6 * F * L / (b * t ** 2) many times.\n\na function = a named, reusable piece of calculation\nfewer copy-paste errors: fix the formula in one place\nthe name documents the intent: bending_stress(...)"
+    "section": "for: repeat for every item цикл",
+    "text": "for: repeat for every item цикл\n\nloads = [800, 1200, 1500, 2100]\n\nfor load in loads:\n    print(load)\n\n800\n1200\n1500\n2100\n\n\n\nread it as: “for each load in the list, do the indented block”\nload gets the next value each time; you choose the name"
+  },
+  {
+    "objectID": "session02-control-functions.html#a-calculation-inside-the-loop",
+    "href": "session02-control-functions.html#a-calculation-inside-the-loop",
+    "title": "Control flow and functions",
+    "section": "A calculation inside the loop",
+    "text": "A calculation inside the loop\n\nloads = [800, 1200, 1500, 2100]\n\nfor load in loads:\n    load_kN = load / 1000\n    print(load, \"N =\", load_kN, \"kN\")\n\n800 N = 0.8 kN\n1200 N = 1.2 kN\n1500 N = 1.5 kN\n2100 N = 2.1 kN\n\n\nThe block can have as many lines as you need; all of them run once per item."
+  },
+  {
+    "objectID": "session02-control-functions.html#for-if-pick-some-of-the-items",
+    "href": "session02-control-functions.html#for-if-pick-some-of-the-items",
+    "title": "Control flow and functions",
+    "section": "for + if: pick some of the items",
+    "text": "for + if: pick some of the items\n\nloads = [800, 1200, 1500, 2100]\n\nfor load in loads:\n    if load &gt; 1000:\n        print(load, \"is above 1000 N\")\n\n1200 is above 1000 N\n1500 is above 1000 N\n2100 is above 1000 N\n\n\n\ntwo levels of indentation: the if is inside the loop, the print inside the if"
+  },
+  {
+    "objectID": "session02-control-functions.html#counting-with-a-loop",
+    "href": "session02-control-functions.html#counting-with-a-loop",
+    "title": "Control flow and functions",
+    "section": "Counting with a loop",
+    "text": "Counting with a loop\n\nloads = [800, 1200, 1500, 2100]\n\ncount = 0                    # 1. start at zero\nfor load in loads:\n    if load &gt; 1000:\n        count = count + 1    # 2. add one each time\nprint(count)                 # 3. after the loop (no indentation!)\n\n3\n\n\n\nThe same pattern adds things up: total = 0, then total = total + load."
+  },
+  {
+    "objectID": "session02-control-functions.html#range-numbers-without-typing-a-list",
+    "href": "session02-control-functions.html#range-numbers-without-typing-a-list",
+    "title": "Control flow and functions",
+    "section": "range(): numbers without typing a list",
+    "text": "range(): numbers without typing a list\n\nfor t in range(8, 13):       # 8, 9, 10, 11, 12  (13 is not included)\n    print(t)\n\n8\n9\n10\n11\n12\n\n\n\nfor load in range(500, 2001, 500):    # start, stop, step\n    print(load)\n\n500\n1000\n1500\n2000\n\n\n\nlike slicing: the stop value is not included"
+  },
+  {
+    "objectID": "session02-control-functions.html#your-turn-10-min-1",
+    "href": "session02-control-functions.html#your-turn-10-min-1",
+    "title": "Control flow and functions",
+    "section": "Your turn 10 min",
+    "text": "Your turn 10 min\n\nOpen in Colab\nPart 2 — for in the notebook: steps 6–11."
+  },
+  {
+    "objectID": "session02-control-functions.html#why-functions-функція",
+    "href": "session02-control-functions.html#why-functions-функція",
+    "title": "Control flow and functions",
+    "section": "Why functions? функція",
+    "text": "Why functions? функція\nYou already use functions: print(), len(), round(), max().\nNow we write our own:\n\na name for a calculation you need many times\nwrite the formula once, use it everywhere\nfix a mistake in one place"
   },
   {
     "objectID": "session02-control-functions.html#defining-a-function",
     "href": "session02-control-functions.html#defining-a-function",
     "title": "Control flow and functions",
     "section": "Defining a function",
-    "text": "Defining a function\n\ndef bending_stress(F, L, b, t):\n    \"\"\"Max bending stress of a rectangular cantilever, MPa (F in N, lengths in mm).\"\"\"\n    return 6 * F * L / (b * t ** 2)\n\ns = bending_stress(1500, 150, 40, 12)\nprint(f\"{s:.1f} MPa\")\n\n234.4 MPa\n\n\n\ndef name(parameters): + indented body\nreturn sends the result back; without it, the function returns None\nthe text in \"\"\"...\"\"\" is a docstring: what the function does, units"
+    "text": "Defining a function\n\ndef to_kN(load_N):\n    return load_N / 1000\n\nprint(to_kN(1500))\nprint(to_kN(2100))\n\n1.5\n2.1\n\n\n\ndef name ( parameter ) : and an indented body\nreturn sends the result back to where the function was called\ndefining does nothing yet; calling to_kN(1500) runs it"
   },
   {
-    "objectID": "session02-control-functions.html#default-values-and-keyword-arguments",
-    "href": "session02-control-functions.html#default-values-and-keyword-arguments",
+    "objectID": "session02-control-functions.html#more-than-one-parameter",
+    "href": "session02-control-functions.html#more-than-one-parameter",
     "title": "Control flow and functions",
-    "section": "Default values and keyword arguments",
-    "text": "Default values and keyword arguments\n\ndef bending_stress(F, t, L=150, b=40):\n    return 6 * F * L / (b * t ** 2)\n\nprint(bending_stress(1500, 12))              # uses L=150, b=40\nprint(bending_stress(1500, 12, L=200))       # override one value\nprint(bending_stress(t=12, F=1500, b=50))    # keywords: any order\n\n234.375\n312.5\n187.5\n\n\n\nparameters with defaults go after the ones without\nkeyword arguments make calls readable: you see what each number means"
+    "section": "More than one parameter",
+    "text": "More than one parameter\n\ndef safety_factor(stress_MPa, yield_MPa):\n    return yield_MPa / stress_MPa\n\nprint(round(safety_factor(234.4, 355), 2))\nprint(round(safety_factor(150, 235), 2))\n\n1.51\n1.57\n\n\n\nthe values go in the same order as the parameters"
   },
   {
-    "objectID": "session02-control-functions.html#functions-calling-functions",
-    "href": "session02-control-functions.html#functions-calling-functions",
+    "objectID": "session02-control-functions.html#a-default-value",
+    "href": "session02-control-functions.html#a-default-value",
     "title": "Control flow and functions",
-    "section": "Functions calling functions",
-    "text": "Functions calling functions\n\ndef safety_factor(stress_MPa, yield_MPa=355):\n    return yield_MPa / stress_MPa\n\ndef check_design(F, t):\n    sf = safety_factor(bending_stress(F, t))\n    status = \"OK\" if sf &gt;= 1.5 else \"FAIL\"\n    return f\"F={F} N, t={t} mm: SF={sf:.2f} {status}\"\n\nprint(check_design(1500, 12))\nprint(check_design(2500, 10))\n\nF=1500 N, t=12 mm: SF=1.51 OK\nF=2500 N, t=10 mm: SF=0.63 FAIL\n\n\n\n\"OK\" if condition else \"FAIL\" — a one-line if"
+    "section": "A default value",
+    "text": "A default value\n\ndef safety_factor(stress_MPa, yield_MPa=355):\n    return yield_MPa / stress_MPa\n\nprint(round(safety_factor(234.4), 2))        # yield_MPa = 355\nprint(round(safety_factor(234.4, 235), 2))   # yield_MPa = 235\n\n1.51\n1.0\n\n\n\n=355 is used when you do not give the value"
   },
   {
-    "objectID": "session02-control-functions.html#returning-several-values",
-    "href": "session02-control-functions.html#returning-several-values",
+    "objectID": "session02-control-functions.html#our-formula-as-a-function",
+    "href": "session02-control-functions.html#our-formula-as-a-function",
     "title": "Control flow and functions",
-    "section": "Returning several values",
-    "text": "Returning several values\n\ndef bracket_response(F, t, L=150, b=40, E=200_000):\n    stress = 6 * F * L / (b * t ** 2)\n    deflection = 4 * F * L ** 3 / (E * b * t ** 3)\n    return stress, deflection\n\ns, d = bracket_response(1500, 12)\nprint(f\"stress {s:.1f} MPa, deflection {d:.3f} mm\")\n\nstress 234.4 MPa, deflection 1.465 mm\n\n\n\n200_000 — underscores make long numbers readable\nreturn a, b returns both; s, d = ... unpacks them"
-  },
-  {
-    "objectID": "session02-control-functions.html#variables-inside-functions-stay-inside",
-    "href": "session02-control-functions.html#variables-inside-functions-stay-inside",
-    "title": "Control flow and functions",
-    "section": "Variables inside functions stay inside",
-    "text": "Variables inside functions stay inside\n\ndef area(b, t):\n    result = b * t\n    return result\n\nprint(area(40, 12))\n# print(result)   -&gt; NameError: 'result' is not defined\n\n480\n\n\n\nnames created inside a function are local\npass data in through parameters, get it out with return"
-  },
-  {
-    "objectID": "session02-control-functions.html#checking-inputs-inside-a-function",
-    "href": "session02-control-functions.html#checking-inputs-inside-a-function",
-    "title": "Control flow and functions",
-    "section": "Checking inputs inside a function",
-    "text": "Checking inputs inside a function\n\ndef bending_stress(F, t, L=150, b=40):\n    \"\"\"Max bending stress, MPa. F in N, t, L, b in mm.\"\"\"\n    if t &lt;= 0 or b &lt;= 0:\n        raise ValueError(f\"dimensions must be positive, got t={t}, b={b}\")\n    return 6 * F * L / (b * t ** 2)\n\nprint(bending_stress(1500, 12))\n\n234.375\n\n\n\nraise stops with a clear message instead of returning nonsense\nmore about errors in Session 4"
+    "section": "Our formula as a function",
+    "text": "Our formula as a function\n\ndef bending_stress(F, t, L=150, b=40):\n    \"\"\"Bending stress of the bracket, MPa (F in N, lengths in mm).\"\"\"\n    return 6 * F * L / (b * t ** 2)\n\nfor t in [8, 10, 12, 16]:\n    print(t, \"mm:\", round(bending_stress(1500, t), 1), \"MPa\")\n\n8 mm: 527.3 MPa\n10 mm: 337.5 MPa\n12 mm: 234.4 MPa\n16 mm: 131.8 MPa\n\n\n\n\"\"\"...\"\"\": what the function does and in which units\n\n\nA function that only prints gives nothing back: x = f(...) is then None. Use return when you want to use the result."
   },
   {
     "objectID": "session02-control-functions.html#practice-25-min",
     "href": "session02-control-functions.html#practice-25-min",
     "title": "Control flow and functions",
     "section": "Practice 25 min",
-    "text": "Practice 25 min\n\nOpen in Colab\n\nWrite deflection(F, t, L=150, b=40, E=200_000) with a docstring.\nWrite is_acceptable(F, t, sf_min=1.5, max_deflection=2.0) that returns True only if both the stress and the deflection (прогин) criteria are met.\nLoop over thicknesses 8–20 mm (step 1) for F = 2000 N and print the first thickness that is acceptable.\nWrite min_thickness(F, step=0.5) with a while loop and an iteration limit. Check it for F = 1000, 2000 and 3000 N."
+    "text": "Practice 25 min\n\nOpen in Colab\nPart 3 — functions: steps 12–18.\nFinished early? Part 4 — extra puts everything together."
   },
   {
     "objectID": "session02-control-functions.html#summary",
     "href": "session02-control-functions.html#summary",
     "title": "Control flow and functions",
     "section": "Summary",
-    "text": "Summary\n\nif / elif / else — decisions; indentation defines blocks\nfor — repeat over items; while — repeat until a condition; always a way out\nbreak leaves a loop, continue skips to the next item\ndef — functions with parameters, defaults and return; docstring with units\nnames inside a function are local\n\nNext session: lists, tuples, dictionaries and sets."
+    "text": "Summary\n\nif / elif / else: the program decides; : and indentation make the block\nfor x in list: repeats the block for each item; range(start, stop, step) gives numbers\ncounting: start at 0, add 1 inside the loop, print after the loop\ndef name(parameters): + return = your own function; defaults with =\n\nNext session: lists and dictionaries: storing many results."
   },
   {
-    "objectID": "session02-control-functions.html#practice-at-home-1-h",
-    "href": "session02-control-functions.html#practice-at-home-1-h",
+    "objectID": "session02-control-functions.html#practice-at-home-45-min",
+    "href": "session02-control-functions.html#practice-at-home-45-min",
     "title": "Control flow and functions",
-    "section": "Practice at home (~1 h)",
-    "text": "Practice at home (~1 h)\n\nfinish the exercises\nwrite bracket_report(F, t) that prints stress, deflection, SF and a verdict\ntry breaking your code on purpose (missing :, wrong indentation) and read the error"
+    "section": "Practice at home (~45 min)",
+    "text": "Practice at home (~45 min)\n\nfinish Parts 1–3 of the notebook; Part 4 if you like\nwrite verdict(sf) that returns \"OK\" or \"FAIL\", and use it in a loop over five safety factors\nbreak your code on purpose (no :, wrong indentation, = instead of ==) and read the error"
   },
   {
     "objectID": "index.html",

@@ -191,391 +191,346 @@
 </section>
 <section id="quick-recap" class="slide level2">
 <h2>Quick recap</h2>
-<div id="dfd0302c" class="cell" data-execution_count="1">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a>F, L, b, t <span class="op">=</span> <span class="dv">1500</span>, <span class="dv">150</span>, <span class="dv">40</span>, <span class="dv">12</span>           <span class="co"># N, mm, mm, mm</span></span>
-<span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a>sigma_MPa <span class="op">=</span> <span class="dv">6</span> <span class="op">*</span> F <span class="op">*</span> L <span class="op">/</span> (b <span class="op">*</span> t <span class="op">**</span> <span class="dv">2</span>)</span>
-<span id="cb1-3"><a aria-hidden="true" tabindex="-1"></a>sf <span class="op">=</span> <span class="dv">355</span> <span class="op">/</span> sigma_MPa</span>
-<span id="cb1-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"sigma = </span><span class="sc">{</span>sigma_MPa<span class="sc">:.1f}</span><span class="ss"> MPa, SF = </span><span class="sc">{</span>sf<span class="sc">:.2f}</span><span class="ss">, OK: </span><span class="sc">{</span>sf <span class="op">&gt;=</span> <span class="fl">1.5</span><span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="6a39636e" class="cell" data-execution_count="1">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a>loads <span class="op">=</span> [<span class="dv">800</span>, <span class="dv">1200</span>, <span class="dv">1500</span>, <span class="dv">2100</span>]     <span class="co"># a list of loads, N</span></span>
+<span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a>sf <span class="op">=</span> <span class="fl">1.32</span>                           <span class="co"># a float</span></span>
+<span id="cb1-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sf <span class="op">&gt;=</span> <span class="fl">1.5</span>)                    <span class="co"># a comparison gives True or False</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>sigma = 234.4 MPa, SF = 1.51, OK: True</code></pre>
+<pre><code>False</code></pre>
 </div>
 </div>
 <div class="muted">
-<p>Types, variables, operators. Today: let the program <strong>decide</strong> and <strong>repeat</strong>, and package a calculation so you write it only once.</p>
+<p>Last time: values, types, comparisons. Today: the program <strong>decides</strong>, <strong>repeats</strong>, and we give a calculation a <strong>name</strong>.</p>
 </div>
 </section>
 <section id="today" class="slide level2">
 <h2>Today</h2>
 <div class="agenda">
 <ol type="1">
-<li>Decisions: <code>if</code> / <code>elif</code> / <code>else</code></li>
-<li>Repetition: <code>for</code> and <code>while</code></li>
-<li>Stopping a loop: <code>break</code>, <code>continue</code></li>
-<li>Functions: arguments and return values</li>
-<li>Variable scope</li>
+<li>Decisions: <code>if</code> / <code>else</code></li>
+<li>Repetition: <code>for</code></li>
+<li>Your own functions: <code>def</code></li>
 </ol>
 </div>
+<p>Three ideas, many small exercises. Each idea: a short demo, then <strong>you</strong> try it in Colab.</p>
 </section>
 <section>
 <section id="decisions-if" class="title-slide slide level1 divider center">
 <h1>Decisions: <code>if</code></h1>
 
 </section>
-<section id="if-elif-else" class="slide level2">
-<h2><code>if</code> / <code>elif</code> / <code>else</code></h2>
-<div id="f44b1b46" class="cell" data-execution_count="2">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>sf <span class="op">=</span> <span class="fl">1.32</span></span>
+<section id="if-do-something-only-when-it-is-true-умова" class="slide level2">
+<h2><code>if</code>: do something only when it is true <span class="ua">умова</span></h2>
+<div id="d2c5e155" class="cell" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>sf <span class="op">=</span> <span class="fl">1.2</span></span>
 <span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-3"><a aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> sf <span class="op">&gt;=</span> <span class="fl">2.0</span>:</span>
-<span id="cb3-4"><a aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"OK, with margin"</span>)</span>
-<span id="cb3-5"><a aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> sf <span class="op">&gt;=</span> <span class="fl">1.5</span>:</span>
-<span id="cb3-6"><a aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"OK"</span>)</span>
-<span id="cb3-7"><a aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> sf <span class="op">&gt;=</span> <span class="fl">1.0</span>:</span>
-<span id="cb3-8"><a aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Below required margin – check the design"</span>)</span>
-<span id="cb3-9"><a aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
-<span id="cb3-10"><a aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"FAILURE: yield stress exceeded"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb3-3"><a aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> sf <span class="op">&lt;</span> <span class="fl">1.5</span>:</span>
+<span id="cb3-4"><a aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Safety factor too low"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Below required margin – check the design</code></pre>
+<pre><code>Safety factor too low</code></pre>
 </div>
 </div>
 <ul>
-<li>the colon <code>:</code> opens a block; the block is <strong>indented</strong> (4 spaces)</li>
-<li>Python checks the conditions from top to bottom and runs <strong>the first</strong> that is true</li>
+<li>after the condition: a colon <code>:</code></li>
+<li>the next line is <strong>indented</strong> (4 spaces, Colab does it for you)</li>
+<li>if the condition is <code>False</code>, the indented line is skipped</li>
+</ul>
+<div class="predict">
+<p>What is printed when <code>sf = 2.0</code>?</p>
+</div>
+</section>
+<section id="if-else-one-of-two" class="slide level2">
+<h2><code>if</code> / <code>else</code>: one of two</h2>
+<div id="e178e6ba" class="cell" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-hidden="true" tabindex="-1"></a>load_N <span class="op">=</span> <span class="dv">2500</span></span>
+<span id="cb5-2"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> load_N <span class="op">&gt;</span> <span class="dv">2000</span>:</span>
+<span id="cb5-4"><a aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"high load"</span>)</span>
+<span id="cb5-5"><a aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb5-6"><a aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"normal load"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>high load</code></pre>
+</div>
+</div>
+<ul>
+<li><code>else</code> has no condition: it catches everything else</li>
+<li>exactly <strong>one</strong> of the two blocks runs</li>
 </ul>
 </section>
-<section id="indentation-matters" class="slide level2">
-<h2>Indentation matters</h2>
+<section id="if-elif-else-more-than-two-cases" class="slide level2">
+<h2><code>if</code> / <code>elif</code> / <code>else</code>: more than two cases</h2>
+<div id="0822bbbf" class="cell" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-hidden="true" tabindex="-1"></a>sf <span class="op">=</span> <span class="fl">1.7</span></span>
+<span id="cb7-2"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> sf <span class="op">&gt;=</span> <span class="fl">2.0</span>:</span>
+<span id="cb7-4"><a aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"OK, with margin"</span>)</span>
+<span id="cb7-5"><a aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> sf <span class="op">&gt;=</span> <span class="fl">1.5</span>:</span>
+<span id="cb7-6"><a aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"OK"</span>)</span>
+<span id="cb7-7"><a aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb7-8"><a aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"too low"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>OK</code></pre>
+</div>
+</div>
+<ul>
+<li>Python checks from <strong>top to bottom</strong> and runs <strong>the first</strong> true branch</li>
+<li><code>elif</code> = “else if”; you can have as many as you need</li>
+</ul>
+</section>
+<section id="indentation-matters-відступ" class="slide level2">
+<h2>Indentation matters <span class="ua">відступ</span></h2>
 <div class="columns">
 <div class="column" style="width:50%;">
-<div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> sf <span class="op">&lt;</span> <span class="fl">1.5</span>:</span>
-<span id="cb5-2"><a aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Rejected"</span>)</span>
-<span id="cb5-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Increase thickness"</span>)</span>
-<span id="cb5-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Check finished"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>Last line always runs.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> sf <span class="op">&lt;</span> <span class="fl">1.5</span>:</span>
+<span id="cb9-2"><a aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Rejected"</span>)</span>
+<span id="cb9-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Increase thickness"</span>)</span>
+<span id="cb9-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Check finished"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The last line <strong>always</strong> runs.</p>
 </div><div class="column" style="width:50%;">
-<div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> sf <span class="op">&lt;</span> <span class="fl">1.5</span>:</span>
-<span id="cb6-2"><a aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Rejected"</span>)</span>
-<span id="cb6-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Increase thickness"</span>)</span>
-<span id="cb6-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Check finished"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> sf <span class="op">&lt;</span> <span class="fl">1.5</span>:</span>
+<span id="cb10-2"><a aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Rejected"</span>)</span>
+<span id="cb10-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Increase thickness"</span>)</span>
+<span id="cb10-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Check finished"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>Now “Increase thickness” is printed <strong>every time</strong>.</p>
 </div></div>
-<div class="muted">
-<p>Other languages use <code>{ }</code> for blocks. Python uses indentation — it is part of the syntax.</p>
+<div class="mistake">
+<p><code>if sf = 1.5</code> → SyntaxError. One <code>=</code> assigns, <strong>two</strong> <code>==</code> compare. Forgot the <code>:</code>? Also a SyntaxError.</p>
 </div>
-</section>
-<section id="conditions-on-several-criteria" class="slide level2">
-<h2>Conditions on several criteria</h2>
-<div id="41fa3e30" class="cell" data-execution_count="3">
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-hidden="true" tabindex="-1"></a>sf, deflection_mm <span class="op">=</span> <span class="fl">1.62</span>, <span class="fl">1.4</span></span>
-<span id="cb7-2"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-3"><a aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> sf <span class="op">&gt;=</span> <span class="fl">1.5</span> <span class="kw">and</span> deflection_mm <span class="op">&lt;=</span> <span class="fl">1.0</span>:</span>
-<span id="cb7-4"><a aria-hidden="true" tabindex="-1"></a>    verdict <span class="op">=</span> <span class="st">"accepted"</span></span>
-<span id="cb7-5"><a aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> sf <span class="op">&gt;=</span> <span class="fl">1.5</span>:</span>
-<span id="cb7-6"><a aria-hidden="true" tabindex="-1"></a>    verdict <span class="op">=</span> <span class="st">"strength OK, too flexible"</span></span>
-<span id="cb7-7"><a aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
-<span id="cb7-8"><a aria-hidden="true" tabindex="-1"></a>    verdict <span class="op">=</span> <span class="st">"rejected"</span></span>
-<span id="cb7-9"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(verdict)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>strength OK, too flexible</code></pre>
-</div>
-</div>
-<div class="tip">
-<p>Write the strictest or most dangerous case so it cannot be skipped by an earlier branch. Read the chain top to bottom and ask: which branch catches SF = 0.9?</p>
-</div>
-</section></section>
-<section>
-<section id="repetition-loops" class="title-slide slide level1 divider center">
-<h1>Repetition: loops</h1>
-
-</section>
-<section id="for-repeat-for-every-item" class="slide level2">
-<h2><code>for</code>: repeat for every item</h2>
-<div id="17ef73b0" class="cell" data-execution_count="4">
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> [<span class="dv">8</span>, <span class="dv">10</span>, <span class="dv">12</span>, <span class="dv">16</span>, <span class="dv">20</span>]:</span>
-<span id="cb9-2"><a aria-hidden="true" tabindex="-1"></a>    sigma <span class="op">=</span> <span class="dv">6</span> <span class="op">*</span> <span class="dv">1500</span> <span class="op">*</span> <span class="dv">150</span> <span class="op">/</span> (<span class="dv">40</span> <span class="op">*</span> t <span class="op">**</span> <span class="dv">2</span>)</span>
-<span id="cb9-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"t = </span><span class="sc">{</span>t<span class="sc">:2d}</span><span class="ss"> mm  -&gt;  sigma = </span><span class="sc">{</span>sigma<span class="sc">:6.1f}</span><span class="ss"> MPa"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>t =  8 mm  -&gt;  sigma =  527.3 MPa
-t = 10 mm  -&gt;  sigma =  337.5 MPa
-t = 12 mm  -&gt;  sigma =  234.4 MPa
-t = 16 mm  -&gt;  sigma =  131.8 MPa
-t = 20 mm  -&gt;  sigma =   84.4 MPa</code></pre>
-</div>
-</div>
-<ul>
-<li><code>t</code> takes each value in turn; the indented block runs once per value</li>
-<li><code>[8, 10, ...]</code> is a <strong>list</strong> — more about lists in Session 3</li>
-</ul>
-</section>
-<section id="range-sequences-of-numbers" class="slide level2">
-<h2><code>range()</code>: sequences of numbers</h2>
-<div id="a5b6e91c" class="cell" data-execution_count="5">
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">5</span>)))          <span class="co"># 0 .. 4</span></span>
-<span id="cb11-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">2</span>, <span class="dv">10</span>, <span class="dv">2</span>)))   <span class="co"># start, stop (excluded), step</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[0, 1, 2, 3, 4]
-[2, 4, 6, 8]</code></pre>
-</div>
-</div>
-<div id="dadccdc6" class="cell" data-execution_count="6">
-<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> <span class="dv">0</span></span>
-<span id="cb13-2"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> load <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">500</span>, <span class="dv">3001</span>, <span class="dv">500</span>):     <span class="co"># 500, 1000, ..., 3000 N</span></span>
-<span id="cb13-3"><a aria-hidden="true" tabindex="-1"></a>    total <span class="op">=</span> total <span class="op">+</span> load</span>
-<span id="cb13-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"sum of loads:"</span>, total)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>sum of loads: 10500</code></pre>
-</div>
-</div>
-<ul>
-<li>the <strong>accumulator</strong> pattern: start with 0, add in each step</li>
-</ul>
-</section>
-<section id="counting-and-finding-the-worst-case" class="slide level2">
-<h2>Counting and finding the worst case</h2>
-<div id="a3c1b045" class="cell" data-execution_count="7">
-<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a aria-hidden="true" tabindex="-1"></a>n_fail <span class="op">=</span> <span class="dv">0</span></span>
-<span id="cb15-2"><a aria-hidden="true" tabindex="-1"></a>worst_sf <span class="op">=</span> <span class="bu">float</span>(<span class="st">"inf"</span>)</span>
-<span id="cb15-3"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> load <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">500</span>, <span class="dv">3001</span>, <span class="dv">250</span>):</span>
-<span id="cb15-4"><a aria-hidden="true" tabindex="-1"></a>    sf <span class="op">=</span> <span class="dv">355</span> <span class="op">/</span> (<span class="dv">6</span> <span class="op">*</span> load <span class="op">*</span> <span class="dv">150</span> <span class="op">/</span> (<span class="dv">40</span> <span class="op">*</span> <span class="dv">12</span> <span class="op">**</span> <span class="dv">2</span>))</span>
-<span id="cb15-5"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> sf <span class="op">&lt;</span> <span class="fl">1.5</span>:</span>
-<span id="cb15-6"><a aria-hidden="true" tabindex="-1"></a>        n_fail <span class="op">+=</span> <span class="dv">1</span></span>
-<span id="cb15-7"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> sf <span class="op">&lt;</span> worst_sf:</span>
-<span id="cb15-8"><a aria-hidden="true" tabindex="-1"></a>        worst_sf, worst_load <span class="op">=</span> sf, load</span>
-<span id="cb15-9"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(n_fail, <span class="st">"loads fail;"</span>, <span class="ss">f"worst SF </span><span class="sc">{</span>worst_sf<span class="sc">:.2f}</span><span class="ss"> at </span><span class="sc">{</span>worst_load<span class="sc">}</span><span class="ss"> N"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>6 loads fail; worst SF 0.76 at 3000 N</code></pre>
-</div>
-</div>
-<ul>
-<li>counters and “best so far” are accumulators too</li>
-<li><code>float("inf")</code> — a start value larger than anything you will meet</li>
-</ul>
-</section>
-<section id="while-repeat-until-a-condition-changes" class="slide level2">
-<h2><code>while</code>: repeat until a condition changes</h2>
-<p>Find the smallest thickness (step 0.5 mm) that gives SF ≥ 1.5:</p>
-<div id="bbcb2543" class="cell" data-execution_count="8">
-<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> <span class="fl">6.0</span></span>
-<span id="cb17-2"><a aria-hidden="true" tabindex="-1"></a>sf <span class="op">=</span> <span class="dv">0</span></span>
-<span id="cb17-3"><a aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> sf <span class="op">&lt;</span> <span class="fl">1.5</span>:</span>
-<span id="cb17-4"><a aria-hidden="true" tabindex="-1"></a>    t <span class="op">=</span> t <span class="op">+</span> <span class="fl">0.5</span></span>
-<span id="cb17-5"><a aria-hidden="true" tabindex="-1"></a>    sigma <span class="op">=</span> <span class="dv">6</span> <span class="op">*</span> <span class="dv">1500</span> <span class="op">*</span> <span class="dv">150</span> <span class="op">/</span> (<span class="dv">40</span> <span class="op">*</span> t <span class="op">**</span> <span class="dv">2</span>)</span>
-<span id="cb17-6"><a aria-hidden="true" tabindex="-1"></a>    sf <span class="op">=</span> <span class="dv">355</span> <span class="op">/</span> sigma</span>
-<span id="cb17-7"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"minimum thickness: </span><span class="sc">{</span>t<span class="sc">}</span><span class="ss"> mm (SF = </span><span class="sc">{</span>sf<span class="sc">:.2f}</span><span class="ss">)"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>minimum thickness: 12.0 mm (SF = 1.51)</code></pre>
-</div>
-</div>
-<div class="tip">
-<p>Use <code>for</code> when you know what to loop over, <code>while</code> when you only know when to stop. Make sure the condition can become false, or the loop never ends (in Colab: ■ stop button).</p>
-</div>
-</section>
-<section id="break-and-continue" class="slide level2">
-<h2><code>break</code> and <code>continue</code></h2>
-<div id="146fe75f" class="cell" data-execution_count="9">
-<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> [<span class="dv">8</span>, <span class="dv">10</span>, <span class="dv">12</span>, <span class="dv">14</span>, <span class="dv">16</span>]:</span>
-<span id="cb19-2"><a aria-hidden="true" tabindex="-1"></a>    sigma <span class="op">=</span> <span class="dv">6</span> <span class="op">*</span> <span class="dv">1500</span> <span class="op">*</span> <span class="dv">150</span> <span class="op">/</span> (<span class="dv">40</span> <span class="op">*</span> t <span class="op">**</span> <span class="dv">2</span>)</span>
-<span id="cb19-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> sigma <span class="op">&gt;</span> <span class="dv">355</span>:</span>
-<span id="cb19-4"><a aria-hidden="true" tabindex="-1"></a>        <span class="cf">continue</span>            <span class="co"># skip this one, go to the next t</span></span>
-<span id="cb19-5"><a aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"first acceptable thickness: </span><span class="sc">{</span>t<span class="sc">}</span><span class="ss"> mm"</span>)</span>
-<span id="cb19-6"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">break</span>                   <span class="co"># leave the loop</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>first acceptable thickness: 10 mm</code></pre>
-</div>
-</div>
-</section>
-<section id="a-safe-while-a-limit-on-iterations" class="slide level2">
-<h2>A safe <code>while</code>: a limit on iterations</h2>
-<div id="828d5bbf" class="cell" data-execution_count="10">
-<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a aria-hidden="true" tabindex="-1"></a>t, sf, n_iter <span class="op">=</span> <span class="fl">6.0</span>, <span class="dv">0</span>, <span class="dv">0</span></span>
-<span id="cb21-2"><a aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> sf <span class="op">&lt;</span> <span class="fl">1.5</span>:</span>
-<span id="cb21-3"><a aria-hidden="true" tabindex="-1"></a>    n_iter <span class="op">+=</span> <span class="dv">1</span></span>
-<span id="cb21-4"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> n_iter <span class="op">&gt;</span> <span class="dv">100</span>:</span>
-<span id="cb21-5"><a aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">"no solution found within 100 steps"</span>)</span>
-<span id="cb21-6"><a aria-hidden="true" tabindex="-1"></a>        <span class="cf">break</span></span>
-<span id="cb21-7"><a aria-hidden="true" tabindex="-1"></a>    t <span class="op">+=</span> <span class="fl">0.5</span></span>
-<span id="cb21-8"><a aria-hidden="true" tabindex="-1"></a>    sf <span class="op">=</span> <span class="dv">355</span> <span class="op">/</span> (<span class="dv">6</span> <span class="op">*</span> <span class="dv">3000</span> <span class="op">*</span> <span class="dv">150</span> <span class="op">/</span> (<span class="dv">40</span> <span class="op">*</span> t <span class="op">**</span> <span class="dv">2</span>))</span>
-<span id="cb21-9"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(t, <span class="bu">round</span>(sf, <span class="dv">2</span>), n_iter)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>17.0 1.52 22</code></pre>
-</div>
-</div>
-<ul>
-<li>iterative engineering calculations always need a <strong>maximum number of iterations</strong></li>
-</ul>
 </section>
 <section id="your-turn-10-min" class="slide level2">
 <h2>Your turn <span class="time">10 min</span></h2>
 <div class="exercise">
 <p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session02-control-functions.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
-<p>Loads from 500 N to 3000 N in steps of 250 N, thickness 12 mm.</p>
-<ol type="1">
-<li>For each load print the stress and <code>"OK"</code> or <code>"FAIL"</code> (SF below 1.5 = fail).</li>
-<li>Count how many loads pass.</li>
-<li><em>Bonus:</em> with <code>while</code>, find the largest load (step 10 N) that still gives SF ≥ 1.5.</li>
-</ol>
+<p><strong>Part 1 — <code>if</code></strong> in the notebook: steps 1–5.</p>
+<p>Every step: run the example, then write 1–3 lines yourself. The expected result is written under each task.</p>
 </div>
 </section></section>
 <section>
-<section id="functions" class="title-slide slide level1 divider center">
-<h1>Functions</h1>
+<section id="repetition-for" class="title-slide slide level1 divider center">
+<h1>Repetition: <code>for</code></h1>
 
 </section>
-<section id="why-functions" class="slide level2">
-<h2>Why functions?</h2>
-<p>We already typed <code>6 * F * L / (b * t ** 2)</code> many times.</p>
+<section id="for-repeat-for-every-item-цикл" class="slide level2">
+<h2><code>for</code>: repeat for every item <span class="ua">цикл</span></h2>
+<div id="da1288b4" class="cell" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a aria-hidden="true" tabindex="-1"></a>loads <span class="op">=</span> [<span class="dv">800</span>, <span class="dv">1200</span>, <span class="dv">1500</span>, <span class="dv">2100</span>]</span>
+<span id="cb11-2"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> load <span class="kw">in</span> loads:</span>
+<span id="cb11-4"><a aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(load)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>800
+1200
+1500
+2100</code></pre>
+</div>
+</div>
 <ul>
-<li>a function = <strong>a named, reusable piece of calculation</strong></li>
-<li>fewer copy-paste errors: fix the formula in one place</li>
-<li>the name documents the intent: <code>bending_stress(...)</code></li>
+<li>read it as: “for <strong>each</strong> load in the list, do the indented block”</li>
+<li><code>load</code> gets the next value each time; you choose the name</li>
+</ul>
+</section>
+<section id="a-calculation-inside-the-loop" class="slide level2">
+<h2>A calculation inside the loop</h2>
+<div id="9f15b4a0" class="cell" data-execution_count="6">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a aria-hidden="true" tabindex="-1"></a>loads <span class="op">=</span> [<span class="dv">800</span>, <span class="dv">1200</span>, <span class="dv">1500</span>, <span class="dv">2100</span>]</span>
+<span id="cb13-2"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> load <span class="kw">in</span> loads:</span>
+<span id="cb13-4"><a aria-hidden="true" tabindex="-1"></a>    load_kN <span class="op">=</span> load <span class="op">/</span> <span class="dv">1000</span></span>
+<span id="cb13-5"><a aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(load, <span class="st">"N ="</span>, load_kN, <span class="st">"kN"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>800 N = 0.8 kN
+1200 N = 1.2 kN
+1500 N = 1.5 kN
+2100 N = 2.1 kN</code></pre>
+</div>
+</div>
+<p>The block can have as many lines as you need; all of them run once per item.</p>
+</section>
+<section id="for-if-pick-some-of-the-items" class="slide level2">
+<h2><code>for</code> + <code>if</code>: pick some of the items</h2>
+<div id="4762b86c" class="cell" data-execution_count="7">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a aria-hidden="true" tabindex="-1"></a>loads <span class="op">=</span> [<span class="dv">800</span>, <span class="dv">1200</span>, <span class="dv">1500</span>, <span class="dv">2100</span>]</span>
+<span id="cb15-2"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-3"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> load <span class="kw">in</span> loads:</span>
+<span id="cb15-4"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> load <span class="op">&gt;</span> <span class="dv">1000</span>:</span>
+<span id="cb15-5"><a aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(load, <span class="st">"is above 1000 N"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>1200 is above 1000 N
+1500 is above 1000 N
+2100 is above 1000 N</code></pre>
+</div>
+</div>
+<ul>
+<li>two levels of indentation: the <code>if</code> is inside the loop, the <code>print</code> inside the <code>if</code></li>
+</ul>
+</section>
+<section id="counting-with-a-loop" class="slide level2">
+<h2>Counting with a loop</h2>
+<div id="a2146d85" class="cell" data-execution_count="8">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a aria-hidden="true" tabindex="-1"></a>loads <span class="op">=</span> [<span class="dv">800</span>, <span class="dv">1200</span>, <span class="dv">1500</span>, <span class="dv">2100</span>]</span>
+<span id="cb17-2"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-3"><a aria-hidden="true" tabindex="-1"></a>count <span class="op">=</span> <span class="dv">0</span>                    <span class="co"># 1. start at zero</span></span>
+<span id="cb17-4"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> load <span class="kw">in</span> loads:</span>
+<span id="cb17-5"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> load <span class="op">&gt;</span> <span class="dv">1000</span>:</span>
+<span id="cb17-6"><a aria-hidden="true" tabindex="-1"></a>        count <span class="op">=</span> count <span class="op">+</span> <span class="dv">1</span>    <span class="co"># 2. add one each time</span></span>
+<span id="cb17-7"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(count)                 <span class="co"># 3. after the loop (no indentation!)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>3</code></pre>
+</div>
+</div>
+<div class="tip">
+<p>The same pattern adds things up: <code>total = 0</code>, then <code>total = total + load</code>.</p>
+</div>
+</section>
+<section id="range-numbers-without-typing-a-list" class="slide level2">
+<h2><code>range()</code>: numbers without typing a list</h2>
+<div id="d8903eec" class="cell" data-execution_count="9">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">8</span>, <span class="dv">13</span>):       <span class="co"># 8, 9, 10, 11, 12  (13 is not included)</span></span>
+<span id="cb19-2"><a aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(t)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>8
+9
+10
+11
+12</code></pre>
+</div>
+</div>
+<div id="5f783be4" class="cell" data-execution_count="10">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> load <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">500</span>, <span class="dv">2001</span>, <span class="dv">500</span>):    <span class="co"># start, stop, step</span></span>
+<span id="cb21-2"><a aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(load)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>500
+1000
+1500
+2000</code></pre>
+</div>
+</div>
+<ul>
+<li>like slicing: the <strong>stop</strong> value is not included</li>
+</ul>
+</section>
+<section id="your-turn-10-min-1" class="slide level2">
+<h2>Your turn <span class="time">10 min</span></h2>
+<div class="exercise">
+<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session02-control-functions.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
+<p><strong>Part 2 — <code>for</code></strong> in the notebook: steps 6–11.</p>
+</div>
+</section></section>
+<section>
+<section id="your-own-functions-def" class="title-slide slide level1 divider center">
+<h1>Your own functions: <code>def</code></h1>
+
+</section>
+<section id="why-functions-функція" class="slide level2">
+<h2>Why functions? <span class="ua">функція</span></h2>
+<p>You already use functions: <code>print()</code>, <code>len()</code>, <code>round()</code>, <code>max()</code>.</p>
+<p>Now we write <strong>our own</strong>:</p>
+<ul>
+<li>a name for a calculation you need many times</li>
+<li>write the formula <strong>once</strong>, use it everywhere</li>
+<li>fix a mistake in <strong>one</strong> place</li>
 </ul>
 </section>
 <section id="defining-a-function" class="slide level2">
 <h2>Defining a function</h2>
-<div id="1e61afce" class="cell" data-execution_count="11">
-<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> bending_stress(F, L, b, t):</span>
-<span id="cb23-2"><a aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Max bending stress of a rectangular cantilever, MPa (F in N, lengths in mm)."""</span></span>
-<span id="cb23-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">6</span> <span class="op">*</span> F <span class="op">*</span> L <span class="op">/</span> (b <span class="op">*</span> t <span class="op">**</span> <span class="dv">2</span>)</span>
-<span id="cb23-4"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-5"><a aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> bending_stress(<span class="dv">1500</span>, <span class="dv">150</span>, <span class="dv">40</span>, <span class="dv">12</span>)</span>
-<span id="cb23-6"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>s<span class="sc">:.1f}</span><span class="ss"> MPa"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="497b0c74" class="cell" data-execution_count="11">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> to_kN(load_N):</span>
+<span id="cb23-2"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> load_N <span class="op">/</span> <span class="dv">1000</span></span>
+<span id="cb23-3"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(to_kN(<span class="dv">1500</span>))</span>
+<span id="cb23-5"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(to_kN(<span class="dv">2100</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>234.4 MPa</code></pre>
+<pre><code>1.5
+2.1</code></pre>
 </div>
 </div>
 <ul>
-<li><code>def name(parameters):</code> + indented body</li>
-<li><code>return</code> sends the result back; without it, the function returns <code>None</code></li>
-<li>the text in <code>"""..."""</code> is a <strong>docstring</strong>: what the function does, units</li>
+<li><code>def</code> name <code>(</code> parameter <code>)</code> <code>:</code> and an indented body</li>
+<li><code>return</code> sends the result back to where the function was called</li>
+<li>defining does nothing yet; <strong>calling</strong> <code>to_kN(1500)</code> runs it</li>
 </ul>
 </section>
-<section id="default-values-and-keyword-arguments" class="slide level2">
-<h2>Default values and keyword arguments</h2>
-<div id="49f97d1e" class="cell" data-execution_count="12">
-<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> bending_stress(F, t, L<span class="op">=</span><span class="dv">150</span>, b<span class="op">=</span><span class="dv">40</span>):</span>
-<span id="cb25-2"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">6</span> <span class="op">*</span> F <span class="op">*</span> L <span class="op">/</span> (b <span class="op">*</span> t <span class="op">**</span> <span class="dv">2</span>)</span>
+<section id="more-than-one-parameter" class="slide level2">
+<h2>More than one parameter</h2>
+<div id="0a569349" class="cell" data-execution_count="12">
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> safety_factor(stress_MPa, yield_MPa):</span>
+<span id="cb25-2"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> yield_MPa <span class="op">/</span> stress_MPa</span>
 <span id="cb25-3"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(bending_stress(<span class="dv">1500</span>, <span class="dv">12</span>))              <span class="co"># uses L=150, b=40</span></span>
-<span id="cb25-5"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(bending_stress(<span class="dv">1500</span>, <span class="dv">12</span>, L<span class="op">=</span><span class="dv">200</span>))       <span class="co"># override one value</span></span>
-<span id="cb25-6"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(bending_stress(t<span class="op">=</span><span class="dv">12</span>, F<span class="op">=</span><span class="dv">1500</span>, b<span class="op">=</span><span class="dv">50</span>))    <span class="co"># keywords: any order</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb25-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(safety_factor(<span class="fl">234.4</span>, <span class="dv">355</span>), <span class="dv">2</span>))</span>
+<span id="cb25-5"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(safety_factor(<span class="dv">150</span>, <span class="dv">235</span>), <span class="dv">2</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>234.375
-312.5
-187.5</code></pre>
+<pre><code>1.51
+1.57</code></pre>
 </div>
 </div>
 <ul>
-<li>parameters with defaults go <strong>after</strong> the ones without</li>
-<li>keyword arguments make calls readable: you see what each number means</li>
+<li>the values go in <strong>the same order</strong> as the parameters</li>
 </ul>
 </section>
-<section id="functions-calling-functions" class="slide level2">
-<h2>Functions calling functions</h2>
-<div id="40ed73bf" class="cell" data-execution_count="13">
+<section id="a-default-value" class="slide level2">
+<h2>A default value</h2>
+<div id="d0fa31fb" class="cell" data-execution_count="13">
 <div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> safety_factor(stress_MPa, yield_MPa<span class="op">=</span><span class="dv">355</span>):</span>
 <span id="cb27-2"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> yield_MPa <span class="op">/</span> stress_MPa</span>
 <span id="cb27-3"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-4"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> check_design(F, t):</span>
-<span id="cb27-5"><a aria-hidden="true" tabindex="-1"></a>    sf <span class="op">=</span> safety_factor(bending_stress(F, t))</span>
-<span id="cb27-6"><a aria-hidden="true" tabindex="-1"></a>    status <span class="op">=</span> <span class="st">"OK"</span> <span class="cf">if</span> sf <span class="op">&gt;=</span> <span class="fl">1.5</span> <span class="cf">else</span> <span class="st">"FAIL"</span></span>
-<span id="cb27-7"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="ss">f"F=</span><span class="sc">{</span>F<span class="sc">}</span><span class="ss"> N, t=</span><span class="sc">{</span>t<span class="sc">}</span><span class="ss"> mm: SF=</span><span class="sc">{</span>sf<span class="sc">:.2f}</span><span class="ss"> </span><span class="sc">{</span>status<span class="sc">}</span><span class="ss">"</span></span>
-<span id="cb27-8"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-9"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(check_design(<span class="dv">1500</span>, <span class="dv">12</span>))</span>
-<span id="cb27-10"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(check_design(<span class="dv">2500</span>, <span class="dv">10</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb27-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(safety_factor(<span class="fl">234.4</span>), <span class="dv">2</span>))        <span class="co"># yield_MPa = 355</span></span>
+<span id="cb27-5"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(safety_factor(<span class="fl">234.4</span>, <span class="dv">235</span>), <span class="dv">2</span>))   <span class="co"># yield_MPa = 235</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>F=1500 N, t=12 mm: SF=1.51 OK
-F=2500 N, t=10 mm: SF=0.63 FAIL</code></pre>
+<pre><code>1.51
+1.0</code></pre>
 </div>
 </div>
 <ul>
-<li><code>"OK" if condition else "FAIL"</code> — a one-line <code>if</code></li>
+<li><code>=355</code> is used when you do not give the value</li>
 </ul>
 </section>
-<section id="returning-several-values" class="slide level2">
-<h2>Returning several values</h2>
-<div id="94c21618" class="cell" data-execution_count="14">
-<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> bracket_response(F, t, L<span class="op">=</span><span class="dv">150</span>, b<span class="op">=</span><span class="dv">40</span>, E<span class="op">=</span><span class="dv">200_000</span>):</span>
-<span id="cb29-2"><a aria-hidden="true" tabindex="-1"></a>    stress <span class="op">=</span> <span class="dv">6</span> <span class="op">*</span> F <span class="op">*</span> L <span class="op">/</span> (b <span class="op">*</span> t <span class="op">**</span> <span class="dv">2</span>)</span>
-<span id="cb29-3"><a aria-hidden="true" tabindex="-1"></a>    deflection <span class="op">=</span> <span class="dv">4</span> <span class="op">*</span> F <span class="op">*</span> L <span class="op">**</span> <span class="dv">3</span> <span class="op">/</span> (E <span class="op">*</span> b <span class="op">*</span> t <span class="op">**</span> <span class="dv">3</span>)</span>
-<span id="cb29-4"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> stress, deflection</span>
-<span id="cb29-5"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-6"><a aria-hidden="true" tabindex="-1"></a>s, d <span class="op">=</span> bracket_response(<span class="dv">1500</span>, <span class="dv">12</span>)</span>
-<span id="cb29-7"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"stress </span><span class="sc">{</span>s<span class="sc">:.1f}</span><span class="ss"> MPa, deflection </span><span class="sc">{</span>d<span class="sc">:.3f}</span><span class="ss"> mm"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<section id="our-formula-as-a-function" class="slide level2">
+<h2>Our formula as a function</h2>
+<div id="87aaea64" class="cell" data-execution_count="14">
+<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> bending_stress(F, t, L<span class="op">=</span><span class="dv">150</span>, b<span class="op">=</span><span class="dv">40</span>):</span>
+<span id="cb29-2"><a aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Bending stress of the bracket, MPa (F in N, lengths in mm)."""</span></span>
+<span id="cb29-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">6</span> <span class="op">*</span> F <span class="op">*</span> L <span class="op">/</span> (b <span class="op">*</span> t <span class="op">**</span> <span class="dv">2</span>)</span>
+<span id="cb29-4"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-5"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> [<span class="dv">8</span>, <span class="dv">10</span>, <span class="dv">12</span>, <span class="dv">16</span>]:</span>
+<span id="cb29-6"><a aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(t, <span class="st">"mm:"</span>, <span class="bu">round</span>(bending_stress(<span class="dv">1500</span>, t), <span class="dv">1</span>), <span class="st">"MPa"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>stress 234.4 MPa, deflection 1.465 mm</code></pre>
+<pre><code>8 mm: 527.3 MPa
+10 mm: 337.5 MPa
+12 mm: 234.4 MPa
+16 mm: 131.8 MPa</code></pre>
 </div>
 </div>
 <ul>
-<li><code>200_000</code> — underscores make long numbers readable</li>
-<li><code>return a, b</code> returns both; <code>s, d = ...</code> unpacks them</li>
+<li><code>"""..."""</code>: what the function does and in which units</li>
 </ul>
-</section>
-<section id="variables-inside-functions-stay-inside" class="slide level2">
-<h2>Variables inside functions stay inside</h2>
-<div id="4cdb4989" class="cell" data-execution_count="15">
-<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> area(b, t):</span>
-<span id="cb31-2"><a aria-hidden="true" tabindex="-1"></a>    result <span class="op">=</span> b <span class="op">*</span> t</span>
-<span id="cb31-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> result</span>
-<span id="cb31-4"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-5"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(area(<span class="dv">40</span>, <span class="dv">12</span>))</span>
-<span id="cb31-6"><a aria-hidden="true" tabindex="-1"></a><span class="co"># print(result)   -&gt; NameError: 'result' is not defined</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>480</code></pre>
+<div class="mistake">
+<p>A function that only <code>print</code>s gives nothing back: <code>x = f(...)</code> is then <code>None</code>. Use <code>return</code> when you want to use the result.</p>
 </div>
-</div>
-<ul>
-<li>names created inside a function are <strong>local</strong></li>
-<li>pass data in through <strong>parameters</strong>, get it out with <strong>return</strong></li>
-</ul>
-</section>
-<section id="checking-inputs-inside-a-function" class="slide level2">
-<h2>Checking inputs inside a function</h2>
-<div id="e13c6a09" class="cell" data-execution_count="16">
-<div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> bending_stress(F, t, L<span class="op">=</span><span class="dv">150</span>, b<span class="op">=</span><span class="dv">40</span>):</span>
-<span id="cb33-2"><a aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Max bending stress, MPa. F in N, t, L, b in mm."""</span></span>
-<span id="cb33-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> t <span class="op">&lt;=</span> <span class="dv">0</span> <span class="kw">or</span> b <span class="op">&lt;=</span> <span class="dv">0</span>:</span>
-<span id="cb33-4"><a aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f"dimensions must be positive, got t=</span><span class="sc">{</span>t<span class="sc">}</span><span class="ss">, b=</span><span class="sc">{</span>b<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb33-5"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">6</span> <span class="op">*</span> F <span class="op">*</span> L <span class="op">/</span> (b <span class="op">*</span> t <span class="op">**</span> <span class="dv">2</span>)</span>
-<span id="cb33-6"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb33-7"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(bending_stress(<span class="dv">1500</span>, <span class="dv">12</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>234.375</code></pre>
-</div>
-</div>
-<ul>
-<li><code>raise</code> stops with a clear message instead of returning nonsense</li>
-<li>more about errors in Session 4</li>
-</ul>
 </section>
 <section id="practice-25-min" class="slide level2">
 <h2>Practice <span class="time">25 min</span></h2>
 <div class="exercise">
 <p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session02-control-functions.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
-<ol type="1">
-<li>Write <code>deflection(F, t, L=150, b=40, E=200_000)</code> with a docstring.</li>
-<li>Write <code>is_acceptable(F, t, sf_min=1.5, max_deflection=2.0)</code> that returns <code>True</code> only if <strong>both</strong> the stress and the deflection <span class="ua">(прогин)</span> criteria are met.</li>
-<li>Loop over thicknesses 8–20 mm (step 1) for F = 2000 N and print the first thickness that is acceptable.</li>
-<li>Write <code>min_thickness(F, step=0.5)</code> with a <code>while</code> loop and an iteration limit. Check it for F = 1000, 2000 and 3000 N.</li>
-</ol>
+<p><strong>Part 3 — functions</strong>: steps 12–18.</p>
+<p>Finished early? <strong>Part 4 — extra</strong> puts everything together.</p>
 </div>
 </section>
 <section id="summary" class="slide level2">
 <h2>Summary</h2>
 <ul>
-<li><code>if</code> / <code>elif</code> / <code>else</code> — decisions; indentation defines blocks</li>
-<li><code>for</code> — repeat over items; <code>while</code> — repeat until a condition; always a way out</li>
-<li><code>break</code> leaves a loop, <code>continue</code> skips to the next item</li>
-<li><code>def</code> — functions with parameters, defaults and <code>return</code>; docstring with units</li>
-<li>names inside a function are local</li>
+<li><code>if</code> / <code>elif</code> / <code>else</code>: the program decides; <code>:</code> and indentation make the block</li>
+<li><code>for x in list:</code> repeats the block for each item; <code>range(start, stop, step)</code> gives numbers</li>
+<li>counting: start at <code>0</code>, add <code>1</code> inside the loop, print after the loop</li>
+<li><code>def name(parameters):</code> + <code>return</code> = your own function; defaults with <code>=</code></li>
 </ul>
-<p><strong>Next session:</strong> lists, tuples, dictionaries and sets.</p>
+<p><strong>Next session:</strong> lists and dictionaries: storing many results.</p>
 </section>
-<section id="practice-at-home-1-h" class="slide level2">
-<h2>Practice at home (~1 h)</h2>
+<section id="practice-at-home-45-min" class="slide level2">
+<h2>Practice at home (~45 min)</h2>
 <ul>
-<li>finish the exercises</li>
-<li>write <code>bracket_report(F, t)</code> that prints stress, deflection, SF and a verdict</li>
-<li>try breaking your code on purpose (missing <code>:</code>, wrong indentation) and read the error</li>
+<li>finish Parts 1–3 of the notebook; Part 4 if you like</li>
+<li>write <code>verdict(sf)</code> that returns <code>"OK"</code> or <code>"FAIL"</code>, and use it in a loop over five safety factors</li>
+<li>break your code on purpose (no <code>:</code>, wrong indentation, <code>=</code> instead of <code>==</code>) and read the error</li>
 </ul>
 
 
