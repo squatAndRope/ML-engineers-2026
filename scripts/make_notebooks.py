@@ -341,31 +341,163 @@ S.append(("session02-control-functions", "Control flow and functions", [
 ]))
 
 # --------------------------------------------------------------------------- Session 3
-S.append(("session03-data-structures", "Data structures", [
-    ("code", BRACKET_FUNCS),
-    ("task", "**1.** Create a list of five `(thickness, load)` tuples of your choice.",
-     "designs = []  # your tuples here\n",
-     "designs = [(13, 2000), (12, 1500), (16, 2500), (10, 1000), (18, 3000)]"),
-    ("task", "**2.** For each, compute the stress and store the results in a **list of dictionaries** "
-             "with keys `thickness_mm`, `load_N`, `stress_MPa`, `sf`.",
+# Small steps, as in Session 2: an example to run, then a task of 1-3 lines with the expected result.
+S.append(("session03-data-structures", "Lists and dictionaries", [
+    ("md", "**How this notebook works.** Each step has an **example** (just run it: Shift + Enter) "
+           "and a **task** (write 1–3 lines in the empty cell). Compare your result with **✓ Expected**.\n\n"
+           "**Run the setup cell first** — it defines `bending_stress` from Session 2."),
+    ("code", '# Setup: run this cell first\ndef bending_stress(F, t, L=150, b=40):\n'
+             '    """Bending stress of the bracket, MPa (F in N, lengths in mm)."""\n'
+             '    return 6 * F * L / (b * t ** 2)'),
+
+    # ---------------------------------------------------------------- Part 1: lists
+    ("md", "## Part 1 — lists\n\n### Step 1. Indexing and slicing (recap)\n\n"
+           "Python counts from **0**; `[-1]` is the last item; in `[a:b]` the end `b` is not included."),
+    ("code", "thicknesses = [8, 10, 12, 16, 20]\n\nprint(thicknesses[0], thicknesses[-1])\nprint(thicknesses[1:3])"),
+    ("task", "**Task 1.** Print the first load, the last load, and the three loads in the middle.\n\n"
+             "✓ Expected: `500 1500` and `[750, 1000, 1250]`",
+     "loads = [500, 750, 1000, 1250, 1500]\n\n# your code here\n",
+     "loads = [500, 750, 1000, 1250, 1500]\n\nprint(loads[0], loads[-1])\nprint(loads[1:4])"),
+
+    ("md", "### Step 2. Functions on lists\n\n`len`, `sum`, `max`, `min` work on any list of numbers."),
+    ("code", "loads = [500, 750, 1000, 1250, 1500]\n\nprint(len(loads), sum(loads), max(loads), min(loads))"),
+    ("task", "**Task 2.** Compute the **mean** load: the sum divided by the number of loads.\n\n✓ Expected: `1000.0`",
      "# your code here\n",
-     "runs = []\nfor t, F in designs:\n    s = bending_stress(F, t)\n"
-     "    runs.append({\"thickness_mm\": t, \"load_N\": F, \"stress_MPa\": round(s, 1), \"sf\": round(355 / s, 2)})\nruns"),
-    ("task", "**3.** With a list comprehension, keep only the runs with `sf < 1.5`.",
+     "print(sum(loads) / len(loads))"),
+
+    ("md", "### Step 3. `sorted` and `in`\n\n`sorted()` gives a **new**, sorted list. "
+           "`x in a_list` is `True` or `False`."),
+    ("code", "print(sorted([3, 1, 2]))\nprint(sorted([3, 1, 2], reverse=True))\nprint(2 in [3, 1, 2])"),
+    ("task", "**Task 3.** Print the safety factors sorted from the **largest**. Is `1.4` in the list?\n\n"
+             "✓ Expected: `[2.1, 1.8, 1.6, 1.4, 1.2]` and `True`",
+     "sfs = [2.1, 1.2, 1.8, 1.4, 1.6]\n\n# your code here\n",
+     "sfs = [2.1, 1.2, 1.8, 1.4, 1.6]\n\nprint(sorted(sfs, reverse=True))\nprint(1.4 in sfs)"),
+
+    ("md", "### Step 4. Adding to a list: `.append()`"),
+    ("code", "loads = [500, 750]\nloads.append(1000)\nprint(loads)"),
+    ("task", "**Task 4.** Start with an empty list `measured = []`. Add the measurements 1200 and 1350. "
+             "Print the list and its length.\n\n✓ Expected: `[1200, 1350]` and `2`",
+     "measured = []\n\n# your code here\n",
+     "measured = []\nmeasured.append(1200)\nmeasured.append(1350)\nprint(measured)\nprint(len(measured))"),
+
+    ("md", "### Step 5. Building a list in a loop\n\n1) start with `[]`, 2) `append` inside the loop, "
+           "3) use the list **after** the loop."),
+    ("code", "loads_N = [800, 1200, 1500]\n\nloads_kN = []\nfor F in loads_N:\n    loads_kN.append(F / 1000)\n"
+             "print(loads_kN)"),
+    ("task", "**Task 5.** For the thicknesses `[8, 10, 12, 16]` and F = 1500 N, build a list of stresses "
+             "(use `bending_stress`, rounded to 1 decimal).\n\n"
+             "✓ Expected: `[527.3, 337.5, 234.4, 131.8]`",
      "# your code here\n",
-     "weak = [r for r in runs if r[\"sf\"] < 1.5]\nweak"),
-    ("task", "**4.** With a dictionary of steel grades, find the cheapest grade (lowest yield) "
-             "that makes every run pass (SF ≥ 1.5).",
-     'yield_strength = {"S235": 235, "S355": 355, "S460": 460}\n\n# your code here\n',
-     'yield_strength = {"S235": 235, "S355": 355, "S460": 460}\n\n'
-     'max_stress = max(r["stress_MPa"] for r in runs)\n'
-     'ok = [g for g, fy in sorted(yield_strength.items(), key=lambda kv: kv[1]) if fy / max_stress >= 1.5]\n'
-     'print("max stress", max_stress, "MPa ->", ok[0] if ok else "no grade is enough")'),
-    ("task", "**5.** With a set, list the distinct thicknesses used. With sorting and slicing, print the three "
-             "runs with the highest stress (hint: `sorted(..., key=lambda r: r[\"stress_MPa\"])`).",
+     "stresses = []\nfor t in [8, 10, 12, 16]:\n    stresses.append(round(bending_stress(1500, t), 1))\nprint(stresses)"),
+
+    ("md", "### Step 6. Keeping only some items\n\n`append` inside an `if`."),
+    ("code", "loads = [800, 1200, 1500, 2100]\n\nhigh = []\nfor F in loads:\n    if F > 1000:\n        high.append(F)\n"
+             "print(high)"),
+    ("task", "**Task 6.** Build a list of the thicknesses from `[8, 10, 12, 16]` that are OK for F = 1500 N "
+             "(safety factor `355 / stress` at least 1.5).\n\n✓ Expected: `[12, 16]`",
      "# your code here\n",
-     "print(set(r[\"thickness_mm\"] for r in runs))\n"
-     "top3 = sorted(runs, key=lambda r: r[\"stress_MPa\"], reverse=True)[:3]\nfor r in top3:\n    print(r)"),
+     "ok = []\nfor t in [8, 10, 12, 16]:\n    if 355 / bending_stress(1500, t) >= 1.5:\n        ok.append(t)\nprint(ok)"),
+
+    # ---------------------------------------------------------------- Part 2: dictionaries
+    ("md", "## Part 2 — dictionaries\n\n### Step 7. A dictionary: values by name\n\n"
+           "`{key: value, ...}`. You read a value with its **key** in square brackets."),
+    ("code", 'bracket = {"t_mm": 12, "F_N": 1500, "L_mm": 150}\n\nprint(bracket["t_mm"])'),
+    ("task", "**Task 7.** Print the load from `bracket`. Then compute the stress with `bending_stress`, "
+             "taking the load and the thickness from the dictionary.\n\n✓ Expected: `1500` and `234.375`",
+     "# your code here\n",
+     'print(bracket["F_N"])\nprint(bending_stress(bracket["F_N"], bracket["t_mm"]))'),
+
+    ("md", "### Step 8. Adding and changing\n\n`d[\"new key\"] = value` adds; `d[\"existing key\"] = value` changes."),
+    ("code", 'material = {"grade": "S355"}\nmaterial["yield_MPa"] = 355\nprint(material)'),
+    ("task", "**Task 8.** Add the width `\"b_mm\": 40` to `bracket` and change the load to 2000 N. Print `bracket`.\n\n"
+             "✓ Expected: `{'t_mm': 12, 'F_N': 2000, 'L_mm': 150, 'b_mm': 40}`",
+     "# your code here\n",
+     'bracket["b_mm"] = 40\nbracket["F_N"] = 2000\nprint(bracket)'),
+
+    ("md", "### Step 9. A lookup table\n\nA dictionary as a small table: steel grade → yield strength."),
+    ("code", 'yield_MPa = {"S235": 235, "S275": 275, "S355": 355}\n\nprint(yield_MPa["S355"])'),
+    ("task", "**Task 9.** With `grade = \"S275\"`, print its yield strength, and the safety factor for a stress "
+             "of 150 MPa, rounded to 2 decimals.\n\n✓ Expected: `275` and `1.83`",
+     'grade = "S275"\n\n# your code here\n',
+     'grade = "S275"\n\nprint(yield_MPa[grade])\nprint(round(yield_MPa[grade] / 150, 2))'),
+
+    ("md", "### Step 10. A missing key\n\nA key that does not exist gives a `KeyError`. "
+           "Remove the `#` in the cell below, run it and read the last line of the error. Then put the `#` back."),
+    ("code", '# yield_MPa["S460"]'),
+    ("task", "**Task 10.** Check with `in` whether `\"S460\"` is in `yield_MPa`. Then add it with the value 460 "
+             "and print how many grades there are.\n\n✓ Expected: `False`, then `4`",
+     "# your code here\n",
+     'print("S460" in yield_MPa)\nyield_MPa["S460"] = 460\nprint(len(yield_MPa))'),
+
+    ("md", "### Step 11. A loop over a dictionary\n\n`.items()` gives the key **and** the value."),
+    ("code", 'yield_MPa = {"S235": 235, "S275": 275, "S355": 355}\n\nfor grade, fy in yield_MPa.items():\n'
+             '    print(grade, fy)'),
+    ("task", "**Task 11.** The stress is 180 MPa. For each grade, print the grade, the safety factor "
+             "(rounded to 2 decimals) and `\"OK\"` or `\"FAIL\"` (OK = at least 1.5).\n\n"
+             "✓ Expected: `S235 1.31 FAIL`, `S275 1.53 OK`, `S355 1.97 OK`",
+     "# your code here\n",
+     'for grade, fy in yield_MPa.items():\n    sf = fy / 180\n    if sf >= 1.5:\n'
+     '        print(grade, round(sf, 2), "OK")\n    else:\n        print(grade, round(sf, 2), "FAIL")'),
+
+    # ---------------------------------------------------------------- Part 3: list of dicts
+    ("md", "## Part 3 — a table of runs\n\nA list of dictionaries is a table: each dictionary is one **row**, "
+           "the keys are the **columns**.\n\n### Step 12. One row, one value"),
+    ("code", 'runs = [\n    {"run": "R1", "t_mm": 10, "F_N": 1000},\n    {"run": "R2", "t_mm": 12, "F_N": 1500},\n'
+             '    {"run": "R3", "t_mm": 12, "F_N": 2500},\n    {"run": "R4", "t_mm": 16, "F_N": 3000},\n]\n\n'
+             'print(runs[0])\nprint(runs[0]["t_mm"])'),
+    ("task", "**Task 12.** Print the load of the **last** run.\n\n✓ Expected: `3000`",
+     "# your code here\n",
+     'print(runs[-1]["F_N"])'),
+
+    ("md", "### Step 13. A loop over the rows\n\n`run` is one dictionary at a time."),
+    ("code", 'for run in runs:\n    print(run["run"], run["t_mm"])'),
+    ("task", "**Task 13.** For each run, print its name and the load in kN.\n\n"
+             "✓ Expected: `R1 1.0`, `R2 1.5`, `R3 2.5`, `R4 3.0`",
+     "# your code here\n",
+     'for run in runs:\n    print(run["run"], run["F_N"] / 1000)'),
+
+    ("md", "### Step 14. A new column\n\nAdd a key to every row inside the loop."),
+    ("code", 'for run in runs:\n    run["stress_MPa"] = round(bending_stress(run["F_N"], run["t_mm"]), 1)\n\nprint(runs[0])'),
+    ("task", "**Task 14.** Add a column `\"sf\"` to every run: `355 / stress`, rounded to 2 decimals. "
+             "Then print the name and the safety factor of each run.\n\n"
+             "✓ Expected: `R1 1.58`, `R2 1.51`, `R3 0.91`, `R4 1.35`",
+     "# your code here\n",
+     'for run in runs:\n    run["sf"] = round(355 / run["stress_MPa"], 2)\n\nfor run in runs:\n    print(run["run"], run["sf"])'),
+
+    ("md", "### Step 15. Filtering rows"),
+    ("task", "**Task 15.** Build a list of the **names** of the runs with a safety factor below 1.5.\n\n"
+             "✓ Expected: `['R3', 'R4']`",
+     "# your code here\n",
+     'weak = []\nfor run in runs:\n    if run["sf"] < 1.5:\n        weak.append(run["run"])\nprint(weak)'),
+
+    ("md", "### Step 16. A statistic over a column"),
+    ("task", "**Task 16.** Compute the mean stress of all runs, rounded to 1 decimal. "
+             "Hint: first build a list of the stresses, then `sum` / `len`.\n\n✓ Expected: `278.4`",
+     "# your code here\n",
+     'stresses = []\nfor run in runs:\n    stresses.append(run["stress_MPa"])\nprint(round(sum(stresses) / len(stresses), 1))'),
+
+    ("md", "### Step 17. Coming soon: pandas\n\nJust run it. pandas shows the same list of dictionaries as a "
+           "**table**. Steps 13–16 become one line each — from Session 6."),
+    ("code", 'import pandas as pd\n\ntable = pd.DataFrame(runs)\ntable'),
+    ("code", 'table["stress_MPa"].mean()'),
+
+    # ---------------------------------------------------------------- Part 4: extra
+    ("md", "## Part 4 — extra (optional)"),
+    ("task", "**Extra 1.** For each run, print its name and a list of the steel grades from `yield_MPa` that "
+             "give a safety factor of at least 1.5.\n\n"
+             "✓ Expected: `R1 ['S355']`, `R2 ['S355']`, `R3 []`, `R4 []`",
+     "# your code here\n",
+     'for run in runs:\n    good = []\n    for grade, fy in yield_MPa.items():\n'
+     '        if fy / run["stress_MPa"] >= 1.5:\n            good.append(grade)\n    print(run["run"], good)'),
+    ("task", "**Extra 2.** A short way to build a list: `[expression for item in a_list]` "
+             "(a *list comprehension*). Build the list of all thicknesses this way.\n\n"
+             "✓ Expected: `[10, 12, 12, 16]`",
+     "# your code here\n",
+     'print([run["t_mm"] for run in runs])'),
+    ("task", "**Extra 3.** Make a dictionary that maps each run name to its stress, e.g. "
+             "`{'R1': 225.0, ...}`. Then print the stress of R3 from it.\n\n✓ Expected: `390.6`",
+     "# your code here\n",
+     'stress_by_run = {}\nfor run in runs:\n    stress_by_run[run["run"]] = run["stress_MPa"]\nprint(stress_by_run["R3"])'),
 ]))
 
 # --------------------------------------------------------------------------- Session 4
