@@ -70,7 +70,48 @@ S.append(("session01-basics", "Python language basics", [
      "# your code here\n",
      "delta_mm = 4 * F * L ** 3 / (E * b * t ** 3)\nsf = 355 / sigma_MPa\n"
      "print(f\"deflection = {delta_mm:.3f} mm, safety factor = {sf:.2f}\")"),
-    ("md", "## Part 2 — values from a file\n\nValues read from files arrive as **text**."),
+    ("md", "## Part 2 — data types and what you can do with them\n\n"
+           "The type of a value decides which operations work on it. Python counts positions **from 0**."),
+    ("code", 'grade = "S355J2"                           # str: steel grade\n'
+             'loads_N = [1200, 1500, 900, 2100, 1500]    # list: measured loads, N\n'
+             'dims_mm = (40, 12, 150)                    # tuple: b, t, L in mm'),
+    ("task", "**1. Slicing.** From `grade` take the yield strength `\"355\"` with a slice and turn it into an `int`. "
+             "Then take the quality class `\"J2\"`. Check with `type()`.",
+     "# your code here\n",
+     'yield_MPa = int(grade[1:4])     # positions 1, 2, 3 — stop (4) not included\n'
+     'quality = grade[4:]             # from 4 to the end\n'
+     'print(yield_MPa, quality, type(yield_MPa), type(quality))'),
+    ("task", "**2. Strings.** Someone typed the grade by hand as `\"  s355j2 \"`. "
+             "Clean it with string methods so that it equals `grade`. Is `\"J2\"` in it?",
+     'raw = "  s355j2 "\n\n# your code here\n',
+     'raw = "  s355j2 "\n\nclean = raw.strip().upper()\nprint(clean, clean == grade, "J2" in clean)'),
+    ("task", "**3. Lists.** Print the number of loads, the first and the last one, the largest, "
+             "and the mean load rounded to 1 decimal (`sum` / `len`). Then a new measurement of 1800 N arrives: "
+             "add it to the list and print the loads sorted from the largest.",
+     "# your code here\n",
+     'print(len(loads_N), loads_N[0], loads_N[-1], max(loads_N))\n'
+     'mean_N = sum(loads_N) / len(loads_N)\nprint(round(mean_N, 1))\n\n'
+     'loads_N.append(1800)\nprint(sorted(loads_N, reverse=True))'),
+    ("task", "**4. `in` and booleans.** Was a load of 2100 N measured? Was 1000 N **not** measured? "
+             "Is the largest load above 2000 N **and** the smallest above 500 N?",
+     "# your code here\n",
+     'print(2100 in loads_N, 1000 not in loads_N)\nprint(max(loads_N) > 2000 and min(loads_N) > 500)'),
+    ("task", "**5. Tuples.** Unpack `dims_mm` into `b, t, L` in one line and compute the bending stress "
+             "for the largest load. What happens if you try `dims_mm[1] = 15`? Write it in a text cell.",
+     "# your code here\n",
+     'b, t, L = dims_mm\nsigma_max_MPa = 6 * max(loads_N) * L / (b * t ** 2)\n'
+     'print(f"sigma = {sigma_max_MPa:.1f} MPa")'),
+    ("answer", "`dims_mm[1] = 15` stops with `TypeError: 'tuple' object does not support item assignment` — "
+               "a tuple cannot be changed after it is created."),
+    ("task", "**6. Two labels, one list.** Run the cell below. Before you run it, predict what `print(loads_N)` shows. "
+             "Then fix the first line so that `loads_N` stays unchanged.",
+     'loads_backup = loads_N\nloads_backup.append(0)\nprint(loads_N)\n',
+     'loads_backup = loads_N             # NOT a copy: a second label\nloads_backup.append(0)\n'
+     'print(loads_N)                     # the 0 is here too\n\n'
+     'loads_N = [1200, 1500, 900, 2100, 1500, 1800]   # start again\n'
+     'loads_backup = loads_N.copy()      # a real copy\nloads_backup.append(0)\n'
+     'print(loads_N, loads_backup)'),
+    ("md", "## Part 3 — values from a file\n\nValues read from files arrive as **text**."),
     ("task", "**1.** The thickness comes as `\"12\"` and the load as `\"1,5 kN\"`. "
              "Convert both to numbers in mm and N (hint: `.replace(\",\", \".\")`, then `* 1000`).",
      't_text = "12"\nload_text = "1,5 kN"\n\n# your code here\n',
