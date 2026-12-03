@@ -505,6 +505,10 @@ This is the source of many "my original data changed by itself" surprises — in
 When you want an independent copy, say so with `.copy()`.
 :::
 
+## What happened: move the label or change the object? [пересунути мітку чи змінити об'єкт?]{.ua}
+
+![](images/s01-labels-objects.svg){fig-alt="Step 1: loads_a and loads_b point to one list. Step 2: append through loads_b changes that list, so loads_a sees 9999. Step 3: loads_c is a copy, a separate list. Below: with numbers, b = 10 moves the label b to a new value; a still points to 5." width="100%"}
+
 ## Practice [15 min]{.time}
 
 ::: {.exercise}
