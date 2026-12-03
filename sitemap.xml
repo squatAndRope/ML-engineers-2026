@@ -58,27 +58,31 @@
   </url>
   <url>
     <loc>https://squatAndRope.github.io/ML-engineers-2026/index.html</loc>
-    <lastmod>2026-12-03T20:21:23.020Z</lastmod>
+    <lastmod>2026-12-03T20:26:17.173Z</lastmod>
   </url>
   <url>
-    <loc>https://squatAndRope.github.io/ML-engineers-2026/extra-git.html</loc>
-    <lastmod>2026-12-03T20:01:07.001Z</lastmod>
-  </url>
-  <url>
-    <loc>https://squatAndRope.github.io/ML-engineers-2026/extra-data-fundamentals.html</loc>
-    <lastmod>2026-12-03T20:06:42.313Z</lastmod>
-  </url>
-  <url>
-    <loc>https://squatAndRope.github.io/ML-engineers-2026/data.html</loc>
-    <lastmod>2026-11-22T20:18:11.978Z</lastmod>
+    <loc>https://squatAndRope.github.io/ML-engineers-2026/extra-numpy.html</loc>
+    <lastmod>2026-12-03T20:21:23.019Z</lastmod>
   </url>
   <url>
     <loc>https://squatAndRope.github.io/ML-engineers-2026/extra-environment.html</loc>
     <lastmod>2026-12-03T17:33:17.648Z</lastmod>
   </url>
   <url>
-    <loc>https://squatAndRope.github.io/ML-engineers-2026/extra-numpy.html</loc>
-    <lastmod>2026-12-03T20:21:23.019Z</lastmod>
+    <loc>https://squatAndRope.github.io/ML-engineers-2026/data.html</loc>
+    <lastmod>2026-11-22T20:18:11.978Z</lastmod>
+  </url>
+  <url>
+    <loc>https://squatAndRope.github.io/ML-engineers-2026/extra-data-fundamentals.html</loc>
+    <lastmod>2026-12-03T20:06:42.313Z</lastmod>
+  </url>
+  <url>
+    <loc>https://squatAndRope.github.io/ML-engineers-2026/extra-git.html</loc>
+    <lastmod>2026-12-03T20:01:07.001Z</lastmod>
+  </url>
+  <url>
+    <loc>https://squatAndRope.github.io/ML-engineers-2026/extra-pandas.html</loc>
+    <lastmod>2026-12-03T20:26:17.171Z</lastmod>
   </url>
   <url>
     <loc>https://squatAndRope.github.io/ML-engineers-2026/session01-basics.html</loc>
@@ -97,8 +101,8 @@
     <lastmod>2026-12-03T20:05:40.966Z</lastmod>
   </url>
   <url>
-    <loc>https://squatAndRope.github.io/ML-engineers-2026/session09-pandas.html</loc>
-    <lastmod>2026-12-01T17:14:40.425Z</lastmod>
+    <loc>https://squatAndRope.github.io/ML-engineers-2026/session09-data-quality1.html</loc>
+    <lastmod>2026-12-03T20:27:55.408Z</lastmod>
   </url>
   <url>
     <loc>https://squatAndRope.github.io/ML-engineers-2026/session11-reshaping.html</loc>
