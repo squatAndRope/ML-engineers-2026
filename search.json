@@ -11,7 +11,7 @@
     "href": "toolbox.html#the-words-we-use",
     "title": "Tools and terms",
     "section": "The words we use",
-    "text": "The words we use\n\n\n\n\n\n\n\nTerm\nWhat it is\n\n\n\n\nPython\nA programming language and the program (the interpreter (інтерпретатор)) that runs code written in it. When we say “install Python”, we mean this program.\n\n\nscript (.py) (скрипт)\nA plain text file with Python code. You run it as a whole: python bracket.py.\n\n\nnotebook (.ipynb) (блокнот)\nA file with cells of code, text and results saved together. Opens in Google Colab, Jupyter Lab and VS Code. Our practice files are notebooks.\n\n\nJupyter / Jupyter Lab\nA program that opens notebooks in your browser and runs them on your own computer.\n\n\nGoogle Colab\nGoogle’s website for notebooks: Python runs on Google’s computers, you install nothing. Needs a Google account.\n\n\nVS Code (Visual Studio Code)\nA free code editor (редактор коду): you write .py files and notebooks in it, and it has a built-in terminal. VS Code is not Python — it uses the Python installed on your computer.\n\n\nterminal (термінал)\nA window where you type commands instead of clicking. Also called command line (командний рядок).\n\n\nshell (командна оболонка)\nThe program inside the terminal that understands your commands. Different systems use different shells (below).\n\n\nbash / zsh\nThe usual shells on Linux (bash) and macOS (zsh). Their basic commands are the same.\n\n\nPowerShell\nThe usual shell on Windows. Many commands look like bash (cd, ls, pwd), some differ — see the table below.\n\n\nCommand Prompt (cmd)\nThe old Windows shell. In this course use PowerShell instead.\n\n\nfolder / directory (каталог)\nThe same thing. In the terminal you are always “in” one folder: the working directory (робочий каталог).\n\n\npath (шлях)\nThe address of a file: data/bracket.csv (relative to the working directory) or C:\\Users\\olena\\ml-course\\data\\bracket.csv (absolute).\n\n\npackage (пакет)\nAn add-on for Python, e.g. NumPy, pandas, Matplotlib. Installed with pip.\n\n\nvirtual environment (віртуальне середовище)\nA folder (.venv) with its own Python and packages for one project (Session 5).\n\n\nGit / GitHub\nVersion control (контроль версій) for your code (Session 6); GitHub keeps a copy online."
+    "text": "The words we use\n\n\n\nTerm\nWhat it is\n\n\n\n\nPython\nA programming language and the program (the interpreter (інтерпретатор)) that runs code written in it. When we say “install Python”, we mean this program.\n\n\nscript (.py) (скрипт)\nA plain text file with Python code. You run it as a whole: python bracket.py.\n\n\nnotebook (.ipynb) (блокнот)\nA file with cells of code, text and results saved together. Opens in Google Colab, Jupyter Lab and VS Code. Our practice files are notebooks.\n\n\nJupyter / Jupyter Lab\nA program that opens notebooks in your browser and runs them on your own computer.\n\n\nGoogle Colab\nGoogle’s website for notebooks: Python runs on Google’s computers, you install nothing. Needs a Google account.\n\n\nVS Code (Visual Studio Code)\nA free code editor (редактор коду): you write .py files and notebooks in it, and it has a built-in terminal. VS Code is not Python — it uses the Python installed on your computer.\n\n\nterminal (термінал)\nA window where you type commands instead of clicking. Also called command line (командний рядок).\n\n\nshell (командна оболонка)\nThe program inside the terminal that understands your commands. Different systems use different shells (below).\n\n\nbash / zsh\nThe usual shells on Linux (bash) and macOS (zsh). Their basic commands are the same.\n\n\nPowerShell\nThe usual shell on Windows. Many commands look like bash (cd, ls, pwd), some differ — see the table below.\n\n\nCommand Prompt (cmd)\nThe old Windows shell. In this course use PowerShell instead.\n\n\nfolder / directory (каталог)\nThe same thing. In the terminal you are always “in” one folder: the working directory (робочий каталог).\n\n\npath (шлях)\nThe address of a file: data/bracket.csv (relative to the working directory) or C:\\Users\\olena\\ml-course\\data\\bracket.csv (absolute).\n\n\npackage (пакет)\nAn add-on for Python, e.g. NumPy, pandas, Matplotlib. Installed with pip.\n\n\nvirtual environment (віртуальне середовище)\nA folder (.venv) with its own Python and packages for one project (see the extra slides).\n\n\nGit / GitHub\nVersion control (контроль версій) for your code (Session 6); GitHub keeps a copy online."
   },
   {
     "objectID": "toolbox.html#which-terminal-do-i-have",
@@ -1257,7 +1257,14 @@
     "href": "index.html#calendar",
     "title": "Python & Data for Engineers",
     "section": "Calendar",
-    "text": "Calendar\n\n\n\n#\nDate\nTopic\nSlides\nNotebook\n\n\n\n\n1\nTue 1 Dec 2026\n1.1 Language basics\nopen PDF\nColab .ipynb solutions\n\n\n2\nThu 3 Dec 2026\n1.2 Control flow and functions\nopen PDF\nColab .ipynb solutions\n\n\n3\nTue 8 Dec 2026\n1.3 Lists and dictionaries\nopen PDF\nColab .ipynb solutions\n\n\n4\nThu 10 Dec 2026\n1.4 Practice and reading errors\nopen PDF\nColab .ipynb solutions\n\n\n5\nTue 15 Dec 2026\n1.5 Environment and reproducibility\nopen PDF\nColab .ipynb solutions\n\n\n6\nThu 17 Dec 2026\n2.1 Version control (Git)\nopen PDF\nColab .ipynb solutions\n\n\n\n20 Dec – 4 Jan\nChristmas break\n\n\n\n\n7\nTue 5 Jan 2027\n2.2 Data fundamentals\nopen PDF\nColab .ipynb solutions\n\n\n8\nThu 7 Jan 2027\n2.3 NumPy\nopen PDF\nColab .ipynb solutions\n\n\n9\nTue 12 Jan 2027\n2.4 pandas: loading and inspecting data\nopen PDF\nColab .ipynb solutions\n\n\n10\nThu 14 Jan 2027\n2.5 Data quality\nopen PDF\nColab .ipynb solutions\n\n\n11\nTue 19 Jan 2027\n2.6 Reshaping and aggregation\nopen PDF\nColab .ipynb solutions\n\n\n12\nThu 21 Jan 2027\n2.7 Exploratory analysis\nopen PDF\nColab .ipynb solutions\n\n\n13\nTue 26 Jan 2027\n2.8 Visualisation\nopen PDF\nColab .ipynb solutions\n\n\n14\nThu 28 Jan 2027\nModules 1–2 workshop: from raw export to findings\nopen PDF\nColab .ipynb solutions\n\n\n15\nTue 2 Feb 2027\n3.1 Introduction to machine learning\ndraft PDF\n\n\n\n16\nThu 4 Feb 2027\n3.2 Regression, linear regression\ndraft PDF\n\n\n\n17\nTue 9 Feb 2027\n3.3 Classification, logistic regression · Case 1 issued\ndraft PDF\n\n\n\n18\nThu 11 Feb 2027\n3.4 Model validation, regularisation\ndraft PDF\n\n\n\n19\nTue 16 Feb 2027\n3.5 Decision trees and ensembles\ndraft PDF\n\n\n\n20\nThu 18 Feb 2027\n3.6 Unsupervised learning\ndraft PDF\n\n\n\n21\nTue 23 Feb 2027\nCase 1 review\ndraft PDF\n\n\n\n22\nThu 25 Feb 2027\n4.1 Introduction to neural networks · Case 2 issued\ndraft PDF\n\n\n\n23\nTue 2 Mar 2027\n4.2 Neural network architectures and layers\ndraft PDF\n\n\n\n24\nThu 4 Mar 2027\n4.3 Optimisation and training diagnostics\ndraft PDF\n\n\n\n25\nTue 9 Mar 2027\n4.4 Physics-informed ML (PINNs)\ndraft PDF\n\n\n\n26\nThu 11 Mar 2027\nCase 2 defence\ndraft PDF\n\n\n\n\nCourse datasets are described on the Data page."
+    "text": "Calendar\n\n\n\n#\nDate\nTopic\nSlides\nNotebook\n\n\n\n\n1\nTue 1 Dec 2026\n1.1 Language basics\nopen PDF\nColab .ipynb solutions\n\n\n2\nThu 3 Dec 2026\n1.2 Control flow and functions\nopen PDF\nColab .ipynb solutions\n\n\n3\nTue 8 Dec 2026\n1.3 Lists and dictionaries\nopen PDF\nColab .ipynb solutions\n\n\n4\nThu 10 Dec 2026\n1.4 Practice and reading errors\nopen PDF\nColab .ipynb solutions\n\n\n5\nTue 15 Dec 2026\n1.5 NumPy: one calculation for many values\nopen PDF\nColab .ipynb solutions\n\n\n6\nThu 17 Dec 2026\n2.1 Version control (Git)\nopen PDF\nColab .ipynb solutions\n\n\n\n20 Dec – 4 Jan\nChristmas break\n\n\n\n\n7\nTue 5 Jan 2027\n2.2 Data fundamentals\nopen PDF\nColab .ipynb solutions\n\n\n8\nThu 7 Jan 2027\n2.3 NumPy\nopen PDF\nColab .ipynb solutions\n\n\n9\nTue 12 Jan 2027\n2.4 pandas: loading and inspecting data\nopen PDF\nColab .ipynb solutions\n\n\n10\nThu 14 Jan 2027\n2.5 Data quality\nopen PDF\nColab .ipynb solutions\n\n\n11\nTue 19 Jan 2027\n2.6 Reshaping and aggregation\nopen PDF\nColab .ipynb solutions\n\n\n12\nThu 21 Jan 2027\n2.7 Exploratory analysis\nopen PDF\nColab .ipynb solutions\n\n\n13\nTue 26 Jan 2027\n2.8 Visualisation\nopen PDF\nColab .ipynb solutions\n\n\n14\nThu 28 Jan 2027\nModules 1–2 workshop: from raw export to findings\nopen PDF\nColab .ipynb solutions\n\n\n15\nTue 2 Feb 2027\n3.1 Introduction to machine learning\ndraft PDF\n\n\n\n16\nThu 4 Feb 2027\n3.2 Regression, linear regression\ndraft PDF\n\n\n\n17\nTue 9 Feb 2027\n3.3 Classification, logistic regression · Case 1 issued\ndraft PDF\n\n\n\n18\nThu 11 Feb 2027\n3.4 Model validation, regularisation\ndraft PDF\n\n\n\n19\nTue 16 Feb 2027\n3.5 Decision trees and ensembles\ndraft PDF\n\n\n\n20\nThu 18 Feb 2027\n3.6 Unsupervised learning\ndraft PDF\n\n\n\n21\nTue 23 Feb 2027\nCase 1 review\ndraft PDF\n\n\n\n22\nThu 25 Feb 2027\n4.1 Introduction to neural networks · Case 2 issued\ndraft PDF\n\n\n\n23\nTue 2 Mar 2027\n4.2 Neural network architectures and layers\ndraft PDF\n\n\n\n24\nThu 4 Mar 2027\n4.3 Optimisation and training diagnostics\ndraft PDF\n\n\n\n25\nTue 9 Mar 2027\n4.4 Physics-informed ML (PINNs)\ndraft PDF\n\n\n\n26\nThu 11 Mar 2027\nCase 2 defence\ndraft PDF"
+  },
+  {
+    "objectID": "index.html#extra-materials",
+    "href": "index.html#extra-materials",
+    "title": "Python & Data for Engineers",
+    "section": "Extra materials",
+    "text": "Extra materials\nOutside the session plan, for self-study.\n\n\n\nTopic\nSlides\nNotebook\n\n\n\n\nYour Python environment: terminal, virtual environment, reproducibility\nopen PDF\nColab .ipynb solutions\n\n\n\nCourse datasets are described on the Data page."
   },
   {
     "objectID": "data.html",
@@ -1265,6 +1272,125 @@
     "title": "Course data",
     "section": "",
     "text": "All examples use one engineering object: a welded cantilever bracket (length 150 mm, width 40 mm, steel S355). Each row is one parametric calculation.\n\n\n\nFile\nWhat it is\nUsed in\n\n\n\n\nbracket.csv\n300 clean calculation runs\n2.2 – 2.8\n\n\nbracket_raw.csv\nthe same runs as a messy export (; separator, decimal commas, gaps, errors)\n2.5\n\n\nbracket_loadcases.csv\nstress for three load cases in wide format\n2.6\n\n\nmaterials.csv\nyield strength of three steel grades\n2.6\n\n\n\nColumns of bracket.csv\n\n\n\n\n\n\n\n\nColumn\nMeaning\nUnit\n\n\n\n\nrun_id\ncalculation ID\n–\n\n\nthickness_mm\nplate thickness t\nmm\n\n\nfillet_radius_mm\nweld fillet radius r\nmm\n\n\nload_N\ntip load F\nN\n\n\nE_GPa\nmodulus of elasticity E\nGPa\n\n\nmax_stress_MPa\nmaximum stress at the weld (incl. fillet stress concentration)\nMPa\n\n\ndeflection_mm\ntip deflection\nmm\n\n\nsafety_factor\nyield strength / max stress\n–\n\n\n\nIn Colab or Jupyter you can read a file directly from this site, for example:\nimport pandas as pd\nurl = \"https://squatandrope.github.io/ML-engineers-2026/data/bracket.csv\"\ndf = pd.read_csv(url)\nThe data come from a simplified analytical model (scripts/make_data.py), so you can check every result by hand. Later in the course you can swap in your own calculations."
+  },
+  {
+    "objectID": "extra-environment.html#today",
+    "href": "extra-environment.html#today",
+    "title": "Your Python environment and reproducibility",
+    "section": "Today",
+    "text": "Today\n\n\nWhere Python lives: interpreter, packages, environments\nThe terminal\nSetting up the course environment (one script)\nNotebooks vs scripts, Jupyter Lab and VS Code\nReproducibility (відтворюваність): versions, seeds, paths, restart-and-run-all"
+  },
+  {
+    "objectID": "extra-environment.html#why-this-matters",
+    "href": "extra-environment.html#why-this-matters",
+    "title": "Your Python environment and reproducibility",
+    "section": "Why this matters",
+    "text": "Why this matters\nA calculation report states the code, its version and the input files. A Python analysis needs the same:\n\nwhich Python and which package versions?\nwhich data file, from which folder?\ndoes it give the same numbers when someone else runs it — or when you run it in a year?"
+  },
+  {
+    "objectID": "extra-environment.html#what-is-actually-installed",
+    "href": "extra-environment.html#what-is-actually-installed",
+    "title": "Your Python environment and reproducibility",
+    "section": "What is actually installed?",
+    "text": "What is actually installed?\n\nPython interpreter — the program that runs your code (python)\npackages — extra libraries: NumPy, pandas, Matplotlib, scikit-learn, …\npip — installs packages: pip install pandas\nvirtual environment (віртуальне середовище) — a separate folder with its own Python + packages for one project\n\n\nWhy separate environments? Project A needs pandas 2.1, project B needs 2.2. Without environments one of them breaks. With them, each project has exactly what it was tested with — the same idea as recording the solver version in a calculation report."
+  },
+  {
+    "objectID": "extra-environment.html#the-terminal",
+    "href": "extra-environment.html#the-terminal",
+    "title": "Your Python environment and reproducibility",
+    "section": "The terminal",
+    "text": "The terminal\n\n\n\nWindows (PowerShell)\nmacOS / Linux\nWhat it does\n\n\n\n\ncd folder\ncd folder\ngo into a folder\n\n\ncd ..\ncd ..\ngo one level up\n\n\ndir\nls\nlist files\n\n\npwd\npwd\nwhere am I?\n\n\nmkdir name\nmkdir name\nnew folder\n\n\n\n\nyou type a command, press Enter, read the answer\nTab completes names; ↑ repeats the previous command"
+  },
+  {
+    "objectID": "extra-environment.html#setting-up-the-course-environment",
+    "href": "extra-environment.html#setting-up-the-course-environment",
+    "title": "Your Python environment and reproducibility",
+    "section": "Setting up the course environment",
+    "text": "Setting up the course environment\n\ninstall Python 3.12 from python.org (Windows: tick Add python.exe to PATH)\ncreate a folder for the course, e.g. ml-course\ndownload the setup script from the course site and run it in that folder:\n\n# Windows (PowerShell)\npowershell -ExecutionPolicy Bypass -File setup_env.ps1\n\n# macOS / Linux\nbash setup_env.sh\nThe script creates .venv, installs all course packages and registers a Jupyter kernel."
+  },
+  {
+    "objectID": "extra-environment.html#using-the-environment",
+    "href": "extra-environment.html#using-the-environment",
+    "title": "Your Python environment and reproducibility",
+    "section": "Using the environment",
+    "text": "Using the environment\n# activate (every time you open a new terminal)\n.venv\\Scripts\\Activate.ps1        # Windows\nsource .venv/bin/activate         # macOS / Linux\n\npython --version                  # Python 3.12.x\npython -c \"import pandas; print(pandas.__version__)\"\njupyter lab                       # opens in the browser\n\n(.venv) at the start of the prompt = the environment is active\nno admin rights or problems with installing? Google Colab works for the whole course"
+  },
+  {
+    "objectID": "extra-environment.html#installing-and-removing-packages",
+    "href": "extra-environment.html#installing-and-removing-packages",
+    "title": "Your Python environment and reproducibility",
+    "section": "Installing and removing packages",
+    "text": "Installing and removing packages\npip install scipy                 # newest version\npip install \"pandas==2.2.3\"       # an exact version\npip list                          # what is installed\npip show pandas                   # details of one package\npip uninstall scipy\n\nInstall into the active environment only. If pip installs “somewhere else”, check python -m pip --version — it shows which Python it belongs to."
+  },
+  {
+    "objectID": "extra-environment.html#notebook-or-script",
+    "href": "extra-environment.html#notebook-or-script",
+    "title": "Your Python environment and reproducibility",
+    "section": "Notebook or script?",
+    "text": "Notebook or script?\n\n\nNotebook .ipynb\n\nexplore, try, plot, explain\ncode + results + text together\ndanger: cells run in any order\n\n\nScript / module .py\n\nchecked, reusable code\nruns top to bottom, the same every time\npython analysis.py\n\n\nTypical workflow: explore in a notebook → move what works into .py → import it back.\nEditors: Jupyter Lab (notebooks) · VS Code (both, with Python and Jupyter extensions)"
+  },
+  {
+    "objectID": "extra-environment.html#your-turn-10-min",
+    "href": "extra-environment.html#your-turn-10-min",
+    "title": "Your Python environment and reproducibility",
+    "section": "Your turn 10 min",
+    "text": "Your turn 10 min\n\nOpen in Colab\n\nInstall Python 3.12 and run the setup script (or open Colab if this fails — we fix installations after the session).\nStart jupyter lab, create a notebook, select the kernel Python (ML engineers).\nRun import numpy, pandas, matplotlib; print(pandas.__version__).\nCopy your bracket.py into the course folder and import it in the notebook."
+  },
+  {
+    "objectID": "extra-environment.html#pinned-versions",
+    "href": "extra-environment.html#pinned-versions",
+    "title": "Your Python environment and reproducibility",
+    "section": "1. Pinned versions",
+    "text": "1. Pinned versions\npip freeze &gt; requirements.txt     # exact versions of everything installed\npip install -r requirements.txt   # recreate on another machine\n\nimport sys, numpy, pandas\nprint(sys.version.split()[0], numpy.__version__, pandas.__version__)\n\n3.12.3 2.5.1 3.0.3\n\n\n\nThe case “model passport (паспорт моделі)” in Module 3 asks for package versions. pip freeze is where you get them."
+  },
+  {
+    "objectID": "extra-environment.html#random-seeds",
+    "href": "extra-environment.html#random-seeds",
+    "title": "Your Python environment and reproducibility",
+    "section": "2. Random seeds",
+    "text": "2. Random seeds\n\nimport numpy as np\n\nprint(np.random.default_rng().normal(size=3).round(3))   # different every run\nrng = np.random.default_rng(42)\nprint(rng.normal(size=3).round(3))                       # the same every run\n\n[-1.152  0.397 -0.449]\n[ 0.305 -1.04   0.75 ]\n\n\n\ntrain / test splits, sampling and neural-network training all use random numbers\nfix the seed and record it — otherwise nobody (you included) can repeat the result"
+  },
+  {
+    "objectID": "extra-environment.html#relative-paths",
+    "href": "extra-environment.html#relative-paths",
+    "title": "Your Python environment and reproducibility",
+    "section": "3. Relative paths",
+    "text": "3. Relative paths\npd.read_csv(r\"C:\\Users\\Olena\\Desktop\\new\\bracket_final2.csv\")  # only on this PC\npd.read_csv(\"data/bracket.csv\")                                 # any computer\n\nkeep one project folder: data/, notebooks/, bracket.py, requirements.txt\npaths relative to the project folder work on any computer"
+  },
+  {
+    "objectID": "extra-environment.html#restart-and-run-all",
+    "href": "extra-environment.html#restart-and-run-all",
+    "title": "Your Python environment and reproducibility",
+    "section": "4. Restart and run all",
+    "text": "4. Restart and run all\n\na notebook remembers variables from cells you deleted or ran out of order\nbefore you trust or share a result: Kernel → Restart Kernel and Run All Cells (Colab: Runtime → Restart and run all)\nif it fails or gives different numbers — the notebook was not reproducible\n\n\n# after a restart: `yield_MPa` came from a cell that was deleted long ago\nstress_MPa = 6 * 1500 * 150 / (40 * 12 ** 2)\nsf = yield_MPa / stress_MPa\n\n\n---------------------------------------------------------------------------\nNameError                                 Traceback (most recent call last)\nCell In[3], line 3\n      1 # after a restart: `yield_MPa` came from a cell that was deleted long ago\n      2 stress_MPa = 6 * 1500 * 150 / (40 * 12 ** 2)\n----&gt; 3 sf = yield_MPa / stress_MPa\n\nNameError: name 'yield_MPa' is not defined"
+  },
+  {
+    "objectID": "extra-environment.html#a-reproducibility-checklist",
+    "href": "extra-environment.html#a-reproducibility-checklist",
+    "title": "Your Python environment and reproducibility",
+    "section": "A reproducibility checklist",
+    "text": "A reproducibility checklist\n\n\n\n\nQuestion\n\n\n\n\n☐\nIs there a requirements.txt with exact versions?\n\n\n☐\nAre all random seeds fixed and written down?\n\n\n☐\nAre all paths relative to the project folder?\n\n\n☐\nDoes Restart and run all finish without errors?\n\n\n☐\nIs the data file named and described (source, date)?"
+  },
+  {
+    "objectID": "extra-environment.html#practice-25-min",
+    "href": "extra-environment.html#practice-25-min",
+    "title": "Your Python environment and reproducibility",
+    "section": "Practice 25 min",
+    "text": "Practice 25 min\n\nOpen in Colab\n\nCreate the project structure data/, notebooks/, bracket.py.\nIn a notebook: load data/bracket.csv with the csv module (Session 4) using a relative path.\nDraw 20 random loads between 500 and 3000 N with np.random.default_rng(seed); compute the mean stress. Run twice with and without a seed — compare.\npip freeze &gt; requirements.txt.\nRestart and run all. Fix whatever breaks."
+  },
+  {
+    "objectID": "extra-environment.html#summary",
+    "href": "extra-environment.html#summary",
+    "title": "Your Python environment and reproducibility",
+    "section": "Summary",
+    "text": "Summary\n\neach project gets its own virtual environment; pip freeze records versions\nnotebooks to explore, .py files for checked code\nfix random seeds, use relative paths\nRestart and run all before you trust a notebook\n\nSee also: the extra slides on version control (контроль версій) with Git."
+  },
+  {
+    "objectID": "extra-environment.html#practice-at-home-1-h",
+    "href": "extra-environment.html#practice-at-home-1-h",
+    "title": "Your Python environment and reproducibility",
+    "section": "Practice at home (~1 h)",
+    "text": "Practice at home (~1 h)\n\nmake sure jupyter lab starts from your environment (or Colab works)\nmove your Session 1–4 exercises into the project folder\ncreate a free account on github.com if you have not yet"
   },
   {
     "objectID": "session01-basics.html#welcome",
@@ -1680,123 +1806,130 @@
     "text": "Practice at home (~45 min)\n\nfinish Parts 1–3 of the notebook; Part 4 if you like\nmake a dictionary for your steel grade or material (yield strength, E, density) and use it in bending_stress and the safety factor\ntry yield_MPa[\"S460\"] and runs[10] and read the errors: we will look at them next time"
   },
   {
-    "objectID": "session05-environment.html#today",
-    "href": "session05-environment.html#today",
-    "title": "Your Python environment and reproducibility",
+    "objectID": "session05-numpy.html#quick-recap",
+    "href": "session05-numpy.html#quick-recap",
+    "title": "NumPy: one calculation for many values",
+    "section": "Quick recap",
+    "text": "Quick recap\n\nfor t in [8, 10, 12]:\n    sigma = 6 * 1500 * 150 / (40 * t ** 2)\n    print(f\"t = {t} mm: {sigma:.1f} MPa\")\n\nt = 8 mm: 527.3 MPa\nt = 10 mm: 337.5 MPa\nt = 12 mm: 234.4 MPa\n\n\n\nLast time: reading errors, f-strings, import math. Today: the same calculation for many values without a loop."
+  },
+  {
+    "objectID": "session05-numpy.html#today",
+    "href": "session05-numpy.html#today",
+    "title": "NumPy: one calculation for many values",
     "section": "Today",
-    "text": "Today\n\n\nWhere Python lives: interpreter, packages, environments\nThe terminal\nSetting up the course environment (one script)\nNotebooks vs scripts, Jupyter Lab and VS Code\nReproducibility (відтворюваність): versions, seeds, paths, restart-and-run-all"
+    "text": "Today\n\n\nArrays: one calculation for all values\nMaking values and statistics\nSelecting with a condition\n\n\nNumPy is the base of pandas: a pandas column is a NumPy array."
   },
   {
-    "objectID": "session05-environment.html#why-this-matters",
-    "href": "session05-environment.html#why-this-matters",
-    "title": "Your Python environment and reproducibility",
-    "section": "Why this matters",
-    "text": "Why this matters\nA calculation report states the code, its version and the input files. A Python analysis needs the same:\n\nwhich Python and which package versions?\nwhich data file, from which folder?\ndoes it give the same numbers when someone else runs it — or when you run it in a year?"
+    "objectID": "session05-numpy.html#why-numpy-масив",
+    "href": "session05-numpy.html#why-numpy-масив",
+    "title": "NumPy: one calculation for many values",
+    "section": "Why NumPy? масив",
+    "text": "Why NumPy? масив\n\n\nA list: a loop for everything\nloads = [800, 1200, 1500]\nloads_kN = []\nfor F in loads:\n    loads_kN.append(F / 1000)\n\nA NumPy array: one line\nloads = np.array([800, 1200, 1500])\nloads_kN = loads / 1000\n\n\nan array (масив) is like a list of numbers, but arithmetic works on every item at once\nalso much faster for thousands of values"
   },
   {
-    "objectID": "session05-environment.html#what-is-actually-installed",
-    "href": "session05-environment.html#what-is-actually-installed",
-    "title": "Your Python environment and reproducibility",
-    "section": "What is actually installed?",
-    "text": "What is actually installed?\n\nPython interpreter — the program that runs your code (python)\npackages — extra libraries: NumPy, pandas, Matplotlib, scikit-learn, …\npip — installs packages: pip install pandas\nvirtual environment (віртуальне середовище) — a separate folder with its own Python + packages for one project\n\n\nWhy separate environments? Project A needs pandas 2.1, project B needs 2.2. Without environments one of them breaks. With them, each project has exactly what it was tested with — the same idea as recording the solver version in a calculation report."
+    "objectID": "session05-numpy.html#creating-an-array",
+    "href": "session05-numpy.html#creating-an-array",
+    "title": "NumPy: one calculation for many values",
+    "section": "Creating an array",
+    "text": "Creating an array\n\nimport numpy as np                      # np: the short name everybody uses\n\nloads = np.array([800, 1200, 1500, 2100])\nprint(loads)\nprint(loads / 1000)                     # every item divided\nprint(loads * 1.5)                      # every item multiplied\nprint(loads + 100)\n\n[ 800 1200 1500 2100]\n[0.8 1.2 1.5 2.1]\n[1200. 1800. 2250. 3150.]\n[ 900 1300 1600 2200]\n\n\n\nnp.array(a_list) makes an array from a list"
   },
   {
-    "objectID": "session05-environment.html#the-terminal",
-    "href": "session05-environment.html#the-terminal",
-    "title": "Your Python environment and reproducibility",
-    "section": "The terminal",
-    "text": "The terminal\n\n\n\nWindows (PowerShell)\nmacOS / Linux\nWhat it does\n\n\n\n\ncd folder\ncd folder\ngo into a folder\n\n\ncd ..\ncd ..\ngo one level up\n\n\ndir\nls\nlist files\n\n\npwd\npwd\nwhere am I?\n\n\nmkdir name\nmkdir name\nnew folder\n\n\n\n\nyou type a command, press Enter, read the answer\nTab completes names; ↑ repeats the previous command"
+    "objectID": "session05-numpy.html#a-list-is-not-an-array",
+    "href": "session05-numpy.html#a-list-is-not-an-array",
+    "title": "NumPy: one calculation for many values",
+    "section": "A list is not an array",
+    "text": "A list is not an array\n\nloads_list = [800, 1200]\nloads_arr = np.array([800, 1200])\n\nprint(loads_list * 2)      # the list repeated!\nprint(loads_arr * 2)       # every number doubled\n\n[800, 1200, 800, 1200]\n[1600 2400]\n\n\n\n[800, 1200] / 1000 → TypeError: lists do not do arithmetic. Make an array first."
   },
   {
-    "objectID": "session05-environment.html#setting-up-the-course-environment",
-    "href": "session05-environment.html#setting-up-the-course-environment",
-    "title": "Your Python environment and reproducibility",
-    "section": "Setting up the course environment",
-    "text": "Setting up the course environment\n\ninstall Python 3.12 from python.org (Windows: tick Add python.exe to PATH)\ncreate a folder for the course, e.g. ml-course\ndownload the setup script from the course site and run it in that folder:\n\n# Windows (PowerShell)\npowershell -ExecutionPolicy Bypass -File setup_env.ps1\n\n# macOS / Linux\nbash setup_env.sh\nThe script creates .venv, installs all course packages and registers a Jupyter kernel."
+    "objectID": "session05-numpy.html#our-formula-for-many-thicknesses",
+    "href": "session05-numpy.html#our-formula-for-many-thicknesses",
+    "title": "NumPy: one calculation for many values",
+    "section": "Our formula for many thicknesses",
+    "text": "Our formula for many thicknesses\n\nt = np.array([8, 10, 12, 16])      # mm\n\nsigma = 6 * 1500 * 150 / (40 * t ** 2)\nprint(np.round(sigma, 1))\nprint(np.round(355 / sigma, 2))    # safety factors\n\n[527.3 337.5 234.4 131.8]\n[0.67 1.05 1.51 2.69]\n\n\n\nthe same formula as before, now for four thicknesses at once\nnp.round(array, 1) rounds every item"
   },
   {
-    "objectID": "session05-environment.html#using-the-environment",
-    "href": "session05-environment.html#using-the-environment",
-    "title": "Your Python environment and reproducibility",
-    "section": "Using the environment",
-    "text": "Using the environment\n# activate (every time you open a new terminal)\n.venv\\Scripts\\Activate.ps1        # Windows\nsource .venv/bin/activate         # macOS / Linux\n\npython --version                  # Python 3.12.x\npython -c \"import pandas; print(pandas.__version__)\"\njupyter lab                       # opens in the browser\n\n(.venv) at the start of the prompt = the environment is active\nno admin rights or problems with installing? Google Colab works for the whole course"
+    "objectID": "session05-numpy.html#your-functions-work-with-arrays-too",
+    "href": "session05-numpy.html#your-functions-work-with-arrays-too",
+    "title": "NumPy: one calculation for many values",
+    "section": "Your functions work with arrays too",
+    "text": "Your functions work with arrays too\n\ndef bending_stress(F, t, L=150, b=40):\n    \"\"\"Bending stress of the bracket, MPa (F in N, lengths in mm).\"\"\"\n    return 6 * F * L / (b * t ** 2)\n\nprint(bending_stress(1500, 12))                      # one number\nprint(bending_stress(1500, np.array([10, 12, 16])))  # three thicknesses\n\n234.375\n[337.5       234.375     131.8359375]\n\n\nNo changes to the function: give it an array, get an array back."
   },
   {
-    "objectID": "session05-environment.html#installing-and-removing-packages",
-    "href": "session05-environment.html#installing-and-removing-packages",
-    "title": "Your Python environment and reproducibility",
-    "section": "Installing and removing packages",
-    "text": "Installing and removing packages\npip install scipy                 # newest version\npip install \"pandas==2.2.3\"       # an exact version\npip list                          # what is installed\npip show pandas                   # details of one package\npip uninstall scipy\n\nInstall into the active environment only. If pip installs “somewhere else”, check python -m pip --version — it shows which Python it belongs to."
-  },
-  {
-    "objectID": "session05-environment.html#notebook-or-script",
-    "href": "session05-environment.html#notebook-or-script",
-    "title": "Your Python environment and reproducibility",
-    "section": "Notebook or script?",
-    "text": "Notebook or script?\n\n\nNotebook .ipynb\n\nexplore, try, plot, explain\ncode + results + text together\ndanger: cells run in any order\n\n\nScript / module .py\n\nchecked, reusable code\nruns top to bottom, the same every time\npython analysis.py\n\n\nTypical workflow: explore in a notebook → move what works into .py → import it back.\nEditors: Jupyter Lab (notebooks) · VS Code (both, with Python and Jupyter extensions)"
-  },
-  {
-    "objectID": "session05-environment.html#your-turn-10-min",
-    "href": "session05-environment.html#your-turn-10-min",
-    "title": "Your Python environment and reproducibility",
+    "objectID": "session05-numpy.html#your-turn-10-min",
+    "href": "session05-numpy.html#your-turn-10-min",
+    "title": "NumPy: one calculation for many values",
     "section": "Your turn 10 min",
-    "text": "Your turn 10 min\n\nOpen in Colab\n\nInstall Python 3.12 and run the setup script (or open Colab if this fails — we fix installations after the session).\nStart jupyter lab, create a notebook, select the kernel Python (ML engineers).\nRun import numpy, pandas, matplotlib; print(pandas.__version__).\nCopy your bracket.py into the course folder and import it in the notebook."
+    "text": "Your turn 10 min\n\nOpen in Colab\nPart 1 — arrays: steps 1–6."
   },
   {
-    "objectID": "session05-environment.html#pinned-versions",
-    "href": "session05-environment.html#pinned-versions",
-    "title": "Your Python environment and reproducibility",
-    "section": "1. Pinned versions",
-    "text": "1. Pinned versions\npip freeze &gt; requirements.txt     # exact versions of everything installed\npip install -r requirements.txt   # recreate on another machine\n\nimport sys, numpy, pandas\nprint(sys.version.split()[0], numpy.__version__, pandas.__version__)\n\n3.12.3 2.5.1 3.0.3\n\n\n\nThe case “model passport (паспорт моделі)” in Module 3 asks for package versions. pip freeze is where you get them."
+    "objectID": "session05-numpy.html#values-without-typing-them",
+    "href": "session05-numpy.html#values-without-typing-them",
+    "title": "NumPy: one calculation for many values",
+    "section": "Values without typing them",
+    "text": "Values without typing them\n\nprint(np.arange(8, 17, 2))         # like range: 8, 10, 12, 14, 16\nprint(np.linspace(8, 20, 5))       # 5 values from 8 to 20, both ends included\n\n[ 8 10 12 14 16]\n[ 8. 11. 14. 17. 20.]\n\n\n\nnp.arange(start, stop, step): the stop value is not included, like range\nnp.linspace(start, stop, number): “give me N values between … and …”"
   },
   {
-    "objectID": "session05-environment.html#random-seeds",
-    "href": "session05-environment.html#random-seeds",
-    "title": "Your Python environment and reproducibility",
-    "section": "2. Random seeds",
-    "text": "2. Random seeds\n\nimport numpy as np\n\nprint(np.random.default_rng().normal(size=3).round(3))   # different every run\nrng = np.random.default_rng(42)\nprint(rng.normal(size=3).round(3))                       # the same every run\n\n[-1.634  0.312  0.799]\n[ 0.305 -1.04   0.75 ]\n\n\n\ntrain / test splits, sampling and neural-network training all use random numbers\nfix the seed and record it — otherwise nobody (you included) can repeat the result"
+    "objectID": "session05-numpy.html#statistics-in-one-word",
+    "href": "session05-numpy.html#statistics-in-one-word",
+    "title": "NumPy: one calculation for many values",
+    "section": "Statistics in one word",
+    "text": "Statistics in one word\n\nt = np.linspace(8, 20, 7)\nsigma = bending_stress(1500, t)\n\nprint(sigma.min(), sigma.max())\nprint(sigma.mean())\nprint(len(sigma), sigma.sum())\n\n84.375 527.34375\n227.3986045310982\n7 1591.7902317176872\n\n\n\n.min(), .max(), .mean(), .sum(): no loop, no sum / len\nlen(array) still works"
   },
   {
-    "objectID": "session05-environment.html#relative-paths",
-    "href": "session05-environment.html#relative-paths",
-    "title": "Your Python environment and reproducibility",
-    "section": "3. Relative paths",
-    "text": "3. Relative paths\npd.read_csv(r\"C:\\Users\\Olena\\Desktop\\new\\bracket_final2.csv\")  # only on this PC\npd.read_csv(\"data/bracket.csv\")                                 # any computer\n\nkeep one project folder: data/, notebooks/, bracket.py, requirements.txt\npaths relative to the project folder work on any computer"
+    "objectID": "session05-numpy.html#where-is-the-largest-value",
+    "href": "session05-numpy.html#where-is-the-largest-value",
+    "title": "NumPy: one calculation for many values",
+    "section": "Where is the largest value?",
+    "text": "Where is the largest value?\n\nloads = np.array([800, 1200, 2100, 1500])\n\nprint(loads.max())        # the value: 2100\nprint(loads.argmax())     # its position: 2 (counting from 0)\nprint(loads[2])           # indexing works like in a list\n\n2100\n2\n2100"
   },
   {
-    "objectID": "session05-environment.html#restart-and-run-all",
-    "href": "session05-environment.html#restart-and-run-all",
-    "title": "Your Python environment and reproducibility",
-    "section": "4. Restart and run all",
-    "text": "4. Restart and run all\n\na notebook remembers variables from cells you deleted or ran out of order\nbefore you trust or share a result: Kernel → Restart Kernel and Run All Cells (Colab: Runtime → Restart and run all)\nif it fails or gives different numbers — the notebook was not reproducible\n\n\n# after a restart: `yield_MPa` came from a cell that was deleted long ago\nstress_MPa = 6 * 1500 * 150 / (40 * 12 ** 2)\nsf = yield_MPa / stress_MPa\n\n\n---------------------------------------------------------------------------\nNameError                                 Traceback (most recent call last)\nCell In[3], line 3\n      1 # after a restart: `yield_MPa` came from a cell that was deleted long ago\n      2 stress_MPa = 6 * 1500 * 150 / (40 * 12 ** 2)\n----&gt; 3 sf = yield_MPa / stress_MPa\n\nNameError: name 'yield_MPa' is not defined"
+    "objectID": "session05-numpy.html#your-turn-10-min-1",
+    "href": "session05-numpy.html#your-turn-10-min-1",
+    "title": "NumPy: one calculation for many values",
+    "section": "Your turn 10 min",
+    "text": "Your turn 10 min\n\nOpen in Colab\nPart 2 — values and statistics: steps 7–11."
   },
   {
-    "objectID": "session05-environment.html#a-reproducibility-checklist",
-    "href": "session05-environment.html#a-reproducibility-checklist",
-    "title": "Your Python environment and reproducibility",
-    "section": "A reproducibility checklist",
-    "text": "A reproducibility checklist\n\n\n\n\nQuestion\n\n\n\n\n☐\nIs there a requirements.txt with exact versions?\n\n\n☐\nAre all random seeds fixed and written down?\n\n\n☐\nAre all paths relative to the project folder?\n\n\n☐\nDoes Restart and run all finish without errors?\n\n\n☐\nIs the data file named and described (source, date)?"
+    "objectID": "session05-numpy.html#a-condition-on-an-array",
+    "href": "session05-numpy.html#a-condition-on-an-array",
+    "title": "NumPy: one calculation for many values",
+    "section": "A condition on an array",
+    "text": "A condition on an array\n\nt = np.array([8, 10, 12, 16])\nsf = 355 / bending_stress(1500, t)\n\nprint(np.round(sf, 2))\nprint(sf &gt;= 1.5)              # True / False for every item\n\n[0.67 1.05 1.51 2.69]\n[False False  True  True]\n\n\n\na comparison also works item by item: the result is an array of True / False\nthis array is called a mask (маска)"
   },
   {
-    "objectID": "session05-environment.html#practice-25-min",
-    "href": "session05-environment.html#practice-25-min",
-    "title": "Your Python environment and reproducibility",
+    "objectID": "session05-numpy.html#keeping-only-what-passes-the-condition",
+    "href": "session05-numpy.html#keeping-only-what-passes-the-condition",
+    "title": "NumPy: one calculation for many values",
+    "section": "Keeping only what passes the condition",
+    "text": "Keeping only what passes the condition\n\nprint(t[sf &gt;= 1.5])                 # the thicknesses that are OK\nprint(np.round(sf[sf &lt; 1.5], 2))   # the safety factors that are too low\nprint((sf &gt;= 1.5).sum())            # how many are OK: True counts as 1\n\n[12 16]\n[0.67 1.05]\n2\n\n\n\narray[mask]: only the items where the mask is True\none line instead of the loop with if and append from Session 3"
+  },
+  {
+    "objectID": "session05-numpy.html#coming-soon-the-same-in-pandas",
+    "href": "session05-numpy.html#coming-soon-the-same-in-pandas",
+    "title": "NumPy: one calculation for many values",
+    "section": "Coming soon: the same in pandas",
+    "text": "Coming soon: the same in pandas\ndf[df[\"safety_factor\"] &gt;= 1.5]      # Session 7: rows where the condition holds\n\na pandas column is a NumPy array with a name\neverything from today works on table columns too"
+  },
+  {
+    "objectID": "session05-numpy.html#practice-25-min",
+    "href": "session05-numpy.html#practice-25-min",
+    "title": "NumPy: one calculation for many values",
     "section": "Practice 25 min",
-    "text": "Practice 25 min\n\nOpen in Colab\n\nCreate the project structure data/, notebooks/, bracket.py.\nIn a notebook: load data/bracket.csv with the csv module (Session 4) using a relative path.\nDraw 20 random loads between 500 and 3000 N with np.random.default_rng(seed); compute the mean stress. Run twice with and without a seed — compare.\npip freeze &gt; requirements.txt.\nRestart and run all. Fix whatever breaks."
+    "text": "Practice 25 min\n\nOpen in Colab\nPart 3 — conditions (steps 12–15) and Part 4 — a load study, step by step (steps 16–19).\nFinished early? Part 5 — extra."
   },
   {
-    "objectID": "session05-environment.html#summary",
-    "href": "session05-environment.html#summary",
-    "title": "Your Python environment and reproducibility",
+    "objectID": "session05-numpy.html#summary",
+    "href": "session05-numpy.html#summary",
+    "title": "NumPy: one calculation for many values",
     "section": "Summary",
-    "text": "Summary\n\neach project gets its own virtual environment; pip freeze records versions\nnotebooks to explore, .py files for checked code\nfix random seeds, use relative paths\nRestart and run all before you trust a notebook\n\nNext session: version control (контроль версій) with Git."
+    "text": "Summary\n\nimport numpy as np; np.array([...]) makes an array from a list\narithmetic on an array works on every item: loads / 1000, our formula, our functions\nnp.arange, np.linspace make values; .min(), .max(), .mean(), .sum(), .argmax()\nsf &gt;= 1.5 gives a mask; t[sf &gt;= 1.5] keeps the items that pass; .sum() counts them\n\nNext session: pandas: a table of data."
   },
   {
-    "objectID": "session05-environment.html#practice-at-home-1-h",
-    "href": "session05-environment.html#practice-at-home-1-h",
-    "title": "Your Python environment and reproducibility",
-    "section": "Practice at home (~1 h)",
-    "text": "Practice at home (~1 h)\n\nmake sure jupyter lab starts from your environment (or Colab works)\nmove your Session 1–4 exercises into the project folder\ncreate a free account on github.com if you have not yet"
+    "objectID": "session05-numpy.html#practice-at-home-45-min",
+    "href": "session05-numpy.html#practice-at-home-45-min",
+    "title": "NumPy: one calculation for many values",
+    "section": "Practice at home (~45 min)",
+    "text": "Practice at home (~45 min)\n\nfinish the notebook; Part 5 if you like\ntake one task from the Session 3 notebook that used a loop and solve it with an array\ntry np.array([1, 2, 3]) + np.array([10, 20]) and read the error: arrays must have the same length"
   },
   {
     "objectID": "session07-data-fundamentals.html#welcome-back",
@@ -2706,7 +2839,7 @@
     "href": "toolbox-uk.html#терміни-які-ми-використовуємо",
     "title": "Інструменти та терміни",
     "section": "Терміни, які ми використовуємо",
-    "text": "Терміни, які ми використовуємо\n\n\n\n\n\n\n\nТермін\nЩо це\n\n\n\n\nPython\nМова програмування і програма (інтерпретатор, interpreter), яка виконує написаний нею код. Коли ми кажемо «встановити Python», маємо на увазі саме цю програму.\n\n\nскрипт (script), .py\nЗвичайний текстовий файл із кодом Python. Його запускають цілком: python bracket.py.\n\n\nблокнот (notebook), .ipynb\nФайл, у якому разом зберігаються комірки з кодом, текстом і результатами. Відкривається в Google Colab, Jupyter Lab і VS Code. Наші практичні завдання — це блокноти.\n\n\nJupyter / Jupyter Lab\nПрограма, яка відкриває блокноти у браузері й виконує їх на вашому комп’ютері.\n\n\nGoogle Colab\nВебсайт Google для блокнотів: Python працює на комп’ютерах Google, нічого встановлювати не потрібно. Потрібен обліковий запис Google.\n\n\nVS Code (Visual Studio Code)\nБезкоштовний редактор коду (code editor): у ньому пишуть файли .py і блокноти, він має вбудований термінал. VS Code — не Python: він використовує Python, встановлений на вашому комп’ютері.\n\n\nтермінал (terminal)\nВікно, де ви вводите команди замість того, щоб клацати мишею. Інша назва — командний рядок (command line).\n\n\nкомандна оболонка (shell)\nПрограма всередині термінала, яка розуміє ваші команди. У різних системах — різні оболонки (див. нижче).\n\n\nbash / zsh\nСтандартні оболонки в Linux (bash) і macOS (zsh). Основні команди в них однакові.\n\n\nPowerShell\nСтандартна оболонка в Windows. Багато команд схожі на bash (cd, ls, pwd), деякі відрізняються — див. таблиці нижче.\n\n\nКомандний рядок (Command Prompt, cmd)\nСтара оболонка Windows. На курсі використовуйте PowerShell.\n\n\nпапка / каталог (folder / directory)\nОдне й те саме. У терміналі ви завжди «перебуваєте» в одній папці — це робочий каталог (working directory).\n\n\nшлях (path)\nАдреса файлу: data/bracket.csv (відносно робочого каталогу) або C:\\Users\\olena\\ml-course\\data\\bracket.csv (абсолютний шлях).\n\n\nпакет (package)\nДоповнення для Python, наприклад NumPy, pandas, Matplotlib. Встановлюється за допомогою pip.\n\n\nвіртуальне середовище (virtual environment)\nПапка (.venv) з власним Python і пакетами для одного проєкту (заняття 5).\n\n\nGit / GitHub\nКонтроль версій (version control) для вашого коду (заняття 6); GitHub зберігає копію онлайн."
+    "text": "Терміни, які ми використовуємо\n\n\n\nТермін\nЩо це\n\n\n\n\nPython\nМова програмування і програма (інтерпретатор, interpreter), яка виконує написаний нею код. Коли ми кажемо «встановити Python», маємо на увазі саме цю програму.\n\n\nскрипт (script), .py\nЗвичайний текстовий файл із кодом Python. Його запускають цілком: python bracket.py.\n\n\nблокнот (notebook), .ipynb\nФайл, у якому разом зберігаються комірки з кодом, текстом і результатами. Відкривається в Google Colab, Jupyter Lab і VS Code. Наші практичні завдання — це блокноти.\n\n\nJupyter / Jupyter Lab\nПрограма, яка відкриває блокноти у браузері й виконує їх на вашому комп’ютері.\n\n\nGoogle Colab\nВебсайт Google для блокнотів: Python працює на комп’ютерах Google, нічого встановлювати не потрібно. Потрібен обліковий запис Google.\n\n\nVS Code (Visual Studio Code)\nБезкоштовний редактор коду (code editor): у ньому пишуть файли .py і блокноти, він має вбудований термінал. VS Code — не Python: він використовує Python, встановлений на вашому комп’ютері.\n\n\nтермінал (terminal)\nВікно, де ви вводите команди замість того, щоб клацати мишею. Інша назва — командний рядок (command line).\n\n\nкомандна оболонка (shell)\nПрограма всередині термінала, яка розуміє ваші команди. У різних системах — різні оболонки (див. нижче).\n\n\nbash / zsh\nСтандартні оболонки в Linux (bash) і macOS (zsh). Основні команди в них однакові.\n\n\nPowerShell\nСтандартна оболонка в Windows. Багато команд схожі на bash (cd, ls, pwd), деякі відрізняються — див. таблиці нижче.\n\n\nКомандний рядок (Command Prompt, cmd)\nСтара оболонка Windows. На курсі використовуйте PowerShell.\n\n\nпапка / каталог (folder / directory)\nОдне й те саме. У терміналі ви завжди «перебуваєте» в одній папці — це робочий каталог (working directory).\n\n\nшлях (path)\nАдреса файлу: data/bracket.csv (відносно робочого каталогу) або C:\\Users\\olena\\ml-course\\data\\bracket.csv (абсолютний шлях).\n\n\nпакет (package)\nДоповнення для Python, наприклад NumPy, pandas, Matplotlib. Встановлюється за допомогою pip.\n\n\nвіртуальне середовище (virtual environment)\nПапка (.venv) з власним Python і пакетами для одного проєкту (див. додаткові слайди).\n\n\nGit / GitHub\nКонтроль версій (version control) для вашого коду (заняття 6); GitHub зберігає копію онлайн."
   },
   {
     "objectID": "toolbox-uk.html#який-у-мене-термінал",
