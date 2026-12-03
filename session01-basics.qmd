@@ -514,16 +514,35 @@ When you want an independent copy, say so with `.copy()`.
 ::: {.exercise}
 [Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session01-basics.ipynb){.colab-btn target="_blank"}
 
-A bracket with $b = 40$ mm, $L = 150$ mm, $E = 200\,000$ MPa, steel S355.
+Bracket: $b = 40$ mm, $L = 150$ mm, $E = 200\,000$ MPa, S355 (yield 355 MPa).
 
-1. Read the thickness as text `"12"` and the load as text `"1,5 kN"`. Convert both to numbers
-   in mm and N (hint: `.replace(",", ".")`, then `* 1000`).
-2. Compute stress, deflection and safety factor; print them with units and sensible decimals.
-3. Write one boolean `acceptable` that is `True` only if SF ≥ 1.5 **and** deflection ≤ 1 mm.
-4. Check that `sigma_MPa * b * t**2 / (6 * L)` gives back the load, using a tolerance, not `==`.
-5. Which of the lines you wrote are expressions, which are statements?
+:::: {.columns}
+::: {.column width="58%" .tasks}
+1. Turn text into numbers: thickness `"12"` → mm, load `"1,5 kN"` → N
+   (hint: `.replace(",", ".")`, then `* 1000`).
+2. Compute stress, deflection and SF with the formulas on the right; print them with units.
+3. `acceptable`: `True` only if SF ≥ 1.5 **and** deflection ≤ 1 mm.
+4. Solve the stress formula for the load: `sigma_MPa * b * t**2 / (6 * L)`.
+   Is it 1500? Check with a tolerance, not `==`.
+5. Which of your lines are expressions, which are statements?
 
-Items you do not finish today: at home.
+[Items you do not finish today: at home.]{.muted-small}
+:::
+::: {.column width="42%"}
+::: {.formulas}
+**stress** [(напруження)]{.ua} — how hard the steel works
+$$\sigma = \frac{6 F L}{b\,t^2}\ \text{MPa}$$
+
+**deflection** [(прогин)]{.ua} — how far the tip bends
+$$\delta = \frac{4 F L^3}{E\,b\,t^3}\ \text{mm}$$
+
+**safety factor** [(коефіцієнт запасу)]{.ua} — how many times stronger than needed
+$$SF = \frac{355}{\sigma}$$
+
+N and mm in → MPa and mm out.
+:::
+:::
+::::
 :::
 
 ## Summary

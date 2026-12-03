@@ -81,3 +81,15 @@ $muted: #6B7280;
   color: #fff; font-size: 0.75em; font-weight: 600; text-decoration: none;
 }
 .reveal a.colab-btn:hover { background: $module-dark; color: #fff; }
+
+/* formula card next to the practice tasks */
+.reveal .formulas {
+  background: #fff; border: 1px solid #D7DEE8; border-radius: 6px; padding: 0.3em 0.8em;
+  font-size: 0.72em;
+}
+.reveal .formulas p { margin: 0.25em 0; }
+.reveal .formulas .math.display { font-size: 0.95em; }
+.reveal .formulas .MathJax_Display, .reveal .formulas mjx-container[display="true"] { margin: 0.1em 0 !important; }
+.reveal .tasks { font-size: 0.82em; }
+.reveal .tasks li { margin-bottom: 0.2em; }
+.reveal .muted-small { font-size: 0.75em; color: $muted; }
