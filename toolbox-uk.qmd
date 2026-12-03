@@ -31,7 +31,7 @@ format:
 | **шлях** [(path)]{.ua} | Адреса файлу: `data/bracket.csv` (відносно робочого каталогу) або `C:\Users\olena\ml-course\data\bracket.csv` (абсолютний шлях). |
 | **пакет** [(package)]{.ua} | Доповнення для Python, наприклад NumPy, pandas, Matplotlib. Встановлюється за допомогою **pip**. |
 | **віртуальне середовище** [(virtual environment)]{.ua} | Папка (`.venv`) з власним Python і пакетами для одного проєкту (див. [додаткові слайди](extra-environment.qmd)). |
-| **Git** / **GitHub** | Контроль версій [(version control)]{.ua} для вашого коду (заняття 6); GitHub зберігає копію онлайн. |
+| **Git** / **GitHub** | Контроль версій [(version control)]{.ua} для вашого коду (див. [додаткові слайди](extra-git.qmd)); GitHub зберігає копію онлайн. |
 
 ## Який у мене термінал?
 
@@ -44,7 +44,7 @@ format:
 
 ::: {.callout-tip}
 ## Bash у Windows
-*Git for Windows* (заняття 6) встановлює також **Git Bash** — термінал bash у Windows.
+*Git for Windows* ([додаткові слайди](extra-git.qmd)) встановлює також **Git Bash** — термінал bash у Windows.
 У ньому можна користуватися стовпцем macOS / Linux нижче. Підходить будь-який варіант —
 тільки не змішуйте два стовпці в одному терміналі.
 :::

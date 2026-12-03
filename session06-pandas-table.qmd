@@ -1,0 +1,215 @@
+---
+title: "pandas: a first table"
+subtitle: "Topic 2.1 · Thu 17 Dec 2026 · 1.5 h"
+session: "Session 6"
+module: "Module 2 · Data"
+format:
+  revealjs:
+    theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module2.scss]
+    footer: "Session 6 · pandas: a first table"
+---
+
+## Quick recap
+
+```{python}
+import numpy as np
+
+sf = np.array([2.1, 1.2, 1.8, 1.4, 1.6])
+print(sf[sf < 1.5])          # a mask keeps the items that pass
+print((sf >= 1.5).sum())     # True counts as 1
+```
+
+::: {.muted}
+Last time: NumPy arrays. Today: **pandas**, a table where every column is such an array,
+with a name.
+:::
+
+## Today
+
+::: {.agenda}
+1. A table: the DataFrame
+2. Reading a file
+3. Questions about one column
+:::
+
+From today on we work with **data**: 300 calculation runs of our bracket.
+
+# A table: the DataFrame {.divider}
+
+## A table from a dictionary [таблиця]{.ua}
+
+```{python}
+import pandas as pd                  # pd: the short name everybody uses
+
+df = pd.DataFrame({
+    "t_mm": [10, 12, 12, 16],
+    "F_N": [1000, 1500, 2500, 3000],
+})
+df
+```
+
+- a dictionary: **key** = column name, **list** = the values in that column
+- a **DataFrame** [(таблиця даних)]{.ua}: rows and columns; on the left the row number (the **index**)
+
+## One column
+
+```{python}
+df["F_N"]
+```
+
+```{python}
+print(df["F_N"].mean(), df["F_N"].max())
+print(df["F_N"] / 1000)
+```
+
+- `df["name"]` gives one column; it works like a NumPy array
+- the column names must be written **exactly**: `df["f_n"]` → `KeyError`
+
+## You already know this table
+
+The list of dictionaries from Session 3 also becomes a table:
+
+```{python}
+runs = [
+    {"run": "R1", "t_mm": 10, "F_N": 1000},
+    {"run": "R2", "t_mm": 12, "F_N": 1500},
+]
+pd.DataFrame(runs)
+```
+
+- a dictionary of **columns** or a list of **rows**: the same table
+
+## Your turn [10 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session06-pandas-table.ipynb){.colab-btn target="_blank"}
+
+**Part 1 — a small table**: steps 1–5.
+:::
+
+# Reading a file {.divider}
+
+## `read_csv` [файл CSV]{.ua}
+
+```{python}
+#| echo: false
+url = "data/bracket.csv"
+```
+
+```python
+url = "https://squatandrope.github.io/ML-engineers-2026/data/bracket.csv"
+```
+
+```{python}
+df = pd.read_csv(url)
+df.head()                  # the first 5 rows
+```
+
+- CSV: a text file, one row per line, values separated by commas
+- `read_csv` works with a file name **or** a web address
+
+## What is in the file?
+
+One row = **one calculation run** of the bracket.
+
+| Column | Meaning | Unit |
+|---|---|---|
+| `run_id` | calculation ID | – |
+| `thickness_mm`, `fillet_radius_mm` | plate thickness, weld fillet radius | mm |
+| `load_N` | tip load | N |
+| `E_GPa` | modulus of elasticity | GPa |
+| `max_stress_MPa` | maximum stress at the weld | MPa |
+| `deflection_mm` | tip deflection | mm |
+| `safety_factor` | yield strength / max stress | – |
+
+**Inputs** [(вхідні дані)]{.ua}: thickness, radius, load, E. **Outputs** [(результати)]{.ua}: stress, deflection, safety factor.
+
+## How big is it?
+
+```{python}
+print(df.shape)          # (rows, columns)
+print(len(df))           # number of rows
+print(list(df.columns))  # the column names
+```
+
+```{python}
+df.tail(3)               # the last 3 rows
+```
+
+## `describe`: all statistics at once
+
+```{python}
+df.describe().round(1)
+```
+
+- `count` how many values, `mean`, `min`, `max`; `25%`, `50%`, `75%` are the quartiles
+- read it like an engineer: are the values **physically sensible**? Units?
+
+## Your turn [10 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session06-pandas-table.ipynb){.colab-btn target="_blank"}
+
+**Part 2 — reading the file**: steps 6–9.
+:::
+
+# Questions about one column {.divider}
+
+## Statistics of one column
+
+```{python}
+print(df["max_stress_MPa"].max())
+print(df["load_N"].mean().round(1))
+print(df["thickness_mm"].min(), df["thickness_mm"].max())
+```
+
+- everything from NumPy: `.min()`, `.max()`, `.mean()`, `.sum()`
+- `.round(1)` rounds the result
+
+## Counting with a condition
+
+```{python}
+too_low = df["safety_factor"] < 1.5      # a mask: True / False for every run
+print(too_low.sum())                      # how many runs
+print(f"{too_low.mean():.0%} of the runs")  # which share
+```
+
+- exactly as in Session 5: the condition gives a mask, `.sum()` counts, `.mean()` gives the share
+
+::: {.tip}
+A question in words → one line of code: "How many runs have a safety factor below 1.5?"
+:::
+
+## Practice [25 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session06-pandas-table.ipynb){.colab-btn target="_blank"}
+
+**Part 3 — questions about one column** (steps 10–14) and
+**Part 4 — the dataset in five numbers** (steps 15–18).
+
+Finished early? **Part 5 — extra**.
+:::
+
+## Over the break: a review notebook
+
+[Open the review in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/break-review.ipynb){target="_blank"}
+
+- small steps through Sessions 1–6: types, `if`, `for`, functions, lists, dictionaries, NumPy, pandas
+- as many steps as you like: 20 minutes or 2 hours
+- the solutions are on the schedule page
+
+**After the break (5 Jan):** pandas 2: choosing rows and columns.
+
+## Summary
+
+- `import pandas as pd`; `pd.DataFrame({...})` makes a table; `pd.read_csv(url)` reads a file
+- `df.head()`, `df.tail()`, `df.shape`, `df.columns`, `df.describe()`: a first look
+- `df["name"]` is one column; `.mean()`, `.max()`, `.min()` as in NumPy
+- `df["sf"] < 1.5` gives a mask; `.sum()` counts, `.mean()` gives the share
+
+## Practice at home
+
+- finish the notebook; Part 5 if you like
+- the **review notebook** over the break
+- look at `df.describe()` once more: which run would you check first, and why?

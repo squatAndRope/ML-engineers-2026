@@ -860,6 +860,248 @@ S.append(("extra-environment", "Your Python environment and reproducibility", [
 ]))
 
 # --------------------------------------------------------------------------- Session 6
+# pandas 1 in small steps: an example to run, then a task of 1-3 lines with the expected result.
+URL_SETUP = ('# Setup: run this cell first\nimport pandas as pd\n\n'
+             'url = "https://squatandrope.github.io/ML-engineers-2026/data/bracket.csv"')
+
+S.append(("session06-pandas-table", "pandas: a first table", [
+    ("md", "**How this notebook works.** Each step has an **example** (just run it: Shift + Enter) "
+           "and a **task** (write 1–3 lines in the empty cell). Compare your result with **✓ Expected**.\n\n"
+           "**Run the setup cell first.**"),
+    ("code", URL_SETUP),
+
+    # ---------------------------------------------------------------- Part 1: a small table
+    ("md", "## Part 1 — a small table\n\n### Step 1. A table from a dictionary\n\n"
+           "Key = column name, list = the values in that column."),
+    ("code", 'df_small = pd.DataFrame({\n    "t_mm": [10, 12, 12, 16],\n    "F_N": [1000, 1500, 2500, 3000],\n})\ndf_small'),
+    ("task", "**Task 1.** Make a table `steels` with the columns `\"grade\"` (S235, S355, S460) and "
+             "`\"yield_MPa\"` (235, 355, 460). Show it.\n\n✓ Expected: a table with 3 rows and 2 columns",
+     "# your code here\n",
+     'steels = pd.DataFrame({\n    "grade": ["S235", "S355", "S460"],\n    "yield_MPa": [235, 355, 460],\n})\nsteels'),
+
+    ("md", "### Step 2. One column\n\n`df[\"name\"]` gives one column. The name must be written exactly."),
+    ("code", 'df_small["F_N"]'),
+    ("task", "**Task 2.** Show the column `yield_MPa` of `steels`.\n\n✓ Expected: `235`, `355`, `460`",
+     "# your code here\n",
+     'steels["yield_MPa"]'),
+
+    ("md", "### Step 3. Statistics of a column"),
+    ("code", 'print(df_small["F_N"].mean(), df_small["F_N"].max())'),
+    ("task", "**Task 3.** What is the mean yield strength of the three steels?\n\n✓ Expected: `350.0`",
+     "# your code here\n",
+     'print(steels["yield_MPa"].mean())'),
+
+    ("md", "### Step 4. Calculations with a column\n\nLike a NumPy array: every value at once."),
+    ("code", 'df_small["F_N"] / 1000'),
+    ("task", "**Task 4.** The allowable stress is the yield strength divided by 1.5. Compute it for the three "
+             "steels, rounded to 1 decimal (`.round(1)`).\n\n✓ Expected: `156.7`, `236.7`, `306.7`",
+     "# your code here\n",
+     '(steels["yield_MPa"] / 1.5).round(1)'),
+
+    ("md", "### Step 5. A table from a list of dictionaries (Session 3)\n\nOne dictionary = one row."),
+    ("task", "**Task 5.** Make a table from the list below and print its `.shape` (rows, columns).\n\n"
+             "✓ Expected: `(3, 3)`",
+     'designs = [\n    {"id": "B1", "t_mm": 10, "F_N": 1200},\n    {"id": "B2", "t_mm": 12, "F_N": 1500},\n'
+     '    {"id": "B3", "t_mm": 14, "F_N": 2500},\n]\n\n# your code here\n',
+     'designs = [\n    {"id": "B1", "t_mm": 10, "F_N": 1200},\n    {"id": "B2", "t_mm": 12, "F_N": 1500},\n'
+     '    {"id": "B3", "t_mm": 14, "F_N": 2500},\n]\n\ntable = pd.DataFrame(designs)\nprint(table.shape)'),
+
+    # ---------------------------------------------------------------- Part 2: reading the file
+    ("md", "## Part 2 — reading the file\n\n### Step 6. `read_csv` and `head`\n\n"
+           "300 calculation runs of our bracket. One row = one run. The columns are described on the "
+           "[Data page](https://squatandrope.github.io/ML-engineers-2026/data.html)."),
+    ("code", "df = pd.read_csv(url)\ndf.head()"),
+    ("task", "**Task 6.** Show the first **10** rows (put the number in the brackets of `head`).\n\n"
+             "✓ Expected: rows 0 to 9, the first one is `R001`",
+     "# your code here\n",
+     "df.head(10)"),
+
+    ("md", "### Step 7. The size of the table"),
+    ("code", "print(len(df))"),
+    ("task", "**Task 7.** Print the shape of `df`: (rows, columns).\n\n✓ Expected: `(300, 8)`",
+     "# your code here\n",
+     "print(df.shape)"),
+
+    ("md", "### Step 8. The column names"),
+    ("task", "**Task 8.** Print the column names as a list (`list(df.columns)`).\n\n"
+             "✓ Expected: `['run_id', 'thickness_mm', 'fillet_radius_mm', 'load_N', 'E_GPa', 'max_stress_MPa', "
+             "'deflection_mm', 'safety_factor']`",
+     "# your code here\n",
+     "print(list(df.columns))"),
+
+    ("md", "### Step 9. `describe`: all statistics at once"),
+    ("code", "df.describe().round(1)"),
+    ("task", "**Task 9.** Read the table above (no code needed): what is the **largest load**, and the "
+             "**smallest thickness**? Write them in the cell as a comment.\n\n✓ Expected: `2996 N` and `8.1 mm`",
+     "# largest load:\n# smallest thickness:\n",
+     "# largest load: 2996 N  (row max, column load_N)\n# smallest thickness: 8.1 mm  (row min, column thickness_mm)"),
+
+    # ---------------------------------------------------------------- Part 3: questions
+    ("md", "## Part 3 — questions about one column\n\n### Step 10. The largest value"),
+    ("code", 'print(df["load_N"].max())'),
+    ("task", "**Task 10.** What is the largest stress in the data?\n\n✓ Expected: `1443.1`",
+     "# your code here\n",
+     'print(df["max_stress_MPa"].max())'),
+
+    ("md", "### Step 11. The mean, rounded"),
+    ("code", 'print(df["load_N"].mean().round(1))'),
+    ("task", "**Task 11.** What is the mean deflection, rounded to 2 decimals?\n\n✓ Expected: `1.53`",
+     "# your code here\n",
+     'print(df["deflection_mm"].mean().round(2))'),
+
+    ("md", "### Step 12. The range of a column"),
+    ("task", "**Task 12.** Print the smallest and the largest thickness.\n\n✓ Expected: `8.1 19.9`",
+     "# your code here\n",
+     'print(df["thickness_mm"].min(), df["thickness_mm"].max())'),
+
+    ("md", "### Step 13. Counting with a condition\n\nThe condition gives a mask (True / False per run); "
+           "`.sum()` counts the `True` ones."),
+    ("code", 'print((df["load_N"] > 2000).sum())'),
+    ("task", "**Task 13.** How many runs have a safety factor **below 1.5**?\n\n✓ Expected: `179`",
+     "# your code here\n",
+     'print((df["safety_factor"] < 1.5).sum())'),
+
+    ("md", "### Step 14. A share\n\n`.mean()` of a mask is the share of `True` values. `:.0%` prints it as a percent."),
+    ("code", 'print(f"{(df[\'load_N\'] > 2000).mean():.0%}")'),
+    ("task", "**Task 14.** Which share of the runs has a deflection **above 2 mm**?\n\n✓ Expected: `26%`",
+     "# your code here\n",
+     'print(f"{(df[\'deflection_mm\'] > 2).mean():.0%}")'),
+
+    # ---------------------------------------------------------------- Part 4: five numbers
+    ("md", "## Part 4 — the dataset in five numbers\n\nWrite a short report about the data, one line at a time, "
+           "with f-strings."),
+    ("task", "**Step 15.** The number of runs.\n\n✓ Expected: `300 runs`",
+     "# your code here\n",
+     'print(f"{len(df)} runs")'),
+    ("task", "**Step 16.** The range of the loads in kN, with 1 decimal.\n\n✓ Expected: `loads from 0.2 to 3.0 kN`",
+     "# your code here\n",
+     'print(f"loads from {df[\'load_N\'].min() / 1000:.1f} to {df[\'load_N\'].max() / 1000:.1f} kN")'),
+    ("task", "**Step 17.** How many runs are OK (safety factor at least 1.5), and which share.\n\n"
+             "✓ Expected: `121 runs OK (40%)`",
+     "# your code here\n",
+     'ok = df["safety_factor"] >= 1.5\nprint(f"{ok.sum()} runs OK ({ok.mean():.0%})")'),
+    ("task", "**Step 18.** The largest stress and the largest deflection, with their units.\n\n"
+             "✓ Expected: `max stress 1443.1 MPa, max deflection 8.82 mm`",
+     "# your code here\n",
+     'print(f"max stress {df[\'max_stress_MPa\'].max():.1f} MPa, max deflection {df[\'deflection_mm\'].max():.2f} mm")'),
+    ("md", "*Tip:* inside an f-string with double quotes, write the column names with **single** quotes: "
+           "`f\"{df['load_N'].max()}\"`."),
+
+    # ---------------------------------------------------------------- Part 5: extra
+    ("md", "## Part 5 — extra (optional)"),
+    ("task", "**Extra 1.** In which row is the largest stress? `.idxmax()` gives the row number (the index). "
+             "Then print the `run_id` of that row: `df[\"run_id\"][row]`.\n\n✓ Expected: `51` and `R052`",
+     "# your code here\n",
+     'row = df["max_stress_MPa"].idxmax()\nprint(row)\nprint(df["run_id"][row])'),
+    ("task", "**Extra 2.** How many runs are OK in **both** ways: safety factor at least 1.5 **and** deflection "
+             "at most 1 mm? (`&`, each condition in brackets, as in Session 5.)\n\n✓ Expected: `119`",
+     "# your code here\n",
+     'print(((df["safety_factor"] >= 1.5) & (df["deflection_mm"] <= 1)).sum())'),
+    ("task", "**Extra 3.** Read the second course file, `materials.csv`, from the same site and show it.\n\n"
+             "✓ Expected: 3 rows: S235, S355, S460",
+     "# your code here\n",
+     'materials = pd.read_csv("https://squatandrope.github.io/ML-engineers-2026/data/materials.csv")\nmaterials'),
+]))
+
+# --------------------------------------------------------------------------- Review over the break
+# One small step per topic of Sessions 1-6; new numbers so it is not a copy of the session notebooks.
+S.append(("break-review", "Review over the break: Sessions 1–6", [
+    ("md", "**How this notebook works.** One small step per topic of Sessions 1–6. Each task: 1–3 lines, "
+           "then compare with **✓ Expected**. Do as many as you like — the slides of each session are linked "
+           "on the [schedule page](https://squatandrope.github.io/ML-engineers-2026/).\n\n"
+           "A steel plate in tension: width b = 50 mm, thickness t = 16 mm, grade S460."),
+
+    ("md", "## Session 1 — values and types"),
+    ("task", "**R1.** The thickness was read from a file as text: `t_text = \"16\"`. Turn it into a number and "
+             "compute the area `b * t` with b = 50 mm.\n\n✓ Expected: `800`",
+     't_text = "16"\nb = 50\n\n# your code here\n',
+     't_text = "16"\nb = 50\n\nt = int(t_text)\nprint(b * t)'),
+    ("task", "**R2.** Take the yield strength out of the grade code with a slice and turn it into an `int`.\n\n"
+             "✓ Expected: `460`",
+     'code = "S460NL"\n\n# your code here\n',
+     'code = "S460NL"\n\nprint(int(code[1:4]))'),
+
+    ("md", "## Session 2 — `if`, `for`, `def`"),
+    ("task", "**R3.** The utilisation is `u = 0.82`. Print `\"OK\"` if it is at most 0.8, `\"close to the limit\"` "
+             "if it is at most 1.0, otherwise `\"overloaded\"`.\n\n✓ Expected: `close to the limit`",
+     "u = 0.82\n\n# your code here\n",
+     'u = 0.82\n\nif u <= 0.8:\n    print("OK")\nelif u <= 1.0:\n    print("close to the limit")\nelse:\n    print("overloaded")'),
+    ("task", "**R4.** How many utilisations are above 0.9? (count in a loop)\n\n✓ Expected: `3`",
+     "utils = [0.45, 0.92, 1.05, 0.71, 0.98]\n\n# your code here\n",
+     "utils = [0.45, 0.92, 1.05, 0.71, 0.98]\n\ncount = 0\nfor u in utils:\n    if u > 0.9:\n        count = count + 1\nprint(count)"),
+    ("task", "**R5.** Write `utilisation(stress_MPa, yield_MPa=460)` that returns stress / yield. "
+             "Check it with 368 MPa.\n\n✓ Expected: `0.8`",
+     "# your code here\n",
+     "def utilisation(stress_MPa, yield_MPa=460):\n    return stress_MPa / yield_MPa\n\nprint(utilisation(368))"),
+    ("task", "**R6.** Write `status(u)` that returns `\"OK\"` if `u` is at most 1, otherwise `\"FAIL\"`.\n\n"
+             "✓ Expected: `status(0.8)` → `OK`, `status(1.05)` → `FAIL`",
+     "# your code here\n",
+     'def status(u):\n    if u <= 1:\n        return "OK"\n    else:\n        return "FAIL"\n\nprint(status(0.8), status(1.05))'),
+
+    ("md", "## Session 3 — lists and dictionaries"),
+    ("task", "**R7.** Build a list of utilisations (with `utilisation` from R5, rounded to 2 decimals) for the "
+             "stresses below.\n\n✓ Expected: `[0.26, 0.54, 1.07, 0.65]`",
+     "stresses = [120, 250, 490, 300]\n\n# your code here\n",
+     "stresses = [120, 250, 490, 300]\n\nutils = []\nfor s in stresses:\n    utils.append(round(utilisation(s), 2))\nprint(utils)"),
+    ("task", "**R8.** Add the key `\"area_mm2\"` (b × t) to the dictionary and print it.\n\n"
+             "✓ Expected: `{'b_mm': 50, 't_mm': 16, 'grade': 'S460', 'area_mm2': 800}`",
+     'plate = {"b_mm": 50, "t_mm": 16, "grade": "S460"}\n\n# your code here\n',
+     'plate = {"b_mm": 50, "t_mm": 16, "grade": "S460"}\n\nplate["area_mm2"] = plate["b_mm"] * plate["t_mm"]\nprint(plate)'),
+    ("task", "**R9.** Look up the yield strength of the plate's grade in the dictionary.\n\n✓ Expected: `460`",
+     'yield_MPa = {"S235": 235, "S355": 355, "S460": 460}\n\n# your code here\n',
+     'yield_MPa = {"S235": 235, "S355": 355, "S460": 460}\n\nprint(yield_MPa[plate["grade"]])'),
+    ("task", "**R10.** Build a list of the ids of the members with a stress above 460 MPa.\n\n✓ Expected: `['M2']`",
+     'members = [\n    {"id": "M1", "stress_MPa": 120},\n    {"id": "M2", "stress_MPa": 490},\n'
+     '    {"id": "M3", "stress_MPa": 300},\n]\n\n# your code here\n',
+     'members = [\n    {"id": "M1", "stress_MPa": 120},\n    {"id": "M2", "stress_MPa": 490},\n'
+     '    {"id": "M3", "stress_MPa": 300},\n]\n\nover = []\nfor m in members:\n    if m["stress_MPa"] > 460:\n'
+     '        over.append(m["id"])\nprint(over)'),
+
+    ("md", "## Session 4 — f-strings and errors"),
+    ("task", "**R11.** Print the utilisation of M2 as a percent.\n\n✓ Expected: `M2: 490 MPa, utilisation 107%`",
+     "# your code here\n",
+     'm = members[1]\nprint(f"{m[\'id\']}: {m[\'stress_MPa\']} MPa, utilisation {utilisation(m[\'stress_MPa\']):.0%}")'),
+    ("task", "**R12.** The cell has **two** mistakes. Fix them.\n\n✓ Expected: `120`, `490`, `300`",
+     'for m in members\n    print(m["Stress_MPa"])\n',
+     'for m in members:                 # the colon\n    print(m["stress_MPa"])        # keys are case-sensitive'),
+
+    ("md", "## Session 5 — NumPy"),
+    ("task", "**R13.** Make an array of the stresses from R7 and compute all utilisations at once "
+             "(rounded to 2 decimals).\n\n✓ Expected: `[0.26 0.54 1.07 0.65]`",
+     "import numpy as np\n\n# your code here\n",
+     "import numpy as np\n\ns = np.array(stresses)\nprint(np.round(s / 460, 2))"),
+    ("task", "**R14.** How many of these utilisations are above 0.6? (a mask and `.sum()`)\n\n✓ Expected: `2`",
+     "# your code here\n",
+     "print((s / 460 > 0.6).sum())"),
+    ("task", "**R15.** Five loads from 10 000 to 50 000 N (`np.linspace`). The stress in the plate is "
+             "F / (b · t). Compute it.\n\n✓ Expected: `[12.5 25.  37.5 50.  62.5]`",
+     "# your code here\n",
+     "F = np.linspace(10_000, 50_000, 5)\nprint(F / (50 * 16))"),
+
+    ("md", "## Session 6 — pandas"),
+    ("task", "**R16.** Make a table from `members` (R10) and print the mean stress, rounded to 1 decimal.\n\n"
+             "✓ Expected: `303.3`",
+     "import pandas as pd\n\n# your code here\n",
+     'import pandas as pd\n\nm_table = pd.DataFrame(members)\nprint(m_table["stress_MPa"].mean().round(1))'),
+    ("task", "**R17.** Read the bracket data and count the runs with a thickness above 15 mm.\n\n✓ Expected: `121`",
+     'url = "https://squatandrope.github.io/ML-engineers-2026/data/bracket.csv"\n\n# your code here\n',
+     'url = "https://squatandrope.github.io/ML-engineers-2026/data/bracket.csv"\n\n'
+     'df = pd.read_csv(url)\nprint((df["thickness_mm"] > 15).sum())'),
+    ("task", "**R18.** What is the largest deflection in the data?\n\n✓ Expected: `8.819`",
+     "# your code here\n",
+     'print(df["deflection_mm"].max())'),
+    ("task", "**R19.** Which share of the runs has a load above 2000 N? Print it as a percent.\n\n✓ Expected: `37%`",
+     "# your code here\n",
+     'print(f"{(df[\'load_N\'] > 2000).mean():.0%}")'),
+    ("task", "**R20.** Read `materials.csv` and compute the allowable stress (yield / 1.5) of each grade, "
+             "rounded to 1 decimal.\n\n✓ Expected: `156.7`, `236.7`, `306.7`",
+     "# your code here\n",
+     'materials = pd.read_csv("https://squatandrope.github.io/ML-engineers-2026/data/materials.csv")\n'
+     '(materials["yield_MPa"] / 1.5).round(1)'),
+    ("md", "**Well done!** After the break (5 Jan): pandas 2 — choosing rows and columns."),
+]))
+
+# --------------------------------------------------------------------------- Extra: Git (outside the plan)
 GIT_STEPS = [
     ("Your turn (15 min)", [
         ("Configure your name and e-mail in Git.",
@@ -900,7 +1142,7 @@ def git_cells():
             cells.append(("answer", f"```bash\n{cmd}\n```"))
     return cells
 
-S.append(("session06-git", "Version control with Git", git_cells()))
+S.append(("extra-git", "Version control with Git", git_cells()))
 
 # --------------------------------------------------------------------------- Session 7
 S.append(("session07-data-fundamentals", "Data fundamentals", [
@@ -1218,11 +1460,17 @@ def colab_url(path):
 
 
 def build(deck, title, cells, solutions):
-    label = "Extra" if deck.startswith("extra-") else f"Session {int(deck[7:9])}"
+    if deck.startswith("extra-"):
+        label = "Extra"
+    elif deck == "break-review":
+        label = "Christmas break"
+    else:
+        label = f"Session {int(deck[7:9])}"
     kind = "Solutions" if solutions else "Practice"
     rel = f"notebooks/solutions/{deck}-solutions.ipynb" if solutions else f"notebooks/{deck}.ipynb"
     head = (f"# {label} · {title} — {kind}\n\n"
-            f"Slides: [{deck}]({SITE}/{deck}.html) · "
+            + (f"Slides: [schedule]({SITE}/) · " if deck == "break-review" else f"Slides: [{deck}]({SITE}/{deck}.html) · ")
+            + 
             f"[Open this notebook in Colab]({colab_url(rel)})\n\n"
             + ("Worked solutions. Try the tasks yourself first — there is usually more than one good answer."
                if solutions else

@@ -30,7 +30,7 @@ format:
 | **path** [(шлях)]{.ua} | The address of a file: `data/bracket.csv` (relative to the working directory) or `C:\Users\olena\ml-course\data\bracket.csv` (absolute). |
 | **package** [(пакет)]{.ua} | An add-on for Python, e.g. NumPy, pandas, Matplotlib. Installed with **pip**. |
 | **virtual environment** [(віртуальне середовище)]{.ua} | A folder (`.venv`) with its own Python and packages for one project (see the [extra slides](extra-environment.qmd)). |
-| **Git** / **GitHub** | Version control [(контроль версій)]{.ua} for your code (Session 6); GitHub keeps a copy online. |
+| **Git** / **GitHub** | Version control [(контроль версій)]{.ua} for your code (see the [extra slides](extra-git.qmd)); GitHub keeps a copy online. |
 
 ## Which terminal do I have?
 
@@ -43,7 +43,7 @@ format:
 
 ::: {.callout-tip}
 ## Bash on Windows
-*Git for Windows* (Session 6) also installs **Git Bash** — a bash terminal on Windows.
+*Git for Windows* ([extra slides](extra-git.qmd)) also installs **Git Bash** — a bash terminal on Windows.
 With it you can use the macOS / Linux column below. Either is fine; just do not mix
 the two columns in one terminal.
 :::

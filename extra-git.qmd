@@ -1,12 +1,11 @@
 ---
 title: "Version control with Git"
-subtitle: "Topic 2.1 · Thu 17 Dec 2026 · 1.5 h"
-session: "Session 6"
-module: "Module 2 · Data"
+subtitle: "Extra material, outside the session plan · for self-study"
+session: "Extra"
+module: "Module 1 · Python"
 format:
   revealjs:
-    theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module2.scss]
-    footer: "Session 6 · Version control with Git"
+    footer: "Extra · Version control with Git"
 ---
 
 ## Today
@@ -138,7 +137,7 @@ Everything committed can be recovered. Uncommitted work cannot — commit often.
 ## Your turn [15 min]{.time}
 
 ::: {.exercise}
-[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session06-git.ipynb){.colab-btn target="_blank"}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/extra-git.ipynb){.colab-btn target="_blank"}
 
 1. Configure your name and e-mail in Git.
 2. `git init` your course folder, add a `.gitignore` with `.venv/`.
@@ -208,7 +207,7 @@ A conflict is not an error — Git refuses to guess an engineering decision for 
 ## Practice [25 min]{.time}
 
 ::: {.exercise}
-[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session06-git.ipynb){.colab-btn target="_blank"}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/extra-git.ipynb){.colab-btn target="_blank"}
 
 1. Create an empty repository on GitHub and push. Refresh the page — your files are there.
 2. Create a branch `deflection`, add a `deflection()` function, commit, merge into `main`.
@@ -224,14 +223,10 @@ A conflict is not an error — Git refuses to guess an engineering decision for 
 - GitHub: `push` to back up and share, `pull` to update
 - branches for experiments; a conflict = a decision Git leaves to you
 
-**After the break:** data fundamentals — what a dataset of calculations looks like.
+**See also:** the extra slides on your Python environment.
 
-## Over the break
+## Practise on your own
 
-::: {.muted}
-No obligatory homework. If you want to practise:
-:::
-
-- commit your Session 1–5 exercises and push them to GitHub
-- send me the link to your repository
-- write down anything that did not work — we start Session 7 with your questions
+- put your course notebooks in a Git repository and push it to GitHub
+- make one change, commit it with a clear message, and look at `git log --oneline`
+- questions: write to me by email
