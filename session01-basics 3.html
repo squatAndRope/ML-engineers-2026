@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/tabby.min.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-2a590c65dd780d72b3f42eaa1bcb4705.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.7.33">
+
+  <title>Python &amp; Data for Engineers – Python language basics</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="site_libs/revealjs/dist/reveal.css">
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #9aa1ab;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #9aa1ab;  padding-left: 4px; }
+    div.sourceCode
+      { color: #1e2329; background-color: #f4f5f7; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #b42318; font-weight: bold; } /* Alert */
+    code span.at { color: #3d5f8f; } /* Attribute */
+    code span.bn { color: #a1561b; } /* BaseN */
+    code span.bu { color: #3d5f8f; } /* BuiltIn */
+    code span.cf { color: #1f3a5f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #2e6b4f; } /* Char */
+    code span.cn { color: #a1561b; } /* Constant */
+    code span.co { color: #6b7280; font-style: italic; } /* Comment */
+    code span.do { color: #6b7280; font-style: italic; } /* Documentation */
+    code span.dt { color: #7a5418; } /* DataType */
+    code span.dv { color: #a1561b; } /* DecVal */
+    code span.er { color: #b42318; font-weight: bold; } /* Error */
+    code span.fl { color: #a1561b; } /* Float */
+    code span.fu { color: #3d5f8f; } /* Function */
+    code span.im { color: #1f3a5f; font-weight: bold; } /* Import */
+    code span.kw { color: #1f3a5f; font-weight: bold; } /* Keyword */
+    code span.op { color: #374151; } /* Operator */
+    code span.ot { color: #3d5f8f; } /* Other */
+    code span.ss { color: #2e6b4f; } /* SpecialString */
+    code span.st { color: #2e6b4f; } /* String */
+    code span.va { color: #1e2329; } /* Variable */
+    code span.vs { color: #2e6b4f; } /* VerbatimString */
+  </style>
+  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-421b49b8a58e36772106addb66d89cbf.css">
+  <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <p class="module-pill">Module 1 · Python</p>
+  <p class="session-no">Session 1</p>
+  <h1 class="title">Python language basics</h1>
+  <p class="subtitle">Topic 1.1 · Tue 1 Dec 2026 · 1.5 h</p>
+</section>
+<section id="welcome" class="slide level2 center">
+<h2>Welcome</h2>
+<ul>
+<li>26 sessions: Modules 1–2 <strong>Python and data analysis</strong>, Modules 3–4 machine learning and neural networks <span class="ua">(нейронні мережі)</span></li>
+<li>every session: ~50 min theory + ~40 min hands-on</li>
+<li>one engineering object through the whole course: a <strong>welded cantilever bracket</strong> <span class="ua">(зварний консольний кронштейн)</span></li>
+</ul>
+<div class="muted">
+<p>Goal of Modules 1–2: by the end of January you can load the results of your own calculations, clean them, analyse them and plot them, in Python.</p>
+</div>
+</section>
+<section id="about-me" class="slide level2">
+<h2>About me</h2>
+<p><strong>Klaudia Brzezińska</strong></p>
+<ul>
+<li>MSc in Physics (Gdańsk University of Technology) and MSc in Bioinformatics (FH Campus Wien)</li>
+<li>experience as a software developer and a data engineer / data analyst</li>
+<li>lecturer at KSE, Bioinformatics programme</li>
+<li>founder of the Cyrkarium Foundation — aerial acrobatics</li>
+</ul>
+<div class="muted">
+<p><a href="mailto:kbrzezinska@kse.org.ua">kbrzezinska@kse.org.ua</a> · <a href="https://www.linkedin.com/in/klaudia-brzezinska/">linkedin.com/in/klaudia-brzezinska</a></p>
+</div>
+</section>
+<section id="about-you" class="slide level2 center">
+<h2>About you</h2>
+<p>A short round — one or two sentences each:</p>
+<ol type="1">
+<li><strong>Your work:</strong> department, what you calculate or assess</li>
+<li><strong>Python so far:</strong> never · a little · regularly</li>
+<li><strong>Data you work with:</strong> calculation results, measurements, reports, databases …</li>
+<li><strong>What you expect from the course</strong> — and one task you would like to solve with it</li>
+</ol>
+<div class="muted">
+<p>I adapt examples and the pace to your answers. Anything you prefer not to say in the group — write to me by e-mail.</p>
+</div>
+</section>
+<section id="how-the-course-works" class="slide level2">
+<h2>How the course works</h2>
+<ul>
+<li><strong>26 sessions</strong> online, Tuesdays and Thursdays, 1.5 h each: ~50 min theory + ~40 min practice</li>
+<li>Modules 1–2: Python and data analysis (Sessions 1–14)</li>
+<li>Modules 3–4: machine learning and neural networks (Sessions 15–26)</li>
+<li><strong>Two cases</strong> done between sessions (Case 1 and Case 2) + an optional Case 3</li>
+<li>slides and PDFs: the course site · materials and assignments: <strong>Moodle</strong></li>
+<li>practice at home: about 1 h after each session</li>
+</ul>
+</section>
+<section id="christmas-break-and-key-dates" class="slide level2">
+<h2>Christmas break and key dates</h2>
+<ul>
+<li>last session before the break: <strong>Thu 17 Dec</strong> (Session 6)</li>
+<li>break: <strong>20 Dec – 4 Jan</strong></li>
+<li>first session after the break: <strong>Tue 5 Jan</strong> (Session 7)</li>
+<li>last session of the course: <strong>Thu 11 Mar</strong> (Session 26)</li>
+</ul>
+<div class="muted">
+<p>If some dates are impossible for many of you (reporting deadlines, duty schedules), tell me now — we can move single sessions.</p>
+</div>
+</section>
+<section id="lets-decide-how-we-stay-in-touch" class="slide level2">
+<h2>Let’s decide: how we stay in touch</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Channel</th>
+<th>For what</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Moodle</strong></td>
+<td>materials, assignments, announcements to everyone</td>
+</tr>
+<tr class="even">
+<td><strong>E-mail</strong> kbrzezinska@kse.org.ua</td>
+<td>individual questions, anything personal</td>
+</tr>
+<tr class="odd">
+<td><strong>Group representative?</strong></td>
+<td>one person collects common questions, schedule changes, feedback</td>
+</tr>
+<tr class="even">
+<td><strong>Group chat?</strong></td>
+<td>quick questions — only if you want one and on a platform you are allowed to use</td>
+</tr>
+</tbody>
+</table>
+<div class="muted">
+<p>Decision today: do we need a representative, and who? Which channel do you actually read?</p>
+</div>
+</section>
+<section id="lets-decide-where-you-write-code" class="slide level2">
+<h2>Let’s decide: where you write code</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th><strong>Google Colab</strong></th>
+<th><strong>Local: Python + VS Code</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>install</td>
+<td>nothing — runs in the browser</td>
+<td>Python, VS Code, packages (Session 5)</td>
+</tr>
+<tr class="even">
+<td>needs</td>
+<td>a Google account</td>
+<td>permission to install software</td>
+</tr>
+<tr class="odd">
+<td>your data</td>
+<td>goes to Google’s cloud</td>
+<td>stays on your computer</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Can you use a Google account at work?</li>
+<li>Are you allowed to upload work data to cloud services?</li>
+<li>Can you install programs on your work computer yourself, or does IT do it?</li>
+</ul>
+<div class="muted">
+<p>Every session has a practice notebook (<code>.ipynb</code>). The same file opens in Colab, Jupyter Lab and VS Code — so we can switch later without losing anything.</p>
+</div>
+</section>
+<section id="today" class="slide level2">
+<h2>Today</h2>
+<div class="agenda">
+<ol type="1">
+<li>Getting to know each other and organisation</li>
+<li>Why Python for engineers</li>
+<li>Running code in Google Colab</li>
+<li>Values, types and variables</li>
+<li>Operators: arithmetic, comparison, logical</li>
+<li>Expressions and statements</li>
+<li>Changeable and unchangeable values</li>
+</ol>
+</div>
+</section>
+<section id="why-python" class="slide level2">
+<h2>Why Python?</h2>
+<ul>
+<li>free, runs everywhere, huge engineering and scientific ecosystem</li>
+<li><strong>NumPy, pandas, Matplotlib</strong> — calculations, tables, plots</li>
+<li><strong>scikit-learn, PyTorch</strong> — machine learning (Modules 3–4)</li>
+<li>reads almost like pseudo-code</li>
+</ul>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> safety_factor <span class="op">&lt;</span> <span class="fl">1.5</span>:</span>
+<span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Design rejected"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="tip">
+<p>Think of Python as a programmable calculator that remembers every step and can repeat a calculation for 10 000 design variants without getting tired.</p>
+</div>
+</section>
+<section id="where-we-write-code-today-google-colab" class="slide level2">
+<h2>Where we write code today: Google Colab</h2>
+<ol type="1">
+<li>go to <strong>colab.research.google.com</strong>, sign in with a Google account</li>
+<li><em>File → New notebook</em></li>
+<li>type code in a cell, press <strong>Shift + Enter</strong> to run it</li>
+</ol>
+<ul>
+<li>a <strong>notebook</strong> = cells of code + text + results, saved together</li>
+<li>nothing to install today; your own environment comes in Session 5</li>
+</ul>
+</section>
+<section id="your-first-line" class="slide level2">
+<h2>Your first line</h2>
+<div id="c87055bb" class="cell" data-execution_count="1">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Hello, engineers!"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Hello, engineers!</code></pre>
+</div>
+</div>
+<ul>
+<li><code>print(...)</code> is a <strong>function</strong>: it takes something and shows it</li>
+<li>text goes in quotes: <code>"..."</code> or <code>'...'</code></li>
+</ul>
+<div id="dda57c89" class="cell" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a><span class="dv">2</span> <span class="op">+</span> <span class="dv">3</span> <span class="op">*</span> <span class="dv">4</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="2">
+<pre><code>14</code></pre>
+</div>
+</div>
+<ul>
+<li>in a notebook, the value of the <strong>last line</strong> in a cell is shown automatically</li>
+</ul>
+</section>
+<section>
+<section id="values-types-and-variables" class="title-slide slide level1 divider center">
+<h1>Values, types and variables</h1>
+
+</section>
+<section id="python-as-a-calculator" class="slide level2">
+<h2>Python as a calculator</h2>
+<div id="c55a6d9e" class="cell" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">7</span> <span class="op">+</span> <span class="dv">2</span>, <span class="dv">7</span> <span class="op">-</span> <span class="dv">2</span>, <span class="dv">7</span> <span class="op">*</span> <span class="dv">2</span>, <span class="dv">7</span> <span class="op">/</span> <span class="dv">2</span>)</span>
+<span id="cb6-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">7</span> <span class="op">//</span> <span class="dv">2</span>, <span class="dv">7</span> <span class="op">%</span> <span class="dv">2</span>, <span class="dv">7</span> <span class="op">**</span> <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>9 5 14 3.5
+3 1 49</code></pre>
+</div>
+</div>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Operator</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/</code></td>
+<td>division (always a decimal result)</td>
+<td><code>7 / 2 → 3.5</code></td>
+</tr>
+<tr class="even">
+<td><code>//</code></td>
+<td>integer division</td>
+<td><code>7 // 2 → 3</code></td>
+</tr>
+<tr class="odd">
+<td><code>%</code></td>
+<td>remainder</td>
+<td><code>7 % 2 → 1</code></td>
+</tr>
+<tr class="even">
+<td><code>**</code></td>
+<td>power</td>
+<td><code>7 ** 2 → 49</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="variables-names-for-values" class="slide level2">
+<h2>Variables: names for values</h2>
+<div id="a3340505" class="cell" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-hidden="true" tabindex="-1"></a>load_N <span class="op">=</span> <span class="dv">1500</span>          <span class="co"># tip load, N</span></span>
+<span id="cb8-2"><a aria-hidden="true" tabindex="-1"></a>length_mm <span class="op">=</span> <span class="dv">150</span>        <span class="co"># bracket length, mm</span></span>
+<span id="cb8-3"><a aria-hidden="true" tabindex="-1"></a>moment_Nmm <span class="op">=</span> load_N <span class="op">*</span> length_mm</span>
+<span id="cb8-4"><a aria-hidden="true" tabindex="-1"></a>moment_Nmm</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="4">
+<pre><code>225000</code></pre>
+</div>
+</div>
+<ul>
+<li><code>=</code> means <strong>assign</strong> (“store the value under this name”), not “equals”</li>
+<li>names: letters, digits, <code>_</code>; cannot start with a digit; case matters</li>
+<li><code>#</code> starts a <strong>comment</strong> — Python ignores it, people read it</li>
+</ul>
+<div class="tip">
+<p>Put the unit in the name: <code>load_N</code>, <code>stress_MPa</code>. Python does not know units — you do.</p>
+</div>
+</section>
+<section id="assignment-step-by-step" class="slide level2">
+<h2>Assignment step by step</h2>
+<div id="23186c26" class="cell" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-hidden="true" tabindex="-1"></a>load_N <span class="op">=</span> <span class="dv">1500</span></span>
+<span id="cb10-2"><a aria-hidden="true" tabindex="-1"></a>load_N <span class="op">=</span> load_N <span class="op">+</span> <span class="dv">250</span>      <span class="co"># right side first, then store</span></span>
+<span id="cb10-3"><a aria-hidden="true" tabindex="-1"></a>load_N <span class="op">+=</span> <span class="dv">250</span>              <span class="co"># the same, shorter</span></span>
+<span id="cb10-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(load_N)</span>
+<span id="cb10-5"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-6"><a aria-hidden="true" tabindex="-1"></a>F1, F2 <span class="op">=</span> <span class="dv">1000</span>, <span class="dv">2000</span>        <span class="co"># two names at once</span></span>
+<span id="cb10-7"><a aria-hidden="true" tabindex="-1"></a>F1, F2 <span class="op">=</span> F2, F1            <span class="co"># swap</span></span>
+<span id="cb10-8"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(F1, F2)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>2000
+2000 1000</code></pre>
+</div>
+</div>
+<ul>
+<li>Python evaluates the <strong>right side</strong> first, then puts the result under the name</li>
+<li>a variable holds the <strong>last</strong> value assigned to it</li>
+</ul>
+</section>
+<section id="labels-not-boxes" class="slide level2">
+<h2>Labels, not boxes</h2>
+<div class="predict">
+<p>What does this print? Write your answer in the chat.</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">5</span></span>
+<span id="cb12-2"><a aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> x</span>
+<span id="cb12-3"><a aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">10</span></span>
+<span id="cb12-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(y)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="labels-not-boxes-the-answer-is-5" class="slide level2 smaller">
+<h2>Labels, not boxes: the answer is <code>5</code></h2>
+<p>A variable is not a box that holds a value. It is a <strong>label (name tag) attached to a value</strong>.</p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<pre><code>x = 5      x ──► 5
+
+y = x      x ──► 5 ◄── y
+
+x = 10     x ──► 10
+           y ──► 5</code></pre>
+</div><div class="column" style="width:50%;">
+<ul>
+<li><code>y = x</code> puts a <strong>second label on the same value</strong> — nothing is copied</li>
+<li><code>x = 10</code> <strong>moves</strong> the label <code>x</code> to a new value</li>
+<li><code>y</code> still points to <code>5</code></li>
+<li>assignment never changes a value, it only moves a name</li>
+</ul>
+</div></div>
+<div id="b0cb6eba" class="cell" data-execution_count="6">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">5</span></span>
+<span id="cb14-2"><a aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> x</span>
+<span id="cb14-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(y <span class="kw">is</span> x)     <span class="co"># True: two labels on one value</span></span>
+<span id="cb14-4"><a aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">10</span></span>
+<span id="cb14-5"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(y, y <span class="kw">is</span> x)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>True
+5 False</code></pre>
+</div>
+</div>
+<div class="tip">
+<p>Remember this picture — later today it explains why changing a <strong>list</strong> through one name changes it “for the other name too”.</p>
+</div>
+</section>
+<section id="or-is" class="slide level2">
+<h2><code>==</code> or <code>is</code>?</h2>
+<div id="3e2b096e" class="cell" data-execution_count="7">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a aria-hidden="true" tabindex="-1"></a>loads_a <span class="op">=</span> [<span class="dv">500</span>, <span class="dv">1000</span>]</span>
+<span id="cb16-2"><a aria-hidden="true" tabindex="-1"></a>loads_b <span class="op">=</span> [<span class="dv">500</span>, <span class="dv">1000</span>]</span>
+<span id="cb16-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(loads_a <span class="op">==</span> loads_b)   <span class="co"># the same values?</span></span>
+<span id="cb16-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(loads_a <span class="kw">is</span> loads_b)   <span class="co"># the same object (one value, two labels)?</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>True
+False</code></pre>
+</div>
+</div>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>asks</th>
+<th>use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>==</code></td>
+<td>are the <strong>values</strong> equal?</td>
+<td>almost always</td>
+</tr>
+<tr class="even">
+<td><code>is</code></td>
+<td>are both labels on <strong>the same object</strong>?</td>
+<td>in practice only <code>x is None</code></td>
+</tr>
+</tbody>
+</table>
+<div class="mistake">
+<p>Comparing numbers with <code>is</code>: <code>x is 257</code> can be <code>False</code> even when <code>x == 257</code>. Use <code>==</code> for values, <code>is</code> only for <code>None</code>.</p>
+</div>
+</section>
+<section id="curiosity-256-vs-257" class="slide level2 smaller">
+<h2>Curiosity: 256 vs 257</h2>
+<div class="predict">
+<p>Predict first, then run each line in its own cell in Colab:</p>
+<div id="1e341389" class="cell" data-execution_count="8">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="dv">256</span><span class="op">;</span> b <span class="op">=</span> <span class="dv">256</span><span class="op">;</span>  a <span class="kw">is</span> b</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="66523da3" class="cell" data-execution_count="9">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="dv">257</span><span class="op">;</span> b <span class="op">=</span> <span class="dv">257</span><span class="op">;</span>  a <span class="kw">is</span> b</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div>
+<div class="fragment">
+<p><strong>Answer:</strong> <code>True</code>, then <code>False</code>.</p>
+<ul>
+<li>Python keeps the small whole numbers −5 … 256 ready in memory: every <code>256</code> is <strong>the same object</strong></li>
+<li><code>257</code> is created anew each time: two objects with <strong>equal values</strong></li>
+<li>this is an internal optimisation, not a rule of the language — in a <code>.py</code> script the second line can print <code>True</code></li>
+</ul>
+<div class="tip">
+<p>That is exactly why numbers are compared with <code>==</code>, never with <code>is</code>.</p>
+</div>
+</div>
+</section>
+<section id="basic-types" class="slide level2">
+<h2>Basic types</h2>
+<div id="2a4eb8d5" class="cell" data-execution_count="10">
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a aria-hidden="true" tabindex="-1"></a>thickness <span class="op">=</span> <span class="fl">12.5</span>        <span class="co"># float  – decimal number</span></span>
+<span id="cb20-2"><a aria-hidden="true" tabindex="-1"></a>n_runs <span class="op">=</span> <span class="dv">300</span>            <span class="co"># int    – whole number</span></span>
+<span id="cb20-3"><a aria-hidden="true" tabindex="-1"></a>material <span class="op">=</span> <span class="st">"S355"</span>       <span class="co"># str    – text</span></span>
+<span id="cb20-4"><a aria-hidden="true" tabindex="-1"></a>is_welded <span class="op">=</span> <span class="va">True</span>        <span class="co"># bool   – True / False</span></span>
+<span id="cb20-5"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-6"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(thickness), <span class="bu">type</span>(n_runs), <span class="bu">type</span>(material), <span class="bu">type</span>(is_welded))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>&lt;class 'float'&gt; &lt;class 'int'&gt; &lt;class 'str'&gt; &lt;class 'bool'&gt;</code></pre>
+</div>
+</div>
+<ul>
+<li>the type decides what you can do with the value</li>
+<li><code>"12" + "3"</code> gives <code>"123"</code>; <code>12 + 3</code> gives <code>15</code></li>
+</ul>
+</section>
+<section id="converting-between-types" class="slide level2">
+<h2>Converting between types</h2>
+<div id="22c249af" class="cell" data-execution_count="11">
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a aria-hidden="true" tabindex="-1"></a>value_from_file <span class="op">=</span> <span class="st">"355"</span>         <span class="co"># text, e.g. read from a file</span></span>
+<span id="cb22-2"><a aria-hidden="true" tabindex="-1"></a>yield_MPa <span class="op">=</span> <span class="bu">float</span>(value_from_file)</span>
+<span id="cb22-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(yield_MPa <span class="op">*</span> <span class="dv">2</span>)</span>
+<span id="cb22-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">int</span>(<span class="fl">7.9</span>), <span class="bu">round</span>(<span class="fl">7.9</span>), <span class="bu">str</span>(<span class="dv">42</span>) <span class="op">+</span> <span class="st">" runs"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>710.0
+7 8 42 runs</code></pre>
+</div>
+</div>
+<ul>
+<li><code>int()</code>, <code>float()</code>, <code>str()</code>, <code>bool()</code> convert values</li>
+<li><code>int()</code> cuts the decimals off, <code>round()</code> rounds</li>
+</ul>
+</section>
+<section id="decimal-numbers-are-approximate" class="slide level2">
+<h2>Decimal numbers are approximate</h2>
+<div class="columns">
+<div class="column" style="width:48%;">
+<div id="63d1678e" class="cell" data-execution_count="12">
+<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span>)</span>
+<span id="cb24-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span> <span class="op">==</span> <span class="fl">0.3</span>)</span>
+<span id="cb24-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">abs</span>((<span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span>) <span class="op">-</span> <span class="fl">0.3</span>) <span class="op">&lt;</span> <span class="fl">1e-9</span>)</span>
+<span id="cb24-4"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-5"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
+<span id="cb24-6"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(math.isclose(<span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span>, <span class="fl">0.3</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0.30000000000000004
+False
+True
+True</code></pre>
+</div>
+</div>
+</div><div class="column" style="width:52%;">
+<ul>
+<li>a <code>float</code> is stored in binary: <code>0.1</code> cannot be stored exactly (like 1/3 = 0.333…), so tiny rounding errors <span class="ua">(похибки округлення)</span> appear</li>
+<li>so <code>==</code> can say <code>False</code> for values that “should” be equal</li>
+<li>instead check that the <strong>difference is smaller than a tolerance</strong> <span class="ua">(допуск)</span>: <code>abs(a - b) &lt; 1e-9</code> or <code>math.isclose(a, b)</code></li>
+<li><code>1e-9</code> = <span class="math inline">\(1 \times 10^{-9}\)</span></li>
+</ul>
+</div></div>
+<div class="tip">
+<p>Like a dimensional tolerance on a drawing: a shaft is not checked for exactly 20.000 mm, but for 20 ± 0.01 mm.</p>
+</div>
+</section>
+<section id="f-strings-readable-output" class="slide level2">
+<h2>f-strings: readable output</h2>
+<div id="2e2e7f5a" class="cell" data-execution_count="13">
+<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a aria-hidden="true" tabindex="-1"></a>stress <span class="op">=</span> <span class="fl">287.456</span></span>
+<span id="cb26-2"><a aria-hidden="true" tabindex="-1"></a>sf <span class="op">=</span> <span class="dv">355</span> <span class="op">/</span> stress</span>
+<span id="cb26-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Max stress: </span><span class="sc">{</span>stress<span class="sc">:.1f}</span><span class="ss"> MPa, safety factor: </span><span class="sc">{</span>sf<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Max stress: 287.5 MPa, safety factor: 1.23</code></pre>
+</div>
+</div>
+<ul>
+<li><code>f"..."</code> with <code>{expression}</code> inside</li>
+<li><code>:.1f</code> = one decimal place, <code>:.2f</code> = two, <code>:.2e</code> = scientific notation</li>
+</ul>
+</section>
+<section id="bending-stress-our-first-engineering-formula-напруження-при-згині" class="slide level2">
+<h2>Bending stress — our first engineering formula <span class="ua">напруження при згині</span></h2>
+<p>For a rectangular cantilever (width <em>b</em>, thickness <em>t</em>, length <em>L</em>, load <em>F</em>):</p>
+<div class="columns">
+<div class="column" style="width:58%;">
+<div id="2587a7d2" class="cell" data-execution_count="14">
+<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a aria-hidden="true" tabindex="-1"></a>F <span class="op">=</span> <span class="dv">1500</span>      <span class="co"># N</span></span>
+<span id="cb28-2"><a aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> <span class="dv">150</span>       <span class="co"># mm</span></span>
+<span id="cb28-3"><a aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> <span class="dv">40</span>        <span class="co"># mm</span></span>
+<span id="cb28-4"><a aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> <span class="dv">12</span>        <span class="co"># mm</span></span>
+<span id="cb28-5"><a aria-hidden="true" tabindex="-1"></a>sigma_MPa <span class="op">=</span> <span class="dv">6</span> <span class="op">*</span> F <span class="op">*</span> L <span class="op">/</span> (b <span class="op">*</span> t <span class="op">**</span> <span class="dv">2</span>)</span>
+<span id="cb28-6"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"sigma = </span><span class="sc">{</span>sigma_MPa<span class="sc">:.1f}</span><span class="ss"> MPa"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>sigma = 234.4 MPa</code></pre>
+</div>
+</div>
+</div><div class="column" style="width:42%;">
+<p><span class="math display">\[\sigma = \frac{6 F L}{b\,t^2}\]</span></p>
+<ul>
+<li>units in the comments — Python does not check them</li>
+<li>N/mm² = MPa: no conversion needed</li>
+<li><code>:.1f</code> — one decimal place</li>
+</ul>
+</div></div>
+</section>
+<section id="your-turn-5-min" class="slide level2">
+<h2>Your turn <span class="time">5 min</span></h2>
+<div class="exercise">
+<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session01-basics.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
+<ol type="1">
+<li>Compute the tip deflection <span class="ua">(прогин на кінці)</span> of the same bracket: <span class="math inline">\(\delta = \dfrac{4 F L^3}{E\,b\,t^3}\)</span> with <span class="math inline">\(E = 200\,000\)</span> MPa.</li>
+<li>Compute the safety factor <span class="ua">(коефіцієнт запасу)</span> <code>sf = 355 / sigma_MPa</code>.</li>
+<li>Print both with an f-string, deflection with 3 decimals.</li>
+</ol>
+</div>
+</section></section>
+<section>
+<section id="operators-comparison-and-logic" class="title-slide slide level1 divider center">
+<h1>Operators: comparison and logic</h1>
+
+</section>
+<section id="comparisons-give-true-or-false" class="slide level2">
+<h2>Comparisons give <code>True</code> or <code>False</code></h2>
+<div id="56c98055" class="cell" data-execution_count="15">
+<div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a aria-hidden="true" tabindex="-1"></a>sf <span class="op">=</span> <span class="fl">1.32</span></span>
+<span id="cb30-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sf <span class="op">&gt;</span> <span class="fl">1.5</span>, sf <span class="op">&lt;=</span> <span class="fl">1.5</span>, sf <span class="op">==</span> <span class="fl">1.32</span>, sf <span class="op">!=</span> <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>False True True True</code></pre>
+</div>
+</div>
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><code>==</code></th>
+<th><code>!=</code></th>
+<th><code>&lt;</code></th>
+<th><code>&lt;=</code></th>
+<th><code>&gt;</code></th>
+<th><code>&gt;=</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>equal</td>
+<td>not equal</td>
+<td>less</td>
+<td>less or equal</td>
+<td>greater</td>
+<td>greater or equal</td>
+</tr>
+</tbody>
+</table>
+<div class="mistake">
+<p><code>if sf = 1.5:</code> — one <code>=</code> assigns, two <code>==</code> compare. Python stops with a <code>SyntaxError</code>.</p>
+</div>
+</section>
+<section id="logical-operators-and-or-not" class="slide level2">
+<h2>Logical operators: <code>and</code>, <code>or</code>, <code>not</code></h2>
+<div id="d6707187" class="cell" data-execution_count="16">
+<div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a aria-hidden="true" tabindex="-1"></a>thickness <span class="op">=</span> <span class="dv">12</span></span>
+<span id="cb32-2"><a aria-hidden="true" tabindex="-1"></a>sf <span class="op">=</span> <span class="fl">1.32</span></span>
+<span id="cb32-3"><a aria-hidden="true" tabindex="-1"></a>deflection_mm <span class="op">=</span> <span class="fl">0.9</span></span>
+<span id="cb32-4"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-5"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(thickness <span class="op">&gt;=</span> <span class="dv">8</span> <span class="kw">and</span> thickness <span class="op">&lt;=</span> <span class="dv">20</span>)</span>
+<span id="cb32-6"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">8</span> <span class="op">&lt;=</span> thickness <span class="op">&lt;=</span> <span class="dv">20</span>)                    <span class="co"># same, shorter</span></span>
+<span id="cb32-7"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sf <span class="op">&gt;=</span> <span class="fl">1.5</span> <span class="kw">or</span> deflection_mm <span class="op">&lt;</span> <span class="fl">1.0</span>)</span>
+<span id="cb32-8"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="kw">not</span> is_welded)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>True
+True
+True
+False</code></pre>
+</div>
+</div>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th><code>a and b</code></th>
+<th><code>a or b</code></th>
+<th><code>not a</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>both true</td>
+<td>at least one true</td>
+<td>the opposite</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="order-of-operations" class="slide level2">
+<h2>Order of operations</h2>
+<div id="a9023118" class="cell" data-execution_count="17">
+<div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">2</span> <span class="op">+</span> <span class="dv">3</span> <span class="op">*</span> <span class="dv">4</span>, (<span class="dv">2</span> <span class="op">+</span> <span class="dv">3</span>) <span class="op">*</span> <span class="dv">4</span>)</span>
+<span id="cb34-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="op">-</span><span class="dv">2</span> <span class="op">**</span> <span class="dv">2</span>, (<span class="op">-</span><span class="dv">2</span>) <span class="op">**</span> <span class="dv">2</span>)</span>
+<span id="cb34-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">1</span> <span class="op">&lt;</span> <span class="dv">2</span> <span class="kw">and</span> <span class="dv">3</span> <span class="op">&gt;</span> <span class="dv">4</span> <span class="kw">or</span> <span class="va">True</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>14 20
+-4 4
+True</code></pre>
+</div>
+</div>
+<ul>
+<li><code>**</code> → <code>*</code> <code>/</code> <code>//</code> <code>%</code> → <code>+</code> <code>-</code> → comparisons → <code>not</code> → <code>and</code> → <code>or</code></li>
+<li>when in doubt, add <strong>brackets</strong> — they cost nothing and help the reader</li>
+</ul>
+</section></section>
+<section>
+<section id="expressions-and-statements" class="title-slide slide level1 divider center">
+<h1>Expressions and statements</h1>
+
+</section>
+<section id="expression-vs-statement" class="slide level2">
+<h2>Expression vs statement</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Expression</strong> — has a value</p>
+<div class="sourceCode" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a aria-hidden="true" tabindex="-1"></a><span class="dv">6</span> <span class="op">*</span> F <span class="op">*</span> L <span class="op">/</span> (b <span class="op">*</span> t <span class="op">**</span> <span class="dv">2</span>)</span>
+<span id="cb36-2"><a aria-hidden="true" tabindex="-1"></a>sf <span class="op">&gt;=</span> <span class="fl">1.5</span></span>
+<span id="cb36-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">"S"</span> <span class="op">+</span> <span class="st">"355"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column" style="width:50%;">
+<p><strong>Statement</strong> — does something</p>
+<div class="sourceCode" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a aria-hidden="true" tabindex="-1"></a>sigma <span class="op">=</span> <span class="dv">6</span> <span class="op">*</span> F <span class="op">*</span> L <span class="op">/</span> (b <span class="op">*</span> t <span class="op">**</span> <span class="dv">2</span>)</span>
+<span id="cb37-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sigma)</span>
+<span id="cb37-3"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div></div>
+<ul>
+<li>an expression can be put anywhere a value is expected: in <code>print()</code>, in a formula, in an f-string</li>
+<li>an assignment is a statement: it <strong>stores</strong> a value but has no value itself</li>
+</ul>
+</section></section>
+<section>
+<section id="changeable-and-unchangeable-values" class="title-slide slide level1 divider center">
+<h1>Changeable and unchangeable values</h1>
+
+</section>
+<section id="mutability" class="slide level2">
+<h2>Mutability</h2>
+<div id="2671e5a8" class="cell" data-execution_count="18">
+<div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a aria-hidden="true" tabindex="-1"></a>material <span class="op">=</span> <span class="st">"S355"</span></span>
+<span id="cb38-2"><a aria-hidden="true" tabindex="-1"></a>material.lower()            <span class="co"># gives a NEW string</span></span>
+<span id="cb38-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(material)             <span class="co"># the original is unchanged</span></span>
+<span id="cb38-4"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-5"><a aria-hidden="true" tabindex="-1"></a>loads <span class="op">=</span> [<span class="dv">500</span>, <span class="dv">1000</span>, <span class="dv">1500</span>]   <span class="co"># a list (Session 3)</span></span>
+<span id="cb38-6"><a aria-hidden="true" tabindex="-1"></a>loads.append(<span class="dv">2000</span>)          <span class="co"># changes the list itself</span></span>
+<span id="cb38-7"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(loads)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>S355
+[500, 1000, 1500, 2000]</code></pre>
+</div>
+</div>
+<ul>
+<li><strong>immutable</strong>: <code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code>, <code>tuple</code> — operations produce new values</li>
+<li><strong>mutable</strong>: <code>list</code>, <code>dict</code>, <code>set</code> — can be changed in place</li>
+</ul>
+</section>
+<section id="why-it-matters-two-labels-one-object" class="slide level2">
+<h2>Why it matters: two labels, one object</h2>
+<div id="3525dd51" class="cell" data-execution_count="19">
+<div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a aria-hidden="true" tabindex="-1"></a>loads_a <span class="op">=</span> [<span class="dv">500</span>, <span class="dv">1000</span>]</span>
+<span id="cb40-2"><a aria-hidden="true" tabindex="-1"></a>loads_b <span class="op">=</span> loads_a           <span class="co"># NOT a copy: a second label on the same list</span></span>
+<span id="cb40-3"><a aria-hidden="true" tabindex="-1"></a>loads_b.append(<span class="dv">9999</span>)</span>
+<span id="cb40-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(loads_a)</span>
+<span id="cb40-5"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-6"><a aria-hidden="true" tabindex="-1"></a>loads_c <span class="op">=</span> loads_a.copy()    <span class="co"># a real copy</span></span>
+<span id="cb40-7"><a aria-hidden="true" tabindex="-1"></a>loads_c.append(<span class="dv">1</span>)</span>
+<span id="cb40-8"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(loads_a, loads_c)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[500, 1000, 9999]
+[500, 1000, 9999] [500, 1000, 9999, 1]</code></pre>
+</div>
+</div>
+<div class="tip">
+<p>This is the source of many “my original data changed by itself” surprises — in pandas too. When you want an independent copy, say so with <code>.copy()</code>.</p>
+</div>
+</section>
+<section id="what-happened-move-the-label-or-change-the-object-пересунути-мітку-чи-змінити-обєкт" class="slide level2">
+<h2>What happened: move the label or change the object? <span class="ua">пересунути мітку чи змінити об’єкт?</span></h2>
+
+<img data-src="images/s01-labels-objects.svg" style="width:100.0%" alt="Step 1: loads_a and loads_b point to one list. Step 2: append through loads_b changes that list, so loads_a sees 9999. Step 3: loads_c is a copy, a separate list. Below: with numbers, b = 10 moves the label b to a new value; a still points to 5." class="r-stretch"></section>
+<section id="practice-15-min" class="slide level2">
+<h2>Practice <span class="time">15 min</span></h2>
+<div class="exercise">
+<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session01-basics.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
+<p>A bracket with <span class="math inline">\(b = 40\)</span> mm, <span class="math inline">\(L = 150\)</span> mm, <span class="math inline">\(E = 200\,000\)</span> MPa, steel S355.</p>
+<ol type="1">
+<li>Read the thickness as text <code>"12"</code> and the load as text <code>"1,5 kN"</code>. Convert both to numbers in mm and N (hint: <code>.replace(",", ".")</code>, then <code>* 1000</code>).</li>
+<li>Compute stress, deflection and safety factor; print them with units and sensible decimals.</li>
+<li>Write one boolean <code>acceptable</code> that is <code>True</code> only if SF ≥ 1.5 <strong>and</strong> deflection ≤ 1 mm.</li>
+<li>Check that <code>sigma_MPa * b * t**2 / (6 * L)</code> gives back the load, using a tolerance, not <code>==</code>.</li>
+<li>Which of the lines you wrote are expressions, which are statements?</li>
+</ol>
+<p>Items you do not finish today: at home.</p>
+</div>
+</section>
+<section id="summary" class="slide level2">
+<h2>Summary</h2>
+<ul>
+<li>values have <strong>types</strong>: <code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code>; convert with <code>int()</code>, <code>float()</code>, <code>str()</code></li>
+<li><strong>variables</strong> store values — put units in the names</li>
+<li>arithmetic, comparison and logical operators; brackets when in doubt</li>
+<li>floats are approximate: compare with a tolerance</li>
+<li>expressions have values; statements do things</li>
+<li>strings and numbers are immutable; lists are mutable — <code>.copy()</code> when you need a copy</li>
+</ul>
+<p><strong>Next session:</strong> decisions, loops and functions.</p>
+</section>
+<section id="practice-at-home-1-h" class="slide level2">
+<h2>Practice at home (~1 h)</h2>
+<ul>
+<li>finish the exercises in your Colab notebook</li>
+<li>compute the stress for three thicknesses by hand-editing <code>t</code> and re-running — notice how tedious it is (next session: loops)</li>
+<li>try breaking your code on purpose (missing quote, <code>"12" + 3</code>) and read the error</li>
+</ul>
+
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+<p>Session 1 · Python language basics</p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': true,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 760,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script>
+    /* Layout v2 helpers.
+       1. Turns every "# Section {.divider}" slide into a small agenda:
+          "Part i of n", finished sections greyed with a tick, current one highlighted, the rest below.
+       2. fit(): shrinks code blocks and tables that are wider than the slide. */
+    (function () {
+      function build() {
+        var divs = Array.prototype.slice.call(document.querySelectorAll('.reveal .slides section.divider'));
+        if (!divs.length || divs[0].querySelector('.div-part')) return;
+        var titles = divs.map(function (d) {
+          var h = d.querySelector('h1');
+          return h ? h.textContent.trim() : '';
+        });
+        divs.forEach(function (d, i) {
+          var h = d.querySelector('h1');
+          if (!h) return;
+          var part = document.createElement('p');
+          part.className = 'div-part';
+          part.textContent = 'Part ' + (i + 1) + ' of ' + divs.length;
+          var done = document.createElement('div');
+          done.className = 'div-done';
+          titles.slice(0, i).forEach(function (t) {
+            var p = document.createElement('p');
+            p.textContent = '✓ ' + t;
+            done.appendChild(p);
+          });
+          var next = document.createElement('div');
+          next.className = 'div-next';
+          titles.slice(i + 1).forEach(function (t) {
+            var p = document.createElement('p');
+            p.textContent = t;
+            next.appendChild(p);
+          });
+          d.insertBefore(part, h);
+          d.insertBefore(done, h);
+          h.parentNode.insertBefore(next, h.nextSibling);
+        });
+      }
+      /* Code and tables that are wider than the slide: shrink just that block, step by step,
+         down to the old code size, so long lines are not cut off. Runs when a slide is shown. */
+      function fitNoLayout(s) {
+        s.querySelectorAll('pre').forEach(function (p) {
+          var el = p.querySelector('code') || p;
+          var f = 0.78;
+          while (el.scrollWidth > el.clientWidth + 1 && f > 0.6) {
+            f -= 0.04;
+            p.style.fontSize = f.toFixed(2) + 'em';
+          }
+        });
+      }
+      function fit(s) {
+        if (!s || s.dataset.fitted) return;
+        s.dataset.fitted = '1';
+        s.querySelectorAll('pre').forEach(function (p) {
+          var el = p.querySelector('code') || p;
+          var f = 0.78;
+          while (el.scrollWidth > el.clientWidth + 1 && f > 0.6) {
+            f -= 0.04;
+            p.style.fontSize = f.toFixed(2) + 'em';
+          }
+        });
+        s.querySelectorAll('table').forEach(function (t) {
+          var w = s.clientWidth;
+          if (t.scrollWidth > w) t.style.fontSize = Math.max(0.45, 0.72 * w / t.scrollWidth).toFixed(2) + 'em';
+        });
+        if (window.Reveal) Reveal.layout();
+      }
+      build();
+      if (window.Reveal && /print-pdf/.test(location.search)) {
+        /* PDF export: every slide is on the page at once; fit them all and never re-layout */
+        Reveal.on('ready', function () {
+          build();
+          document.querySelectorAll('.reveal .slides section').forEach(function (s) {
+            s.dataset.fitted = '';
+            fitNoLayout(s);
+          });
+        });
+      } else if (window.Reveal) {
+        Reveal.on('ready', function () { build(); Reveal.layout(); fit(Reveal.getCurrentSlide()); });
+        Reveal.on('slidechanged', function (e) { fit(e.currentSlide); });
+        if (Reveal.isReady && Reveal.isReady()) { Reveal.layout(); fit(Reveal.getCurrentSlide()); }
+      }
+    })();
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+            const codeEl = trigger.previousElementSibling.cloneNode(true);
+            for (const childEl of codeEl.children) {
+              if (isCodeAnnotation(childEl)) {
+                childEl.remove();
+              }
+            }
+            return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
