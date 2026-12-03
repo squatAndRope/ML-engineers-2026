@@ -1320,7 +1320,157 @@ S.append(("extra-data-fundamentals", "Data fundamentals", [
 ]))
 
 # --------------------------------------------------------------------------- Session 8
-S.append(("session08-numpy", "NumPy", [
+# pandas 3 in small steps: new columns from formulas, functions on columns, labels, saving.
+S.append(("session08-pandas-columns", "pandas: new columns", [
+    ("md", "**How this notebook works.** Each step has an **example** (just run it: Shift + Enter) "
+           "and a **task** (write 1–3 lines in the empty cell). Compare your result with **✓ Expected**.\n\n"
+           "**Run the setup cell first.** The steps build on each other: run them from the top."),
+    ("code", URL_SETUP + "\nimport numpy as np\n\ndf = pd.read_csv(url)\ndf.head(3)"),
+
+    # ---------------------------------------------------------------- Part 1: formulas
+    ("md", "## Part 1 — columns from formulas\n\n### Step 1. A new column\n\n"
+           "`df[\"new name\"] = a calculation`. It runs for every row; the column is added at the end."),
+    ("code", 'df["load_kN"] = df["load_N"] / 1000\ndf[["run_id", "load_N", "load_kN"]].head(3)'),
+    ("task", "**Task 1.** Add a column `deflection_um` with the deflection in micrometres (× 1000). "
+             "Show `run_id`, `deflection_mm` and `deflection_um` (first 3 rows).\n\n"
+             "✓ Expected: `502.0`, `1714.0`, `787.0`",
+     "# your code here\n",
+     'df["deflection_um"] = df["deflection_mm"] * 1000\ndf[["run_id", "deflection_mm", "deflection_um"]].head(3)'),
+
+    ("md", "### Step 2. Utilisation\n\nUtilisation = stress / yield strength. Above 1: the stress is above the yield strength."),
+    ("task", "**Task 2.** Add a column `utilisation` = `max_stress_MPa` / 355. What is the largest utilisation "
+             "(2 decimals)?\n\n✓ Expected: `4.07`",
+     "# your code here\n",
+     'df["utilisation"] = df["max_stress_MPa"] / 355\nprint(df["utilisation"].max().round(2))'),
+
+    ("md", "### Step 3. Counting with the new column"),
+    ("task", "**Task 3.** In how many runs is the utilisation above 1?\n\n✓ Expected: `118`",
+     "# your code here\n",
+     'print((df["utilisation"] > 1).sum())'),
+
+    ("md", "### Step 4. A unit conversion"),
+    ("task", "**Task 4.** Add `E_MPa` = `E_GPa` × 1000. Show the first 3 values.\n\n"
+             "✓ Expected: `199400.0`, `195200.0`, `190900.0`",
+     "# your code here\n",
+     'df["E_MPa"] = df["E_GPa"] * 1000\ndf["E_MPa"].head(3)'),
+
+    ("md", "### Step 5. A constant and a column\n\nThe length of the bracket is L = 150 mm for every run."),
+    ("task", "**Task 5.** Add the slenderness `L_over_t` = 150 / `thickness_mm`. Print the first value "
+             "rounded to 2 decimals.\n\n✓ Expected: `8.67`",
+     "# your code here\n",
+     'df["L_over_t"] = 150 / df["thickness_mm"]\nprint(df["L_over_t"][0].round(2))'),
+
+    # ---------------------------------------------------------------- Part 2: functions
+    ("md", "## Part 2 — functions on columns\n\n### Step 6. `bending_stress` on two columns\n\n"
+           "The function from Session 2: give it columns, get a column back."),
+    ("code", 'def bending_stress(F, t, L=150, b=40):\n    """Bending stress of the bracket (beam theory), MPa."""\n'
+             '    return 6 * F * L / (b * t ** 2)'),
+    ("task", "**Task 6.** Add `stress_beam_MPa` with `bending_stress(load, thickness)`. Show it next to "
+             "`max_stress_MPa` (first 3 rows, 1 decimal).\n\n✓ Expected: `115.5`, `296.6`, `183.4`",
+     "# your code here\n",
+     'df["stress_beam_MPa"] = bending_stress(df["load_N"], df["thickness_mm"])\n'
+     'df[["run_id", "stress_beam_MPa", "max_stress_MPa"]].head(3).round(1)'),
+
+    ("md", "### Step 7. Data compared with our formula\n\nThe stress in the data is higher. By how much?"),
+    ("task", "**Task 7.** Add `ratio` = `max_stress_MPa` / `stress_beam_MPa`. Print the first 3 values and the "
+             "mean (2 decimals).\n\n✓ Expected: `1.47`, `1.78`, `1.62` and mean `1.57`",
+     "# your code here\n",
+     'df["ratio"] = df["max_stress_MPa"] / df["stress_beam_MPa"]\nprint(df["ratio"].head(3).round(2))\n'
+     'print(df["ratio"].mean().round(2))'),
+
+    ("md", "### Step 8. The stress concentration at the weld\n\nAt the weld fillet the stress is $K_t$ times the beam "
+           "stress: $K_t = 1 + 0.3\\sqrt{t / r}$ (t = thickness, r = fillet radius). `np.sqrt` works on a column."),
+    ("task", "**Task 8.** Add a column `Kt`. Then check: `ratio / Kt` should be close to 1. Print its smallest and "
+             "largest value (2 decimals).\n\n✓ Expected: `Kt` starts with `1.49`, `1.79`, `1.59`; "
+             "`ratio / Kt` from `0.97` to `1.03`",
+     "# your code here\n",
+     'df["Kt"] = 1 + 0.3 * np.sqrt(df["thickness_mm"] / df["fillet_radius_mm"])\nprint(df["Kt"].head(3).round(2))\n'
+     'check = df["ratio"] / df["Kt"]\nprint(check.min().round(2), check.max().round(2))'),
+    ("answer", "The data follow beam theory times the stress concentration within about ±3 % — the rest is the "
+               "small numerical noise of the calculations."),
+
+    ("md", "### Step 9. A function with `if`: `.apply`\n\n`if` needs **one** number. `.apply(function)` gives the "
+           "function one value at a time and collects the results in a column."),
+    ("code", 'def size_class(t):\n    if t < 12:\n        return "thin"\n    else:\n        return "thick"\n\n'
+             'df["size"] = df["thickness_mm"].apply(size_class)\ndf[["run_id", "thickness_mm", "size"]].head(3)'),
+    ("task", "**Task 9.** Write `verdict(sf)` (`\"OK\"` if at least 1.5, else `\"FAIL\"`) and add a column "
+             "`verdict` with `.apply`. Show the first 3 rows of `run_id`, `safety_factor`, `verdict`.\n\n"
+             "✓ Expected: `OK`, `FAIL`, `FAIL`",
+     "# your code here\n",
+     'def verdict(sf):\n    if sf >= 1.5:\n        return "OK"\n    else:\n        return "FAIL"\n\n'
+     'df["verdict"] = df["safety_factor"].apply(verdict)\ndf[["run_id", "safety_factor", "verdict"]].head(3)'),
+
+    # ---------------------------------------------------------------- Part 3: labels and saving
+    ("md", "## Part 3 — labels and saving\n\n### Step 10. `value_counts`"),
+    ("code", 'df["size"].value_counts()'),
+    ("task", "**Task 10.** How many runs are `OK` and how many `FAIL`?\n\n✓ Expected: `FAIL 179`, `OK 121`",
+     "# your code here\n",
+     'df["verdict"].value_counts()'),
+
+    ("md", "### Step 11. A report table with shorter names\n\n`rename(columns={old: new})` gives back a new table."),
+    ("task", "**Task 11.** Make `report` with the columns `run_id`, `thickness_mm`, `load_kN`, `utilisation`, "
+             "`verdict`; rename `thickness_mm` to `t_mm`. Print the column names.\n\n"
+             "✓ Expected: `['run_id', 't_mm', 'load_kN', 'utilisation', 'verdict']`",
+     "# your code here\n",
+     'report = df[["run_id", "thickness_mm", "load_kN", "utilisation", "verdict"]]\n'
+     'report = report.rename(columns={"thickness_mm": "t_mm"})\nprint(list(report.columns))'),
+
+    ("md", "### Step 12. Saving\n\n`index=False`: without the row numbers. The file appears in the *Files* panel "
+           "on the left (folder icon); right-click → *Download*."),
+    ("task", "**Task 12.** Save `report` as `bracket_report.csv`. Read it back and print its shape.\n\n"
+             "✓ Expected: `(300, 5)`",
+     "# your code here\n",
+     'report.to_csv("bracket_report.csv", index=False)\nprint(pd.read_csv("bracket_report.csv").shape)'),
+
+    # ---------------------------------------------------------------- Part 4: report
+    ("md", "## Part 4 — a report, step by step\n\nA run is **accepted** if the safety factor is at least 1.5 **and** "
+           "the deflection is at most 1 mm."),
+    ("task", "**Step 13.** Add a column `defl_ok` (`True` / `False`): deflection at most 1 mm. How many runs pass?\n\n"
+             "✓ Expected: `164`",
+     "# your code here\n",
+     'df["defl_ok"] = df["deflection_mm"] <= 1.0\nprint(df["defl_ok"].sum())'),
+    ("task", "**Step 14.** Add a column `accepted`: both conditions (`&`, brackets). How many runs are accepted?\n\n"
+             "✓ Expected: `119`",
+     "# your code here\n",
+     'df["accepted"] = (df["safety_factor"] >= 1.5) & (df["deflection_mm"] <= 1.0)\nprint(df["accepted"].sum())'),
+    ("task", "**Step 15.** Write `label(ok)` that returns `\"accepted\"` or `\"rejected\"`, add a column `label` "
+             "with `.apply`, and count the labels.\n\n✓ Expected: `rejected 181`, `accepted 119`",
+     "# your code here\n",
+     'def label(ok):\n    if ok:\n        return "accepted"\n    else:\n        return "rejected"\n\n'
+     'df["label"] = df["accepted"].apply(label)\ndf["label"].value_counts()'),
+    ("task", "**Step 16.** Show the five accepted runs with the **smallest** safety factor (the closest to the limit), "
+             "with `run_id`, `thickness_mm`, `load_kN`, `safety_factor`, `deflection_mm`.\n\n"
+             "✓ Expected: all five have a safety factor just above 1.5",
+     "# your code here\n",
+     'accepted = df[df["accepted"]]\ncols = ["run_id", "thickness_mm", "load_kN", "safety_factor", "deflection_mm"]\n'
+     'accepted.sort_values("safety_factor").head(5)[cols]'),
+    ("task", "**Step 17.** Save the accepted runs (all columns) as `accepted_runs.csv` and check the number of rows.\n\n"
+             "✓ Expected: `119`",
+     "# your code here\n",
+     'accepted.to_csv("accepted_runs.csv", index=False)\nprint(len(pd.read_csv("accepted_runs.csv")))'),
+
+    # ---------------------------------------------------------------- Part 5: extra
+    ("md", "## Part 5 — extra (optional)"),
+    ("task", "**Extra 1.** Compute the deflection with the formula $\\delta = \\dfrac{4FL^3}{E\\,b\\,t^3}$ "
+             "(use `E_MPa`, L = 150, b = 40) and compare with `deflection_mm`: what is the largest absolute "
+             "difference? (`.abs().max()`)\n\n✓ Expected: below `0.001` mm — only rounding",
+     "# your code here\n",
+     'delta = 4 * df["load_N"] * 150 ** 3 / (df["E_MPa"] * 40 * df["thickness_mm"] ** 3)\n'
+     'print((delta - df["deflection_mm"]).abs().max())'),
+    ("task", "**Extra 2.** `np.where(condition, value_if_true, value_if_false)` makes a label column without "
+             "a function. Make `verdict2` this way and check that it equals `verdict` everywhere.\n\n"
+             "✓ Expected: `True`",
+     "# your code here\n",
+     'df["verdict2"] = np.where(df["safety_factor"] >= 1.5, "OK", "FAIL")\nprint((df["verdict"] == df["verdict2"]).all())'),
+    ("task", "**Extra 3.** Which two runs have the largest `ratio`? Show `run_id`, `thickness_mm`, "
+             "`fillet_radius_mm`, `ratio`. What do they have in common?\n\n"
+             "✓ Expected: `R235` and `R295` — thick plates with a very small fillet radius (1.1 mm)",
+     "# your code here\n",
+     'df.sort_values("ratio", ascending=False).head(2)[["run_id", "thickness_mm", "fillet_radius_mm", "ratio"]]'),
+]))
+
+# --------------------------------------------------------------------------- Extra: NumPy in more depth (outside the plan)
+S.append(("extra-numpy", "NumPy", [
     ("code", DATA_SETUP + "\n\nimport numpy as np"),
     ("task", "**1.** Load columns 1–7 of `bracket.csv` with `np.loadtxt` into `D` (300 × 7).\n\n"
              "Columns: thickness, fillet radius, load, E, max stress, deflection, safety factor.",

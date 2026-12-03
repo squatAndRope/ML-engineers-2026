@@ -1,12 +1,12 @@
 ---
-title: "NumPy: calculations on whole arrays"
-subtitle: "Topic 2.3 · Thu 7 Jan 2027 · 1.5 h"
-session: "Session 8"
+title: "NumPy in more depth"
+subtitle: "Extra material, outside the session plan · after Session 5"
+session: "Extra"
 module: "Module 2 · Data"
 format:
   revealjs:
     theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module2.scss]
-    footer: "Session 8 · NumPy: calculations on whole arrays"
+    footer: "Extra · NumPy in more depth"
 ---
 
 ## Today
@@ -270,7 +270,7 @@ print(data.shape)
 ## Your turn [25 min]{.time}
 
 ::: {.exercise}
-[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session08-numpy.ipynb){.colab-btn target="_blank"}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/extra-numpy.ipynb){.colab-btn target="_blank"}
 
 1. Load columns 1–7 of `bracket.csv` with `np.loadtxt` into `D` (300 × 7).
 2. Recompute the nominal bending stress [(номінальне напруження при згині)]{.ua} for all 300 runs from columns
@@ -289,7 +289,7 @@ print(data.shape)
 - broadcasting combines arrays of different shapes
 - `default_rng(seed)` for reproducible random numbers
 
-**Next session:** pandas — tables with named columns.
+**See also:** Session 5 for the basics; Sessions 6–8 for pandas.
 
 ## Practice at home (~1 h)
 

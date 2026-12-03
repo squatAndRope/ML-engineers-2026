@@ -1,0 +1,178 @@
+---
+title: "pandas: new columns"
+subtitle: "Topic 2.3 · Thu 7 Jan 2027 · 1.5 h"
+session: "Session 8"
+module: "Module 2 · Data"
+format:
+  revealjs:
+    theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module2.scss]
+    footer: "Session 8 · pandas: new columns"
+---
+
+## Quick recap
+
+```{python}
+#| echo: false
+url = "data/bracket.csv"
+```
+
+```{python}
+import pandas as pd
+import numpy as np
+
+df = pd.read_csv(url)
+weak = df[df["safety_factor"] < 1.5]                  # rows with a condition
+weak.sort_values("safety_factor").head(3)[["run_id", "safety_factor"]]
+```
+
+::: {.muted}
+Last time: choosing rows and columns. Today: we **add** columns: our own calculations on the whole table.
+:::
+
+## Today
+
+::: {.agenda}
+1. A new column from a formula
+2. Our functions on the whole table
+3. Labels, counting and saving
+:::
+
+# A new column from a formula {.divider}
+
+## One line, 300 results [нова колонка]{.ua}
+
+```{python}
+df["load_kN"] = df["load_N"] / 1000
+df[["run_id", "load_N", "load_kN"]].head(3)
+```
+
+- `df["new name"] = a calculation`: the new column is added at the end
+- the calculation runs for **every** row, like a NumPy array
+
+## From two columns, or with a constant
+
+```{python}
+df["utilisation"] = df["max_stress_MPa"] / 355         # stress / yield strength
+df["E_MPa"] = df["E_GPa"] * 1000                       # GPa → MPa
+df[["run_id", "max_stress_MPa", "utilisation", "E_MPa"]].head(3).round(3)
+```
+
+- utilisation [(коефіцієнт використання)]{.ua} above 1: the stress is above the yield strength
+- a unit conversion in its own column, with the unit in the name
+
+::: {.mistake}
+`df["load_kN"] = ...` again **overwrites** the column without a warning. Choose new names on purpose.
+:::
+
+## Your turn [10 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session08-pandas-columns.ipynb){.colab-btn target="_blank"}
+
+**Part 1 — columns from formulas**: steps 1–5.
+:::
+
+# Our functions on the whole table {.divider}
+
+## `bending_stress` on two columns
+
+```{python}
+def bending_stress(F, t, L=150, b=40):
+    """Bending stress of the bracket (beam theory), MPa."""
+    return 6 * F * L / (b * t ** 2)
+
+df["stress_beam_MPa"] = bending_stress(df["load_N"], df["thickness_mm"])
+df[["run_id", "stress_beam_MPa", "max_stress_MPa"]].head(3).round(1)
+```
+
+- the function from Session 2, unchanged: columns in, a column out
+- but: the stress in the data is **higher** than our formula. Why?
+
+## The weld adds a stress concentration [концентрація напружень]{.ua}
+
+```{python}
+df["ratio"] = df["max_stress_MPa"] / df["stress_beam_MPa"]
+df["Kt"] = 1 + 0.3 * np.sqrt(df["thickness_mm"] / df["fillet_radius_mm"])
+df[["run_id", "ratio", "Kt"]].head(3).round(2)
+```
+
+- at the weld fillet the stress is $K_t$ times the beam stress: $K_t = 1 + 0.3\sqrt{t / r}$
+- the ratio and $K_t$ agree within about 3 %: the data **follow the physics**
+- checking data against a formula you know: a habit for Module 3
+
+## A function with `if`: use `.apply`
+
+```{python}
+def verdict(sf):
+    if sf >= 1.5:
+        return "OK"
+    else:
+        return "FAIL"
+
+df["verdict"] = df["safety_factor"].apply(verdict)    # verdict for every row
+df[["run_id", "safety_factor", "verdict"]].head(2)
+```
+
+::: {.mistake}
+`verdict(df["safety_factor"])` → `ValueError: ... ambiguous`: `if` needs **one** number.
+:::
+
+## Your turn [10 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session08-pandas-columns.ipynb){.colab-btn target="_blank"}
+
+**Part 2 — functions on columns**: steps 6–9.
+:::
+
+# Labels, counting and saving {.divider}
+
+## Counting labels: `value_counts`
+
+```{python}
+df["verdict"].value_counts()
+```
+
+- how many rows have each value: one line instead of a loop with counters
+
+## A report table, saved to a file
+
+```{python}
+report = df[["run_id", "thickness_mm", "load_kN", "utilisation", "verdict"]]
+report = report.rename(columns={"thickness_mm": "t_mm"})
+report.head(3).round(2)
+```
+
+```{python}
+#| eval: false
+report.to_csv("bracket_report.csv", index=False)
+```
+
+- `rename(columns={old: new})`; `to_csv(file name, index=False)`: without the row numbers
+- in Colab: *Files* panel on the left → right-click the file → *Download*
+
+## Practice [25 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session08-pandas-columns.ipynb){.colab-btn target="_blank"}
+
+**Part 3 — labels and saving** (steps 10–12) and **Part 4 — a report, step by step** (steps 13–17).
+
+Finished early? **Part 5 — extra**.
+:::
+
+## Summary
+
+- `df["new"] = calculation` adds a column; the calculation runs for every row
+- your functions with plain arithmetic work on columns directly
+- a function with `if`: `df["col"].apply(function)`
+- `value_counts()` counts labels; `rename(columns={...})`; `to_csv("file.csv", index=False)`
+- check data against physics you know: here the weld stress concentration $K_t$
+
+**Next session:** data quality: a messy export, missing values and duplicates.
+
+## Practice at home (~45 min)
+
+- finish the notebook; Part 5 if you like
+- add a column of your own (e.g. the deflection in µm, or the stress in kN/cm²) and check one row by hand
+- which run has the largest ratio of data stress to beam stress? Why that one?
