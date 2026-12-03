@@ -1,19 +1,13 @@
 ---
-title: "Data fundamentals"
-subtitle: "Topic 2.2 · Tue 5 Jan 2027 · 1.5 h"
-session: "Session 7"
+title: "Datasets and calculation plans"
+subtitle: "Extra material, outside the session plan · for self-study"
+session: "Extra"
 module: "Module 2 · Data"
 format:
   revealjs:
     theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module2.scss]
-    footer: "Session 7 · Data fundamentals"
+    footer: "Extra · Datasets and calculation plans"
 ---
-
-## Welcome back {.center}
-
-- Module 1 is done: Python, data structures, files, your own environment, Git
-- from today, Module 2: **data** — what a dataset of calculations is and how to work with it
-- questions from the break first: what did not work?
 
 ## Today
 
@@ -192,7 +186,7 @@ LHS: every one of the 16 columns and 16 rows contains exactly one point — good
 ## Your turn [5 min]{.time}
 
 ::: {.exercise}
-[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session07-data-fundamentals.ipynb){.colab-btn target="_blank"}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/extra-data-fundamentals.ipynb){.colab-btn target="_blank"}
 
 With `itertools.product`, build a full grid for thickness 8–20 mm (step 2),
 fillet radius {2, 5, 8} mm and load {1000, 2000, 3000} N.
@@ -240,7 +234,7 @@ do this in one line each.
 ## Your turn [15 min]{.time}
 
 ::: {.exercise}
-[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session07-data-fundamentals.ipynb){.colab-btn target="_blank"}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/extra-data-fundamentals.ipynb){.colab-btn target="_blank"}
 
 Using `bracket.csv` and plain Python:
 
@@ -258,7 +252,7 @@ Using `bracket.csv` and plain Python:
 - CSV is the common format; separators and decimal signs vary
 - plan calculations: grid for few inputs, LHS for more; cover the extremes
 
-**Next session:** NumPy — fast calculations on whole arrays.
+**See also:** Sessions 5–7 (NumPy and pandas) do the same questions in one line each.
 
 ## Practice at home (~1 h)
 

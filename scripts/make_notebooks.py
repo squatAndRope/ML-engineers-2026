@@ -1145,7 +1145,143 @@ def git_cells():
 S.append(("extra-git", "Version control with Git", git_cells()))
 
 # --------------------------------------------------------------------------- Session 7
-S.append(("session07-data-fundamentals", "Data fundamentals", [
+# pandas 2 in small steps: choosing columns, rows with a condition, sorting.
+S.append(("session07-pandas-select", "pandas: choosing rows and columns", [
+    ("md", "**How this notebook works.** Each step has an **example** (just run it: Shift + Enter) "
+           "and a **task** (write 1–3 lines in the empty cell). Compare your result with **✓ Expected**.\n\n"
+           "**Run the setup cell first.**"),
+    ("code", URL_SETUP + "\n\ndf = pd.read_csv(url)\ndf.head()"),
+
+    # ---------------------------------------------------------------- Part 1: columns
+    ("md", "## Part 1 — columns\n\n### Step 1. Several columns\n\nA **list** of names in the brackets: "
+           "two pairs of brackets."),
+    ("code", 'df[["run_id", "load_N"]].head()'),
+    ("task", "**Task 1.** Show the columns `run_id`, `thickness_mm` and `deflection_mm` (first 5 rows).\n\n"
+             "✓ Expected: a table with 3 columns; the first row is `R001  17.3  0.502`",
+     "# your code here\n",
+     'df[["run_id", "thickness_mm", "deflection_mm"]].head()'),
+
+    ("md", "### Step 2. The list of names in a variable"),
+    ("code", 'inputs = ["thickness_mm", "fillet_radius_mm", "load_N", "E_GPa"]\ndf[inputs].head(3)'),
+    ("task", "**Task 2.** Make a list `outputs` with the three output columns (`max_stress_MPa`, `deflection_mm`, "
+             "`safety_factor`) and show the first 3 rows of only these columns.\n\n"
+             "✓ Expected: 3 rows, 3 columns",
+     "# your code here\n",
+     'outputs = ["max_stress_MPa", "deflection_mm", "safety_factor"]\ndf[outputs].head(3)'),
+
+    ("md", "### Step 3. Statistics of the chosen columns"),
+    ("task", "**Task 3.** `describe()` of the output columns, rounded to 2 decimals.\n\n"
+             "✓ Expected: the mean stress is `357.26`",
+     "# your code here\n",
+     "df[outputs].describe().round(2)"),
+
+    ("md", "### Step 4. Fix the error\n\nRun the cell and read the last line of the error."),
+    ("task", "**Task 4.** Fix the cell.\n\n✓ Expected: a table with the columns `run_id` and `load_N`",
+     '# df["run_id", "load_N"].head()     # remove the # and run, then fix\n',
+     'df[["run_id", "load_N"]].head()     # a list of names needs its own brackets'),
+
+    # ---------------------------------------------------------------- Part 2: rows
+    ("md", "## Part 2 — rows\n\n### Step 5. A condition chooses rows\n\n"
+           "`df[mask]`: only the rows where the condition is `True`. `len()` counts them."),
+    ("code", 'heavy = df[df["load_N"] > 2500]\nprint(len(heavy))\nheavy.head(3)'),
+    ("task", "**Task 5.** How many runs have a plate thinner than 10 mm?\n\n✓ Expected: `59`",
+     "# your code here\n",
+     'thin = df[df["thickness_mm"] < 10]\nprint(len(thin))'),
+
+    ("md", "### Step 6. A question about the selection"),
+    ("task", "**Task 6.** What is the smallest safety factor among the `heavy` runs?\n\n✓ Expected: `0.246`",
+     "# your code here\n",
+     'print(heavy["safety_factor"].min())'),
+
+    ("md", "### Step 7. Rows, then columns"),
+    ("code", 'heavy[["run_id", "load_N", "safety_factor"]].head(3)'),
+    ("task", "**Task 7.** Choose the runs with a thickness of **at least 18 mm** and show only `run_id`, "
+             "`thickness_mm` and `safety_factor` (first 3 rows).\n\n"
+             "✓ Expected: `R003 18.3 1.192`, `R006 19.7 1.558`, `R012 19.1 1.731`",
+     "# your code here\n",
+     'thick = df[df["thickness_mm"] >= 18]\nthick[["run_id", "thickness_mm", "safety_factor"]].head(3)'),
+
+    ("md", "### Step 8. A selection compared with all runs"),
+    ("task", "**Task 8.** Print the mean safety factor of the `thick` runs and of all runs, rounded to 2 decimals.\n\n"
+             "✓ Expected: `3.44` and `2.13`",
+     "# your code here\n",
+     'print(thick["safety_factor"].mean().round(2))\nprint(df["safety_factor"].mean().round(2))'),
+
+    ("md", "### Step 9. Two conditions\n\n`&` = and. Each condition in its **own** round brackets."),
+    ("code", 'print(len(df[(df["load_N"] > 2500) & (df["thickness_mm"] > 15)]))'),
+    ("task", "**Task 9.** How many runs are thinner than 10 mm **and** have a load above 2000 N?\n\n✓ Expected: `20`",
+     "# your code here\n",
+     'print(len(df[(df["thickness_mm"] < 10) & (df["load_N"] > 2000)]))'),
+
+    ("md", "### Step 10. One run by its name\n\n`==` compares; text in quotes."),
+    ("task", "**Task 10.** Show the row of the run `R100`.\n\n✓ Expected: thickness `19.5`, safety factor `3.508`",
+     "# your code here\n",
+     'df[df["run_id"] == "R100"]'),
+
+    # ---------------------------------------------------------------- Part 3: sorting
+    ("md", "## Part 3 — sorting\n\n### Step 11. From the largest\n\n`ascending=False`: from the largest. "
+           "`.head(3)`: the first 3."),
+    ("code", 'df.sort_values("load_N", ascending=False).head(3)'),
+    ("task", "**Task 11.** Which three runs have the **largest stress**? Show `run_id` and `max_stress_MPa`.\n\n"
+             "✓ Expected: `R052 1443.1`, `R273 1264.8`, `R292 1252.8`",
+     "# your code here\n",
+     'df.sort_values("max_stress_MPa", ascending=False).head(3)[["run_id", "max_stress_MPa"]]'),
+
+    ("md", "### Step 12. From the smallest\n\nWithout `ascending=False`: from the smallest."),
+    ("task", "**Task 12.** Which three runs have the **smallest deflection**?\n\n"
+             "✓ Expected: `R226 0.060`, `R241 0.069`, `R083 0.073`",
+     "# your code here\n",
+     'df.sort_values("deflection_mm").head(3)[["run_id", "deflection_mm"]]'),
+
+    ("md", "### Step 13. The five weakest runs"),
+    ("task", "**Task 13.** Show the five runs with the smallest safety factor, with the columns `run_id`, "
+             "`thickness_mm`, `load_N` and `safety_factor`.\n\n"
+             "✓ Expected: the first one is `R052  8.1  2708.0  0.246`",
+     "# your code here\n",
+     'cols = ["run_id", "thickness_mm", "load_N", "safety_factor"]\ndf.sort_values("safety_factor").head(5)[cols]'),
+
+    # ---------------------------------------------------------------- Part 4: investigation
+    ("md", "## Part 4 — a short investigation, step by step\n\n**Question:** what do the runs with a too low "
+           "safety factor (SF < 1.5) have in common?"),
+    ("task", "**Step 14.** Choose the weak runs and count them.\n\n✓ Expected: `179`",
+     "# your code here\n",
+     'weak = df[df["safety_factor"] < 1.5]\nprint(len(weak))'),
+    ("task", "**Step 15.** Compare the mean thickness: weak runs and all runs (1 decimal).\n\n"
+             "✓ Expected: `weak 12.7 mm, all 13.8 mm`",
+     "# your code here\n",
+     'print(f"weak {weak[\'thickness_mm\'].mean():.1f} mm, all {df[\'thickness_mm\'].mean():.1f} mm")'),
+    ("task", "**Step 16.** Compare the mean load (no decimals).\n\n✓ Expected: `weak 2097 N, all 1592 N`",
+     "# your code here\n",
+     'print(f"weak {weak[\'load_N\'].mean():.0f} N, all {df[\'load_N\'].mean():.0f} N")'),
+    ("task", "**Step 17.** Are there weak runs with a **thick** plate (at least 16 mm)? How many?\n\n✓ Expected: `39`",
+     "# your code here\n",
+     'print(len(weak[weak["thickness_mm"] >= 16]))'),
+    ("task", "**Step 18.** Write your conclusion in one or two sentences (a text cell or a comment): what makes a "
+             "run weak?",
+     None, None),
+    ("answer", "The weak runs carry a clearly higher load on average (about 2100 N against 1600 N) and are a bit "
+               "thinner (12.7 against 13.8 mm). A thick plate alone is not enough: 39 weak runs have t ≥ 16 mm, "
+               "so the load matters most. We check this with plots in Sessions 12–13."),
+
+    # ---------------------------------------------------------------- Part 5: extra
+    ("md", "## Part 5 — extra (optional)"),
+    ("task", "**Extra 1.** `|` means *or*. How many runs are thinner than 9 mm **or** have a load above 2900 N?\n\n"
+             "✓ Expected: `32`",
+     "# your code here\n",
+     'print(len(df[(df["thickness_mm"] < 9) | (df["load_N"] > 2900)]))'),
+    ("task", "**Extra 2.** `.isin([...])` checks against a list. Show the runs `R001`, `R052` and `R100`.\n\n"
+             "✓ Expected: 3 rows",
+     "# your code here\n",
+     'df[df["run_id"].isin(["R001", "R052", "R100"])]'),
+    ("task", "**Extra 3.** Rows and columns in **one** step: `df.loc[mask, columns]`. Show `run_id` and "
+             "`safety_factor` of the weak runs (first 5 rows).\n\n✓ Expected: the same as `weak[[\"run_id\", "
+             "\"safety_factor\"]].head()`",
+     "# your code here\n",
+     'df.loc[df["safety_factor"] < 1.5, ["run_id", "safety_factor"]].head()'),
+]))
+
+# --------------------------------------------------------------------------- Extra: datasets and calculation plans (outside the plan)
+S.append(("extra-data-fundamentals", "Data fundamentals", [
     ("code", DATA_SETUP),
     ("md", "## Part 1 — planning a series of calculations"),
     ("task", "With `itertools.product`, build a full grid for thickness 8–20 mm (step 2), fillet radius "

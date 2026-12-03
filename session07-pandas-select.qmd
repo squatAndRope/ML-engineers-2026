@@ -1,0 +1,193 @@
+---
+title: "pandas: choosing rows and columns"
+subtitle: "Topic 2.2 · Tue 5 Jan 2027 · 1.5 h"
+session: "Session 7"
+module: "Module 2 · Data"
+format:
+  revealjs:
+    theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module2.scss]
+    footer: "Session 7 · pandas: choosing rows and columns"
+---
+
+## Welcome back {.center}
+
+Happy New Year! Before the break: Python basics, NumPy, and a first pandas table.
+
+Did you try the review notebook? Any questions from it: now.
+
+## Quick recap
+
+```{python}
+#| echo: false
+url = "data/bracket.csv"
+```
+
+```python
+url = "https://squatandrope.github.io/ML-engineers-2026/data/bracket.csv"
+```
+
+```{python}
+import pandas as pd
+
+df = pd.read_csv(url)
+print(df.shape)                                   # 300 runs, 8 columns
+print(df["load_N"].max())                         # one column, one statistic
+print((df["safety_factor"] < 1.5).sum())          # how many runs: a mask + sum
+```
+
+## Today
+
+::: {.agenda}
+1. Choosing columns
+2. Choosing rows with a condition
+3. Sorting: the largest, the smallest
+:::
+
+Last time we **counted** the runs with SF < 1.5. Today we **look** at them.
+
+# Choosing columns {.divider}
+
+## One column or several
+
+```{python}
+df[["run_id", "load_N", "safety_factor"]].head()
+```
+
+- **one** name in brackets → one column: `df["load_N"]`
+- a **list** of names → a smaller table: `df[["run_id", "load_N"]]`, two pairs of brackets
+
+## Why two pairs of brackets?
+
+```python
+cols = ["run_id", "load_N"]     # the inner brackets: a list of names
+df[cols]                        # the outer brackets: "choose from df"
+```
+
+::: {.mistake}
+`df["run_id", "load_N"]` → `KeyError`. Without the inner brackets pandas looks for **one** column
+called `("run_id", "load_N")`.
+:::
+
+## Statistics of the chosen columns
+
+```{python}
+inputs = ["thickness_mm", "load_N"]
+df[inputs].describe().round(1)
+```
+
+- choose first, then ask: everything from Session 6 works on the smaller table
+
+## Your turn [10 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session07-pandas-select.ipynb){.colab-btn target="_blank"}
+
+**Part 1 — columns**: steps 1–4. Run the setup cell first.
+:::
+
+# Choosing rows with a condition {.divider}
+
+## A mask chooses rows [фільтр]{.ua}
+
+```{python}
+weak = df[df["safety_factor"] < 1.5]
+print(len(weak))
+weak.head(3)
+```
+
+- `df[mask]`: only the rows where the mask is `True`, with **all** columns
+- the same idea as `t[sf >= 1.5]` in NumPy (Session 5)
+
+## Step by step is fine
+
+```{python}
+mask = df["safety_factor"] < 1.5        # 1. the condition: True / False per run
+weak = df[mask]                         # 2. the rows where it is True
+print(len(weak), "of", len(df))         # 3. use the result
+```
+
+::: {.tip}
+Give the selection a name (`weak`, `thin`, `heavy`): you will use it more than once.
+:::
+
+## Two conditions
+
+```{python}
+thin_and_heavy = df[(df["thickness_mm"] < 10) & (df["load_N"] > 2000)]
+print(len(thin_and_heavy))
+```
+
+- `&` = **and**, `|` = **or**
+- each condition in its **own** round brackets: `(...) & (...)`
+
+::: {.mistake}
+`df["thickness_mm"] < 10 & df["load_N"] > 2000` without the brackets → an error.
+:::
+
+## Rows and columns together
+
+```{python}
+weak[["run_id", "thickness_mm", "load_N", "safety_factor"]].head()
+```
+
+```{python}
+print(weak["thickness_mm"].mean().round(1), "mm in the weak runs")
+print(df["thickness_mm"].mean().round(1), "mm in all runs")
+```
+
+- first the rows, then the columns: two short steps
+- comparing a selection with all runs: the weak runs are **thinner**
+
+## Your turn [10 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session07-pandas-select.ipynb){.colab-btn target="_blank"}
+
+**Part 2 — rows**: steps 5–10.
+:::
+
+# Sorting: the largest, the smallest {.divider}
+
+## `sort_values` [сортування]{.ua}
+
+```{python}
+df.sort_values("max_stress_MPa", ascending=False).head(3)
+```
+
+- `sort_values("column")`: from the smallest; `ascending=False`: from the largest
+- `.head(3)` after sorting: the "top 3"
+- the row numbers on the left stay with their rows
+
+## The five weakest runs
+
+```{python}
+cols = ["run_id", "thickness_mm", "load_N", "safety_factor"]
+df.sort_values("safety_factor").head(5)[cols]
+```
+
+Read it like an engineer: thin plate **and** high load. That is what we expect.
+
+## Practice [25 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session07-pandas-select.ipynb){.colab-btn target="_blank"}
+
+**Part 3 — sorting** (steps 11–13) and **Part 4 — a short investigation, step by step** (steps 14–18).
+
+Finished early? **Part 5 — extra**.
+:::
+
+## Summary
+
+- `df[["a", "b"]]`: choose columns (a **list** of names, two pairs of brackets)
+- `df[df["sf"] < 1.5]`: choose rows with a condition; `len()` counts them
+- two conditions: `(...) & (...)`, `(...) | (...)`
+- `df.sort_values("col", ascending=False).head(5)`: the top 5
+
+**Next session:** new columns: our formulas and functions on a whole table.
+
+## Practice at home (~45 min)
+
+- finish the notebook; Part 5 if you like
+- your own question: "Which runs have ... ?" Write it in words, then in one line of code
+- compare one selection with all runs (mean thickness, mean load): what is different?
