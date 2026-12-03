@@ -138,48 +138,206 @@ S.append(("session01-basics", "Python language basics", [
 ]))
 
 # --------------------------------------------------------------------------- Session 2
+# Small steps: an example to run, then a task of 1-3 lines with the expected result.
 S.append(("session02-control-functions", "Control flow and functions", [
-    ("md", "## Part 1 — loops\n\nLoads from 500 N to 3000 N in steps of 250 N, thickness 12 mm, "
-           "$L = 150$ mm, $b = 40$ mm, S355."),
-    ("task", "**1.** For each load print the stress and `\"OK\"` or `\"FAIL\"` (SF below 1.5 = fail).\n\n"
-             "**2.** Count how many loads pass.",
+    ("md", "**How this notebook works.** Each step has an **example** (just run it: Shift + Enter) "
+           "and a **task** (write 1–3 lines in the empty cell). Under each task you see "
+           "**✓ Expected** — compare your result with it. If you get an error, read the last line "
+           "of the message: it usually says what is wrong."),
+
+    # ---------------------------------------------------------------- Part 1: if
+    ("md", "## Part 1 — `if`: decisions\n\n"
+           "### Step 1. `if`\n\n"
+           "The indented line runs **only** when the condition is `True`. "
+           "Note the colon `:` and the 4 spaces."),
+    ("code", 'sf = 1.2\n\nif sf < 1.5:\n    print("Safety factor too low")'),
+    ("task", "**Task 1.** The thickness is `t = 6` (mm). If `t` is less than 8, print `\"too thin\"`.\n\n"
+             "✓ Expected: `too thin`",
+     "t = 6\n\n# your code here\n",
+     't = 6\n\nif t < 8:\n    print("too thin")'),
+    ("task", "**Task 1b.** Change `t = 6` to `t = 10` in your cell and run it again. What is printed? Why?",
+     None, None),
+    ("answer", "Nothing: `10 < 8` is `False`, so the indented `print` is skipped."),
+
+    ("md", "### Step 2. `if` / `else`\n\n`else` catches every case that is not caught by `if`. "
+           "Exactly one of the two blocks runs."),
+    ("code", 'load_N = 2500\n\nif load_N > 2000:\n    print("high load")\nelse:\n    print("normal load")'),
+    ("task", "**Task 2.** The stress is `stress_MPa = 280`. If it is greater than 355, print `\"yield exceeded\"`, "
+             "otherwise print `\"below yield\"`.\n\n✓ Expected: `below yield`",
+     "stress_MPa = 280\n\n# your code here\n",
+     'stress_MPa = 280\n\nif stress_MPa > 355:\n    print("yield exceeded")\nelse:\n    print("below yield")'),
+
+    ("md", "### Step 3. `if` / `elif` / `else`\n\nMore than two cases. Python checks from the top "
+           "and runs **the first** branch that is true."),
+    ("code", 'sf = 1.7\n\nif sf >= 2.0:\n    print("OK, with margin")\nelif sf >= 1.5:\n    print("OK")\n'
+             'else:\n    print("too low")'),
+    ("task", "**Task 3.** The deflection is `deflection_mm = 0.7`. Print:\n\n"
+             "- `\"very stiff\"` if it is at most 0.5 mm,\n"
+             "- `\"OK\"` if it is at most 1.0 mm,\n"
+             "- `\"too flexible\"` otherwise.\n\n"
+             "✓ Expected: `OK`. Then try `0.3` and `1.4`.",
+     "deflection_mm = 0.7\n\n# your code here\n",
+     'deflection_mm = 0.7\n\nif deflection_mm <= 0.5:\n    print("very stiff")\nelif deflection_mm <= 1.0:\n'
+     '    print("OK")\nelse:\n    print("too flexible")'),
+
+    ("md", "### Step 4. Two conditions: `and`, `or`\n\n`and`: both must be true. `or`: at least one."),
+    ("code", 'sf = 1.6\ndeflection_mm = 1.4\n\nif sf >= 1.5 and deflection_mm <= 1.0:\n    print("accepted")\n'
+             'else:\n    print("rejected")'),
+    ("task", "**Task 4.** A plate is usable if its thickness `t` is **between 8 and 20 mm** (both included). "
+             "With `t = 25`, print `\"usable\"` or `\"not usable\"`.\n\n"
+             "✓ Expected: `not usable`. Then try `t = 12`.",
+     "t = 25\n\n# your code here\n",
+     't = 25\n\nif t >= 8 and t <= 20:\n    print("usable")\nelse:\n    print("not usable")'),
+
+    ("md", "### Step 5. Fix the errors\n\nThe cell below has **three** mistakes. Run it, read the error, "
+           "fix one mistake, run again — until it works."),
+    ("task", "**Task 5.** Fix the code.\n\n✓ Expected: `OK`",
+     'sf = 1.8\n\nif sf = 1.8\nprint("OK")\n',
+     'sf = 1.8\n\nif sf == 1.8:        # == compares, : opens the block\n    print("OK")         # indented'),
+    ("answer", "The three mistakes: `=` instead of `==`, the missing `:`, and the missing indentation."),
+
+    # ---------------------------------------------------------------- Part 2: for
+    ("md", "## Part 2 — `for`: repetition\n\n"
+           "### Step 6. A loop over a list\n\n"
+           "The indented block runs once **for each** item. `load` gets the next value each time."),
+    ("code", "loads = [800, 1200, 1500, 2100]\n\nfor load in loads:\n    print(load)"),
+    ("task", "**Task 6.** Print every thickness in the list, one per line.\n\n✓ Expected: `8`, `10`, `12`, `16`",
+     "thicknesses = [8, 10, 12, 16]\n\n# your code here\n",
+     "thicknesses = [8, 10, 12, 16]\n\nfor t in thicknesses:\n    print(t)"),
+
+    ("md", "### Step 7. A calculation inside the loop"),
+    ("code", 'loads = [800, 1200, 1500, 2100]\n\nfor load in loads:\n    load_kN = load / 1000\n'
+             '    print(load, "N =", load_kN, "kN")'),
+    ("task", "**Task 7.** The lengths are in mm. For each one, print it in metres (divide by 1000).\n\n"
+             "✓ Expected: `150 mm = 0.15 m`, `200 mm = 0.2 m`, `250 mm = 0.25 m`",
+     "lengths_mm = [150, 200, 250]\n\n# your code here\n",
+     'lengths_mm = [150, 200, 250]\n\nfor L in lengths_mm:\n    print(L, "mm =", L / 1000, "m")'),
+
+    ("md", "### Step 8. `for` + `if`: only some items\n\nTwo levels of indentation: "
+           "`if` inside the loop, `print` inside the `if`."),
+    ("code", 'loads = [800, 1200, 1500, 2100]\n\nfor load in loads:\n    if load > 1000:\n'
+             '        print(load, "is above 1000 N")'),
+    ("task", "**Task 8.** Print only the safety factors that are **below 1.5**.\n\n"
+             "✓ Expected: `1.2` and `1.4`",
+     "sfs = [2.1, 1.2, 1.8, 1.4, 1.6]\n\n# your code here\n",
+     "sfs = [2.1, 1.2, 1.8, 1.4, 1.6]\n\nfor sf in sfs:\n    if sf < 1.5:\n        print(sf)"),
+
+    ("md", "### Step 9. Counting\n\n1) start at 0, 2) add 1 inside the loop, 3) print **after** the loop "
+           "(no indentation)."),
+    ("code", "loads = [800, 1200, 1500, 2100]\n\ncount = 0\nfor load in loads:\n    if load > 1000:\n"
+             "        count = count + 1\nprint(count)"),
+    ("task", "**Task 9.** How many safety factors are **at least 1.5**?\n\n✓ Expected: `3`",
+     "sfs = [2.1, 1.2, 1.8, 1.4, 1.6]\n\n# your code here\n",
+     "sfs = [2.1, 1.2, 1.8, 1.4, 1.6]\n\ncount = 0\nfor sf in sfs:\n    if sf >= 1.5:\n        count = count + 1\n"
+     "print(count)"),
+    ("task", "**Task 9b.** The same pattern adds numbers up: start with `total = 0` and add each load. "
+             "What is the sum of all loads?\n\n✓ Expected: `5600` (check: `sum(loads)` gives the same)",
+     "loads = [800, 1200, 1500, 2100]\n\n# your code here\n",
+     "loads = [800, 1200, 1500, 2100]\n\ntotal = 0\nfor load in loads:\n    total = total + load\nprint(total)"),
+
+    ("md", "### Step 10. `range()`: numbers without typing a list\n\n`range(start, stop, step)` — "
+           "the **stop** value is not included (like slicing)."),
+    ("code", "for t in range(8, 13):\n    print(t)"),
+    ("task", "**Task 10.** Print the loads from 500 N to 3000 N in steps of 500 N.\n\n"
+             "✓ Expected: `500`, `1000`, `1500`, `2000`, `2500`, `3000`",
      "# your code here\n",
-     "n_ok = 0\nfor F in range(500, 3001, 250):\n    sigma = 6 * F * 150 / (40 * 12 ** 2)\n"
-     "    status = \"OK\" if 355 / sigma >= 1.5 else \"FAIL\"\n    if status == \"OK\":\n        n_ok += 1\n"
-     "    print(f\"{F:5d} N  {sigma:6.1f} MPa  {status}\")\nprint(n_ok, \"loads pass\")"),
-    ("task", "**3.** *Bonus:* with `while`, find the largest load (step 10 N) that still gives SF ≥ 1.5.",
+     "for load in range(500, 3001, 500):\n    print(load)"),
+
+    ("md", "### Step 11. All together: stress for several thicknesses\n\n"
+           "Bending stress of our bracket: $\\sigma = \\dfrac{6FL}{b\\,t^2}$ with $F = 1500$ N, "
+           "$L = 150$ mm, $b = 40$ mm."),
+    ("code", "for t in [8, 10, 12, 16]:\n    sigma = 6 * 1500 * 150 / (40 * t ** 2)\n"
+             "    print(t, \"mm:\", round(sigma, 1), \"MPa\")"),
+    ("task", "**Task 11.** Copy the loop and add an `if`: after the stress, print `\"OK\"` if the safety factor "
+             "`355 / sigma` is at least 1.5, otherwise `\"FAIL\"`.\n\n"
+             "✓ Expected: 8 and 10 mm `FAIL`, 12 and 16 mm `OK`",
      "# your code here\n",
-     "F = 500\nwhile 355 / (6 * (F + 10) * 150 / (40 * 12 ** 2)) >= 1.5:\n    F += 10\n"
-     "print(\"largest load with SF >= 1.5:\", F, \"N\")"),
-    ("md", "## Part 2 — functions"),
-    ("code", "def bending_stress(F, t, L=150, b=40):\n"
-             "    \"\"\"Max bending stress of a rectangular cantilever, MPa (F in N, lengths in mm).\"\"\"\n"
-             "    return 6 * F * L / (b * t ** 2)"),
-    ("task", "**1.** Write `deflection(F, t, L=150, b=40, E=200_000)` with a docstring.",
+     "for t in [8, 10, 12, 16]:\n    sigma = 6 * 1500 * 150 / (40 * t ** 2)\n    sf = 355 / sigma\n"
+     "    if sf >= 1.5:\n        print(t, \"mm:\", round(sigma, 1), \"MPa OK\")\n    else:\n"
+     "        print(t, \"mm:\", round(sigma, 1), \"MPa FAIL\")"),
+
+    # ---------------------------------------------------------------- Part 3: functions
+    ("md", "## Part 3 — functions\n\n"
+           "### Step 12. Your first function\n\n"
+           "`def` defines it (nothing is computed yet). Calling `to_kN(1500)` runs it. "
+           "`return` gives the result back."),
+    ("code", "def to_kN(load_N):\n    return load_N / 1000\n\nprint(to_kN(1500))\nprint(to_kN(2100))"),
+    ("task", "**Task 12.** Write `to_mm(length_cm)` that converts centimetres to millimetres "
+             "(multiply by 10). Check it with `to_mm(1.2)`.\n\n✓ Expected: `12.0`",
      "# your code here\n",
-     "def deflection(F, t, L=150, b=40, E=200_000):\n"
-     "    \"\"\"Tip deflection of a rectangular cantilever, mm (F in N, lengths in mm, E in MPa).\"\"\"\n"
-     "    return 4 * F * L ** 3 / (E * b * t ** 3)\n\nround(deflection(1500, 12), 3)"),
-    ("task", "**2.** Write `is_acceptable(F, t, sf_min=1.5, max_deflection=2.0)` that returns `True` "
-             "only if **both** the stress and the deflection criteria are met.",
+     "def to_mm(length_cm):\n    return length_cm * 10\n\nprint(to_mm(1.2))"),
+
+    ("md", "### Step 13. Two parameters\n\nThe values go in the same order as the parameters."),
+    ("code", "def area(b, t):\n    return b * t\n\nprint(area(40, 12))"),
+    ("task", "**Task 13.** Write `safety_factor(stress_MPa, yield_MPa)` that returns `yield_MPa / stress_MPa`. "
+             "Check it with a stress of 234.4 MPa and S355.\n\n✓ Expected: about `1.51` "
+             "(use `round(..., 2)`)",
      "# your code here\n",
-     "def is_acceptable(F, t, sf_min=1.5, max_deflection=2.0):\n"
-     "    \"\"\"True if the bracket meets both the strength and the stiffness criterion.\"\"\"\n"
-     "    sf = 355 / bending_stress(F, t)\n    return sf >= sf_min and deflection(F, t) <= max_deflection\n\n"
-     "is_acceptable(1500, 12), is_acceptable(3000, 8)"),
-    ("task", "**3.** Loop over thicknesses 8–20 mm (step 1) for F = 2000 N and print the first acceptable thickness.",
+     "def safety_factor(stress_MPa, yield_MPa):\n    return yield_MPa / stress_MPa\n\n"
+     "print(round(safety_factor(234.4, 355), 2))"),
+
+    ("md", "### Step 14. A default value\n\n`yield_MPa=355` is used when you do not give the value."),
+    ("code", "def safety_factor(stress_MPa, yield_MPa=355):\n    return yield_MPa / stress_MPa\n\n"
+             "print(safety_factor(200))         # S355\nprint(safety_factor(200, 235))    # S235"),
+    ("task", "**Task 14.** Write `to_kN(load_N, digits=1)` that returns the load in kN rounded to `digits` "
+             "decimals. Call it as `to_kN(1234)` and `to_kN(1234, 3)`.\n\n✓ Expected: `1.2` and `1.234`",
      "# your code here\n",
-     "for t in range(8, 21):\n    if is_acceptable(2000, t):\n        print(\"first acceptable thickness:\", t, \"mm\")\n        break"),
-    ("task", "**4.** Write `min_thickness(F, step=0.5)` with a `while` loop and an iteration limit. "
-             "Check it for F = 1000, 2000 and 3000 N.",
+     "def to_kN(load_N, digits=1):\n    return round(load_N / 1000, digits)\n\nprint(to_kN(1234))\nprint(to_kN(1234, 3))"),
+
+    ("md", "### Step 15. `return` or `print`?\n\nA function that only prints gives **nothing** back "
+           "(`None`). Run the cell and compare."),
+    ("code", "def area_print(b, t):\n    print(b * t)\n\ndef area_return(b, t):\n    return b * t\n\n"
+             "x = area_print(40, 12)\ny = area_return(40, 12)\nprint(\"x =\", x, \" y =\", y)"),
+    ("task", "**Task 15.** Which one can you use in a calculation, e.g. `area_...(40, 12) * 2`? Try both.",
      "# your code here\n",
-     "def min_thickness(F, step=0.5, t_start=4.0, max_iter=200):\n"
-     "    \"\"\"Smallest thickness (mm, in steps of `step`) that is acceptable for load F (N).\"\"\"\n"
-     "    t = t_start\n    for _ in range(max_iter):\n        if is_acceptable(F, t):\n            return t\n"
-     "        t += step\n    raise ValueError(f\"no acceptable thickness up to {t} mm\")\n\n"
-     "for F in (1000, 2000, 3000):\n    print(F, \"N ->\", min_thickness(F), \"mm\")"),
-    ("answer", "A `for` loop over a `range` with a `return` inside is the simplest safe version: "
-               "it can never run more than `max_iter` times. A `while` loop with a counter works the same way."),
+     "print(area_return(40, 12) * 2)     # 960\n# area_print(40, 12) * 2  -> TypeError: None * 2"),
+    ("answer", "Only `area_return`. `area_print` prints 480, but gives back `None`, and `None * 2` is a `TypeError`."),
+
+    ("md", "### Step 16. Our formula as a function"),
+    ("code", 'def bending_stress(F, t, L=150, b=40):\n'
+             '    """Bending stress of the bracket, MPa (F in N, lengths in mm)."""\n'
+             '    return 6 * F * L / (b * t ** 2)\n\nprint(bending_stress(1500, 12))'),
+    ("task", "**Task 16.** Use `bending_stress` for F = 2000 N and t = 10 mm. Then the same with a "
+             "longer bracket, `L=200`.\n\n✓ Expected: `450.0` and `600.0`",
+     "# your code here\n",
+     "print(bending_stress(2000, 10))\nprint(bending_stress(2000, 10, L=200))"),
+
+    ("md", "### Step 17. A function with `if` inside\n\nA function can have several `return`s; "
+           "the first one reached ends the function."),
+    ("code", 'def size_class(t):\n    if t < 10:\n        return "thin"\n    else:\n        return "thick"\n\n'
+             'print(size_class(8), size_class(16))'),
+    ("task", "**Task 17.** Write `verdict(sf)` that returns `\"OK\"` if `sf` is at least 1.5, "
+             "otherwise `\"FAIL\"`.\n\n✓ Expected: `verdict(1.6)` → `OK`, `verdict(1.2)` → `FAIL`",
+     "# your code here\n",
+     'def verdict(sf):\n    if sf >= 1.5:\n        return "OK"\n    else:\n        return "FAIL"\n\n'
+     'print(verdict(1.6), verdict(1.2))'),
+
+    ("md", "### Step 18. Functions in a loop\n\nNow Task 11 is much shorter."),
+    ("task", "**Task 18.** With `bending_stress`, `safety_factor` (Step 14) and `verdict`, loop over the "
+             "thicknesses `[8, 10, 12, 16]` for F = 1500 N and print the thickness and the verdict.\n\n"
+             "✓ Expected: `8 FAIL`, `10 FAIL`, `12 OK`, `16 OK`",
+     "# your code here\n",
+     "for t in [8, 10, 12, 16]:\n    sf = safety_factor(bending_stress(1500, t))\n    print(t, verdict(sf))"),
+
+    # ---------------------------------------------------------------- Part 4: extra
+    ("md", "## Part 4 — extra (optional)\n\nFor those who finished early. Tip deflection of the bracket: "
+           "$\\delta = \\dfrac{4FL^3}{E\\,b\\,t^3}$, $E = 200\\,000$ MPa."),
+    ("task", "**Extra 1.** Write `deflection(F, t, L=150, b=40, E=200_000)`.\n\n"
+             "✓ Expected: `deflection(1500, 12)` → about `1.465`",
+     "# your code here\n",
+     'def deflection(F, t, L=150, b=40, E=200_000):\n'
+     '    """Tip deflection of the bracket, mm (F in N, lengths in mm, E in MPa)."""\n'
+     '    return 4 * F * L ** 3 / (E * b * t ** 3)\n\nprint(round(deflection(1500, 12), 3))'),
+    ("task", "**Extra 2.** Write `is_acceptable(F, t)` that returns `True` only if the safety factor is at least 1.5 "
+             "**and** the deflection is at most 2 mm.\n\n"
+             "✓ Expected: `is_acceptable(1500, 12)` → `True`, `is_acceptable(3000, 8)` → `False`",
+     "# your code here\n",
+     "def is_acceptable(F, t):\n    sf = safety_factor(bending_stress(F, t))\n"
+     "    return sf >= 1.5 and deflection(F, t) <= 2.0\n\nprint(is_acceptable(1500, 12), is_acceptable(3000, 8))"),
+    ("task", "**Extra 3.** For F = 2000 N, loop over the thicknesses 8–20 mm (`range`) and print each "
+             "thickness that is acceptable. Which is the smallest?\n\n✓ Expected: the first one printed is `14`",
+     "# your code here\n",
+     "for t in range(8, 21):\n    if is_acceptable(2000, t):\n        print(t)"),
 ]))
 
 # --------------------------------------------------------------------------- Session 3
