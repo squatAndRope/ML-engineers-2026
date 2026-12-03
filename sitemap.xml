@@ -58,7 +58,7 @@
   </url>
   <url>
     <loc>https://squatAndRope.github.io/ML-engineers-2026/index.html</loc>
-    <lastmod>2026-12-03T20:01:18.918Z</lastmod>
+    <lastmod>2026-12-03T20:06:42.313Z</lastmod>
   </url>
   <url>
     <loc>https://squatAndRope.github.io/ML-engineers-2026/extra-environment.html</loc>
@@ -67,6 +67,10 @@
   <url>
     <loc>https://squatAndRope.github.io/ML-engineers-2026/data.html</loc>
     <lastmod>2026-11-22T20:18:11.978Z</lastmod>
+  </url>
+  <url>
+    <loc>https://squatAndRope.github.io/ML-engineers-2026/extra-data-fundamentals.html</loc>
+    <lastmod>2026-12-03T20:06:42.313Z</lastmod>
   </url>
   <url>
     <loc>https://squatAndRope.github.io/ML-engineers-2026/extra-git.html</loc>
@@ -85,8 +89,8 @@
     <lastmod>2026-12-03T17:34:27.699Z</lastmod>
   </url>
   <url>
-    <loc>https://squatAndRope.github.io/ML-engineers-2026/session07-data-fundamentals.html</loc>
-    <lastmod>2026-12-01T17:14:40.424Z</lastmod>
+    <loc>https://squatAndRope.github.io/ML-engineers-2026/session07-pandas-select.html</loc>
+    <lastmod>2026-12-03T20:05:40.966Z</lastmod>
   </url>
   <url>
     <loc>https://squatAndRope.github.io/ML-engineers-2026/session09-pandas.html</loc>

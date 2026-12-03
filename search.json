@@ -1257,14 +1257,14 @@
     "href": "index.html#calendar",
     "title": "Python & Data for Engineers",
     "section": "Calendar",
-    "text": "Calendar\n\n\n\n#\nDate\nTopic\nSlides\nNotebook\n\n\n\n\n1\nTue 1 Dec 2026\n1.1 Language basics\nopen PDF\nColab .ipynb solutions\n\n\n2\nThu 3 Dec 2026\n1.2 Control flow and functions\nopen PDF\nColab .ipynb solutions\n\n\n3\nTue 8 Dec 2026\n1.3 Lists and dictionaries\nopen PDF\nColab .ipynb solutions\n\n\n4\nThu 10 Dec 2026\n1.4 Practice and reading errors\nopen PDF\nColab .ipynb solutions\n\n\n5\nTue 15 Dec 2026\n1.5 NumPy: one calculation for many values\nopen PDF\nColab .ipynb solutions\n\n\n6\nThu 17 Dec 2026\n2.1 pandas: a first table\nopen PDF\nColab .ipynb solutions\n\n\n\n20 Dec – 4 Jan\nChristmas break · review of Sessions 1–6 (optional)\n\nColab .ipynb solutions\n\n\n7\nTue 5 Jan 2027\n2.2 Data fundamentals\nopen PDF\nColab .ipynb solutions\n\n\n8\nThu 7 Jan 2027\n2.3 NumPy\nopen PDF\nColab .ipynb solutions\n\n\n9\nTue 12 Jan 2027\n2.4 pandas: loading and inspecting data\nopen PDF\nColab .ipynb solutions\n\n\n10\nThu 14 Jan 2027\n2.5 Data quality\nopen PDF\nColab .ipynb solutions\n\n\n11\nTue 19 Jan 2027\n2.6 Reshaping and aggregation\nopen PDF\nColab .ipynb solutions\n\n\n12\nThu 21 Jan 2027\n2.7 Exploratory analysis\nopen PDF\nColab .ipynb solutions\n\n\n13\nTue 26 Jan 2027\n2.8 Visualisation\nopen PDF\nColab .ipynb solutions\n\n\n14\nThu 28 Jan 2027\nModules 1–2 workshop: from raw export to findings\nopen PDF\nColab .ipynb solutions\n\n\n15\nTue 2 Feb 2027\n3.1 Introduction to machine learning\ndraft PDF\n\n\n\n16\nThu 4 Feb 2027\n3.2 Regression, linear regression\ndraft PDF\n\n\n\n17\nTue 9 Feb 2027\n3.3 Classification, logistic regression · Case 1 issued\ndraft PDF\n\n\n\n18\nThu 11 Feb 2027\n3.4 Model validation, regularisation\ndraft PDF\n\n\n\n19\nTue 16 Feb 2027\n3.5 Decision trees and ensembles\ndraft PDF\n\n\n\n20\nThu 18 Feb 2027\n3.6 Unsupervised learning\ndraft PDF\n\n\n\n21\nTue 23 Feb 2027\nCase 1 review\ndraft PDF\n\n\n\n22\nThu 25 Feb 2027\n4.1 Introduction to neural networks · Case 2 issued\ndraft PDF\n\n\n\n23\nTue 2 Mar 2027\n4.2 Neural network architectures and layers\ndraft PDF\n\n\n\n24\nThu 4 Mar 2027\n4.3 Optimisation and training diagnostics\ndraft PDF\n\n\n\n25\nTue 9 Mar 2027\n4.4 Physics-informed ML (PINNs)\ndraft PDF\n\n\n\n26\nThu 11 Mar 2027\nCase 2 defence\ndraft PDF"
+    "text": "Calendar\n\n\n\n#\nDate\nTopic\nSlides\nNotebook\n\n\n\n\n1\nTue 1 Dec 2026\n1.1 Language basics\nopen PDF\nColab .ipynb solutions\n\n\n2\nThu 3 Dec 2026\n1.2 Control flow and functions\nopen PDF\nColab .ipynb solutions\n\n\n3\nTue 8 Dec 2026\n1.3 Lists and dictionaries\nopen PDF\nColab .ipynb solutions\n\n\n4\nThu 10 Dec 2026\n1.4 Practice and reading errors\nopen PDF\nColab .ipynb solutions\n\n\n5\nTue 15 Dec 2026\n1.5 NumPy: one calculation for many values\nopen PDF\nColab .ipynb solutions\n\n\n6\nThu 17 Dec 2026\n2.1 pandas: a first table\nopen PDF\nColab .ipynb solutions\n\n\n\n20 Dec – 4 Jan\nChristmas break · review of Sessions 1–6 (optional)\n\nColab .ipynb solutions\n\n\n7\nTue 5 Jan 2027\n2.2 pandas: choosing rows and columns\nopen PDF\nColab .ipynb solutions\n\n\n8\nThu 7 Jan 2027\n2.3 NumPy\nopen PDF\nColab .ipynb solutions\n\n\n9\nTue 12 Jan 2027\n2.4 pandas: loading and inspecting data\nopen PDF\nColab .ipynb solutions\n\n\n10\nThu 14 Jan 2027\n2.5 Data quality\nopen PDF\nColab .ipynb solutions\n\n\n11\nTue 19 Jan 2027\n2.6 Reshaping and aggregation\nopen PDF\nColab .ipynb solutions\n\n\n12\nThu 21 Jan 2027\n2.7 Exploratory analysis\nopen PDF\nColab .ipynb solutions\n\n\n13\nTue 26 Jan 2027\n2.8 Visualisation\nopen PDF\nColab .ipynb solutions\n\n\n14\nThu 28 Jan 2027\nModules 1–2 workshop: from raw export to findings\nopen PDF\nColab .ipynb solutions\n\n\n15\nTue 2 Feb 2027\n3.1 Introduction to machine learning\ndraft PDF\n\n\n\n16\nThu 4 Feb 2027\n3.2 Regression, linear regression\ndraft PDF\n\n\n\n17\nTue 9 Feb 2027\n3.3 Classification, logistic regression · Case 1 issued\ndraft PDF\n\n\n\n18\nThu 11 Feb 2027\n3.4 Model validation, regularisation\ndraft PDF\n\n\n\n19\nTue 16 Feb 2027\n3.5 Decision trees and ensembles\ndraft PDF\n\n\n\n20\nThu 18 Feb 2027\n3.6 Unsupervised learning\ndraft PDF\n\n\n\n21\nTue 23 Feb 2027\nCase 1 review\ndraft PDF\n\n\n\n22\nThu 25 Feb 2027\n4.1 Introduction to neural networks · Case 2 issued\ndraft PDF\n\n\n\n23\nTue 2 Mar 2027\n4.2 Neural network architectures and layers\ndraft PDF\n\n\n\n24\nThu 4 Mar 2027\n4.3 Optimisation and training diagnostics\ndraft PDF\n\n\n\n25\nTue 9 Mar 2027\n4.4 Physics-informed ML (PINNs)\ndraft PDF\n\n\n\n26\nThu 11 Mar 2027\nCase 2 defence\ndraft PDF"
   },
   {
     "objectID": "index.html#extra-materials",
     "href": "index.html#extra-materials",
     "title": "Python & Data for Engineers",
     "section": "Extra materials",
-    "text": "Extra materials\nOutside the session plan, for self-study.\n\n\n\nTopic\nSlides\nNotebook\n\n\n\n\nYour Python environment: terminal, virtual environment, reproducibility\nopen PDF\nColab .ipynb solutions\n\n\nVersion control with Git and GitHub\nopen PDF\nColab .ipynb solutions\n\n\n\nCourse datasets are described on the Data page."
+    "text": "Extra materials\nOutside the session plan, for self-study.\n\n\n\nTopic\nSlides\nNotebook\n\n\n\n\nYour Python environment: terminal, virtual environment, reproducibility\nopen PDF\nColab .ipynb solutions\n\n\nVersion control with Git and GitHub\nopen PDF\nColab .ipynb solutions\n\n\nDatasets and calculation plans: inputs and outputs, units, file formats, sampling plans\nopen PDF\nColab .ipynb solutions\n\n\n\nCourse datasets are described on the Data page."
   },
   {
     "objectID": "extra-environment.html#today",
@@ -1391,6 +1391,132 @@
     "title": "Course data",
     "section": "",
     "text": "All examples use one engineering object: a welded cantilever bracket (length 150 mm, width 40 mm, steel S355). Each row is one parametric calculation.\n\n\n\nFile\nWhat it is\nUsed in\n\n\n\n\nbracket.csv\n300 clean calculation runs\n2.2 – 2.8\n\n\nbracket_raw.csv\nthe same runs as a messy export (; separator, decimal commas, gaps, errors)\n2.5\n\n\nbracket_loadcases.csv\nstress for three load cases in wide format\n2.6\n\n\nmaterials.csv\nyield strength of three steel grades\n2.6\n\n\n\nColumns of bracket.csv\n\n\n\n\n\n\n\n\nColumn\nMeaning\nUnit\n\n\n\n\nrun_id\ncalculation ID\n–\n\n\nthickness_mm\nplate thickness t\nmm\n\n\nfillet_radius_mm\nweld fillet radius r\nmm\n\n\nload_N\ntip load F\nN\n\n\nE_GPa\nmodulus of elasticity E\nGPa\n\n\nmax_stress_MPa\nmaximum stress at the weld (incl. fillet stress concentration)\nMPa\n\n\ndeflection_mm\ntip deflection\nmm\n\n\nsafety_factor\nyield strength / max stress\n–\n\n\n\nIn Colab or Jupyter you can read a file directly from this site, for example:\nimport pandas as pd\nurl = \"https://squatandrope.github.io/ML-engineers-2026/data/bracket.csv\"\ndf = pd.read_csv(url)\nThe data come from a simplified analytical model (scripts/make_data.py), so you can check every result by hand. Later in the course you can swap in your own calculations."
+  },
+  {
+    "objectID": "extra-data-fundamentals.html#today",
+    "href": "extra-data-fundamentals.html#today",
+    "title": "Datasets and calculation plans",
+    "section": "Today",
+    "text": "Today\n\n\nA dataset is a table: observations and variables\nInputs and outputs of a calculation series\nTypes of variables and units\nFile formats you will meet\nPlanning a series of calculations (design of experiments / планування експерименту)\nFirst look at the course dataset — with plain Python"
+  },
+  {
+    "objectID": "extra-data-fundamentals.html#why-this-matters-for-ml",
+    "href": "extra-data-fundamentals.html#why-this-matters-for-ml",
+    "title": "Datasets and calculation plans",
+    "section": "Why this matters for ML",
+    "text": "Why this matters for ML\nA surrogate model (сурогатна модель) learns output = f(inputs) from examples.\n\nit can only be as good as the data: range, density, errors, units\nmost of the time in a real ML project goes into data, not models\nModules 1–2 give you the tools; Module 3 builds on them"
+  },
+  {
+    "objectID": "extra-data-fundamentals.html#rows-and-columns",
+    "href": "extra-data-fundamentals.html#rows-and-columns",
+    "title": "Datasets and calculation plans",
+    "section": "Rows and columns",
+    "text": "Rows and columns\n\n\n\n\n\n\n\n\n\n\n\n\n\nrun_id\nthickness_mm\nfillet_radius_mm\nload_N\nE_GPa\nmax_stress_MPa\ndeflection_mm\nsafety_factor\n\n\n\n\nR001\n17.3\n6.5\n1537\n199.4\n170.4\n0.502\n2.083\n\n\nR002\n13.3\n1.9\n2332\n195.2\n527.5\n1.714\n0.673\n\n\nR003\n18.3\n4.8\n2729\n190.9\n297.9\n0.787\n1.192\n\n\n\n\nrow = one observation = one calculation run\ncolumn = one variable, one unit, one type\nID column — to trace a row back to the calculation that produced it"
+  },
+  {
+    "objectID": "extra-data-fundamentals.html#inputs-and-outputs",
+    "href": "extra-data-fundamentals.html#inputs-and-outputs",
+    "title": "Datasets and calculation plans",
+    "section": "Inputs and outputs",
+    "text": "Inputs and outputs\n\n\nInputs — you choose them\n\nthickness t\nfillet radius (радіус галтелі) r\nload F\nmodulus E\n\nIn ML: features, X\n\nOutputs — the solver computes them\n\nmax stress\ndeflection (прогин)\nsafety factor (коефіцієнт запасу)\n\nIn ML: targets, y\n\n\nSafety factor = 355 / max stress. It is derived from another output, so it adds no new information. Knowing which columns are derived avoids surprises later (data leakage (витік даних), Module 3)."
+  },
+  {
+    "objectID": "extra-data-fundamentals.html#types-of-variables",
+    "href": "extra-data-fundamentals.html#types-of-variables",
+    "title": "Datasets and calculation plans",
+    "section": "Types of variables",
+    "text": "Types of variables\n\n\n\n\n\n\n\n\nType\nExamples\nWhat you can do\n\n\n\n\ncontinuous\nthickness, stress, temperature\nany arithmetic\n\n\ndiscrete (count)\nnumber of bolts, mesh elements\ncounts, sums\n\n\ncategorical\nmaterial grade, solver status\ncount, group\n\n\nordinal\nmesh quality: coarse &lt; medium &lt; fine\norder, but no distances\n\n\nidentifier\nrun_id\ntrace, join — never compute\n\n\ndate / time\ntime of calculation\nsort, durations"
+  },
+  {
+    "objectID": "extra-data-fundamentals.html#units-and-scales",
+    "href": "extra-data-fundamentals.html#units-and-scales",
+    "title": "Datasets and calculation plans",
+    "section": "Units and scales",
+    "text": "Units and scales\n\nthe same column must have one unit for all rows\nengineering quantities have very different scales:\n\n\n\n\nVariable\nTypical range\n\n\n\n\nfillet radius\n1 – 8 mm\n\n\nload\n200 – 3000 N\n\n\nmodulus E\n190 000 – 210 000 MPa\n\n\n\n\nmany ML methods are sensitive to scales → normalisation (Modules 3–4)\nunit mistakes (N vs kN, MPa vs Pa) are the most common data error — Session 10"
+  },
+  {
+    "objectID": "extra-data-fundamentals.html#file-formats",
+    "href": "extra-data-fundamentals.html#file-formats",
+    "title": "Datasets and calculation plans",
+    "section": "File formats",
+    "text": "File formats\n\n\n\n\n\n\n\n\nFormat\nLooks like\nNotes\n\n\n\n\nCSV\n12.5,4.0,1500\nplain text, universal; separator and decimal sign vary\n\n\nExcel .xlsx\nspreadsheet\nfine for small tables; watch merged cells and formatting\n\n\nJSON\n{\"t\": 12.5, ...}\nnested data, configs, web APIs\n\n\nHDF5 / NPZ / Parquet\nbinary\nlarge arrays, fields, fast\n\n\nsolver formats (VTK, .rst, .odb)\nbinary\nresult fields; usually exported first\n\n\n\n\nEuropean locale exports often use ; as separator and , as decimal sign. We will handle it."
+  },
+  {
+    "objectID": "extra-data-fundamentals.html#scalar-results-vs-fields",
+    "href": "extra-data-fundamentals.html#scalar-results-vs-fields",
+    "title": "Datasets and calculation plans",
+    "section": "Scalar results vs fields",
+    "text": "Scalar results vs fields\n\nscalar results — one number per run: max stress, deflection → one row per run\nfields — a value at every node: stress distribution → one array per run\n\nrun R001:  node 1  node 2  ...  node 25 000\n           112.3   118.9         0.4      (MPa)\nModules 1–2 work with scalar tables. Fields come back in Module 4."
+  },
+  {
+    "objectID": "extra-data-fundamentals.html#how-do-we-choose-the-inputs",
+    "href": "extra-data-fundamentals.html#how-do-we-choose-the-inputs",
+    "title": "Datasets and calculation plans",
+    "section": "How do we choose the inputs?",
+    "text": "How do we choose the inputs?\nEach calculation costs time. Which points of the design space should we compute?\n\nfull factorial grid — every combination of a few levels per input\nrandom sampling — uniform random values in each range\nLatin hypercube (LHS) — random, but each input’s range is evenly covered"
+  },
+  {
+    "objectID": "extra-data-fundamentals.html#full-factorial-grid",
+    "href": "extra-data-fundamentals.html#full-factorial-grid",
+    "title": "Datasets and calculation plans",
+    "section": "Full factorial grid",
+    "text": "Full factorial grid\n\nfrom itertools import product\n\nthickness = [8, 12, 16, 20]\nradius = [1, 4, 8]\nload = [500, 1500, 3000]\n\ngrid = list(product(thickness, radius, load))\nprint(len(grid), \"runs\")\nprint(grid[:4])\n\n36 runs\n[(8, 1, 500), (8, 1, 1500), (8, 1, 3000), (8, 4, 500)]\n\n\n\n4 inputs × 10 levels = 10 000 runs. Grids grow exponentially with the number of inputs (“curse of dimensionality”). Fine for 2–3 inputs, too expensive beyond that."
+  },
+  {
+    "objectID": "extra-data-fundamentals.html#random-and-latin-hypercube-sampling",
+    "href": "extra-data-fundamentals.html#random-and-latin-hypercube-sampling",
+    "title": "Datasets and calculation plans",
+    "section": "Random and Latin hypercube sampling",
+    "text": "Random and Latin hypercube sampling\n\n\n\n\n\n\n\n\n\nLHS: every one of the 16 columns and 16 rows contains exactly one point — good coverage with few runs."
+  },
+  {
+    "objectID": "extra-data-fundamentals.html#practical-rules-for-a-calculation-plan",
+    "href": "extra-data-fundamentals.html#practical-rules-for-a-calculation-plan",
+    "title": "Datasets and calculation plans",
+    "section": "Practical rules for a calculation plan",
+    "text": "Practical rules for a calculation plan\n\ndefine the domain of applicability (область застосовності) first: min and max of every input\ninclude the corners and the centre (extremes are where models fail)\nrecord everything: inputs, solver version, mesh, status, date\nkeep some runs aside for testing (Module 3)\nautomate: the plan is a table; the solver reads it and writes results in a table"
+  },
+  {
+    "objectID": "extra-data-fundamentals.html#your-turn-5-min",
+    "href": "extra-data-fundamentals.html#your-turn-5-min",
+    "title": "Datasets and calculation plans",
+    "section": "Your turn 5 min",
+    "text": "Your turn 5 min\n\nOpen in Colab\nWith itertools.product, build a full grid for thickness 8–20 mm (step 2), fillet radius {2, 5, 8} mm and load {1000, 2000, 3000} N.\n\nHow many runs is that?\nHow many would it be with 10 levels for each of the four inputs?\nWrite the plan to plan.csv with a header and a run_id column."
+  },
+  {
+    "objectID": "extra-data-fundamentals.html#reading-a-csv-with-the-standard-library",
+    "href": "extra-data-fundamentals.html#reading-a-csv-with-the-standard-library",
+    "title": "Datasets and calculation plans",
+    "section": "Reading a CSV with the standard library",
+    "text": "Reading a CSV with the standard library\n\nimport csv\n\nwith open(\"data/bracket.csv\") as f:\n    rows = list(csv.DictReader(f))\n\nprint(len(rows), \"rows\")\nprint(rows[0])\n\n300 rows\n{'run_id': 'R001', 'thickness_mm': '17.3', 'fillet_radius_mm': '6.5', 'load_N': '1537.0', 'E_GPa': '199.4', 'max_stress_MPa': '170.4', 'deflection_mm': '0.502', 'safety_factor': '2.083'}\n\n\n\neach row is a dictionary, every value is a string\nin Colab: upload the file, or read it from the course site (see the Data page)"
+  },
+  {
+    "objectID": "extra-data-fundamentals.html#computing-statistics-by-hand",
+    "href": "extra-data-fundamentals.html#computing-statistics-by-hand",
+    "title": "Datasets and calculation plans",
+    "section": "Computing statistics by hand",
+    "text": "Computing statistics by hand\n\nstress = [float(r[\"max_stress_MPa\"]) for r in rows]\nn = len(stress)\nmean = sum(stress) / n\nstd = (sum((s - mean) ** 2 for s in stress) / (n - 1)) ** 0.5\nfailed = sum(1 for r in rows if float(r[\"safety_factor\"]) &lt; 1)\n\nprint(f\"mean {mean:.1f} MPa, std {std:.1f}, min {min(stress)}, max {max(stress)}\")\nprint(f\"{failed} of {n} runs exceed yield ({failed / n:.0%})\")\n\nmean 357.3 MPa, std 277.6, min 23.6, max 1443.1\n118 of 300 runs exceed yield (39%)\n\n\n\nIt works — but it is a lot of typing for simple questions. Next sessions: NumPy and pandas do this in one line each."
+  },
+  {
+    "objectID": "extra-data-fundamentals.html#your-turn-15-min",
+    "href": "extra-data-fundamentals.html#your-turn-15-min",
+    "title": "Datasets and calculation plans",
+    "section": "Your turn 15 min",
+    "text": "Your turn 15 min\n\nOpen in Colab\nUsing bracket.csv and plain Python:\n\nFind the minimum and maximum of each input column (the domain of applicability).\nWhich run has the largest deflection? Print its full row.\nCompute the mean stress separately for thickness &lt; 12 mm and ≥ 12 mm.\nCheck: is safety_factor really 355 / max_stress_MPa in every row (to 0.01)?"
+  },
+  {
+    "objectID": "extra-data-fundamentals.html#summary",
+    "href": "extra-data-fundamentals.html#summary",
+    "title": "Datasets and calculation plans",
+    "section": "Summary",
+    "text": "Summary\n\ndataset = table: row = run, column = variable with one unit and type\ninputs (features X) vs outputs (targets y); know which columns are derived\nvariable types decide what operations make sense\nCSV is the common format; separators and decimal signs vary\nplan calculations: grid for few inputs, LHS for more; cover the extremes\n\nSee also: Sessions 5–7 (NumPy and pandas) do the same questions in one line each."
+  },
+  {
+    "objectID": "extra-data-fundamentals.html#practice-at-home-1-h",
+    "href": "extra-data-fundamentals.html#practice-at-home-1-h",
+    "title": "Datasets and calculation plans",
+    "section": "Practice at home (~1 h)",
+    "text": "Practice at home (~1 h)\n\nfinish the exercises, commit to your repository\nthink of one calculation series from your own work: what are its inputs, outputs, units, ranges? Write it down as a small table (5 lines is enough)"
   },
   {
     "objectID": "extra-git.html#today",
@@ -2051,137 +2177,123 @@
     "text": "Practice at home (~45 min)\n\nfinish the notebook; Part 5 if you like\ntake one task from the Session 3 notebook that used a loop and solve it with an array\ntry np.array([1, 2, 3]) + np.array([10, 20]) and read the error: arrays must have the same length"
   },
   {
-    "objectID": "session07-data-fundamentals.html#welcome-back",
-    "href": "session07-data-fundamentals.html#welcome-back",
-    "title": "Data fundamentals",
+    "objectID": "session07-pandas-select.html#welcome-back",
+    "href": "session07-pandas-select.html#welcome-back",
+    "title": "pandas: choosing rows and columns",
     "section": "Welcome back",
-    "text": "Welcome back\n\nModule 1 is done: Python, data structures, files, your own environment, Git\nfrom today, Module 2: data — what a dataset of calculations is and how to work with it\nquestions from the break first: what did not work?"
+    "text": "Welcome back\nHappy New Year! Before the break: Python basics, NumPy, and a first pandas table.\nDid you try the review notebook? Any questions from it: now."
   },
   {
-    "objectID": "session07-data-fundamentals.html#today",
-    "href": "session07-data-fundamentals.html#today",
-    "title": "Data fundamentals",
+    "objectID": "session07-pandas-select.html#quick-recap",
+    "href": "session07-pandas-select.html#quick-recap",
+    "title": "pandas: choosing rows and columns",
+    "section": "Quick recap",
+    "text": "Quick recap\nurl = \"https://squatandrope.github.io/ML-engineers-2026/data/bracket.csv\"\n\nimport pandas as pd\n\ndf = pd.read_csv(url)\nprint(df.shape)                                   # 300 runs, 8 columns\nprint(df[\"load_N\"].max())                         # one column, one statistic\nprint((df[\"safety_factor\"] &lt; 1.5).sum())          # how many runs: a mask + sum\n\n(300, 8)\n2996.0\n179"
+  },
+  {
+    "objectID": "session07-pandas-select.html#today",
+    "href": "session07-pandas-select.html#today",
+    "title": "pandas: choosing rows and columns",
     "section": "Today",
-    "text": "Today\n\n\nA dataset is a table: observations and variables\nInputs and outputs of a calculation series\nTypes of variables and units\nFile formats you will meet\nPlanning a series of calculations (design of experiments / планування експерименту)\nFirst look at the course dataset — with plain Python"
+    "text": "Today\n\n\nChoosing columns\nChoosing rows with a condition\nSorting: the largest, the smallest\n\n\nLast time we counted the runs with SF &lt; 1.5. Today we look at them."
   },
   {
-    "objectID": "session07-data-fundamentals.html#why-this-matters-for-ml",
-    "href": "session07-data-fundamentals.html#why-this-matters-for-ml",
-    "title": "Data fundamentals",
-    "section": "Why this matters for ML",
-    "text": "Why this matters for ML\nA surrogate model (сурогатна модель) learns output = f(inputs) from examples.\n\nit can only be as good as the data: range, density, errors, units\nmost of the time in a real ML project goes into data, not models\nModules 1–2 give you the tools; Module 3 builds on them"
+    "objectID": "session07-pandas-select.html#one-column-or-several",
+    "href": "session07-pandas-select.html#one-column-or-several",
+    "title": "pandas: choosing rows and columns",
+    "section": "One column or several",
+    "text": "One column or several\n\ndf[[\"run_id\", \"load_N\", \"safety_factor\"]].head()\n\n\n\n\n\n\n\n\nrun_id\nload_N\nsafety_factor\n\n\n\n\n0\nR001\n1537.0\n2.083\n\n\n1\nR002\n2332.0\n0.673\n\n\n2\nR003\n2729.0\n1.192\n\n\n3\nR004\n2218.0\n1.200\n\n\n4\nR005\n2897.0\n0.337\n\n\n\n\n\n\n\n\none name in brackets → one column: df[\"load_N\"]\na list of names → a smaller table: df[[\"run_id\", \"load_N\"]], two pairs of brackets"
   },
   {
-    "objectID": "session07-data-fundamentals.html#rows-and-columns",
-    "href": "session07-data-fundamentals.html#rows-and-columns",
-    "title": "Data fundamentals",
-    "section": "Rows and columns",
-    "text": "Rows and columns\n\n\n\n\n\n\n\n\n\n\n\n\n\nrun_id\nthickness_mm\nfillet_radius_mm\nload_N\nE_GPa\nmax_stress_MPa\ndeflection_mm\nsafety_factor\n\n\n\n\nR001\n17.3\n6.5\n1537\n199.4\n170.4\n0.502\n2.083\n\n\nR002\n13.3\n1.9\n2332\n195.2\n527.5\n1.714\n0.673\n\n\nR003\n18.3\n4.8\n2729\n190.9\n297.9\n0.787\n1.192\n\n\n\n\nrow = one observation = one calculation run\ncolumn = one variable, one unit, one type\nID column — to trace a row back to the calculation that produced it"
+    "objectID": "session07-pandas-select.html#why-two-pairs-of-brackets",
+    "href": "session07-pandas-select.html#why-two-pairs-of-brackets",
+    "title": "pandas: choosing rows and columns",
+    "section": "Why two pairs of brackets?",
+    "text": "Why two pairs of brackets?\ncols = [\"run_id\", \"load_N\"]     # the inner brackets: a list of names\ndf[cols]                        # the outer brackets: \"choose from df\"\n\ndf[\"run_id\", \"load_N\"] → KeyError. Without the inner brackets pandas looks for one column called (\"run_id\", \"load_N\")."
   },
   {
-    "objectID": "session07-data-fundamentals.html#inputs-and-outputs",
-    "href": "session07-data-fundamentals.html#inputs-and-outputs",
-    "title": "Data fundamentals",
-    "section": "Inputs and outputs",
-    "text": "Inputs and outputs\n\n\nInputs — you choose them\n\nthickness t\nfillet radius (радіус галтелі) r\nload F\nmodulus E\n\nIn ML: features, X\n\nOutputs — the solver computes them\n\nmax stress\ndeflection (прогин)\nsafety factor (коефіцієнт запасу)\n\nIn ML: targets, y\n\n\nSafety factor = 355 / max stress. It is derived from another output, so it adds no new information. Knowing which columns are derived avoids surprises later (data leakage (витік даних), Module 3)."
+    "objectID": "session07-pandas-select.html#statistics-of-the-chosen-columns",
+    "href": "session07-pandas-select.html#statistics-of-the-chosen-columns",
+    "title": "pandas: choosing rows and columns",
+    "section": "Statistics of the chosen columns",
+    "text": "Statistics of the chosen columns\n\ninputs = [\"thickness_mm\", \"load_N\"]\ndf[inputs].describe().round(1)\n\n\n\n\n\n\n\n\nthickness_mm\nload_N\n\n\n\n\ncount\n300.0\n300.0\n\n\nmean\n13.8\n1592.1\n\n\nstd\n3.5\n835.3\n\n\nmin\n8.1\n203.0\n\n\n25%\n10.7\n873.2\n\n\n50%\n13.8\n1605.5\n\n\n75%\n17.0\n2313.5\n\n\nmax\n19.9\n2996.0\n\n\n\n\n\n\n\n\nchoose first, then ask: everything from Session 6 works on the smaller table"
   },
   {
-    "objectID": "session07-data-fundamentals.html#types-of-variables",
-    "href": "session07-data-fundamentals.html#types-of-variables",
-    "title": "Data fundamentals",
-    "section": "Types of variables",
-    "text": "Types of variables\n\n\n\n\n\n\n\n\nType\nExamples\nWhat you can do\n\n\n\n\ncontinuous\nthickness, stress, temperature\nany arithmetic\n\n\ndiscrete (count)\nnumber of bolts, mesh elements\ncounts, sums\n\n\ncategorical\nmaterial grade, solver status\ncount, group\n\n\nordinal\nmesh quality: coarse &lt; medium &lt; fine\norder, but no distances\n\n\nidentifier\nrun_id\ntrace, join — never compute\n\n\ndate / time\ntime of calculation\nsort, durations"
+    "objectID": "session07-pandas-select.html#your-turn-10-min",
+    "href": "session07-pandas-select.html#your-turn-10-min",
+    "title": "pandas: choosing rows and columns",
+    "section": "Your turn 10 min",
+    "text": "Your turn 10 min\n\nOpen in Colab\nPart 1 — columns: steps 1–4. Run the setup cell first."
   },
   {
-    "objectID": "session07-data-fundamentals.html#units-and-scales",
-    "href": "session07-data-fundamentals.html#units-and-scales",
-    "title": "Data fundamentals",
-    "section": "Units and scales",
-    "text": "Units and scales\n\nthe same column must have one unit for all rows\nengineering quantities have very different scales:\n\n\n\n\nVariable\nTypical range\n\n\n\n\nfillet radius\n1 – 8 mm\n\n\nload\n200 – 3000 N\n\n\nmodulus E\n190 000 – 210 000 MPa\n\n\n\n\nmany ML methods are sensitive to scales → normalisation (Modules 3–4)\nunit mistakes (N vs kN, MPa vs Pa) are the most common data error — Session 10"
+    "objectID": "session07-pandas-select.html#a-mask-chooses-rows-фільтр",
+    "href": "session07-pandas-select.html#a-mask-chooses-rows-фільтр",
+    "title": "pandas: choosing rows and columns",
+    "section": "A mask chooses rows фільтр",
+    "text": "A mask chooses rows фільтр\n\nweak = df[df[\"safety_factor\"] &lt; 1.5]\nprint(len(weak))\nweak.head(3)\n\n179\n\n\n\n\n\n\n\n\n\nrun_id\nthickness_mm\nfillet_radius_mm\nload_N\nE_GPa\nmax_stress_MPa\ndeflection_mm\nsafety_factor\n\n\n\n\n1\nR002\n13.3\n1.9\n2332.0\n195.2\n527.5\n1.714\n0.673\n\n\n2\nR003\n18.3\n4.8\n2729.0\n190.9\n297.9\n0.787\n1.192\n\n\n3\nR004\n16.4\n4.6\n2218.0\n199.6\n295.9\n0.850\n1.200\n\n\n\n\n\n\n\n\ndf[mask]: only the rows where the mask is True, with all columns\nthe same idea as t[sf &gt;= 1.5] in NumPy (Session 5)"
   },
   {
-    "objectID": "session07-data-fundamentals.html#file-formats",
-    "href": "session07-data-fundamentals.html#file-formats",
-    "title": "Data fundamentals",
-    "section": "File formats",
-    "text": "File formats\n\n\n\n\n\n\n\n\nFormat\nLooks like\nNotes\n\n\n\n\nCSV\n12.5,4.0,1500\nplain text, universal; separator and decimal sign vary\n\n\nExcel .xlsx\nspreadsheet\nfine for small tables; watch merged cells and formatting\n\n\nJSON\n{\"t\": 12.5, ...}\nnested data, configs, web APIs\n\n\nHDF5 / NPZ / Parquet\nbinary\nlarge arrays, fields, fast\n\n\nsolver formats (VTK, .rst, .odb)\nbinary\nresult fields; usually exported first\n\n\n\n\nEuropean locale exports often use ; as separator and , as decimal sign. We will handle it."
+    "objectID": "session07-pandas-select.html#step-by-step-is-fine",
+    "href": "session07-pandas-select.html#step-by-step-is-fine",
+    "title": "pandas: choosing rows and columns",
+    "section": "Step by step is fine",
+    "text": "Step by step is fine\n\nmask = df[\"safety_factor\"] &lt; 1.5        # 1. the condition: True / False per run\nweak = df[mask]                         # 2. the rows where it is True\nprint(len(weak), \"of\", len(df))         # 3. use the result\n\n179 of 300\n\n\n\nGive the selection a name (weak, thin, heavy): you will use it more than once."
   },
   {
-    "objectID": "session07-data-fundamentals.html#scalar-results-vs-fields",
-    "href": "session07-data-fundamentals.html#scalar-results-vs-fields",
-    "title": "Data fundamentals",
-    "section": "Scalar results vs fields",
-    "text": "Scalar results vs fields\n\nscalar results — one number per run: max stress, deflection → one row per run\nfields — a value at every node: stress distribution → one array per run\n\nrun R001:  node 1  node 2  ...  node 25 000\n           112.3   118.9         0.4      (MPa)\nModules 1–2 work with scalar tables. Fields come back in Module 4."
+    "objectID": "session07-pandas-select.html#two-conditions",
+    "href": "session07-pandas-select.html#two-conditions",
+    "title": "pandas: choosing rows and columns",
+    "section": "Two conditions",
+    "text": "Two conditions\n\nthin_and_heavy = df[(df[\"thickness_mm\"] &lt; 10) & (df[\"load_N\"] &gt; 2000)]\nprint(len(thin_and_heavy))\n\n20\n\n\n\n& = and, | = or\neach condition in its own round brackets: (...) & (...)\n\n\ndf[\"thickness_mm\"] &lt; 10 & df[\"load_N\"] &gt; 2000 without the brackets → an error."
   },
   {
-    "objectID": "session07-data-fundamentals.html#how-do-we-choose-the-inputs",
-    "href": "session07-data-fundamentals.html#how-do-we-choose-the-inputs",
-    "title": "Data fundamentals",
-    "section": "How do we choose the inputs?",
-    "text": "How do we choose the inputs?\nEach calculation costs time. Which points of the design space should we compute?\n\nfull factorial grid — every combination of a few levels per input\nrandom sampling — uniform random values in each range\nLatin hypercube (LHS) — random, but each input’s range is evenly covered"
+    "objectID": "session07-pandas-select.html#rows-and-columns-together",
+    "href": "session07-pandas-select.html#rows-and-columns-together",
+    "title": "pandas: choosing rows and columns",
+    "section": "Rows and columns together",
+    "text": "Rows and columns together\n\nweak[[\"run_id\", \"thickness_mm\", \"load_N\", \"safety_factor\"]].head()\n\n\n\n\n\n\n\n\nrun_id\nthickness_mm\nload_N\nsafety_factor\n\n\n\n\n1\nR002\n13.3\n2332.0\n0.673\n\n\n2\nR003\n18.3\n2729.0\n1.192\n\n\n3\nR004\n16.4\n2218.0\n1.200\n\n\n4\nR005\n9.1\n2897.0\n0.337\n\n\n6\nR007\n17.1\n2627.0\n1.080\n\n\n\n\n\n\n\n\nprint(weak[\"thickness_mm\"].mean().round(1), \"mm in the weak runs\")\nprint(df[\"thickness_mm\"].mean().round(1), \"mm in all runs\")\n\n12.7 mm in the weak runs\n13.8 mm in all runs\n\n\n\nfirst the rows, then the columns: two short steps\ncomparing a selection with all runs: the weak runs are thinner"
   },
   {
-    "objectID": "session07-data-fundamentals.html#full-factorial-grid",
-    "href": "session07-data-fundamentals.html#full-factorial-grid",
-    "title": "Data fundamentals",
-    "section": "Full factorial grid",
-    "text": "Full factorial grid\n\nfrom itertools import product\n\nthickness = [8, 12, 16, 20]\nradius = [1, 4, 8]\nload = [500, 1500, 3000]\n\ngrid = list(product(thickness, radius, load))\nprint(len(grid), \"runs\")\nprint(grid[:4])\n\n36 runs\n[(8, 1, 500), (8, 1, 1500), (8, 1, 3000), (8, 4, 500)]\n\n\n\n4 inputs × 10 levels = 10 000 runs. Grids grow exponentially with the number of inputs (“curse of dimensionality”). Fine for 2–3 inputs, too expensive beyond that."
+    "objectID": "session07-pandas-select.html#your-turn-10-min-1",
+    "href": "session07-pandas-select.html#your-turn-10-min-1",
+    "title": "pandas: choosing rows and columns",
+    "section": "Your turn 10 min",
+    "text": "Your turn 10 min\n\nOpen in Colab\nPart 2 — rows: steps 5–10."
   },
   {
-    "objectID": "session07-data-fundamentals.html#random-and-latin-hypercube-sampling",
-    "href": "session07-data-fundamentals.html#random-and-latin-hypercube-sampling",
-    "title": "Data fundamentals",
-    "section": "Random and Latin hypercube sampling",
-    "text": "Random and Latin hypercube sampling\n\n\n\n\n\n\n\n\n\nLHS: every one of the 16 columns and 16 rows contains exactly one point — good coverage with few runs."
+    "objectID": "session07-pandas-select.html#sort_values-сортування",
+    "href": "session07-pandas-select.html#sort_values-сортування",
+    "title": "pandas: choosing rows and columns",
+    "section": "sort_values сортування",
+    "text": "sort_values сортування\n\ndf.sort_values(\"max_stress_MPa\", ascending=False).head(3)\n\n\n\n\n\n\n\n\nrun_id\nthickness_mm\nfillet_radius_mm\nload_N\nE_GPa\nmax_stress_MPa\ndeflection_mm\nsafety_factor\n\n\n\n\n51\nR052\n8.1\n2.2\n2708.0\n195.0\n1443.1\n8.819\n0.246\n\n\n272\nR273\n8.6\n4.4\n2942.0\n195.1\n1264.8\n8.001\n0.281\n\n\n291\nR292\n8.6\n4.1\n2874.0\n197.9\n1252.8\n7.706\n0.283\n\n\n\n\n\n\n\n\nsort_values(\"column\"): from the smallest; ascending=False: from the largest\n.head(3) after sorting: the “top 3”\nthe row numbers on the left stay with their rows"
   },
   {
-    "objectID": "session07-data-fundamentals.html#practical-rules-for-a-calculation-plan",
-    "href": "session07-data-fundamentals.html#practical-rules-for-a-calculation-plan",
-    "title": "Data fundamentals",
-    "section": "Practical rules for a calculation plan",
-    "text": "Practical rules for a calculation plan\n\ndefine the domain of applicability (область застосовності) first: min and max of every input\ninclude the corners and the centre (extremes are where models fail)\nrecord everything: inputs, solver version, mesh, status, date\nkeep some runs aside for testing (Module 3)\nautomate: the plan is a table; the solver reads it and writes results in a table"
+    "objectID": "session07-pandas-select.html#the-five-weakest-runs",
+    "href": "session07-pandas-select.html#the-five-weakest-runs",
+    "title": "pandas: choosing rows and columns",
+    "section": "The five weakest runs",
+    "text": "The five weakest runs\n\ncols = [\"run_id\", \"thickness_mm\", \"load_N\", \"safety_factor\"]\ndf.sort_values(\"safety_factor\").head(5)[cols]\n\n\n\n\n\n\n\n\nrun_id\nthickness_mm\nload_N\nsafety_factor\n\n\n\n\n51\nR052\n8.1\n2708.0\n0.246\n\n\n272\nR273\n8.6\n2942.0\n0.281\n\n\n291\nR292\n8.6\n2874.0\n0.283\n\n\n175\nR176\n8.5\n2589.0\n0.295\n\n\n149\nR150\n8.3\n2555.0\n0.308\n\n\n\n\n\n\n\nRead it like an engineer: thin plate and high load. That is what we expect."
   },
   {
-    "objectID": "session07-data-fundamentals.html#your-turn-5-min",
-    "href": "session07-data-fundamentals.html#your-turn-5-min",
-    "title": "Data fundamentals",
-    "section": "Your turn 5 min",
-    "text": "Your turn 5 min\n\nOpen in Colab\nWith itertools.product, build a full grid for thickness 8–20 mm (step 2), fillet radius {2, 5, 8} mm and load {1000, 2000, 3000} N.\n\nHow many runs is that?\nHow many would it be with 10 levels for each of the four inputs?\nWrite the plan to plan.csv with a header and a run_id column."
+    "objectID": "session07-pandas-select.html#practice-25-min",
+    "href": "session07-pandas-select.html#practice-25-min",
+    "title": "pandas: choosing rows and columns",
+    "section": "Practice 25 min",
+    "text": "Practice 25 min\n\nOpen in Colab\nPart 3 — sorting (steps 11–13) and Part 4 — a short investigation, step by step (steps 14–18).\nFinished early? Part 5 — extra."
   },
   {
-    "objectID": "session07-data-fundamentals.html#reading-a-csv-with-the-standard-library",
-    "href": "session07-data-fundamentals.html#reading-a-csv-with-the-standard-library",
-    "title": "Data fundamentals",
-    "section": "Reading a CSV with the standard library",
-    "text": "Reading a CSV with the standard library\n\nimport csv\n\nwith open(\"data/bracket.csv\") as f:\n    rows = list(csv.DictReader(f))\n\nprint(len(rows), \"rows\")\nprint(rows[0])\n\n300 rows\n{'run_id': 'R001', 'thickness_mm': '17.3', 'fillet_radius_mm': '6.5', 'load_N': '1537.0', 'E_GPa': '199.4', 'max_stress_MPa': '170.4', 'deflection_mm': '0.502', 'safety_factor': '2.083'}\n\n\n\neach row is a dictionary, every value is a string\nin Colab: upload the file, or read it from the course site (see the Data page)"
-  },
-  {
-    "objectID": "session07-data-fundamentals.html#computing-statistics-by-hand",
-    "href": "session07-data-fundamentals.html#computing-statistics-by-hand",
-    "title": "Data fundamentals",
-    "section": "Computing statistics by hand",
-    "text": "Computing statistics by hand\n\nstress = [float(r[\"max_stress_MPa\"]) for r in rows]\nn = len(stress)\nmean = sum(stress) / n\nstd = (sum((s - mean) ** 2 for s in stress) / (n - 1)) ** 0.5\nfailed = sum(1 for r in rows if float(r[\"safety_factor\"]) &lt; 1)\n\nprint(f\"mean {mean:.1f} MPa, std {std:.1f}, min {min(stress)}, max {max(stress)}\")\nprint(f\"{failed} of {n} runs exceed yield ({failed / n:.0%})\")\n\nmean 357.3 MPa, std 277.6, min 23.6, max 1443.1\n118 of 300 runs exceed yield (39%)\n\n\n\nIt works — but it is a lot of typing for simple questions. Next sessions: NumPy and pandas do this in one line each."
-  },
-  {
-    "objectID": "session07-data-fundamentals.html#your-turn-15-min",
-    "href": "session07-data-fundamentals.html#your-turn-15-min",
-    "title": "Data fundamentals",
-    "section": "Your turn 15 min",
-    "text": "Your turn 15 min\n\nOpen in Colab\nUsing bracket.csv and plain Python:\n\nFind the minimum and maximum of each input column (the domain of applicability).\nWhich run has the largest deflection? Print its full row.\nCompute the mean stress separately for thickness &lt; 12 mm and ≥ 12 mm.\nCheck: is safety_factor really 355 / max_stress_MPa in every row (to 0.01)?"
-  },
-  {
-    "objectID": "session07-data-fundamentals.html#summary",
-    "href": "session07-data-fundamentals.html#summary",
-    "title": "Data fundamentals",
+    "objectID": "session07-pandas-select.html#summary",
+    "href": "session07-pandas-select.html#summary",
+    "title": "pandas: choosing rows and columns",
     "section": "Summary",
-    "text": "Summary\n\ndataset = table: row = run, column = variable with one unit and type\ninputs (features X) vs outputs (targets y); know which columns are derived\nvariable types decide what operations make sense\nCSV is the common format; separators and decimal signs vary\nplan calculations: grid for few inputs, LHS for more; cover the extremes\n\nNext session: NumPy — fast calculations on whole arrays."
+    "text": "Summary\n\ndf[[\"a\", \"b\"]]: choose columns (a list of names, two pairs of brackets)\ndf[df[\"sf\"] &lt; 1.5]: choose rows with a condition; len() counts them\ntwo conditions: (...) & (...), (...) | (...)\ndf.sort_values(\"col\", ascending=False).head(5): the top 5\n\nNext session: new columns: our formulas and functions on a whole table."
   },
   {
-    "objectID": "session07-data-fundamentals.html#practice-at-home-1-h",
-    "href": "session07-data-fundamentals.html#practice-at-home-1-h",
-    "title": "Data fundamentals",
-    "section": "Practice at home (~1 h)",
-    "text": "Practice at home (~1 h)\n\nfinish the exercises, commit to your repository\nthink of one calculation series from your own work: what are its inputs, outputs, units, ranges? Write it down as a small table (5 lines is enough)"
+    "objectID": "session07-pandas-select.html#practice-at-home-45-min",
+    "href": "session07-pandas-select.html#practice-at-home-45-min",
+    "title": "pandas: choosing rows and columns",
+    "section": "Practice at home (~45 min)",
+    "text": "Practice at home (~45 min)\n\nfinish the notebook; Part 5 if you like\nyour own question: “Which runs have … ?” Write it in words, then in one line of code\ncompare one selection with all runs (mean thickness, mean load): what is different?"
   },
   {
     "objectID": "session09-pandas.html#today",
