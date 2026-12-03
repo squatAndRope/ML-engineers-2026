@@ -664,7 +664,167 @@ S.append(("session04-working-with-code", "Practice and reading errors", [
 ]))
 
 # --------------------------------------------------------------------------- Session 5
-S.append(("session05-environment", "Your Python environment and reproducibility", [
+# NumPy basics in small steps: an example to run, then a task of 1-3 lines with the expected result.
+S.append(("session05-numpy", "NumPy: one calculation for many values", [
+    ("md", "**How this notebook works.** Each step has an **example** (just run it: Shift + Enter) "
+           "and a **task** (write 1–3 lines in the empty cell). Compare your result with **✓ Expected**.\n\n"
+           "**Run the setup cell first.**"),
+    ("code", '# Setup: run this cell first\nimport numpy as np\n\n'
+             'def bending_stress(F, t, L=150, b=40):\n'
+             '    """Bending stress of the bracket, MPa (F in N, lengths in mm)."""\n'
+             '    return 6 * F * L / (b * t ** 2)'),
+
+    # ---------------------------------------------------------------- Part 1: arrays
+    ("md", "## Part 1 — arrays\n\n### Step 1. An array from a list\n\n"
+           "Arithmetic on an array works on **every** item — no loop."),
+    ("code", "loads = np.array([800, 1200, 1500, 2100])\n\nprint(loads)\nprint(loads / 1000)"),
+    ("task", "**Task 1.** Make an array of the lengths 150, 200 and 250 mm and print them in metres.\n\n"
+             "✓ Expected: `[0.15 0.2  0.25]`",
+     "# your code here\n",
+     "lengths_mm = np.array([150, 200, 250])\nprint(lengths_mm / 1000)"),
+
+    ("md", "### Step 2. Multiplying every item"),
+    ("code", "print(loads * 2)\nprint(loads + 100)"),
+    ("task", "**Task 2.** Design loads are the measured loads times 1.35. Compute them for the loads "
+             "1000, 1200 and 1500 N.\n\n✓ Expected: `[1350. 1620. 2025.]`",
+     "# your code here\n",
+     "measured = np.array([1000, 1200, 1500])\nprint(measured * 1.35)"),
+
+    ("md", "### Step 3. A list is not an array\n\n`a_list * 2` repeats the list; `an_array * 2` doubles every number."),
+    ("code", "print([12, 14] * 2)\nprint(np.array([12, 14]) * 2)"),
+    ("task", "**Task 3.** Turn the list of thicknesses into an array and add a corrosion allowance of 2 mm "
+             "to every thickness.\n\n✓ Expected: `[14 16 18]`",
+     "thicknesses = [12, 14, 16]\n\n# your code here\n",
+     "thicknesses = [12, 14, 16]\n\nt = np.array(thicknesses)\nprint(t + 2)"),
+
+    ("md", "### Step 4. Our formula for many thicknesses\n\nThe same formula as before; `t` is now an array. "
+           "`np.round(array, 1)` rounds every item."),
+    ("code", "t = np.array([8, 10, 12, 16])\nsigma = 6 * 1500 * 150 / (40 * t ** 2)\nprint(np.round(sigma, 1))"),
+    ("task", "**Task 4.** Compute the stresses for the same thicknesses with F = **2000** N, rounded to 1 decimal.\n\n"
+             "✓ Expected: `[703.1 450.  312.5 175.8]`",
+     "# your code here\n",
+     "sigma_2000 = 6 * 2000 * 150 / (40 * t ** 2)\nprint(np.round(sigma_2000, 1))"),
+
+    ("md", "### Step 5. One array from another"),
+    ("task", "**Task 5.** Compute the safety factors `355 / stress` for the stresses of Task 4, "
+             "rounded to 2 decimals.\n\n✓ Expected: `[0.5  0.79 1.14 2.02]`",
+     "# your code here\n",
+     "print(np.round(355 / sigma_2000, 2))"),
+
+    ("md", "### Step 6. Functions work with arrays\n\nGive `bending_stress` an array, get an array back."),
+    ("code", "print(bending_stress(1500, 12))\nprint(bending_stress(1500, np.array([10, 12, 16])))"),
+    ("task", "**Task 6.** Now the **loads** are an array: 1000, 1500 and 2000 N, thickness 12 mm.\n\n"
+             "✓ Expected: `[156.25  234.375 312.5  ]`",
+     "# your code here\n",
+     "print(bending_stress(np.array([1000, 1500, 2000]), 12))"),
+
+    # ---------------------------------------------------------------- Part 2: values and statistics
+    ("md", "## Part 2 — values and statistics\n\n### Step 7. `np.arange`\n\n"
+           "Like `range(start, stop, step)`: the stop value is **not** included."),
+    ("code", "print(np.arange(8, 17, 2))"),
+    ("task", "**Task 7.** Make the thicknesses from 6 to 20 mm in steps of 2 mm (20 included).\n\n"
+             "✓ Expected: `[ 6  8 10 12 14 16 18 20]`",
+     "# your code here\n",
+     "print(np.arange(6, 21, 2))"),
+
+    ("md", "### Step 8. `np.linspace`\n\n`np.linspace(start, stop, number)`: N values, both ends included."),
+    ("code", "print(np.linspace(8, 20, 5))"),
+    ("task", "**Task 8.** Make 5 loads from 1000 to 3000 N.\n\n✓ Expected: `[1000. 1500. 2000. 2500. 3000.]`",
+     "# your code here\n",
+     "print(np.linspace(1000, 3000, 5))"),
+
+    ("md", "### Step 9. Statistics\n\n`.min()`, `.max()`, `.mean()`, `.sum()` — one word each."),
+    ("code", "loads = np.array([800, 1200, 1500, 2100])\nprint(loads.min(), loads.max(), loads.mean(), loads.sum())"),
+    ("task", "**Task 9.** Five measured loads. Print the smallest, the largest and the mean.\n\n"
+             "✓ Expected: `1185 1302 1229.0`",
+     "measured = np.array([1210, 1185, 1250, 1198, 1302])\n\n# your code here\n",
+     "measured = np.array([1210, 1185, 1250, 1198, 1302])\n\nprint(measured.min(), measured.max(), measured.mean())"),
+
+    ("md", "### Step 10. Where is the largest value?\n\n`.argmax()` gives the **position** (from 0); "
+           "indexing works as in a list."),
+    ("code", "print(loads.argmax(), loads[loads.argmax()])"),
+    ("task", "**Task 10.** At which position is the largest of the measured loads? Print the position and the value.\n\n"
+             "✓ Expected: `4 1302`",
+     "# your code here\n",
+     "print(measured.argmax(), measured[measured.argmax()])"),
+
+    ("md", "### Step 11. All together"),
+    ("task", "**Task 11.** Make 7 thicknesses from 8 to 20 mm with `np.linspace`, compute the stresses for F = 1500 N "
+             "with `bending_stress`, and print the largest and the smallest stress with 1 decimal.\n\n"
+             "✓ Expected: `max 527.3 MPa, min 84.4 MPa`",
+     "# your code here\n",
+     't = np.linspace(8, 20, 7)\nsigma = bending_stress(1500, t)\nprint(f"max {sigma.max():.1f} MPa, min {sigma.min():.1f} MPa")'),
+
+    # ---------------------------------------------------------------- Part 3: conditions
+    ("md", "## Part 3 — conditions\n\n### Step 12. A condition on an array\n\n"
+           "A comparison gives `True` / `False` for every item: a **mask**."),
+    ("code", "loads = np.array([800, 1200, 1500, 2100])\nprint(loads > 1000)"),
+    ("task", "**Task 12.** Which safety factors are below 1.5?\n\n"
+             "✓ Expected: `[False  True False  True False]`",
+     "sf = np.array([2.1, 1.2, 1.8, 1.4, 1.6])\n\n# your code here\n",
+     "sf = np.array([2.1, 1.2, 1.8, 1.4, 1.6])\n\nprint(sf < 1.5)"),
+
+    ("md", "### Step 13. Keeping only some items\n\n`array[mask]`: only the items where the mask is `True`."),
+    ("code", "print(loads[loads > 1000])"),
+    ("task", "**Task 13.** Print only the safety factors below 1.5.\n\n✓ Expected: `[1.2 1.4]`",
+     "# your code here\n",
+     "print(sf[sf < 1.5])"),
+
+    ("md", "### Step 14. Counting\n\n`True` counts as 1, so `.sum()` of a mask counts the `True` items."),
+    ("code", "print((loads > 1000).sum())"),
+    ("task", "**Task 14.** How many safety factors are at least 1.5?\n\n✓ Expected: `3`",
+     "# your code here\n",
+     "print((sf >= 1.5).sum())"),
+
+    ("md", "### Step 15. A mask from one array, items from another\n\nBoth arrays must have the same length."),
+    ("code", "t = np.array([8, 10, 12, 14, 16])\nsf_t = 355 / bending_stress(1500, t)\nprint(np.round(sf_t, 2))"),
+    ("task", "**Task 15.** Print the thicknesses whose safety factor `sf_t` is at least 1.5.\n\n"
+             "✓ Expected: `[12 14 16]`",
+     "# your code here\n",
+     "print(t[sf_t >= 1.5])"),
+
+    # ---------------------------------------------------------------- Part 4: load study
+    ("md", "## Part 4 — a load study, step by step\n\nOur bracket, t = 12 mm, S355. "
+           "Up to which load is it OK (SF ≥ 1.5)?"),
+    ("task", "**Step 16.** Make the loads from 500 to 3000 N in steps of 250 N (3000 included). "
+             "How many are there?\n\n✓ Expected: `11`",
+     "# your code here\n",
+     "loads = np.arange(500, 3001, 250)\nprint(len(loads))"),
+    ("task", "**Step 17.** Compute the stresses and the safety factors for all loads. Print the safety factors "
+             "rounded to 2 decimals.\n\n"
+             "✓ Expected: `[4.54 3.03 2.27 1.82 1.51 1.3  1.14 1.01 0.91 0.83 0.76]`",
+     "# your code here\n",
+     "sigma = bending_stress(loads, 12)\nsf = 355 / sigma\nprint(np.round(sf, 2))"),
+    ("task", "**Step 18.** How many loads are OK, and which?\n\n✓ Expected: `5` and `[ 500  750 1000 1250 1500]`",
+     "# your code here\n",
+     "ok = sf >= 1.5\nprint(ok.sum())\nprint(loads[ok])"),
+    ("task", "**Step 19.** Print the largest load that is still OK, in a sentence.\n\n"
+             "✓ Expected: `max load for t = 12 mm: 1500 N`",
+     "# your code here\n",
+     'print(f"max load for t = 12 mm: {loads[ok].max()} N")'),
+
+    # ---------------------------------------------------------------- Part 5: extra
+    ("md", "## Part 5 — extra (optional)"),
+    ("task", "**Extra 1.** Repeat Steps 16–19 with a step of **10 N**. What is the largest load now?\n\n"
+             "✓ Expected: `1510`",
+     "# your code here\n",
+     "loads_fine = np.arange(500, 3001, 10)\nsf_fine = 355 / bending_stress(loads_fine, 12)\n"
+     "print(loads_fine[sf_fine >= 1.5].max())"),
+    ("task", "**Extra 2.** Which share of the 11 loads from Step 16 is OK? Print it as a percent.\n\n"
+             "Hint: `.mean()` of a mask is the share of `True` items.\n\n✓ Expected: `45% of the loads are OK`",
+     "# your code here\n",
+     'print(f"{ok.mean():.0%} of the loads are OK")'),
+    ("task", "**Extra 3.** Two conditions on arrays: `&` means *and*; each condition in brackets. "
+             "For F = 1500 N and the thicknesses 8–20 mm (`np.arange`), keep those with SF ≥ 1.5 **and** "
+             "tip deflection ≤ 1 mm, where $\\delta = \\dfrac{4FL^3}{E\\,b\\,t^3}$, E = 200 000 MPa.\n\n"
+             "✓ Expected: `[14 15 16 17 18 19 20]`",
+     "# your code here\n",
+     "t = np.arange(8, 21)\nsf_t = 355 / bending_stress(1500, t)\n"
+     "delta = 4 * 1500 * 150 ** 3 / (200_000 * 40 * t ** 3)\nprint(t[(sf_t >= 1.5) & (delta <= 1.0)])"),
+]))
+
+# --------------------------------------------------------------------------- Extra: environment (outside the plan)
+S.append(("extra-environment", "Your Python environment and reproducibility", [
     ("md", "## Part 1 — your environment\n\nDo the installation steps from the slides "
            "(Python 3.12 + setup script, or Google Colab). Then check what you have:"),
     ("code", "import sys, numpy, pandas, matplotlib\n"
@@ -1058,10 +1218,10 @@ def colab_url(path):
 
 
 def build(deck, title, cells, solutions):
-    number = int(deck[7:9])
+    label = "Extra" if deck.startswith("extra-") else f"Session {int(deck[7:9])}"
     kind = "Solutions" if solutions else "Practice"
     rel = f"notebooks/solutions/{deck}-solutions.ipynb" if solutions else f"notebooks/{deck}.ipynb"
-    head = (f"# Session {number} · {title} — {kind}\n\n"
+    head = (f"# {label} · {title} — {kind}\n\n"
             f"Slides: [{deck}]({SITE}/{deck}.html) · "
             f"[Open this notebook in Colab]({colab_url(rel)})\n\n"
             + ("Worked solutions. Try the tasks yourself first — there is usually more than one good answer."

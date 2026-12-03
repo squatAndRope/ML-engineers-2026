@@ -1,11 +1,11 @@
 ---
 title: "Your Python environment and reproducibility"
-subtitle: "Topic 1.5 · Tue 15 Dec 2026 · 1.5 h"
-session: "Session 5"
+subtitle: "Extra material, outside the session plan · for self-study"
+session: "Extra"
 module: "Module 1 · Python"
 format:
   revealjs:
-    footer: "Session 5 · Your Python environment and reproducibility"
+    footer: "Extra · Your Python environment and reproducibility"
 ---
 
 ## Today
@@ -127,7 +127,7 @@ Typical workflow: explore in a notebook → move what works into `.py` → impor
 ## Your turn [10 min]{.time}
 
 ::: {.exercise}
-[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session05-environment.ipynb){.colab-btn target="_blank"}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/extra-environment.ipynb){.colab-btn target="_blank"}
 
 1. Install Python 3.12 and run the setup script (or open Colab if this fails —
    we fix installations after the session).
@@ -205,7 +205,7 @@ sf = yield_MPa / stress_MPa
 ## Practice [25 min]{.time}
 
 ::: {.exercise}
-[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session05-environment.ipynb){.colab-btn target="_blank"}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/extra-environment.ipynb){.colab-btn target="_blank"}
 
 1. Create the project structure `data/`, `notebooks/`, `bracket.py`.
 2. In a notebook: load `data/bracket.csv` with the `csv` module (Session 4) using a relative path.
@@ -222,7 +222,7 @@ sf = yield_MPa / stress_MPa
 - fix random seeds, use relative paths
 - *Restart and run all* before you trust a notebook
 
-**Next session:** version control [(контроль версій)]{.ua} with Git.
+**See also:** the extra slides on version control [(контроль версій)]{.ua} with Git.
 
 ## Practice at home (~1 h)
 

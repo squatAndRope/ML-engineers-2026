@@ -29,7 +29,7 @@ format:
 | **folder / directory** [(каталог)]{.ua} | The same thing. In the terminal you are always "in" one folder: the *working directory* [(робочий каталог)]{.ua}. |
 | **path** [(шлях)]{.ua} | The address of a file: `data/bracket.csv` (relative to the working directory) or `C:\Users\olena\ml-course\data\bracket.csv` (absolute). |
 | **package** [(пакет)]{.ua} | An add-on for Python, e.g. NumPy, pandas, Matplotlib. Installed with **pip**. |
-| **virtual environment** [(віртуальне середовище)]{.ua} | A folder (`.venv`) with its own Python and packages for one project (Session 5). |
+| **virtual environment** [(віртуальне середовище)]{.ua} | A folder (`.venv`) with its own Python and packages for one project (see the [extra slides](extra-environment.qmd)). |
 | **Git** / **GitHub** | Version control [(контроль версій)]{.ua} for your code (Session 6); GitHub keeps a copy online. |
 
 ## Which terminal do I have?
