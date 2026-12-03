@@ -501,44 +501,166 @@ S.append(("session03-data-structures", "Lists and dictionaries", [
 ]))
 
 # --------------------------------------------------------------------------- Session 4
-S.append(("session04-working-with-code", "Working with code", [
-    ("code", BRACKET_FUNCS),
-    ("task", "**1.** Write five runs (`run_id`, `thickness_mm`, `load_N`, `stress_MPa`) to `runs.csv` "
-             "(header line + one line per run).",
+# Practice, no new topics: fix broken cells, f-strings, import math, a report built step by step.
+S.append(("session04-working-with-code", "Practice and reading errors", [
+    ("md", "**How this notebook works.** Part 1: every cell has **one** mistake — run it, read the **last line** "
+           "of the error, fix it, run again. Parts 2–4: an example to run, then a task of 1–3 lines. "
+           "Compare your result with **✓ Expected**."),
+
+    # ---------------------------------------------------------------- Part 1: errors
+    ("md", "## Part 1 — fix the code\n\n### Step 1. `SyntaxError`\n\nPython cannot read the code. "
+           "Look just before the `^`."),
+    ("task", "**Task 1.** Fix the cell.\n\n✓ Expected: `too low`",
+     'sf = 1.2\nif sf < 1.5\n    print("too low")\n',
+     'sf = 1.2\nif sf < 1.5:                  # the colon was missing\n    print("too low")'),
+
+    ("md", "### Step 2. `IndentationError`"),
+    ("task", "**Task 2.** Fix the cell.\n\n✓ Expected: `8`, `10`, `12`",
+     "for t in [8, 10, 12]:\nprint(t)\n",
+     "for t in [8, 10, 12]:\n    print(t)                  # the block must be indented"),
+
+    ("md", "### Step 3. `NameError`: a typo"),
+    ("task", "**Task 3.** Fix the cell.\n\n✓ Expected: `1.5145...`",
+     "stress_MPa = 234.4\nsf = 355 / stres_MPa\nprint(sf)\n",
+     "stress_MPa = 234.4\nsf = 355 / stress_MPa          # stres → stress\nprint(sf)"),
+
+    ("md", "### Step 4. `NameError`: the order of the lines\n\nPython runs the lines from top to bottom. "
+           "A name exists only **after** the line that creates it. (In Colab the same happens when "
+           "a cell above was not run.)"),
+    ("task", "**Task 4.** Fix the cell.\n\n✓ Expected: `480`",
+     "print(area_mm2)\narea_mm2 = 40 * 12\n",
+     "area_mm2 = 40 * 12\nprint(area_mm2)                # first create, then use"),
+
+    ("md", "### Step 5. `TypeError`: text + number"),
+    ("task", "**Task 5.** Fix the cell (use an f-string).\n\n✓ Expected: `Thickness: 12 mm`",
+     't = 12\nprint("Thickness: " + t + " mm")\n',
+     't = 12\nprint(f"Thickness: {t} mm")'),
+
+    ("md", "### Step 6. No error, but a wrong result\n\nThe most dangerous case: Python is happy, the number is wrong."),
+    ("task", "**Task 6.** The thickness was read from a file as text. Doubling it should give 24. Fix it.\n\n"
+             "✓ Expected: `24`",
+     't_text = "12"\nprint(t_text * 2)\n',
+     't_text = "12"\nprint(int(t_text) * 2)          # "12" * 2 is "1212"'),
+
+    ("md", "### Step 7. `ValueError`"),
+    ("task", "**Task 7.** The load came from a spreadsheet with a decimal comma. Fix it.\n\n✓ Expected: `1.5`",
+     'load_kN = float("1,5")\nprint(load_kN)\n',
+     'load_kN = float("1,5".replace(",", "."))\nprint(load_kN)'),
+
+    ("md", "### Step 8. `KeyError`"),
+    ("task", "**Task 8.** Fix the cell.\n\n✓ Expected: `355`",
+     'yield_MPa = {"S235": 235, "S355": 355}\nprint(yield_MPa["s355"])\n',
+     'yield_MPa = {"S235": 235, "S355": 355}\nprint(yield_MPa["S355"])        # keys are case-sensitive'),
+
+    ("md", "### Step 9. `IndexError`"),
+    ("task", "**Task 9.** Print the **last** load. Fix the cell.\n\n✓ Expected: `1500`",
+     "loads = [500, 750, 1000, 1250, 1500]\nprint(loads[5])\n",
+     "loads = [500, 750, 1000, 1250, 1500]\nprint(loads[-1])               # positions 0..4; or loads[4]"),
+
+    ("md", "### Step 10. Wrong result: brackets\n\n$\\sigma = \\dfrac{6FL}{b\\,t^2}$ with F = 1500 N, "
+           "L = 150 mm, b = 40 mm, t = 12 mm should be **234.375** MPa."),
+    ("task", "**Task 10.** The cell gives a wrong number. Fix it.\n\n✓ Expected: `234.375`",
+     "F, L, b, t = 1500, 150, 40, 12\nsigma = 6 * F * L / b * t ** 2\nprint(sigma)\n",
+     "F, L, b, t = 1500, 150, 40, 12\nsigma = 6 * F * L / (b * t ** 2)    # the whole denominator in brackets\nprint(sigma)"),
+
+    # ---------------------------------------------------------------- Part 2: f-strings
+    ("md", "## Part 2 — f-strings\n\n### Step 11. Decimals\n\n`{value:.1f}`: 1 decimal, `.2f`: 2, `.0f`: none."),
+    ("code", 'sigma = 234.375\n\nprint(sigma)\nprint(f"stress = {sigma:.1f} MPa")\nprint(f"stress = {sigma:.0f} MPa")'),
+    ("task", "**Task 11.** Print the safety factor `355 / sigma` with 2 decimals.\n\n✓ Expected: `SF = 1.51`",
      "# your code here\n",
-     'designs = [(10, 2000), (12, 1500), (14, 2500), (8, 1000), (16, 3000)]\n'
-     'with open("runs.csv", "w") as f:\n    f.write("run_id,thickness_mm,load_N,stress_MPa\\n")\n'
-     '    for i, (t, F) in enumerate(designs, start=1):\n'
-     '        f.write(f"R{i:03d},{t},{F},{bending_stress(F, t):.1f}\\n")\n\nprint(open("runs.csv").read())'),
-    ("task", "**2.** Read the file back, convert the numbers and compute the mean stress with `statistics.mean`.",
+     'print(f"SF = {355 / sigma:.2f}")'),
+
+    ("md", "### Step 12. Several values in one line"),
+    ("code", 't, F = 12, 1500\nprint(f"t = {t} mm, F = {F} N")'),
+    ("task", "**Task 12.** Print one line with the thickness, the load **in kN** (1 decimal) and the stress "
+             "(1 decimal).\n\n✓ Expected: `t = 12 mm, F = 1.5 kN, stress = 234.4 MPa`",
      "# your code here\n",
-     'import statistics\n\nstresses = []\nwith open("runs.csv") as f:\n    next(f)                       # skip header\n'
-     '    for line in f:\n        run_id, t, F, s = line.strip().split(",")\n        stresses.append(float(s))\n'
-     'print(f"mean stress: {statistics.mean(stresses):.1f} MPa")'),
-    ("task", "**3.** Add one broken line `R099,abc,1500,` to the file and make your reader skip it "
-             "with `try` / `except`, printing a warning with the line number.",
-     'with open("runs.csv", "a") as f:\n    f.write("R099,abc,1500,\\n")\n\n# your reader here\n',
-     'with open("runs.csv", "a") as f:\n    f.write("R099,abc,1500,\\n")\n\n'
-     'def read_runs(path):\n    """Read runs.csv into a list of dictionaries; skip lines that cannot be converted."""\n'
-     '    runs = []\n    with open(path) as f:\n        next(f)\n        for n, line in enumerate(f, start=2):\n'
-     '            run_id, t, F, s = line.strip().split(",")\n            try:\n'
-     '                runs.append({"run_id": run_id, "thickness_mm": float(t), "load_N": float(F),\n'
-     '                             "stress_MPa": float(s)})\n            except ValueError:\n'
-     '                print(f"warning: line {n} skipped: {line.strip()!r}")\n    return runs\n\nruns = read_runs("runs.csv")\nlen(runs)'),
-    ("task", "**4.** Print a neat aligned report table with f-strings.",
+     'print(f"t = {t} mm, F = {F / 1000:.1f} kN, stress = {sigma:.1f} MPa")'),
+
+    ("md", "### Step 13. f-strings in a loop"),
+    ("task", "**Task 13.** For the thicknesses `[8, 10, 12, 16]` and F = 1500 N, print one line per thickness.\n\n"
+             "✓ Expected: `t = 8 mm: 527.3 MPa`, `t = 10 mm: 337.5 MPa`, `t = 12 mm: 234.4 MPa`, "
+             "`t = 16 mm: 131.8 MPa`",
      "# your code here\n",
-     'print(f"{\'run\':<6}{\'t, mm\':>8}{\'F, N\':>8}{\'stress, MPa\':>14}{\'SF\':>7}")\n'
-     'for r in runs:\n    print(f"{r[\'run_id\']:<6}{r[\'thickness_mm\']:>8.1f}{r[\'load_N\']:>8.0f}'
-     '{r[\'stress_MPa\']:>14.1f}{355 / r[\'stress_MPa\']:>7.2f}")'),
-    ("task", "**5.** Move your functions into `bracket.py` and import them. In a notebook, the cell magic "
-             "`%%writefile bracket.py` writes the cell into a file.",
-     "%%writefile bracket.py\n# your functions here\n",
-     '%%writefile bracket.py\n"""Bracket formulas used in the course."""\n\n'
-     'def bending_stress(F, t, L=150, b=40):\n    """Max bending stress of a rectangular cantilever, MPa (F in N, lengths in mm)."""\n'
-     '    return 6 * F * L / (b * t ** 2)\n\n\ndef deflection(F, t, L=150, b=40, E=200_000):\n'
-     '    """Tip deflection of a rectangular cantilever, mm (F in N, lengths in mm, E in MPa)."""\n'
-     '    return 4 * F * L ** 3 / (E * b * t ** 3)'),
-    ("code", "from bracket import bending_stress, deflection\nround(bending_stress(1500, 12), 1), round(deflection(1500, 12), 3)"),
+     'for t in [8, 10, 12, 16]:\n    sigma = 6 * 1500 * 150 / (40 * t ** 2)\n    print(f"t = {t} mm: {sigma:.1f} MPa")'),
+
+    ("md", "### Step 14. Percent\n\n`{value:.0%}` multiplies by 100 and adds `%`."),
+    ("code", 'print(f"{0.25:.0%}")'),
+    ("task", "**Task 14.** The stress is 234.4 MPa, the yield strength 355 MPa. Print how much of the yield "
+             "strength is used, as a percent.\n\n✓ Expected: `utilisation: 66%`",
+     "# your code here\n",
+     'print(f"utilisation: {234.4 / 355:.0%}")'),
+
+    # ---------------------------------------------------------------- Part 3: import math
+    ("md", "## Part 3 — `import math`\n\n### Step 15. Using a module\n\nAfter `import math` type `math.` and "
+           "press Tab: Colab shows everything inside."),
+    ("code", "import math\n\nprint(math.sqrt(144))\nprint(math.pi)"),
+    ("task", "**Task 15.** The cross-section area of a round bar is $A = \\pi d^2 / 4$. Print it for d = 20 mm "
+             "with 1 decimal.\n\n✓ Expected: `A = 314.2 mm²`",
+     "d = 20\n\n# your code here\n",
+     'd = 20\n\nA = math.pi * d ** 2 / 4\nprint(f"A = {A:.1f} mm²")'),
+
+    ("md", "### Step 16. Rounding up: `math.ceil`\n\n`round` rounds to the nearest; `math.ceil` always **up**. "
+           "In design you round a needed thickness up."),
+    ("code", "print(round(13.2), math.ceil(13.2))"),
+    ("task", "**Task 16.** The calculation says 10.68 mm and 15.42 mm are needed. Which plate thicknesses "
+             "(whole mm) do you choose?\n\n✓ Expected: `11` and `16`",
+     "# your code here\n",
+     "print(math.ceil(10.68), math.ceil(15.42))"),
+
+    # ---------------------------------------------------------------- Part 4: report
+    ("md", "## Part 4 — a bracket report, step by step\n\nFour bracket designs, S355, L = 150 mm, b = 40 mm. "
+           "Run the cell, then build the report one step at a time."),
+    ("code", 'def bending_stress(F, t, L=150, b=40):\n    """Bending stress of the bracket, MPa (F in N, lengths in mm)."""\n'
+             '    return 6 * F * L / (b * t ** 2)\n\n'
+             'designs = [\n    {"id": "B1", "t_mm": 10, "F_N": 1200},\n    {"id": "B2", "t_mm": 12, "F_N": 1500},\n'
+             '    {"id": "B3", "t_mm": 14, "F_N": 2500},\n    {"id": "B4", "t_mm": 16, "F_N": 2000},\n]'),
+    ("task", "**Step 17.** Write `safety_factor(stress_MPa, yield_MPa=355)`.\n\n"
+             "✓ Expected: `safety_factor(177.5)` → `2.0`",
+     "# your code here\n",
+     "def safety_factor(stress_MPa, yield_MPa=355):\n    return yield_MPa / stress_MPa\n\nprint(safety_factor(177.5))"),
+    ("task", "**Step 18.** Write `verdict(sf)` that returns `\"OK\"` if `sf >= 1.5`, otherwise `\"FAIL\"`.\n\n"
+             "✓ Expected: `verdict(2.0)` → `OK`, `verdict(1.2)` → `FAIL`",
+     "# your code here\n",
+     'def verdict(sf):\n    if sf >= 1.5:\n        return "OK"\n    else:\n        return "FAIL"\n\nprint(verdict(2.0), verdict(1.2))'),
+    ("task", "**Step 19.** In a loop over `designs`, add three keys to every design: `\"stress_MPa\"`, `\"sf\"` and "
+             "`\"verdict\"`. Print `designs[0]`.\n\n"
+             "✓ Expected: `{'id': 'B1', 't_mm': 10, 'F_N': 1200, 'stress_MPa': 270.0, 'sf': 1.3148..., 'verdict': 'FAIL'}`",
+     "# your code here\n",
+     'for d in designs:\n    d["stress_MPa"] = bending_stress(d["F_N"], d["t_mm"])\n'
+     '    d["sf"] = safety_factor(d["stress_MPa"])\n    d["verdict"] = verdict(d["sf"])\n\nprint(designs[0])'),
+    ("task", "**Step 20.** Print one report line per design with an f-string (stress 1 decimal, SF 2 decimals).\n\n"
+             "✓ Expected:\n\n```\nB1: t = 10 mm, F = 1200 N, stress = 270.0 MPa, SF = 1.31 FAIL\n"
+             "B2: t = 12 mm, F = 1500 N, stress = 234.4 MPa, SF = 1.51 OK\n"
+             "B3: t = 14 mm, F = 2500 N, stress = 287.0 MPa, SF = 1.24 FAIL\n"
+             "B4: t = 16 mm, F = 2000 N, stress = 175.8 MPa, SF = 2.02 OK\n```",
+     "# your code here\n",
+     'for d in designs:\n    print(f"{d[\'id\']}: t = {d[\'t_mm\']} mm, F = {d[\'F_N\']} N, '
+     'stress = {d[\'stress_MPa\']:.1f} MPa, SF = {d[\'sf\']:.2f} {d[\'verdict\']}")'),
+    ("md", "*Tip for Step 20:* inside an f-string with double quotes `f\"...\"`, write the keys with **single** "
+           "quotes: `{d['id']}`."),
+    ("task", "**Step 21.** Count the designs that are OK, and build a list of the ids that fail.\n\n"
+             "✓ Expected: `2` and `['B1', 'B3']`",
+     "# your code here\n",
+     'n_ok = 0\nfailing = []\nfor d in designs:\n    if d["verdict"] == "OK":\n        n_ok = n_ok + 1\n'
+     '    else:\n        failing.append(d["id"])\nprint(n_ok)\nprint(failing)'),
+    ("task", "**Step 22.** Print a final line: how many designs passed out of how many.\n\n"
+             "✓ Expected: `2 of 4 designs are OK`",
+     "# your code here\n",
+     'print(f"{n_ok} of {len(designs)} designs are OK")'),
+
+    # ---------------------------------------------------------------- Part 5: extra
+    ("md", "## Part 5 — extra (optional)\n\nWhich thickness does a failing bracket need? From the formula, "
+           "the smallest thickness with SF = 1.5 is\n\n"
+           "$$t_{min} = \\sqrt{\\dfrac{6 F L \\cdot 1.5}{b \\cdot 355}}$$"),
+    ("task", "**Extra 1.** Write `t_min(F, L=150, b=40)` that returns this thickness (use `math.sqrt`).\n\n"
+             "✓ Expected: `t_min(1200)` → about `10.68`",
+     "# your code here\n",
+     "def t_min(F, L=150, b=40):\n    return math.sqrt(6 * F * L * 1.5 / (b * 355))\n\nprint(round(t_min(1200), 2))"),
+    ("task", "**Extra 2.** For every failing design, print the id and the plate thickness to choose "
+             "(rounded **up** to whole mm).\n\n✓ Expected: `B1 needs 11 mm`, `B3 needs 16 mm`",
+     "# your code here\n",
+     'for d in designs:\n    if d["verdict"] == "FAIL":\n        print(f"{d[\'id\']} needs {math.ceil(t_min(d[\'F_N\']))} mm")'),
 ]))
 
 # --------------------------------------------------------------------------- Session 5
