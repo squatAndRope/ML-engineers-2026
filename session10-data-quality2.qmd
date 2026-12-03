@@ -1,0 +1,259 @@
+---
+title: "Data quality 2: impossible values, failed runs, one cleaning function"
+subtitle: "Topic 2.5 · Thu 14 Jan 2027 · 1.5 h"
+session: "Session 10"
+module: "Module 2 · Data"
+format:
+  revealjs:
+    theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module2.scss]
+    footer: "Session 10 · Data quality 2"
+---
+
+## Quick recap
+
+Last time, the messy export, step by step:
+
+| Step | Rows |
+|---|---|
+| `read_csv(..., sep=";", decimal=",")`, `pd.to_numeric` | 303 |
+| `E_GPa`: filled 4 missing values with 200 GPa | 303 |
+| dropped runs without stress or deflection | 294 |
+| dropped duplicated rows | **291** |
+
+::: {.muted}
+The result was saved as `bracket_step1.csv`. Today we start from it. Is it clean now? Not yet.
+:::
+
+## Today
+
+::: {.agenda}
+1. Values that cannot be right: ranges and units
+2. Failed calculations
+3. One cleaning function, built from small functions
+:::
+
+# Values that cannot be right {.divider}
+
+## Start from last time's result
+
+```{python}
+#| echo: false
+step1_url = "data/bracket_step1.csv"
+```
+
+```python
+step1_url = "https://squatandrope.github.io/ML-engineers-2026/data/bracket_step1.csv"
+```
+
+```{python}
+import pandas as pd
+
+df = pd.read_csv(step1_url)
+cols = ["thickness_mm", "load_N", "max_stress_MPa"]
+df[cols].describe().loc[["min", "max"]]
+```
+
+- the calculation plan: thickness **8–20 mm**, load **200–3000 N**
+- thickness −13.4 and 196 mm? A load of 0.51 N? Not possible.
+
+## Outside the plan: `.between` [діапазон]{.ua}
+
+```{python}
+ok_load = df["load_N"].between(200, 3000)       # True inside the range
+print((~ok_load).sum(), "loads outside 200–3000 N")
+df[~ok_load][["run_id", "thickness_mm", "load_N", "max_stress_MPa"]]
+```
+
+- `~` means **not**: `~ok_load` = the rows outside the range
+- the stress is normal for loads of 500–2600 N: these loads were written in **kN**
+
+## Fixing a unit: `.loc[rows, column]`
+
+```{python}
+in_kN = df["load_N"] < 200
+df.loc[in_kN, "load_N"] = df.loc[in_kN, "load_N"] * 1000      # kN → N
+print(df["load_N"].between(200, 3000).all())
+```
+
+- `df.loc[rows, "column"] = ...` changes **only** these rows of this column
+- `.all()`: `True` if every value is `True`
+
+::: {.tip}
+Fix only what you can **explain**. kN → N is certain: the stress confirms it.
+:::
+
+## Thickness: we cannot know the right value
+
+```{python}
+ok_t = df["thickness_mm"].between(8, 20)
+df[~ok_t][["run_id", "thickness_mm", "load_N", "max_stress_MPa"]]
+```
+
+```{python}
+df = df[ok_t]              # unclear what is right → remove and write it down
+print(len(df), "runs left")
+```
+
+::: {.mistake}
+196 → 19.6? −13.4 → 13.4? Maybe. But that is a **guess**. Exclude the run and ask for it to be recalculated.
+:::
+
+## Your turn [10 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session10-data-quality2.ipynb){.colab-btn target="_blank"}
+
+**Part 1 — ranges and units**: steps 1–6.
+:::
+
+# Failed calculations {.divider}
+
+## The solver status [статус розрахунку]{.ua}
+
+```{python}
+df["solver_status"].value_counts()
+```
+
+```{python}
+df[df["solver_status"] == "diverged"][["run_id", "max_stress_MPa", "deflection_mm"]]
+```
+
+- *diverged*: the solver did not converge [(розрахунок не зійшовся)]{.ua}; the stress 0.0 is **not** a result
+- a model would learn "stress 0 = infinitely safe"
+
+## Keep only the converged runs
+
+```{python}
+df = df[df["solver_status"] == "converged"]
+print(len(df), "runs left")
+print(df.isna().sum().sum(), "missing values left")
+```
+
+## A check between columns
+
+The safety factor was calculated as 355 / stress. Does it agree?
+
+```{python}
+sf_check = 355 / df["max_stress_MPa"]
+diff = (sf_check - df["safety_factor"]).abs()
+print(diff.max().round(4))
+```
+
+- below 0.001: only rounding. The two columns **agree**.
+- a column calculated from others must agree with them: a quick test for a broken export
+
+## Your turn [10 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session10-data-quality2.ipynb){.colab-btn target="_blank"}
+
+**Part 2 — failed calculations**: steps 7–10.
+:::
+
+# One cleaning function {.divider}
+
+## Why a function?
+
+- next week: a **new** export from the solver, with the same problems
+- Sessions 9–10: about 15 steps. Again by hand? No: **one call**.
+- Session 2: a function = a name for steps you repeat
+
+::: {.muted}
+Plan: one small function per step. Each takes a table and gives back a table.
+:::
+
+## Small functions: one step each
+
+```{python}
+def fix_types(df):
+    df = df.copy()                           # do not change the table that came in
+    for col in ["load_N", "max_stress_MPa"]:
+        df[col] = pd.to_numeric(df[col], errors="coerce")
+    return df
+
+def fix_kN(df):
+    df = df.copy()
+    in_kN = df["load_N"] < 200
+    df.loc[in_kN, "load_N"] = df.loc[in_kN, "load_N"] * 1000
+    return df
+```
+
+- the same lines as before, with `def`, a name and `return df`
+
+## One function that calls them all
+
+```{python}
+#| echo: false
+raw_url = "data/bracket_raw.csv"
+
+def fill_E(df):
+    df = df.copy()
+    df["E_GPa"] = df["E_GPa"].fillna(200.0)
+    return df
+
+def drop_missing_outputs(df):
+    return df.dropna(subset=["deflection_mm", "max_stress_MPa"])
+
+def keep_valid(df):
+    ok = df["thickness_mm"].between(8, 20) & (df["solver_status"] == "converged")
+    return df[ok]
+```
+
+```{python}
+def clean(path):
+    df = pd.read_csv(path, sep=";", decimal=",")
+    df = fix_types(df)
+    df = fill_E(df)
+    df = drop_missing_outputs(df)
+    df = df.drop_duplicates()
+    df = fix_kN(df)
+    df = keep_valid(df)
+    return df
+
+data = clean(raw_url)
+print(data.shape)
+```
+
+- `fill_E`, `drop_missing_outputs` and `keep_valid`: you write them in the notebook
+- from the raw file to **285** clean runs in one line
+
+## Checks that stop bad data: `assert`
+
+```{python}
+def check(df):
+    assert df["run_id"].is_unique, "duplicated run IDs"
+    assert df.notna().all().all(), "missing values left"
+    assert df["load_N"].between(200, 3000).all(), "load outside the plan (unit?)"
+    print("all checks passed")
+
+check(data)
+```
+
+- `assert condition, "message"`: nothing happens if `True`; an `AssertionError` with your message if `False`
+- run `check` after every cleaning: a new export with a new problem stops **here**, not in the model
+
+## Practice [25 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session10-data-quality2.ipynb){.colab-btn target="_blank"}
+
+**Part 3 — small functions** (steps 11–16) and **Part 4 — checks** (steps 17–20).
+
+Finished early? **Part 5 — extra**.
+:::
+
+## Summary
+
+- compare min / max with the calculation plan: `.between(low, high)`, `~` = not
+- fix with `df.loc[rows, "column"] = ...` **only** what you can explain (kN → N)
+- a guess is not a fix: remove the run and write it down
+- keep only converged runs; check columns that are calculated from others
+- one small function per step, one `clean(path)` that calls them, `assert` checks at the end
+
+**Next session:** `groupby`: one number per group (per thickness class, per status, ...).
+
+## Practice at home (~45 min)
+
+- finish the notebook; Part 5 if you like
+- add one more check to `check(df)` (e.g. thickness inside 8–20 mm) and test it on the raw data
+- think about an export from your own work: which checks would you write for it?

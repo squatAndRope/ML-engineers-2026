@@ -1676,7 +1676,212 @@ S.append(("extra-pandas", "pandas: loading and inspecting data", [
 ]))
 
 # --------------------------------------------------------------------------- Session 10
-S.append(("session10-data-quality", "Data quality", [
+# Data quality 2 in small steps: ranges and units, failed runs, one cleaning function from small functions.
+STEP1_SETUP = ('# Setup: run this cell first\nimport pandas as pd\n\n'
+               'step1_url = "https://squatandrope.github.io/ML-engineers-2026/data/bracket_step1.csv"\n'
+               'raw_url = "https://squatandrope.github.io/ML-engineers-2026/data/bracket_raw.csv"')
+
+S.append(("session10-data-quality2", "Data quality 2: impossible values, failed runs, one cleaning function", [
+    ("md", "**How this notebook works.** Each step has an **example** (just run it: Shift + Enter) "
+           "and a **task** (write 1–3 lines in the empty cell). Compare your result with **✓ Expected**.\n\n"
+           "**Run the setup cell first.** The steps build on each other: run them from the top.\n\n"
+           "`bracket_step1.csv` is the result of Session 9 (291 runs). Lost your own file? No problem: "
+           "it is on the course site."),
+    ("code", STEP1_SETUP),
+
+    # ---------------------------------------------------------------- Part 1: ranges and units
+    ("md", "## Part 1 — ranges and units\n\nThe calculation plan: thickness **8–20 mm**, load **200–3000 N**.\n\n"
+           "### Step 1. Smallest and largest values"),
+    ("code", 'df = pd.read_csv(step1_url)\nprint(df.shape)\ndf[["load_N", "max_stress_MPa"]].describe().loc[["min", "max"]]'),
+    ("task", "**Task 1.** Print the smallest and the largest `thickness_mm`. Which one is impossible?\n\n"
+             "✓ Expected: `-13.4` and `196.0` — both",
+     "# your code here\n",
+     'print(df["thickness_mm"].min())\nprint(df["thickness_mm"].max())'),
+
+    ("md", "### Step 2. `.between`\n\n`.between(low, high)`: `True` inside the range (the limits included). "
+           "`~` means **not**."),
+    ("code", 'ok_t = df["thickness_mm"].between(8, 20)\nprint((~ok_t).sum(), "thicknesses outside 8–20 mm")'),
+    ("task", "**Task 2.** How many loads are outside 200–3000 N?\n\n✓ Expected: `6`",
+     "# your code here\n",
+     'ok_load = df["load_N"].between(200, 3000)\nprint((~ok_load).sum())'),
+
+    ("md", "### Step 3. Looking at them"),
+    ("task", "**Task 3.** Show `run_id`, `thickness_mm`, `load_N` and `max_stress_MPa` of these 6 runs. "
+             "Is the stress tiny too?\n\n✓ Expected: loads between `0.51` and `2.6`; the stress is normal (150–800 MPa)",
+     "# your code here\n",
+     'df[~ok_load][["run_id", "thickness_mm", "load_N", "max_stress_MPa"]]'),
+    ("answer", "The stress fits a load of 500–2600 N. The loads were written in **kN**: multiply by 1000."),
+
+    ("md", "### Step 4. Fixing only some rows: `.loc[rows, column]`\n\n`df.loc[rows, \"column\"] = ...` changes only "
+           "these rows of this column. First a small example:"),
+    ("code", 'small = pd.DataFrame({"load_N": [1500.0, 2.1, 800.0]})\nin_kN = small["load_N"] < 200\n'
+             'small.loc[in_kN, "load_N"] = small.loc[in_kN, "load_N"] * 1000\nsmall'),
+    ("task", "**Task 4.** Do the same on `df`. Then check that **all** loads are inside 200–3000 N (`.all()`), "
+             "and print the new load of `R036`.\n\n✓ Expected: `True` and `510.0`",
+     "# your code here\n",
+     'in_kN = df["load_N"] < 200\ndf.loc[in_kN, "load_N"] = df.loc[in_kN, "load_N"] * 1000\n'
+     'print(df["load_N"].between(200, 3000).all())\nprint(df[df["run_id"] == "R036"]["load_N"])'),
+
+    ("md", "### Step 5. The thickness: we cannot know the right value\n\n196 → 19.6? −13.4 → 13.4? Maybe — but "
+           "that is a **guess**. We remove these runs and write it down."),
+    ("task", "**Task 5.** Show `run_id` and `thickness_mm` of the runs outside 8–20 mm.\n\n"
+             "✓ Expected: `R107 -13.4` and `R032 196.0`",
+     "# your code here\n",
+     'df[~ok_t][["run_id", "thickness_mm"]]'),
+
+    ("md", "### Step 6. Removing them"),
+    ("task", "**Task 6.** Keep only the runs with a thickness inside 8–20 mm. How many runs are left?\n\n"
+             "✓ Expected: `289`",
+     "# your code here\n",
+     'df = df[df["thickness_mm"].between(8, 20)]\nprint(len(df))'),
+
+    # ---------------------------------------------------------------- Part 2: failed calculations
+    ("md", "## Part 2 — failed calculations\n\n### Step 7. The solver status"),
+    ("task", "**Task 7.** Count the values of `solver_status` (`value_counts`).\n\n"
+             "✓ Expected: `converged 285`, `diverged 4`",
+     "# your code here\n",
+     'df["solver_status"].value_counts()'),
+
+    ("md", "### Step 8. What does a failed run look like?"),
+    ("task", "**Task 8.** Show `run_id`, `max_stress_MPa` and `safety_factor` of the `diverged` runs.\n\n"
+             "✓ Expected: 4 rows, stress `0.0`, no safety factor (`NaN`)",
+     "# your code here\n",
+     'df[df["solver_status"] == "diverged"][["run_id", "max_stress_MPa", "safety_factor"]]'),
+    ("answer", "Stress 0.0 is not a result — the calculation did not finish. A model would learn "
+               "\"stress 0 = infinitely safe\"."),
+
+    ("md", "### Step 9. Keep the converged runs"),
+    ("task", "**Task 9.** Keep only the `converged` runs. Print the number of runs and the number of missing "
+             "values in the whole table.\n\n✓ Expected: `285` and `0`",
+     "# your code here\n",
+     'df = df[df["solver_status"] == "converged"]\nprint(len(df))\nprint(df.isna().sum().sum())'),
+
+    ("md", "### Step 10. A check between columns\n\nThe safety factor was calculated as 355 / stress. "
+           "If the export is right, the two agree."),
+    ("task", "**Task 10.** Compute `355 / max_stress_MPa`, subtract `safety_factor`, take `.abs()` and print the "
+             "largest difference (4 decimals).\n\n✓ Expected: about `0.0005` — only rounding",
+     "# your code here\n",
+     'diff = (355 / df["max_stress_MPa"] - df["safety_factor"]).abs()\nprint(diff.max().round(4))'),
+
+    # ---------------------------------------------------------------- Part 3: small functions
+    ("md", "## Part 3 — one cleaning function, built from small functions\n\nNext week a new export comes, "
+           "with the same problems. Instead of 15 steps by hand: **one call**.\n\n"
+           "Each small function does **one** step: it takes a table and gives back a table. "
+           "`df = df.copy()` at the start: we do not change the table that came in.\n\n"
+           "### Step 11. Reading and types (example)"),
+    ("code", 'def read_raw(path):\n    return pd.read_csv(path, sep=";", decimal=",")\n\n\n'
+             'def fix_types(df):\n    df = df.copy()\n    for col in ["load_N", "max_stress_MPa"]:\n'
+             '        df[col] = pd.to_numeric(df[col], errors="coerce")\n    return df\n\n\n'
+             'raw = read_raw(raw_url)\nprint(fix_types(raw).dtypes)'),
+    ("task", "**Task 11.** Call `fix_types(raw)`, store it as `t`, and print the shape of `t` and the type of "
+             "`t[\"load_N\"]`.\n\n✓ Expected: `(303, 9)` and `float64`",
+     "# your code here\n",
+     't = fix_types(raw)\nprint(t.shape)\nprint(t["load_N"].dtype)'),
+
+    ("md", "### Step 12. `fill_E`"),
+    ("task", "**Task 12.** Write `fill_E(df)`: copy, fill the missing `E_GPa` with `200.0`, return. "
+             "Test it: `fill_E(t)[\"E_GPa\"].isna().sum()`.\n\n✓ Expected: `0`",
+     "def fill_E(df):\n    df = df.copy()\n    # your code here\n    return df\n\n\nprint(fill_E(t)[\"E_GPa\"].isna().sum())",
+     'def fill_E(df):\n    df = df.copy()\n    df["E_GPa"] = df["E_GPa"].fillna(200.0)\n    return df\n\n\n'
+     'print(fill_E(t)["E_GPa"].isna().sum())'),
+
+    ("md", "### Step 13. `drop_missing_outputs`"),
+    ("task", "**Task 13.** Write `drop_missing_outputs(df)`: return the table without the rows where "
+             "`deflection_mm` or `max_stress_MPa` is missing. Test it on `t`: how many rows?\n\n✓ Expected: `294`",
+     "def drop_missing_outputs(df):\n    # your code here\n\n\n",
+     'def drop_missing_outputs(df):\n    return df.dropna(subset=["deflection_mm", "max_stress_MPa"])\n\n\n'
+     'print(len(drop_missing_outputs(t)))'),
+
+    ("md", "### Step 14. `fix_kN`"),
+    ("task", "**Task 14.** Write `fix_kN(df)`: copy, multiply the loads below 200 by 1000 (Step 4), return. "
+             "Test it on `t`: the smallest load?\n\n✓ Expected: `203.0`",
+     "def fix_kN(df):\n    df = df.copy()\n    # your code here\n    return df\n\n\n",
+     'def fix_kN(df):\n    df = df.copy()\n    in_kN = df["load_N"] < 200\n'
+     '    df.loc[in_kN, "load_N"] = df.loc[in_kN, "load_N"] * 1000\n    return df\n\n\n'
+     'print(fix_kN(t)["load_N"].min())'),
+
+    ("md", "### Step 15. `keep_valid`\n\nTwo conditions together: `&`, each in its own round brackets (Session 7)."),
+    ("task", "**Task 15.** Write `keep_valid(df)`: keep only the rows with a thickness inside 8–20 mm **and** "
+             "`solver_status` equal to `converged`. Test it on `t`: how many rows?\n\n✓ Expected: `297`",
+     "def keep_valid(df):\n    # your code here\n\n\n",
+     'def keep_valid(df):\n    ok = df["thickness_mm"].between(8, 20) & (df["solver_status"] == "converged")\n'
+     '    return df[ok]\n\n\nprint(len(keep_valid(t)))'),
+
+    ("md", "### Step 16. Everything in one function\n\nThe order matters: types first, the units before the ranges."),
+    ("task", "**Task 16.** Complete `clean(path)` and run it on `raw_url`. Print the shape.\n\n"
+             "✓ Expected: `(285, 9)` — the same as Parts 1–2 and Session 9 together",
+     'def clean(path):\n    df = read_raw(path)\n    df = fix_types(df)\n    # your code here: fill_E, drop_missing_outputs, '
+     'drop_duplicates, fix_kN, keep_valid\n    return df\n\n\ndata = clean(raw_url)\nprint(data.shape)',
+     'def clean(path):\n    df = read_raw(path)\n    df = fix_types(df)\n    df = fill_E(df)\n'
+     '    df = drop_missing_outputs(df)\n    df = df.drop_duplicates()\n    df = fix_kN(df)\n    df = keep_valid(df)\n'
+     '    return df\n\n\ndata = clean(raw_url)\nprint(data.shape)'),
+
+    # ---------------------------------------------------------------- Part 4: checks
+    ("md", "## Part 4 — checks\n\n### Step 17. `assert`\n\n`assert condition, \"message\"`: nothing happens if the "
+           "condition is `True`; an `AssertionError` with your message if it is `False`."),
+    ("code", 'x = 5\nassert x > 0, "x must be positive"\nprint("passed")'),
+    ("task", "**Task 17.** Write an `assert` that every `run_id` in `data` is unique (`.is_unique`), "
+             "with the message `\"duplicated run IDs\"`.\n\n✓ Expected: no error",
+     "# your code here\n",
+     'assert data["run_id"].is_unique, "duplicated run IDs"\nprint("passed")'),
+
+    ("md", "### Step 18. A `check` function"),
+    ("task", "**Task 18.** Write `check(df)` with three asserts: unique `run_id`; no missing values "
+             "(`df.notna().all().all()`); all loads inside 200–3000 N. At the end print `\"all checks passed\"`. "
+             "Run it on `data`.\n\n✓ Expected: `all checks passed`",
+     "def check(df):\n    # your code here\n    print(\"all checks passed\")\n\n\ncheck(data)",
+     'def check(df):\n    assert df["run_id"].is_unique, "duplicated run IDs"\n'
+     '    assert df.notna().all().all(), "missing values left"\n'
+     '    assert df["load_N"].between(200, 3000).all(), "load outside the plan (unit?)"\n'
+     '    print("all checks passed")\n\n\ncheck(data)'),
+
+    ("md", "### Step 19. A check that stops bad data\n\nRun `check` on the table **before** cleaning. "
+           "It should stop with a message — that is the point."),
+    ("task", "**Task 19.** Run `check(t)` (the raw data with fixed types). Read the last line of the error: "
+             "which check failed?\n\n✓ Expected: `AssertionError: duplicated run IDs`",
+     "# check(t)     # remove the # and run\n",
+     '# check(t)     # AssertionError: duplicated run IDs\n# the first assert that is False stops the function'),
+
+    ("md", "### Step 20. Compare with the clean reference file"),
+    ("task", "**Task 20.** Load `bracket.csv` (the same 300 runs, never broken) into `ref`. Print the number of "
+             "rows and the mean `max_stress_MPa` (1 decimal) of `ref` and of `data`.\n\n"
+             "✓ Expected: `300 357.3` and `285 356.7`",
+     'ref_url = "https://squatandrope.github.io/ML-engineers-2026/data/bracket.csv"\n# your code here\n',
+     'ref_url = "https://squatandrope.github.io/ML-engineers-2026/data/bracket.csv"\nref = pd.read_csv(ref_url)\n'
+     'print(len(ref), ref["max_stress_MPa"].mean().round(1))\nprint(len(data), data["max_stress_MPa"].mean().round(1))'),
+    ("answer", "15 runs were removed because they could not be trusted; the mean stress barely changes. "
+               "In a real project you would ask for these 15 runs to be recalculated."),
+
+    # ---------------------------------------------------------------- Part 5: extra
+    ("md", "## Part 5 — extra (optional)"),
+    ("task", "**Extra 1.** Add a fourth check to `check`: every thickness inside 8–20 mm. Run it on `data` "
+             "(passes) and on `fix_kN(drop_missing_outputs(fill_E(t))).drop_duplicates()` (fails — which message?).\n\n"
+             "✓ Expected: passes; then `AssertionError: missing values left`",
+     "# your code here\n",
+     'def check(df):\n    assert df["run_id"].is_unique, "duplicated run IDs"\n'
+     '    assert df.notna().all().all(), "missing values left"\n'
+     '    assert df["load_N"].between(200, 3000).all(), "load outside the plan (unit?)"\n'
+     '    assert df["thickness_mm"].between(8, 20).all(), "thickness outside the plan"\n'
+     '    print("all checks passed")\n\n\ncheck(data)\n'
+     'almost = fix_kN(drop_missing_outputs(fill_E(t))).drop_duplicates()\n'
+     '# check(almost)   # AssertionError: missing values left (the diverged runs have no safety factor)'),
+    ("answer", "Surprise: the first failing check is *missing values left* — the 4 diverged runs still have no "
+               "safety factor. The asserts run in order and the first `False` one stops the function."),
+    ("task", "**Extra 2.** Which `run_id`s are in `ref` but not in `data`? (`set(...) - set(...)`) "
+             "How many?\n\n✓ Expected: `15`",
+     "# your code here\n",
+     'removed = set(ref["run_id"]) - set(data["run_id"])\nprint(len(removed))\nprint(sorted(removed))'),
+    ("task", "**Extra 3.** Outliers: stress values far above the rest. Compute the quartiles `q1, q3 = "
+             "data[\"max_stress_MPa\"].quantile([0.25, 0.75])` and count the runs above `q3 + 1.5 * (q3 - q1)`. "
+             "Look at their thickness and load: are they wrong, or just thin and heavily loaded?\n\n"
+             "✓ Expected: `7` runs — thin plates with a high load: real, keep them",
+     "# your code here\n",
+     'q1, q3 = data["max_stress_MPa"].quantile([0.25, 0.75])\nfar = data[data["max_stress_MPa"] > q3 + 1.5 * (q3 - q1)]\n'
+     'print(len(far))\nfar[["run_id", "thickness_mm", "fillet_radius_mm", "load_N", "max_stress_MPa"]]'),
+]))
+
+# --------------------------------------------------------------------------- Extra: data cleaning in one go (outside the plan)
+S.append(("extra-data-quality", "Data cleaning in one go", [
     ("code", PANDAS_SETUP),
     ("md", "## Recap"),
     ("task", "**1.** How many runs have thickness above 15 mm **and** SF below 1.5?\n\n"

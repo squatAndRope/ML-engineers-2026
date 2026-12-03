@@ -1,12 +1,12 @@
 ---
-title: "Data quality"
-subtitle: "Topic 2.5 · Thu 14 Jan 2027 · 1.5 h"
-session: "Session 10"
+title: "Data cleaning in one go"
+subtitle: "Extra material, outside the session plan · a compact version of Sessions 9–10"
+session: "Extra"
 module: "Module 2 · Data"
 format:
   revealjs:
     theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module2.scss]
-    footer: "Session 10 · Data quality"
+    footer: "Extra · Data cleaning in one go"
 ---
 
 ## Quick pandas recap
@@ -29,7 +29,7 @@ low.sort_values("safety_factor").head(3)           # sort
 ## Recap: your turn [5 min]{.time}
 
 ::: {.exercise}
-[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session10-data-quality.ipynb){.colab-btn target="_blank"}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/extra-data-quality.ipynb){.colab-btn target="_blank"}
 
 Without looking at the old slides:
 
@@ -293,7 +293,7 @@ solver → one line to get clean, checked data.
 ## Your turn [25 min]{.time}
 
 ::: {.exercise}
-[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session10-data-quality.ipynb){.colab-btn target="_blank"}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/extra-data-quality.ipynb){.colab-btn target="_blank"}
 
 Start from `bracket_raw.csv` yourself (do not copy the slides):
 
@@ -314,7 +314,7 @@ Start from `bracket_raw.csv` yourself (do not copy the slides):
 - ranges: compare with the plan and with physics; fix only what you can explain
 - one cleaning function + `assert` checks = repeatable
 
-**Next session:** reshaping and aggregation — `groupby`, pivot tables, merging tables.
+**See also:** Sessions 9–10 for the step-by-step version.
 
 ## Practice at home (~1 h)
 
