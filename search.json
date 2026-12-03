@@ -11,14 +11,14 @@
     "href": "toolbox.html#the-words-we-use",
     "title": "Tools and terms",
     "section": "The words we use",
-    "text": "The words we use\n\n\n\nTerm\nWhat it is\n\n\n\n\nPython\nA programming language and the program (the interpreter (інтерпретатор)) that runs code written in it. When we say “install Python”, we mean this program.\n\n\nscript (.py) (скрипт)\nA plain text file with Python code. You run it as a whole: python bracket.py.\n\n\nnotebook (.ipynb) (блокнот)\nA file with cells of code, text and results saved together. Opens in Google Colab, Jupyter Lab and VS Code. Our practice files are notebooks.\n\n\nJupyter / Jupyter Lab\nA program that opens notebooks in your browser and runs them on your own computer.\n\n\nGoogle Colab\nGoogle’s website for notebooks: Python runs on Google’s computers, you install nothing. Needs a Google account.\n\n\nVS Code (Visual Studio Code)\nA free code editor (редактор коду): you write .py files and notebooks in it, and it has a built-in terminal. VS Code is not Python — it uses the Python installed on your computer.\n\n\nterminal (термінал)\nA window where you type commands instead of clicking. Also called command line (командний рядок).\n\n\nshell (командна оболонка)\nThe program inside the terminal that understands your commands. Different systems use different shells (below).\n\n\nbash / zsh\nThe usual shells on Linux (bash) and macOS (zsh). Their basic commands are the same.\n\n\nPowerShell\nThe usual shell on Windows. Many commands look like bash (cd, ls, pwd), some differ — see the table below.\n\n\nCommand Prompt (cmd)\nThe old Windows shell. In this course use PowerShell instead.\n\n\nfolder / directory (каталог)\nThe same thing. In the terminal you are always “in” one folder: the working directory (робочий каталог).\n\n\npath (шлях)\nThe address of a file: data/bracket.csv (relative to the working directory) or C:\\Users\\olena\\ml-course\\data\\bracket.csv (absolute).\n\n\npackage (пакет)\nAn add-on for Python, e.g. NumPy, pandas, Matplotlib. Installed with pip.\n\n\nvirtual environment (віртуальне середовище)\nA folder (.venv) with its own Python and packages for one project (see the extra slides).\n\n\nGit / GitHub\nVersion control (контроль версій) for your code (Session 6); GitHub keeps a copy online."
+    "text": "The words we use\n\n\n\nTerm\nWhat it is\n\n\n\n\nPython\nA programming language and the program (the interpreter (інтерпретатор)) that runs code written in it. When we say “install Python”, we mean this program.\n\n\nscript (.py) (скрипт)\nA plain text file with Python code. You run it as a whole: python bracket.py.\n\n\nnotebook (.ipynb) (блокнот)\nA file with cells of code, text and results saved together. Opens in Google Colab, Jupyter Lab and VS Code. Our practice files are notebooks.\n\n\nJupyter / Jupyter Lab\nA program that opens notebooks in your browser and runs them on your own computer.\n\n\nGoogle Colab\nGoogle’s website for notebooks: Python runs on Google’s computers, you install nothing. Needs a Google account.\n\n\nVS Code (Visual Studio Code)\nA free code editor (редактор коду): you write .py files and notebooks in it, and it has a built-in terminal. VS Code is not Python — it uses the Python installed on your computer.\n\n\nterminal (термінал)\nA window where you type commands instead of clicking. Also called command line (командний рядок).\n\n\nshell (командна оболонка)\nThe program inside the terminal that understands your commands. Different systems use different shells (below).\n\n\nbash / zsh\nThe usual shells on Linux (bash) and macOS (zsh). Their basic commands are the same.\n\n\nPowerShell\nThe usual shell on Windows. Many commands look like bash (cd, ls, pwd), some differ — see the table below.\n\n\nCommand Prompt (cmd)\nThe old Windows shell. In this course use PowerShell instead.\n\n\nfolder / directory (каталог)\nThe same thing. In the terminal you are always “in” one folder: the working directory (робочий каталог).\n\n\npath (шлях)\nThe address of a file: data/bracket.csv (relative to the working directory) or C:\\Users\\olena\\ml-course\\data\\bracket.csv (absolute).\n\n\npackage (пакет)\nAn add-on for Python, e.g. NumPy, pandas, Matplotlib. Installed with pip.\n\n\nvirtual environment (віртуальне середовище)\nA folder (.venv) with its own Python and packages for one project (see the extra slides).\n\n\nGit / GitHub\nVersion control (контроль версій) for your code (see the extra slides); GitHub keeps a copy online."
   },
   {
     "objectID": "toolbox.html#which-terminal-do-i-have",
     "href": "toolbox.html#which-terminal-do-i-have",
     "title": "Tools and terms",
     "section": "Which terminal do I have?",
-    "text": "Which terminal do I have?\n\n\n\n\n\n\n\n\n\n\nWindows\nmacOS\nLinux\n\n\n\n\nshell\nPowerShell\nzsh (bash-like)\nbash\n\n\nhow to open\nStart → type PowerShell (or Terminal)\nSpotlight (⌘ Space) → Terminal\nTerminal in the applications menu, or Ctrl + Alt + T\n\n\nprompt looks like\nPS C:\\Users\\olena&gt;\nolena@mac ~ %\nolena@pc:~$\n\n\nin VS Code\nTerminal → New Terminal (Ctrl + `) opens PowerShell\nsame, opens zsh\nsame, opens bash\n\n\n\n\n\n\n\n\n\nBash on Windows\n\n\n\nGit for Windows (Session 6) also installs Git Bash — a bash terminal on Windows. With it you can use the macOS / Linux column below. Either is fine; just do not mix the two columns in one terminal.\n\n\nYou type the command after the prompt (&gt;, % or $) and press Enter. In the tables below the prompt is not shown."
+    "text": "Which terminal do I have?\n\n\n\n\n\n\n\n\n\n\nWindows\nmacOS\nLinux\n\n\n\n\nshell\nPowerShell\nzsh (bash-like)\nbash\n\n\nhow to open\nStart → type PowerShell (or Terminal)\nSpotlight (⌘ Space) → Terminal\nTerminal in the applications menu, or Ctrl + Alt + T\n\n\nprompt looks like\nPS C:\\Users\\olena&gt;\nolena@mac ~ %\nolena@pc:~$\n\n\nin VS Code\nTerminal → New Terminal (Ctrl + `) opens PowerShell\nsame, opens zsh\nsame, opens bash\n\n\n\n\n\n\n\n\n\nBash on Windows\n\n\n\nGit for Windows (extra slides) also installs Git Bash — a bash terminal on Windows. With it you can use the macOS / Linux column below. Either is fine; just do not mix the two columns in one terminal.\n\n\nYou type the command after the prompt (&gt;, % or $) and press Enter. In the tables below the prompt is not shown."
   },
   {
     "objectID": "toolbox.html#basic-commands",
@@ -868,123 +868,123 @@
     "text": "Practice at home (~1 h)\n\nfinish the exercises and commit\nMonte Carlo: which tolerance on thickness keeps P(SF &lt; 1.5) below 1 % for F = 1500 N, t = 13 mm?"
   },
   {
-    "objectID": "session06-git.html#today",
-    "href": "session06-git.html#today",
-    "title": "Version control with Git",
+    "objectID": "session06-pandas-table.html#quick-recap",
+    "href": "session06-pandas-table.html#quick-recap",
+    "title": "pandas: a first table",
+    "section": "Quick recap",
+    "text": "Quick recap\n\nimport numpy as np\n\nsf = np.array([2.1, 1.2, 1.8, 1.4, 1.6])\nprint(sf[sf &lt; 1.5])          # a mask keeps the items that pass\nprint((sf &gt;= 1.5).sum())     # True counts as 1\n\n[1.2 1.4]\n3\n\n\n\nLast time: NumPy arrays. Today: pandas, a table where every column is such an array, with a name."
+  },
+  {
+    "objectID": "session06-pandas-table.html#today",
+    "href": "session06-pandas-table.html#today",
+    "title": "pandas: a first table",
     "section": "Today",
-    "text": "Today\n\n\nWhy version control (контроль версій)\nGit: repository, commit, history\nSeeing and undoing changes\nGitHub: a copy of your work online\nBranches and merge conflicts"
+    "text": "Today\n\n\nA table: the DataFrame\nReading a file\nQuestions about one column\n\n\nFrom today on we work with data: 300 calculation runs of our bracket."
   },
   {
-    "objectID": "session06-git.html#the-problem",
-    "href": "session06-git.html#the-problem",
-    "title": "Version control with Git",
-    "section": "The problem",
-    "text": "The problem\nbracket_final.py\nbracket_final_v2.py\nbracket_final_v2_corrected.py\nbracket_final_v2_corrected_KB_NEW.py\n\nwhich one produced the results in the report?\nwhat changed between v2 and v2_corrected — and why?\nhow do two people work on the same code?"
+    "objectID": "session06-pandas-table.html#a-table-from-a-dictionary-таблиця",
+    "href": "session06-pandas-table.html#a-table-from-a-dictionary-таблиця",
+    "title": "pandas: a first table",
+    "section": "A table from a dictionary таблиця",
+    "text": "A table from a dictionary таблиця\n\nimport pandas as pd                  # pd: the short name everybody uses\n\ndf = pd.DataFrame({\n    \"t_mm\": [10, 12, 12, 16],\n    \"F_N\": [1000, 1500, 2500, 3000],\n})\ndf\n\n\n\n\n\n\n\n\nt_mm\nF_N\n\n\n\n\n0\n10\n1000\n\n\n1\n12\n1500\n\n\n2\n12\n2500\n\n\n3\n16\n3000\n\n\n\n\n\n\n\n\na dictionary: key = column name, list = the values in that column\na DataFrame (таблиця даних): rows and columns; on the left the row number (the index)"
   },
   {
-    "objectID": "session06-git.html#git-in-one-picture",
-    "href": "session06-git.html#git-in-one-picture",
-    "title": "Version control with Git",
-    "section": "Git in one picture",
-    "text": "Git in one picture\n working folder  ──git add──►  staging area  ──git commit──►  history (.git)\n   (your files)                (what goes into                (snapshots with\n                                the next snapshot)              message, author, date)\n\na repository = a folder whose history Git tracks\na commit = a saved snapshot of the project + a message saying why\nyou can look at any snapshot, compare them, go back"
+    "objectID": "session06-pandas-table.html#one-column",
+    "href": "session06-pandas-table.html#one-column",
+    "title": "pandas: a first table",
+    "section": "One column",
+    "text": "One column\n\ndf[\"F_N\"]\n\n0    1000\n1    1500\n2    2500\n3    3000\nName: F_N, dtype: int64\n\n\n\nprint(df[\"F_N\"].mean(), df[\"F_N\"].max())\nprint(df[\"F_N\"] / 1000)\n\n2000.0 3000\n0    1.0\n1    1.5\n2    2.5\n3    3.0\nName: F_N, dtype: float64\n\n\n\ndf[\"name\"] gives one column; it works like a NumPy array\nthe column names must be written exactly: df[\"f_n\"] → KeyError"
   },
   {
-    "objectID": "session06-git.html#one-time-setup",
-    "href": "session06-git.html#one-time-setup",
-    "title": "Version control with Git",
-    "section": "One-time setup",
-    "text": "One-time setup\ngit --version\ngit config --global user.name  \"Your Name\"\ngit config --global user.email \"you@example.com\"\ngit config --global init.defaultBranch main\n\nWindows: install Git for Windows (git-scm.com) — keep the default options."
+    "objectID": "session06-pandas-table.html#you-already-know-this-table",
+    "href": "session06-pandas-table.html#you-already-know-this-table",
+    "title": "pandas: a first table",
+    "section": "You already know this table",
+    "text": "You already know this table\nThe list of dictionaries from Session 3 also becomes a table:\n\nruns = [\n    {\"run\": \"R1\", \"t_mm\": 10, \"F_N\": 1000},\n    {\"run\": \"R2\", \"t_mm\": 12, \"F_N\": 1500},\n]\npd.DataFrame(runs)\n\n\n\n\n\n\n\n\nrun\nt_mm\nF_N\n\n\n\n\n0\nR1\n10\n1000\n\n\n1\nR2\n12\n1500\n\n\n\n\n\n\n\n\na dictionary of columns or a list of rows: the same table"
   },
   {
-    "objectID": "session06-git.html#the-daily-cycle",
-    "href": "session06-git.html#the-daily-cycle",
-    "title": "Version control with Git",
-    "section": "The daily cycle",
-    "text": "The daily cycle\ncd ml-course\ngit init                      # once: start tracking this folder\ngit status                    # what changed?\ngit add bracket.py            # choose what goes into the snapshot\ngit commit -m \"Add bending stress function\"\ngit log --oneline             # history\na41f2c9 Add bending stress function\nstatus → add → commit, many times a day."
+    "objectID": "session06-pandas-table.html#your-turn-10-min",
+    "href": "session06-pandas-table.html#your-turn-10-min",
+    "title": "pandas: a first table",
+    "section": "Your turn 10 min",
+    "text": "Your turn 10 min\n\nOpen in Colab\nPart 1 — a small table: steps 1–5."
   },
   {
-    "objectID": "session06-git.html#seeing-what-changed",
-    "href": "session06-git.html#seeing-what-changed",
-    "title": "Version control with Git",
-    "section": "Seeing what changed",
-    "text": "Seeing what changed\ngit diff                      # changes not yet added\ngit diff --staged             # changes added, not yet committed\ngit show a41f2c9              # one commit in detail\n def bending_stress(F, t, L=150, b=40):\n-    return 6 * F * L / (b * t * t)\n+    \"\"\"Max bending stress of a rectangular cantilever, MPa.\"\"\"\n+    return 6 * F * L / (b * t ** 2)"
+    "objectID": "session06-pandas-table.html#read_csv-файл-csv",
+    "href": "session06-pandas-table.html#read_csv-файл-csv",
+    "title": "pandas: a first table",
+    "section": "read_csv файл CSV",
+    "text": "read_csv файл CSV\nurl = \"https://squatandrope.github.io/ML-engineers-2026/data/bracket.csv\"\n\ndf = pd.read_csv(url)\ndf.head()                  # the first 5 rows\n\n\n\n\n\n\n\n\nrun_id\nthickness_mm\nfillet_radius_mm\nload_N\nE_GPa\nmax_stress_MPa\ndeflection_mm\nsafety_factor\n\n\n\n\n0\nR001\n17.3\n6.5\n1537.0\n199.4\n170.4\n0.502\n2.083\n\n\n1\nR002\n13.3\n1.9\n2332.0\n195.2\n527.5\n1.714\n0.673\n\n\n2\nR003\n18.3\n4.8\n2729.0\n190.9\n297.9\n0.787\n1.192\n\n\n3\nR004\n16.4\n4.6\n2218.0\n199.6\n295.9\n0.850\n1.200\n\n\n4\nR005\n9.1\n7.0\n2897.0\n209.2\n1052.0\n6.202\n0.337\n\n\n\n\n\n\n\n\nCSV: a text file, one row per line, values separated by commas\nread_csv works with a file name or a web address"
   },
   {
-    "objectID": "session06-git.html#good-commit-messages",
-    "href": "session06-git.html#good-commit-messages",
-    "title": "Version control with Git",
-    "section": "Good commit messages",
-    "text": "Good commit messages\n\n\n\n✗\n✓\n\n\n\n\nupdate\nAdd deflection function\n\n\nfix\nFix unit error: load was in kN, not N\n\n\nasdf\nRead run results from CSV\n\n\n\n\none commit = one logical change\nthe message answers: what and why"
+    "objectID": "session06-pandas-table.html#what-is-in-the-file",
+    "href": "session06-pandas-table.html#what-is-in-the-file",
+    "title": "pandas: a first table",
+    "section": "What is in the file?",
+    "text": "What is in the file?\nOne row = one calculation run of the bracket.\n\n\n\n\n\n\n\n\nColumn\nMeaning\nUnit\n\n\n\n\nrun_id\ncalculation ID\n–\n\n\nthickness_mm, fillet_radius_mm\nplate thickness, weld fillet radius\nmm\n\n\nload_N\ntip load\nN\n\n\nE_GPa\nmodulus of elasticity\nGPa\n\n\nmax_stress_MPa\nmaximum stress at the weld\nMPa\n\n\ndeflection_mm\ntip deflection\nmm\n\n\nsafety_factor\nyield strength / max stress\n–\n\n\n\nInputs (вхідні дані): thickness, radius, load, E. Outputs (результати): stress, deflection, safety factor."
   },
   {
-    "objectID": "session06-git.html#gitignore-what-git-should-not-track",
-    "href": "session06-git.html#gitignore-what-git-should-not-track",
-    "title": "Version control with Git",
-    "section": ".gitignore: what Git should not track",
-    "text": ".gitignore: what Git should not track\n.venv/\n__pycache__/\n.ipynb_checkpoints/\n*.log\nresults/\n\nenvironments, temporary files, large generated results\nnever commit passwords or confidential data\n\n\nCalculation results from a confidential project do not belong in a public repository. Keep code public or private on GitHub, data where your organisation allows."
+    "objectID": "session06-pandas-table.html#how-big-is-it",
+    "href": "session06-pandas-table.html#how-big-is-it",
+    "title": "pandas: a first table",
+    "section": "How big is it?",
+    "text": "How big is it?\n\nprint(df.shape)          # (rows, columns)\nprint(len(df))           # number of rows\nprint(list(df.columns))  # the column names\n\n(300, 8)\n300\n['run_id', 'thickness_mm', 'fillet_radius_mm', 'load_N', 'E_GPa', 'max_stress_MPa', 'deflection_mm', 'safety_factor']\n\n\n\ndf.tail(3)               # the last 3 rows\n\n\n\n\n\n\n\n\nrun_id\nthickness_mm\nfillet_radius_mm\nload_N\nE_GPa\nmax_stress_MPa\ndeflection_mm\nsafety_factor\n\n\n\n\n297\nR298\n17.6\n5.4\n766.0\n203.1\n85.2\n0.233\n4.167\n\n\n298\nR299\n17.4\n7.9\n720.0\n195.8\n76.7\n0.236\n4.628\n\n\n299\nR300\n15.7\n5.3\n1662.0\n204.7\n231.1\n0.708\n1.536"
   },
   {
-    "objectID": "session06-git.html#undoing-things",
-    "href": "session06-git.html#undoing-things",
-    "title": "Version control with Git",
-    "section": "Undoing things",
-    "text": "Undoing things\ngit restore bracket.py            # throw away uncommitted changes in a file\ngit restore --staged bracket.py   # un-add (keep the changes)\ngit checkout a41f2c9 -- bracket.py  # get the file as it was in that commit\ngit revert a41f2c9                # a new commit that undoes an old one\n\nEverything committed can be recovered. Uncommitted work cannot — commit often."
+    "objectID": "session06-pandas-table.html#describe-all-statistics-at-once",
+    "href": "session06-pandas-table.html#describe-all-statistics-at-once",
+    "title": "pandas: a first table",
+    "section": "describe: all statistics at once",
+    "text": "describe: all statistics at once\n\ndf.describe().round(1)\n\n\n\n\n\n\n\n\nthickness_mm\nfillet_radius_mm\nload_N\nE_GPa\nmax_stress_MPa\ndeflection_mm\nsafety_factor\n\n\n\n\ncount\n300.0\n300.0\n300.0\n300.0\n300.0\n300.0\n300.0\n\n\nmean\n13.8\n4.5\n1592.1\n200.2\n357.3\n1.5\n2.1\n\n\nstd\n3.5\n2.0\n835.3\n5.8\n277.6\n1.6\n2.4\n\n\nmin\n8.1\n1.0\n203.0\n190.0\n23.6\n0.1\n0.2\n\n\n25%\n10.7\n2.9\n873.2\n195.1\n144.0\n0.5\n0.7\n\n\n50%\n13.8\n4.6\n1605.5\n199.8\n284.8\n0.9\n1.2\n\n\n75%\n17.0\n6.2\n2313.5\n205.4\n484.9\n2.1\n2.5\n\n\nmax\n19.9\n8.0\n2996.0\n210.0\n1443.1\n8.8\n15.0\n\n\n\n\n\n\n\n\ncount how many values, mean, min, max; 25%, 50%, 75% are the quartiles\nread it like an engineer: are the values physically sensible? Units?"
   },
   {
-    "objectID": "session06-git.html#your-turn-15-min",
-    "href": "session06-git.html#your-turn-15-min",
-    "title": "Version control with Git",
-    "section": "Your turn 15 min",
-    "text": "Your turn 15 min\n\nOpen in Colab\n\nConfigure your name and e-mail in Git.\ngit init your course folder, add a .gitignore with .venv/.\nCommit bracket.py, requirements.txt and your notebook.\nChange the docstring of a function, look at git diff, commit again.\ngit log --oneline — two commits?"
+    "objectID": "session06-pandas-table.html#your-turn-10-min-1",
+    "href": "session06-pandas-table.html#your-turn-10-min-1",
+    "title": "pandas: a first table",
+    "section": "Your turn 10 min",
+    "text": "Your turn 10 min\n\nOpen in Colab\nPart 2 — reading the file: steps 6–9."
   },
   {
-    "objectID": "session06-git.html#github-your-repository-online",
-    "href": "session06-git.html#github-your-repository-online",
-    "title": "Version control with Git",
-    "section": "GitHub: your repository online",
-    "text": "GitHub: your repository online\n# on github.com: New repository → \"ml-course\" (no README) → copy the URL\ngit remote add origin https://github.com/&lt;you&gt;/ml-course.git\ngit push -u origin main           # first time\ngit push                          # afterwards\ngit pull                          # get changes made elsewhere\n\nbackup + access from any computer + sharing with colleagues\nthe first push asks you to log in (browser window or token)"
+    "objectID": "session06-pandas-table.html#statistics-of-one-column",
+    "href": "session06-pandas-table.html#statistics-of-one-column",
+    "title": "pandas: a first table",
+    "section": "Statistics of one column",
+    "text": "Statistics of one column\n\nprint(df[\"max_stress_MPa\"].max())\nprint(df[\"load_N\"].mean().round(1))\nprint(df[\"thickness_mm\"].min(), df[\"thickness_mm\"].max())\n\n1443.1\n1592.1\n8.1 19.9\n\n\n\neverything from NumPy: .min(), .max(), .mean(), .sum()\n.round(1) rounds the result"
   },
   {
-    "objectID": "session06-git.html#notebooks-and-git",
-    "href": "session06-git.html#notebooks-and-git",
-    "title": "Version control with Git",
-    "section": "Notebooks and Git",
-    "text": "Notebooks and Git\n\n.ipynb files are JSON with outputs inside → diffs are hard to read\nclear outputs before committing large notebooks (Edit → Clear All Outputs)\nkeep important functions in .py files — they diff nicely"
+    "objectID": "session06-pandas-table.html#counting-with-a-condition",
+    "href": "session06-pandas-table.html#counting-with-a-condition",
+    "title": "pandas: a first table",
+    "section": "Counting with a condition",
+    "text": "Counting with a condition\n\ntoo_low = df[\"safety_factor\"] &lt; 1.5      # a mask: True / False for every run\nprint(too_low.sum())                      # how many runs\nprint(f\"{too_low.mean():.0%} of the runs\")  # which share\n\n179\n60% of the runs\n\n\n\nexactly as in Session 5: the condition gives a mask, .sum() counts, .mean() gives the share\n\n\nA question in words → one line of code: “How many runs have a safety factor below 1.5?”"
   },
   {
-    "objectID": "session06-git.html#branches-try-something-without-breaking-main",
-    "href": "session06-git.html#branches-try-something-without-breaking-main",
-    "title": "Version control with Git",
-    "section": "Branches: try something without breaking main",
-    "text": "Branches: try something without breaking main\ngit switch -c fillet-correction    # new branch\n# ... edit, add, commit ...\ngit switch main                    # back\ngit merge fillet-correction        # bring the work in\nmain      ●───●───────────●  (merge)\n               \\         /\nfillet          ●───●───●"
-  },
-  {
-    "objectID": "session06-git.html#a-merge-conflict",
-    "href": "session06-git.html#a-merge-conflict",
-    "title": "Version control with Git",
-    "section": "A merge conflict",
-    "text": "A merge conflict\nTwo people changed the same line differently:\n&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD\n    return 6 * F * L / (b * t ** 2)\n=======\n    return 6 * F * L / (b * t ** 2) * Kt\n&gt;&gt;&gt;&gt;&gt;&gt;&gt; fillet-correction\n\nopen the file, decide what the line should be (often: discuss with the colleague)\ndelete the markers &lt;&lt;&lt;&lt;&lt;&lt;&lt;, =======, &gt;&gt;&gt;&gt;&gt;&gt;&gt;\ngit add bracket.py → git commit\n\n\nA conflict is not an error — Git refuses to guess an engineering decision for you."
-  },
-  {
-    "objectID": "session06-git.html#practice-25-min",
-    "href": "session06-git.html#practice-25-min",
-    "title": "Version control with Git",
+    "objectID": "session06-pandas-table.html#practice-25-min",
+    "href": "session06-pandas-table.html#practice-25-min",
+    "title": "pandas: a first table",
     "section": "Practice 25 min",
-    "text": "Practice 25 min\n\nOpen in Colab\n\nCreate an empty repository on GitHub and push. Refresh the page — your files are there.\nCreate a branch deflection, add a deflection() function, commit, merge into main.\nSimulate a conflict: on a branch change the default L to 200, on main change it to 180, then merge. Resolve the conflict and commit.\nPush and look at the history on GitHub."
+    "text": "Practice 25 min\n\nOpen in Colab\nPart 3 — questions about one column (steps 10–14) and Part 4 — the dataset in five numbers (steps 15–18).\nFinished early? Part 5 — extra."
   },
   {
-    "objectID": "session06-git.html#summary",
-    "href": "session06-git.html#summary",
-    "title": "Version control with Git",
+    "objectID": "session06-pandas-table.html#over-the-break-a-review-notebook",
+    "href": "session06-pandas-table.html#over-the-break-a-review-notebook",
+    "title": "pandas: a first table",
+    "section": "Over the break: a review notebook",
+    "text": "Over the break: a review notebook\nOpen the review in Colab\n\nsmall steps through Sessions 1–6: types, if, for, functions, lists, dictionaries, NumPy, pandas\nas many steps as you like: 20 minutes or 2 hours\nthe solutions are on the schedule page\n\nAfter the break (5 Jan): pandas 2: choosing rows and columns."
+  },
+  {
+    "objectID": "session06-pandas-table.html#summary",
+    "href": "session06-pandas-table.html#summary",
+    "title": "pandas: a first table",
     "section": "Summary",
-    "text": "Summary\n\nGit: status → add → commit, log and diff to look back\n.gitignore for things that should not be tracked\nGitHub: push to back up and share, pull to update\nbranches for experiments; a conflict = a decision Git leaves to you\n\nAfter the break: data fundamentals — what a dataset of calculations looks like."
+    "text": "Summary\n\nimport pandas as pd; pd.DataFrame({...}) makes a table; pd.read_csv(url) reads a file\ndf.head(), df.tail(), df.shape, df.columns, df.describe(): a first look\ndf[\"name\"] is one column; .mean(), .max(), .min() as in NumPy\ndf[\"sf\"] &lt; 1.5 gives a mask; .sum() counts, .mean() gives the share"
   },
   {
-    "objectID": "session06-git.html#over-the-break",
-    "href": "session06-git.html#over-the-break",
-    "title": "Version control with Git",
-    "section": "Over the break",
-    "text": "Over the break\n\nNo obligatory homework. If you want to practise:\n\n\ncommit your Session 1–5 exercises and push them to GitHub\nsend me the link to your repository\nwrite down anything that did not work — we start Session 7 with your questions"
+    "objectID": "session06-pandas-table.html#practice-at-home",
+    "href": "session06-pandas-table.html#practice-at-home",
+    "title": "pandas: a first table",
+    "section": "Practice at home",
+    "text": "Practice at home\n\nfinish the notebook; Part 5 if you like\nthe review notebook over the break\nlook at df.describe() once more: which run would you check first, and why?"
   },
   {
     "objectID": "session04-working-with-code.html#quick-recap",
@@ -1257,21 +1257,14 @@
     "href": "index.html#calendar",
     "title": "Python & Data for Engineers",
     "section": "Calendar",
-    "text": "Calendar\n\n\n\n#\nDate\nTopic\nSlides\nNotebook\n\n\n\n\n1\nTue 1 Dec 2026\n1.1 Language basics\nopen PDF\nColab .ipynb solutions\n\n\n2\nThu 3 Dec 2026\n1.2 Control flow and functions\nopen PDF\nColab .ipynb solutions\n\n\n3\nTue 8 Dec 2026\n1.3 Lists and dictionaries\nopen PDF\nColab .ipynb solutions\n\n\n4\nThu 10 Dec 2026\n1.4 Practice and reading errors\nopen PDF\nColab .ipynb solutions\n\n\n5\nTue 15 Dec 2026\n1.5 NumPy: one calculation for many values\nopen PDF\nColab .ipynb solutions\n\n\n6\nThu 17 Dec 2026\n2.1 Version control (Git)\nopen PDF\nColab .ipynb solutions\n\n\n\n20 Dec – 4 Jan\nChristmas break\n\n\n\n\n7\nTue 5 Jan 2027\n2.2 Data fundamentals\nopen PDF\nColab .ipynb solutions\n\n\n8\nThu 7 Jan 2027\n2.3 NumPy\nopen PDF\nColab .ipynb solutions\n\n\n9\nTue 12 Jan 2027\n2.4 pandas: loading and inspecting data\nopen PDF\nColab .ipynb solutions\n\n\n10\nThu 14 Jan 2027\n2.5 Data quality\nopen PDF\nColab .ipynb solutions\n\n\n11\nTue 19 Jan 2027\n2.6 Reshaping and aggregation\nopen PDF\nColab .ipynb solutions\n\n\n12\nThu 21 Jan 2027\n2.7 Exploratory analysis\nopen PDF\nColab .ipynb solutions\n\n\n13\nTue 26 Jan 2027\n2.8 Visualisation\nopen PDF\nColab .ipynb solutions\n\n\n14\nThu 28 Jan 2027\nModules 1–2 workshop: from raw export to findings\nopen PDF\nColab .ipynb solutions\n\n\n15\nTue 2 Feb 2027\n3.1 Introduction to machine learning\ndraft PDF\n\n\n\n16\nThu 4 Feb 2027\n3.2 Regression, linear regression\ndraft PDF\n\n\n\n17\nTue 9 Feb 2027\n3.3 Classification, logistic regression · Case 1 issued\ndraft PDF\n\n\n\n18\nThu 11 Feb 2027\n3.4 Model validation, regularisation\ndraft PDF\n\n\n\n19\nTue 16 Feb 2027\n3.5 Decision trees and ensembles\ndraft PDF\n\n\n\n20\nThu 18 Feb 2027\n3.6 Unsupervised learning\ndraft PDF\n\n\n\n21\nTue 23 Feb 2027\nCase 1 review\ndraft PDF\n\n\n\n22\nThu 25 Feb 2027\n4.1 Introduction to neural networks · Case 2 issued\ndraft PDF\n\n\n\n23\nTue 2 Mar 2027\n4.2 Neural network architectures and layers\ndraft PDF\n\n\n\n24\nThu 4 Mar 2027\n4.3 Optimisation and training diagnostics\ndraft PDF\n\n\n\n25\nTue 9 Mar 2027\n4.4 Physics-informed ML (PINNs)\ndraft PDF\n\n\n\n26\nThu 11 Mar 2027\nCase 2 defence\ndraft PDF"
+    "text": "Calendar\n\n\n\n#\nDate\nTopic\nSlides\nNotebook\n\n\n\n\n1\nTue 1 Dec 2026\n1.1 Language basics\nopen PDF\nColab .ipynb solutions\n\n\n2\nThu 3 Dec 2026\n1.2 Control flow and functions\nopen PDF\nColab .ipynb solutions\n\n\n3\nTue 8 Dec 2026\n1.3 Lists and dictionaries\nopen PDF\nColab .ipynb solutions\n\n\n4\nThu 10 Dec 2026\n1.4 Practice and reading errors\nopen PDF\nColab .ipynb solutions\n\n\n5\nTue 15 Dec 2026\n1.5 NumPy: one calculation for many values\nopen PDF\nColab .ipynb solutions\n\n\n6\nThu 17 Dec 2026\n2.1 pandas: a first table\nopen PDF\nColab .ipynb solutions\n\n\n\n20 Dec – 4 Jan\nChristmas break · review of Sessions 1–6 (optional)\n\nColab .ipynb solutions\n\n\n7\nTue 5 Jan 2027\n2.2 Data fundamentals\nopen PDF\nColab .ipynb solutions\n\n\n8\nThu 7 Jan 2027\n2.3 NumPy\nopen PDF\nColab .ipynb solutions\n\n\n9\nTue 12 Jan 2027\n2.4 pandas: loading and inspecting data\nopen PDF\nColab .ipynb solutions\n\n\n10\nThu 14 Jan 2027\n2.5 Data quality\nopen PDF\nColab .ipynb solutions\n\n\n11\nTue 19 Jan 2027\n2.6 Reshaping and aggregation\nopen PDF\nColab .ipynb solutions\n\n\n12\nThu 21 Jan 2027\n2.7 Exploratory analysis\nopen PDF\nColab .ipynb solutions\n\n\n13\nTue 26 Jan 2027\n2.8 Visualisation\nopen PDF\nColab .ipynb solutions\n\n\n14\nThu 28 Jan 2027\nModules 1–2 workshop: from raw export to findings\nopen PDF\nColab .ipynb solutions\n\n\n15\nTue 2 Feb 2027\n3.1 Introduction to machine learning\ndraft PDF\n\n\n\n16\nThu 4 Feb 2027\n3.2 Regression, linear regression\ndraft PDF\n\n\n\n17\nTue 9 Feb 2027\n3.3 Classification, logistic regression · Case 1 issued\ndraft PDF\n\n\n\n18\nThu 11 Feb 2027\n3.4 Model validation, regularisation\ndraft PDF\n\n\n\n19\nTue 16 Feb 2027\n3.5 Decision trees and ensembles\ndraft PDF\n\n\n\n20\nThu 18 Feb 2027\n3.6 Unsupervised learning\ndraft PDF\n\n\n\n21\nTue 23 Feb 2027\nCase 1 review\ndraft PDF\n\n\n\n22\nThu 25 Feb 2027\n4.1 Introduction to neural networks · Case 2 issued\ndraft PDF\n\n\n\n23\nTue 2 Mar 2027\n4.2 Neural network architectures and layers\ndraft PDF\n\n\n\n24\nThu 4 Mar 2027\n4.3 Optimisation and training diagnostics\ndraft PDF\n\n\n\n25\nTue 9 Mar 2027\n4.4 Physics-informed ML (PINNs)\ndraft PDF\n\n\n\n26\nThu 11 Mar 2027\nCase 2 defence\ndraft PDF"
   },
   {
     "objectID": "index.html#extra-materials",
     "href": "index.html#extra-materials",
     "title": "Python & Data for Engineers",
     "section": "Extra materials",
-    "text": "Extra materials\nOutside the session plan, for self-study.\n\n\n\nTopic\nSlides\nNotebook\n\n\n\n\nYour Python environment: terminal, virtual environment, reproducibility\nopen PDF\nColab .ipynb solutions\n\n\n\nCourse datasets are described on the Data page."
-  },
-  {
-    "objectID": "data.html",
-    "href": "data.html",
-    "title": "Course data",
-    "section": "",
-    "text": "All examples use one engineering object: a welded cantilever bracket (length 150 mm, width 40 mm, steel S355). Each row is one parametric calculation.\n\n\n\nFile\nWhat it is\nUsed in\n\n\n\n\nbracket.csv\n300 clean calculation runs\n2.2 – 2.8\n\n\nbracket_raw.csv\nthe same runs as a messy export (; separator, decimal commas, gaps, errors)\n2.5\n\n\nbracket_loadcases.csv\nstress for three load cases in wide format\n2.6\n\n\nmaterials.csv\nyield strength of three steel grades\n2.6\n\n\n\nColumns of bracket.csv\n\n\n\n\n\n\n\n\nColumn\nMeaning\nUnit\n\n\n\n\nrun_id\ncalculation ID\n–\n\n\nthickness_mm\nplate thickness t\nmm\n\n\nfillet_radius_mm\nweld fillet radius r\nmm\n\n\nload_N\ntip load F\nN\n\n\nE_GPa\nmodulus of elasticity E\nGPa\n\n\nmax_stress_MPa\nmaximum stress at the weld (incl. fillet stress concentration)\nMPa\n\n\ndeflection_mm\ntip deflection\nmm\n\n\nsafety_factor\nyield strength / max stress\n–\n\n\n\nIn Colab or Jupyter you can read a file directly from this site, for example:\nimport pandas as pd\nurl = \"https://squatandrope.github.io/ML-engineers-2026/data/bracket.csv\"\ndf = pd.read_csv(url)\nThe data come from a simplified analytical model (scripts/make_data.py), so you can check every result by hand. Later in the course you can swap in your own calculations."
+    "text": "Extra materials\nOutside the session plan, for self-study.\n\n\n\nTopic\nSlides\nNotebook\n\n\n\n\nYour Python environment: terminal, virtual environment, reproducibility\nopen PDF\nColab .ipynb solutions\n\n\nVersion control with Git and GitHub\nopen PDF\nColab .ipynb solutions\n\n\n\nCourse datasets are described on the Data page."
   },
   {
     "objectID": "extra-environment.html#today",
@@ -1391,6 +1384,132 @@
     "title": "Your Python environment and reproducibility",
     "section": "Practice at home (~1 h)",
     "text": "Practice at home (~1 h)\n\nmake sure jupyter lab starts from your environment (or Colab works)\nmove your Session 1–4 exercises into the project folder\ncreate a free account on github.com if you have not yet"
+  },
+  {
+    "objectID": "data.html",
+    "href": "data.html",
+    "title": "Course data",
+    "section": "",
+    "text": "All examples use one engineering object: a welded cantilever bracket (length 150 mm, width 40 mm, steel S355). Each row is one parametric calculation.\n\n\n\nFile\nWhat it is\nUsed in\n\n\n\n\nbracket.csv\n300 clean calculation runs\n2.2 – 2.8\n\n\nbracket_raw.csv\nthe same runs as a messy export (; separator, decimal commas, gaps, errors)\n2.5\n\n\nbracket_loadcases.csv\nstress for three load cases in wide format\n2.6\n\n\nmaterials.csv\nyield strength of three steel grades\n2.6\n\n\n\nColumns of bracket.csv\n\n\n\n\n\n\n\n\nColumn\nMeaning\nUnit\n\n\n\n\nrun_id\ncalculation ID\n–\n\n\nthickness_mm\nplate thickness t\nmm\n\n\nfillet_radius_mm\nweld fillet radius r\nmm\n\n\nload_N\ntip load F\nN\n\n\nE_GPa\nmodulus of elasticity E\nGPa\n\n\nmax_stress_MPa\nmaximum stress at the weld (incl. fillet stress concentration)\nMPa\n\n\ndeflection_mm\ntip deflection\nmm\n\n\nsafety_factor\nyield strength / max stress\n–\n\n\n\nIn Colab or Jupyter you can read a file directly from this site, for example:\nimport pandas as pd\nurl = \"https://squatandrope.github.io/ML-engineers-2026/data/bracket.csv\"\ndf = pd.read_csv(url)\nThe data come from a simplified analytical model (scripts/make_data.py), so you can check every result by hand. Later in the course you can swap in your own calculations."
+  },
+  {
+    "objectID": "extra-git.html#today",
+    "href": "extra-git.html#today",
+    "title": "Version control with Git",
+    "section": "Today",
+    "text": "Today\n\n\nWhy version control (контроль версій)\nGit: repository, commit, history\nSeeing and undoing changes\nGitHub: a copy of your work online\nBranches and merge conflicts"
+  },
+  {
+    "objectID": "extra-git.html#the-problem",
+    "href": "extra-git.html#the-problem",
+    "title": "Version control with Git",
+    "section": "The problem",
+    "text": "The problem\nbracket_final.py\nbracket_final_v2.py\nbracket_final_v2_corrected.py\nbracket_final_v2_corrected_KB_NEW.py\n\nwhich one produced the results in the report?\nwhat changed between v2 and v2_corrected — and why?\nhow do two people work on the same code?"
+  },
+  {
+    "objectID": "extra-git.html#git-in-one-picture",
+    "href": "extra-git.html#git-in-one-picture",
+    "title": "Version control with Git",
+    "section": "Git in one picture",
+    "text": "Git in one picture\n working folder  ──git add──►  staging area  ──git commit──►  history (.git)\n   (your files)                (what goes into                (snapshots with\n                                the next snapshot)              message, author, date)\n\na repository = a folder whose history Git tracks\na commit = a saved snapshot of the project + a message saying why\nyou can look at any snapshot, compare them, go back"
+  },
+  {
+    "objectID": "extra-git.html#one-time-setup",
+    "href": "extra-git.html#one-time-setup",
+    "title": "Version control with Git",
+    "section": "One-time setup",
+    "text": "One-time setup\ngit --version\ngit config --global user.name  \"Your Name\"\ngit config --global user.email \"you@example.com\"\ngit config --global init.defaultBranch main\n\nWindows: install Git for Windows (git-scm.com) — keep the default options."
+  },
+  {
+    "objectID": "extra-git.html#the-daily-cycle",
+    "href": "extra-git.html#the-daily-cycle",
+    "title": "Version control with Git",
+    "section": "The daily cycle",
+    "text": "The daily cycle\ncd ml-course\ngit init                      # once: start tracking this folder\ngit status                    # what changed?\ngit add bracket.py            # choose what goes into the snapshot\ngit commit -m \"Add bending stress function\"\ngit log --oneline             # history\na41f2c9 Add bending stress function\nstatus → add → commit, many times a day."
+  },
+  {
+    "objectID": "extra-git.html#seeing-what-changed",
+    "href": "extra-git.html#seeing-what-changed",
+    "title": "Version control with Git",
+    "section": "Seeing what changed",
+    "text": "Seeing what changed\ngit diff                      # changes not yet added\ngit diff --staged             # changes added, not yet committed\ngit show a41f2c9              # one commit in detail\n def bending_stress(F, t, L=150, b=40):\n-    return 6 * F * L / (b * t * t)\n+    \"\"\"Max bending stress of a rectangular cantilever, MPa.\"\"\"\n+    return 6 * F * L / (b * t ** 2)"
+  },
+  {
+    "objectID": "extra-git.html#good-commit-messages",
+    "href": "extra-git.html#good-commit-messages",
+    "title": "Version control with Git",
+    "section": "Good commit messages",
+    "text": "Good commit messages\n\n\n\n✗\n✓\n\n\n\n\nupdate\nAdd deflection function\n\n\nfix\nFix unit error: load was in kN, not N\n\n\nasdf\nRead run results from CSV\n\n\n\n\none commit = one logical change\nthe message answers: what and why"
+  },
+  {
+    "objectID": "extra-git.html#gitignore-what-git-should-not-track",
+    "href": "extra-git.html#gitignore-what-git-should-not-track",
+    "title": "Version control with Git",
+    "section": ".gitignore: what Git should not track",
+    "text": ".gitignore: what Git should not track\n.venv/\n__pycache__/\n.ipynb_checkpoints/\n*.log\nresults/\n\nenvironments, temporary files, large generated results\nnever commit passwords or confidential data\n\n\nCalculation results from a confidential project do not belong in a public repository. Keep code public or private on GitHub, data where your organisation allows."
+  },
+  {
+    "objectID": "extra-git.html#undoing-things",
+    "href": "extra-git.html#undoing-things",
+    "title": "Version control with Git",
+    "section": "Undoing things",
+    "text": "Undoing things\ngit restore bracket.py            # throw away uncommitted changes in a file\ngit restore --staged bracket.py   # un-add (keep the changes)\ngit checkout a41f2c9 -- bracket.py  # get the file as it was in that commit\ngit revert a41f2c9                # a new commit that undoes an old one\n\nEverything committed can be recovered. Uncommitted work cannot — commit often."
+  },
+  {
+    "objectID": "extra-git.html#your-turn-15-min",
+    "href": "extra-git.html#your-turn-15-min",
+    "title": "Version control with Git",
+    "section": "Your turn 15 min",
+    "text": "Your turn 15 min\n\nOpen in Colab\n\nConfigure your name and e-mail in Git.\ngit init your course folder, add a .gitignore with .venv/.\nCommit bracket.py, requirements.txt and your notebook.\nChange the docstring of a function, look at git diff, commit again.\ngit log --oneline — two commits?"
+  },
+  {
+    "objectID": "extra-git.html#github-your-repository-online",
+    "href": "extra-git.html#github-your-repository-online",
+    "title": "Version control with Git",
+    "section": "GitHub: your repository online",
+    "text": "GitHub: your repository online\n# on github.com: New repository → \"ml-course\" (no README) → copy the URL\ngit remote add origin https://github.com/&lt;you&gt;/ml-course.git\ngit push -u origin main           # first time\ngit push                          # afterwards\ngit pull                          # get changes made elsewhere\n\nbackup + access from any computer + sharing with colleagues\nthe first push asks you to log in (browser window or token)"
+  },
+  {
+    "objectID": "extra-git.html#notebooks-and-git",
+    "href": "extra-git.html#notebooks-and-git",
+    "title": "Version control with Git",
+    "section": "Notebooks and Git",
+    "text": "Notebooks and Git\n\n.ipynb files are JSON with outputs inside → diffs are hard to read\nclear outputs before committing large notebooks (Edit → Clear All Outputs)\nkeep important functions in .py files — they diff nicely"
+  },
+  {
+    "objectID": "extra-git.html#branches-try-something-without-breaking-main",
+    "href": "extra-git.html#branches-try-something-without-breaking-main",
+    "title": "Version control with Git",
+    "section": "Branches: try something without breaking main",
+    "text": "Branches: try something without breaking main\ngit switch -c fillet-correction    # new branch\n# ... edit, add, commit ...\ngit switch main                    # back\ngit merge fillet-correction        # bring the work in\nmain      ●───●───────────●  (merge)\n               \\         /\nfillet          ●───●───●"
+  },
+  {
+    "objectID": "extra-git.html#a-merge-conflict",
+    "href": "extra-git.html#a-merge-conflict",
+    "title": "Version control with Git",
+    "section": "A merge conflict",
+    "text": "A merge conflict\nTwo people changed the same line differently:\n&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD\n    return 6 * F * L / (b * t ** 2)\n=======\n    return 6 * F * L / (b * t ** 2) * Kt\n&gt;&gt;&gt;&gt;&gt;&gt;&gt; fillet-correction\n\nopen the file, decide what the line should be (often: discuss with the colleague)\ndelete the markers &lt;&lt;&lt;&lt;&lt;&lt;&lt;, =======, &gt;&gt;&gt;&gt;&gt;&gt;&gt;\ngit add bracket.py → git commit\n\n\nA conflict is not an error — Git refuses to guess an engineering decision for you."
+  },
+  {
+    "objectID": "extra-git.html#practice-25-min",
+    "href": "extra-git.html#practice-25-min",
+    "title": "Version control with Git",
+    "section": "Practice 25 min",
+    "text": "Practice 25 min\n\nOpen in Colab\n\nCreate an empty repository on GitHub and push. Refresh the page — your files are there.\nCreate a branch deflection, add a deflection() function, commit, merge into main.\nSimulate a conflict: on a branch change the default L to 200, on main change it to 180, then merge. Resolve the conflict and commit.\nPush and look at the history on GitHub."
+  },
+  {
+    "objectID": "extra-git.html#summary",
+    "href": "extra-git.html#summary",
+    "title": "Version control with Git",
+    "section": "Summary",
+    "text": "Summary\n\nGit: status → add → commit, log and diff to look back\n.gitignore for things that should not be tracked\nGitHub: push to back up and share, pull to update\nbranches for experiments; a conflict = a decision Git leaves to you\n\nSee also: the extra slides on your Python environment."
+  },
+  {
+    "objectID": "extra-git.html#practise-on-your-own",
+    "href": "extra-git.html#practise-on-your-own",
+    "title": "Version control with Git",
+    "section": "Practise on your own",
+    "text": "Practise on your own\n\nput your course notebooks in a Git repository and push it to GitHub\nmake one change, commit it with a clear message, and look at git log --oneline\nquestions: write to me by email"
   },
   {
     "objectID": "session01-basics.html#welcome",
@@ -2839,14 +2958,14 @@
     "href": "toolbox-uk.html#терміни-які-ми-використовуємо",
     "title": "Інструменти та терміни",
     "section": "Терміни, які ми використовуємо",
-    "text": "Терміни, які ми використовуємо\n\n\n\nТермін\nЩо це\n\n\n\n\nPython\nМова програмування і програма (інтерпретатор, interpreter), яка виконує написаний нею код. Коли ми кажемо «встановити Python», маємо на увазі саме цю програму.\n\n\nскрипт (script), .py\nЗвичайний текстовий файл із кодом Python. Його запускають цілком: python bracket.py.\n\n\nблокнот (notebook), .ipynb\nФайл, у якому разом зберігаються комірки з кодом, текстом і результатами. Відкривається в Google Colab, Jupyter Lab і VS Code. Наші практичні завдання — це блокноти.\n\n\nJupyter / Jupyter Lab\nПрограма, яка відкриває блокноти у браузері й виконує їх на вашому комп’ютері.\n\n\nGoogle Colab\nВебсайт Google для блокнотів: Python працює на комп’ютерах Google, нічого встановлювати не потрібно. Потрібен обліковий запис Google.\n\n\nVS Code (Visual Studio Code)\nБезкоштовний редактор коду (code editor): у ньому пишуть файли .py і блокноти, він має вбудований термінал. VS Code — не Python: він використовує Python, встановлений на вашому комп’ютері.\n\n\nтермінал (terminal)\nВікно, де ви вводите команди замість того, щоб клацати мишею. Інша назва — командний рядок (command line).\n\n\nкомандна оболонка (shell)\nПрограма всередині термінала, яка розуміє ваші команди. У різних системах — різні оболонки (див. нижче).\n\n\nbash / zsh\nСтандартні оболонки в Linux (bash) і macOS (zsh). Основні команди в них однакові.\n\n\nPowerShell\nСтандартна оболонка в Windows. Багато команд схожі на bash (cd, ls, pwd), деякі відрізняються — див. таблиці нижче.\n\n\nКомандний рядок (Command Prompt, cmd)\nСтара оболонка Windows. На курсі використовуйте PowerShell.\n\n\nпапка / каталог (folder / directory)\nОдне й те саме. У терміналі ви завжди «перебуваєте» в одній папці — це робочий каталог (working directory).\n\n\nшлях (path)\nАдреса файлу: data/bracket.csv (відносно робочого каталогу) або C:\\Users\\olena\\ml-course\\data\\bracket.csv (абсолютний шлях).\n\n\nпакет (package)\nДоповнення для Python, наприклад NumPy, pandas, Matplotlib. Встановлюється за допомогою pip.\n\n\nвіртуальне середовище (virtual environment)\nПапка (.venv) з власним Python і пакетами для одного проєкту (див. додаткові слайди).\n\n\nGit / GitHub\nКонтроль версій (version control) для вашого коду (заняття 6); GitHub зберігає копію онлайн."
+    "text": "Терміни, які ми використовуємо\n\n\n\nТермін\nЩо це\n\n\n\n\nPython\nМова програмування і програма (інтерпретатор, interpreter), яка виконує написаний нею код. Коли ми кажемо «встановити Python», маємо на увазі саме цю програму.\n\n\nскрипт (script), .py\nЗвичайний текстовий файл із кодом Python. Його запускають цілком: python bracket.py.\n\n\nблокнот (notebook), .ipynb\nФайл, у якому разом зберігаються комірки з кодом, текстом і результатами. Відкривається в Google Colab, Jupyter Lab і VS Code. Наші практичні завдання — це блокноти.\n\n\nJupyter / Jupyter Lab\nПрограма, яка відкриває блокноти у браузері й виконує їх на вашому комп’ютері.\n\n\nGoogle Colab\nВебсайт Google для блокнотів: Python працює на комп’ютерах Google, нічого встановлювати не потрібно. Потрібен обліковий запис Google.\n\n\nVS Code (Visual Studio Code)\nБезкоштовний редактор коду (code editor): у ньому пишуть файли .py і блокноти, він має вбудований термінал. VS Code — не Python: він використовує Python, встановлений на вашому комп’ютері.\n\n\nтермінал (terminal)\nВікно, де ви вводите команди замість того, щоб клацати мишею. Інша назва — командний рядок (command line).\n\n\nкомандна оболонка (shell)\nПрограма всередині термінала, яка розуміє ваші команди. У різних системах — різні оболонки (див. нижче).\n\n\nbash / zsh\nСтандартні оболонки в Linux (bash) і macOS (zsh). Основні команди в них однакові.\n\n\nPowerShell\nСтандартна оболонка в Windows. Багато команд схожі на bash (cd, ls, pwd), деякі відрізняються — див. таблиці нижче.\n\n\nКомандний рядок (Command Prompt, cmd)\nСтара оболонка Windows. На курсі використовуйте PowerShell.\n\n\nпапка / каталог (folder / directory)\nОдне й те саме. У терміналі ви завжди «перебуваєте» в одній папці — це робочий каталог (working directory).\n\n\nшлях (path)\nАдреса файлу: data/bracket.csv (відносно робочого каталогу) або C:\\Users\\olena\\ml-course\\data\\bracket.csv (абсолютний шлях).\n\n\nпакет (package)\nДоповнення для Python, наприклад NumPy, pandas, Matplotlib. Встановлюється за допомогою pip.\n\n\nвіртуальне середовище (virtual environment)\nПапка (.venv) з власним Python і пакетами для одного проєкту (див. додаткові слайди).\n\n\nGit / GitHub\nКонтроль версій (version control) для вашого коду (див. додаткові слайди); GitHub зберігає копію онлайн."
   },
   {
     "objectID": "toolbox-uk.html#який-у-мене-термінал",
     "href": "toolbox-uk.html#який-у-мене-термінал",
     "title": "Інструменти та терміни",
     "section": "Який у мене термінал?",
-    "text": "Який у мене термінал?\n\n\n\n\n\n\n\n\n\n\nWindows\nmacOS\nLinux\n\n\n\n\nоболонка\nPowerShell\nzsh (схожа на bash)\nbash\n\n\nяк відкрити\nПуск → введіть PowerShell (або Terminal)\nSpotlight (⌘ Space) → Terminal\nTerminal у меню програм або Ctrl + Alt + T\n\n\nзапрошення (prompt) виглядає так\nPS C:\\Users\\olena&gt;\nolena@mac ~ %\nolena@pc:~$\n\n\nу VS Code\nTerminal → New Terminal (Ctrl + `) відкриває PowerShell\nтак само, відкриває zsh\nтак само, відкриває bash\n\n\n\n\n\n\n\n\n\nBash у Windows\n\n\n\nGit for Windows (заняття 6) встановлює також Git Bash — термінал bash у Windows. У ньому можна користуватися стовпцем macOS / Linux нижче. Підходить будь-який варіант — тільки не змішуйте два стовпці в одному терміналі.\n\n\nКоманду вводять після запрошення (&gt;, % або $) і натискають Enter. У таблицях нижче запрошення не показано."
+    "text": "Який у мене термінал?\n\n\n\n\n\n\n\n\n\n\nWindows\nmacOS\nLinux\n\n\n\n\nоболонка\nPowerShell\nzsh (схожа на bash)\nbash\n\n\nяк відкрити\nПуск → введіть PowerShell (або Terminal)\nSpotlight (⌘ Space) → Terminal\nTerminal у меню програм або Ctrl + Alt + T\n\n\nзапрошення (prompt) виглядає так\nPS C:\\Users\\olena&gt;\nolena@mac ~ %\nolena@pc:~$\n\n\nу VS Code\nTerminal → New Terminal (Ctrl + `) відкриває PowerShell\nтак само, відкриває zsh\nтак само, відкриває bash\n\n\n\n\n\n\n\n\n\nBash у Windows\n\n\n\nGit for Windows (додаткові слайди) встановлює також Git Bash — термінал bash у Windows. У ньому можна користуватися стовпцем macOS / Linux нижче. Підходить будь-який варіант — тільки не змішуйте два стовпці в одному терміналі.\n\n\nКоманду вводять після запрошення (&gt;, % або $) і натискають Enter. У таблицях нижче запрошення не показано."
   },
   {
     "objectID": "toolbox-uk.html#основні-команди",
