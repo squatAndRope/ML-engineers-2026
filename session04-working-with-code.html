@@ -9,7 +9,7 @@
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-2a590c65dd780d72b3f42eaa1bcb4705.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.7.33">
 
-  <title>Python &amp; Data for Engineers – Working with code</title>
+  <title>Python &amp; Data for Engineers – Practice and reading errors</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -186,471 +186,355 @@
 <section id="title-slide" class="quarto-title-block center">
   <p class="module-pill">Module 1 · Python</p>
   <p class="session-no">Session 4</p>
-  <h1 class="title">Working with code</h1>
+  <h1 class="title">Practice and reading errors</h1>
   <p class="subtitle">Topic 1.4 · Thu 10 Dec 2026 · 1.5 h</p>
 </section>
 <section id="quick-recap" class="slide level2">
 <h2>Quick recap</h2>
-<div id="3b158f93" class="cell" data-execution_count="1">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> bending_stress(F, t, L<span class="op">=</span><span class="dv">150</span>, b<span class="op">=</span><span class="dv">40</span>):</span>
-<span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Max bending stress of a rectangular cantilever, MPa."""</span></span>
-<span id="cb1-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">6</span> <span class="op">*</span> F <span class="op">*</span> L <span class="op">/</span> (b <span class="op">*</span> t <span class="op">**</span> <span class="dv">2</span>)</span>
+<div id="42eb6b8a" class="cell" data-execution_count="1">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a>yield_MPa <span class="op">=</span> {<span class="st">"S235"</span>: <span class="dv">235</span>, <span class="st">"S355"</span>: <span class="dv">355</span>}          <span class="co"># a dictionary: values by name</span></span>
+<span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a>runs <span class="op">=</span> [{<span class="st">"run"</span>: <span class="st">"R1"</span>, <span class="st">"t_mm"</span>: <span class="dv">10</span>, <span class="st">"F_N"</span>: <span class="dv">1000</span>},  <span class="co"># a list of dictionaries = a table</span></span>
+<span id="cb1-3"><a aria-hidden="true" tabindex="-1"></a>        {<span class="st">"run"</span>: <span class="st">"R2"</span>, <span class="st">"t_mm"</span>: <span class="dv">12</span>, <span class="st">"F_N"</span>: <span class="dv">1500</span>}]</span>
 <span id="cb1-4"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a aria-hidden="true" tabindex="-1"></a>runs <span class="op">=</span> [{<span class="st">"run_id"</span>: <span class="ss">f"R</span><span class="sc">{</span>i<span class="sc">:03d}</span><span class="ss">"</span>, <span class="st">"thickness_mm"</span>: t, <span class="st">"load_N"</span>: <span class="dv">1500</span>}</span>
-<span id="cb1-6"><a aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> i, t <span class="kw">in</span> <span class="bu">enumerate</span>([<span class="dv">10</span>, <span class="dv">12</span>, <span class="dv">14</span>], start<span class="op">=</span><span class="dv">1</span>)]</span>
-<span id="cb1-7"><a aria-hidden="true" tabindex="-1"></a>[r[<span class="st">"run_id"</span>] <span class="cf">for</span> r <span class="kw">in</span> runs <span class="cf">if</span> <span class="dv">355</span> <span class="op">/</span> bending_stress(r[<span class="st">"load_N"</span>], r[<span class="st">"thickness_mm"</span>]) <span class="op">&gt;=</span> <span class="fl">1.5</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display" data-execution_count="1">
-<pre><code>['R002', 'R003']</code></pre>
+<span id="cb1-5"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> run <span class="kw">in</span> runs:</span>
+<span id="cb1-6"><a aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(run[<span class="st">"run"</span>], run[<span class="st">"F_N"</span>] <span class="op">/</span> <span class="dv">1000</span>, <span class="st">"kN"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>R1 1.0 kN
+R2 1.5 kN</code></pre>
 </div>
 </div>
 <div class="muted">
-<p>Lists, dictionaries, comprehensions. Today: what to do when the code does not work, and how to read and write files.</p>
+<p>Sessions 1–3: types, <code>if</code>, <code>for</code>, <code>def</code>, lists, dictionaries. Today <strong>no new topics</strong>: we practise and learn to read error messages.</p>
 </div>
 </section>
 <section id="today" class="slide level2">
 <h2>Today</h2>
 <div class="agenda">
 <ol type="1">
-<li>f-strings for reports</li>
-<li>Errors: reading a traceback <span class="ua">(трасування помилки)</span></li>
-<li>Handling expected problems: <code>try</code> / <code>except</code></li>
-<li>Objects, attributes, methods</li>
-<li>Files and paths</li>
-<li>Modules, packages and the standard library</li>
+<li>Reading error messages</li>
+<li>Printing numbers nicely: f-strings</li>
+<li>Using ready-made code: <code>import</code></li>
+<li>A long practice: a bracket report, step by step</li>
 </ol>
 </div>
 </section>
 <section>
-<section id="f-strings-for-reports" class="title-slide slide level1 divider center">
-<h1>f-strings for reports</h1>
+<section id="reading-error-messages" class="title-slide slide level1 divider center">
+<h1>Reading error messages</h1>
 
 </section>
-<section id="formatting-numbers" class="slide level2">
-<h2>Formatting numbers</h2>
-<div id="4f39b9ac" class="cell" data-execution_count="2">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>sigma, sf, n <span class="op">=</span> <span class="fl">287.456</span>, <span class="fl">1.23456</span>, <span class="dv">7</span></span>
-<span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>sigma<span class="sc">:.1f}</span><span class="ss"> MPa | </span><span class="sc">{</span>sf<span class="sc">:.2f}</span><span class="ss"> | </span><span class="sc">{</span>sigma<span class="sc">:.3e}</span><span class="ss"> | </span><span class="sc">{</span>sf<span class="sc">:.0%}</span><span class="ss">"</span>)</span>
-<span id="cb3-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"[</span><span class="sc">{</span>n<span class="sc">:5d}</span><span class="ss">] [</span><span class="sc">{</span>n<span class="sc">:&lt;5d}</span><span class="ss">] [</span><span class="sc">{</span>n<span class="sc">:05d}</span><span class="ss">]"</span>)</span>
-<span id="cb3-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="st">'run'</span><span class="sc">:&lt;6}{</span><span class="st">'stress'</span><span class="sc">:&gt;10}</span><span class="ss">"</span>)</span>
-<span id="cb3-5"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="st">'R001'</span><span class="sc">:&lt;6}{</span>sigma<span class="sc">:&gt;10.1f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>287.5 MPa | 1.23 | 2.875e+02 | 123%
-[    7] [7    ] [00007]
-run       stress
-R001       287.5</code></pre>
-</div>
-</div>
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th>Spec</th>
-<th>Meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>.2f</code></td>
-<td>2 decimals</td>
-</tr>
-<tr class="even">
-<td><code>.3e</code></td>
-<td>scientific</td>
-</tr>
-<tr class="odd">
-<td><code>.0%</code></td>
-<td>percent</td>
-</tr>
-<tr class="even">
-<td><code>&gt;10</code> / <code>&lt;6</code></td>
-<td>width 10 right / 6 left aligned</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="debug-output-in-one-go" class="slide level2">
-<h2>Debug output in one go</h2>
-<div id="ff686bc0" class="cell" data-execution_count="3">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-hidden="true" tabindex="-1"></a>F, t <span class="op">=</span> <span class="dv">1500</span>, <span class="dv">12</span></span>
-<span id="cb5-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>F<span class="op">=</span><span class="sc">}</span><span class="ss">, </span><span class="sc">{</span>t<span class="op">=</span><span class="sc">}</span><span class="ss">, </span><span class="sc">{</span>bending_stress(F, t)<span class="op">=</span><span class="sc">:.1f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>F=1500, t=12, bending_stress(F, t)=234.4</code></pre>
-</div>
-</div>
-<ul>
-<li><code>{name=}</code> prints the name and the value — quick checks while developing</li>
-</ul>
-</section></section>
-<section>
-<section id="errors" class="title-slide slide level1 divider center">
-<h1>Errors</h1>
-
-</section>
-<section id="errors-are-normal" class="slide level2">
-<h2>Errors are normal</h2>
-<div id="cfc164e9" class="cell" data-execution_count="4">
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-hidden="true" tabindex="-1"></a>loads <span class="op">=</span> [<span class="dv">500</span>, <span class="dv">1000</span>, <span class="dv">1500</span>]</span>
-<span id="cb7-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(loads[<span class="dv">3</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<section id="errors-are-normal-помилка" class="slide level2">
+<h2>Errors are normal <span class="ua">помилка</span></h2>
+<div id="57b2285e" class="cell" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>loads <span class="op">=</span> [<span class="dv">500</span>, <span class="dv">750</span>, <span class="dv">1000</span>]</span>
+<span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(loads[<span class="dv">3</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-error">
 <div class="ansi-escaped-output">
 <pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
 <span class="ansi-red-fg">IndexError</span>                                Traceback (most recent call last)
-<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[4]</span><span class="ansi-green-fg">, line 2</span>
-<span class="ansi-green-fg">      1</span> loads = [<span class="ansi-green-fg">500</span>, <span class="ansi-green-fg">1000</span>, <span class="ansi-green-fg">1500</span>]
+<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[2]</span><span class="ansi-green-fg">, line 2</span>
+<span class="ansi-green-fg">      1</span> loads = [<span class="ansi-green-fg">500</span>, <span class="ansi-green-fg">750</span>, <span class="ansi-green-fg">1000</span>]
 <span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">2</span> print(loads[<span class="ansi-green-fg">3</span>])
 
 <span class="ansi-red-fg">IndexError</span>: list index out of range</pre>
 </div>
 </div>
 </div>
-<p>How to read a <strong>traceback</strong>:</p>
+<p>How to read it (errors are normal: the message is there to help):</p>
 <ol type="1">
-<li>go to the <strong>last line</strong>: the error type and message</li>
-<li>look one line up: where it happened</li>
-<li>ask: what value did Python have at that moment?</li>
+<li>the <strong>last line</strong>: the type of error and a short explanation</li>
+<li>the line with the arrow <code>----&gt;</code>: where it happened</li>
+<li>fix <strong>one</strong> thing, run again</li>
 </ol>
 </section>
-<section id="a-traceback-through-functions" class="slide level2 smaller">
-<h2>A traceback through functions</h2>
-<div id="2860ab7b" class="cell" data-execution_count="5">
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> safety_factor(F, t):</span>
-<span id="cb8-2"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">355</span> <span class="op">/</span> bending_stress(F, t)</span>
-<span id="cb8-3"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-4"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> report(run):</span>
-<span id="cb8-5"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="ss">f"</span><span class="sc">{</span>run[<span class="st">'run_id'</span>]<span class="sc">}</span><span class="ss">: SF </span><span class="sc">{</span>safety_factor(run[<span class="st">'load_N'</span>], run[<span class="st">'t_mm'</span>])<span class="sc">:.2f}</span><span class="ss">"</span></span>
-<span id="cb8-6"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-7"><a aria-hidden="true" tabindex="-1"></a>report({<span class="st">"run_id"</span>: <span class="st">"R001"</span>, <span class="st">"load_N"</span>: <span class="dv">1500</span>, <span class="st">"thickness_mm"</span>: <span class="dv">12</span>})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<section id="before-the-code-runs-syntaxerror-indentationerror" class="slide level2">
+<h2>Before the code runs: <code>SyntaxError</code>, <code>IndentationError</code></h2>
+<div id="e8bc2c3e" class="cell" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a>sf <span class="op">=</span> <span class="fl">1.2</span></span>
+<span id="cb4-2"><a aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> sf <span class="op">&lt;</span> <span class="fl">1.5</span></span>
+<span id="cb4-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"too low"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-error">
 <div class="ansi-escaped-output">
-<pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
-<span class="ansi-red-fg">KeyError</span>                                  Traceback (most recent call last)
-<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[5]</span><span class="ansi-green-fg">, line 7</span>
-<span class="ansi-green-fg">      3</span> 
-<span class="ansi-green-fg">      4</span> <span style="font-weight:bold;color:rgb(0,135,0)">def</span> report(run):
-<span class="ansi-green-fg">      5</span>     <span style="font-weight:bold;color:rgb(0,135,0)">return</span> f"{run[<span class="ansi-yellow-fg">'run_id'</span>]}: SF {safety_factor(run[<span class="ansi-yellow-fg">'load_N'</span>], run[<span class="ansi-yellow-fg">'t_mm'</span>]):.2f}"
-<span class="ansi-green-fg">      6</span> 
-<span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">7</span> report({<span class="ansi-yellow-fg">"run_id"</span>: <span class="ansi-yellow-fg">"R001"</span>, <span class="ansi-yellow-fg">"load_N"</span>: <span class="ansi-green-fg">1500</span>, <span class="ansi-yellow-fg">"thickness_mm"</span>: <span class="ansi-green-fg">12</span>})
-
-<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[5]</span><span class="ansi-green-fg">, line 5</span>, in <span class="ansi-cyan-fg">report</span><span class="ansi-blue-fg">(run)</span>
-<span class="ansi-green-fg">      4</span> <span style="font-weight:bold;color:rgb(0,135,0)">def</span> report(run):
-<span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">5</span>     <span style="font-weight:bold;color:rgb(0,135,0)">return</span> f"{run[<span class="ansi-yellow-fg">'run_id'</span>]}: SF {safety_factor(run[<span class="ansi-yellow-fg">'load_N'</span>], run[<span class="ansi-yellow-fg">'t_mm'</span>]):.2f}"
-
-<span class="ansi-red-fg">KeyError</span>: 't_mm'</pre>
+<pre>  <span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[3]</span><span class="ansi-green-fg">, line 2</span>
+<span class="ansi-red-fg">    </span><span class="ansi-red-fg">if sf &lt; 1.5</span>
+               ^
+<span class="ansi-red-fg">SyntaxError</span><span class="ansi-red-fg">:</span> expected ':'
+</pre>
+</div>
+</div>
+</div>
+<div id="66fc4c1a" class="cell" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> [<span class="dv">8</span>, <span class="dv">10</span>]:</span>
+<span id="cb5-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(t)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-error">
+<div class="ansi-escaped-output">
+<pre>  <span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[4]</span><span class="ansi-green-fg">, line 2</span>
+<span class="ansi-red-fg">    </span><span class="ansi-red-fg">print(t)</span>
+    ^
+<span class="ansi-red-fg">IndentationError</span><span class="ansi-red-fg">:</span> expected an indented block after 'for' statement on line 1
+</pre>
 </div>
 </div>
 </div>
 <ul>
-<li>read from the bottom: <code>KeyError: 't_mm'</code> in <code>report</code> — the key is called <code>thickness_mm</code></li>
+<li>Python cannot even read the code: a missing <code>:</code>, bracket or quote, or missing indentation</li>
+<li>the <code>^</code> marks the place where Python got confused; the mistake is often just <strong>before</strong> it</li>
 </ul>
 </section>
-<section id="the-errors-you-will-see-most" class="slide level2">
+<section id="nameerror-the-name-does-not-exist" class="slide level2">
+<h2><code>NameError</code>: the name does not exist</h2>
+<div id="5f55f651" class="cell" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a>stress_MPa <span class="op">=</span> <span class="fl">234.4</span></span>
+<span id="cb6-2"><a aria-hidden="true" tabindex="-1"></a>sf <span class="op">=</span> <span class="dv">355</span> <span class="op">/</span> stres_MPa</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-error">
+<div class="ansi-escaped-output">
+<pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
+<span class="ansi-red-fg">NameError</span>                                 Traceback (most recent call last)
+<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[5]</span><span class="ansi-green-fg">, line 2</span>
+<span class="ansi-green-fg">      1</span> stress_MPa = <span class="ansi-green-fg">234.4</span>
+<span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">2</span> sf = <span class="ansi-green-fg">355</span> / stres_MPa
+
+<span class="ansi-red-fg">NameError</span>: name 'stres_MPa' is not defined</pre>
+</div>
+</div>
+</div>
+<p>Two usual reasons:</p>
+<ul>
+<li>a <strong>typo</strong>: <code>stres_MPa</code> instead of <code>stress_MPa</code></li>
+<li>in Colab: the cell that creates the variable was <strong>not run</strong> (or Colab was restarted)</li>
+</ul>
+<div class="tip">
+<p>After a restart: <em>Runtime → Run all</em> (Ctrl + F9) runs every cell from the top.</p>
+</div>
+</section>
+<section id="typeerror-the-wrong-type" class="slide level2">
+<h2><code>TypeError</code>: the wrong type</h2>
+<div id="9627c2b7" class="cell" data-execution_count="6">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> <span class="dv">12</span></span>
+<span id="cb7-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Thickness: "</span> <span class="op">+</span> t <span class="op">+</span> <span class="st">" mm"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-error">
+<div class="ansi-escaped-output">
+<pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
+<span class="ansi-red-fg">TypeError</span>                                 Traceback (most recent call last)
+<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[6]</span><span class="ansi-green-fg">, line 2</span>
+<span class="ansi-green-fg">      1</span> t = <span class="ansi-green-fg">12</span>
+<span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">2</span> print(<span class="ansi-yellow-fg">"Thickness: "</span> + t + <span class="ansi-yellow-fg">" mm"</span>)
+
+<span class="ansi-red-fg">TypeError</span>: can only concatenate str (not "int") to str</pre>
+</div>
+</div>
+</div>
+<ul>
+<li><code>+</code> joins a <code>str</code> with a <code>str</code>, or adds numbers, but cannot mix them</li>
+<li>fix: an f-string <code>f"Thickness: {t} mm"</code>, or <code>str(t)</code></li>
+</ul>
+<div class="mistake">
+<p>No error, but a wrong result: <code>"12" * 2</code> gives <code>"1212"</code>, not <code>24</code>. Values read from text are <code>str</code>: convert with <code>int()</code> or <code>float()</code> first.</p>
+</div>
+</section>
+<section id="valueerror-keyerror-indexerror" class="slide level2">
+<h2><code>ValueError</code>, <code>KeyError</code>, <code>IndexError</code></h2>
+<div id="6414d7c1" class="cell" data-execution_count="7">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">float</span>(<span class="st">"1,5"</span>)              <span class="co"># a comma: Python wants a dot</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-error">
+<div class="ansi-escaped-output">
+<pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
+<span class="ansi-red-fg">ValueError</span>                                Traceback (most recent call last)
+<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[7]</span><span class="ansi-green-fg">, line 1</span>
+<span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">1</span> float(<span class="ansi-yellow-fg">"1,5"</span>)              <span style="font-style:italic;color:rgb(95,135,135)"># a comma: Python wants a dot</span>
+
+<span class="ansi-red-fg">ValueError</span>: could not convert string to float: '1,5'</pre>
+</div>
+</div>
+</div>
+<div id="8f4083fc" class="cell" data-execution_count="8">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a>yield_MPa <span class="op">=</span> {<span class="st">"S235"</span>: <span class="dv">235</span>, <span class="st">"S355"</span>: <span class="dv">355</span>}</span>
+<span id="cb9-2"><a aria-hidden="true" tabindex="-1"></a>yield_MPa[<span class="st">"s355"</span>]         <span class="co"># keys are case-sensitive</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-error">
+<div class="ansi-escaped-output">
+<pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
+<span class="ansi-red-fg">KeyError</span>                                  Traceback (most recent call last)
+<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[8]</span><span class="ansi-green-fg">, line 2</span>
+<span class="ansi-green-fg">      1</span> yield_MPa = {<span class="ansi-yellow-fg">"S235"</span>: <span class="ansi-green-fg">235</span>, <span class="ansi-yellow-fg">"S355"</span>: <span class="ansi-green-fg">355</span>}
+<span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">2</span> yield_MPa[<span class="ansi-yellow-fg">"s355"</span>]         <span style="font-style:italic;color:rgb(95,135,135)"># keys are case-sensitive</span>
+
+<span class="ansi-red-fg">KeyError</span>: 's355'</pre>
+</div>
+</div>
+</div>
+<ul>
+<li><code>IndexError</code>: a list position that does not exist (<code>loads[3]</code> in a list of three)</li>
+</ul>
+</section>
+<section id="the-errors-you-will-see-most" class="slide level2 smaller">
 <h2>The errors you will see most</h2>
 <table class="caption-top">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>Error</th>
 <th>Usual reason</th>
+<th>What to do</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>SyntaxError</code></td>
 <td>missing <code>:</code>, bracket or quote</td>
+<td>look just before the <code>^</code></td>
 </tr>
 <tr class="even">
 <td><code>IndentationError</code></td>
-<td>wrong spaces at the start of a line</td>
+<td>missing or extra spaces</td>
+<td>indent the block with 4 spaces</td>
 </tr>
 <tr class="odd">
 <td><code>NameError</code></td>
-<td>a typo in a name, or the variable was never created (cell not run?)</td>
+<td>typo, or the cell was not run</td>
+<td>check the spelling; <em>Run all</em></td>
 </tr>
 <tr class="even">
 <td><code>TypeError</code></td>
-<td>wrong type, e.g.&nbsp;<code>"12" + 3</code></td>
+<td>mixing <code>str</code> and numbers</td>
+<td><code>int()</code>, <code>float()</code>, f-string</td>
 </tr>
 <tr class="odd">
-<td><code>IndexError</code></td>
-<td>list position that does not exist</td>
+<td><code>ValueError</code></td>
+<td>the text cannot be a number</td>
+<td><code>.replace(",", ".")</code></td>
 </tr>
 <tr class="even">
 <td><code>KeyError</code></td>
-<td>dictionary key that does not exist</td>
+<td>the key is not in the dictionary</td>
+<td>check the spelling, <code>in</code></td>
 </tr>
 <tr class="odd">
-<td><code>ZeroDivisionError</code></td>
-<td>dividing by zero</td>
+<td><code>IndexError</code></td>
+<td>the position is not in the list</td>
+<td><code>len()</code>; the last one is <code>[-1]</code></td>
 </tr>
 <tr class="even">
-<td><code>ValueError</code></td>
-<td>right type, wrong value, e.g.&nbsp;<code>float("abc")</code></td>
-</tr>
-<tr class="odd">
-<td><code>FileNotFoundError</code></td>
-<td>wrong path or wrong working folder</td>
+<td><code>ZeroDivisionError</code></td>
+<td>dividing by zero</td>
+<td>check with <code>if</code> before dividing</td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="debugging-tools-you-already-have" class="slide level2 smaller">
-<h2>Debugging tools you already have</h2>
-<div id="eafad2cc" class="cell" data-execution_count="6">
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> safety_factor(F, t):</span>
-<span id="cb9-2"><a aria-hidden="true" tabindex="-1"></a>    s <span class="op">=</span> bending_stress(F, t)</span>
-<span id="cb9-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"DEBUG stress ="</span>, s)          <span class="co"># look inside</span></span>
-<span id="cb9-4"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">355</span> <span class="op">/</span> s</span>
-<span id="cb9-5"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-6"><a aria-hidden="true" tabindex="-1"></a>safety_factor(<span class="dv">1500</span>, <span class="dv">12</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>DEBUG stress = 234.375</code></pre>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="6">
-<pre><code>1.5146666666666666</code></pre>
-</div>
-</div>
-<ul>
-<li><code>print()</code> intermediate values; <code>type(x)</code> when in doubt</li>
-<li>test with simple numbers you can check by hand</li>
-<li><code>assert</code> — stop if something is not as expected:</li>
-</ul>
-<div id="84ce3d29" class="cell" data-execution_count="7">
-<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> <span class="op">-</span><span class="dv">12</span></span>
-<span id="cb12-2"><a aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> t <span class="op">&gt;</span> <span class="dv">0</span>, <span class="ss">f"thickness must be positive, got </span><span class="sc">{</span>t<span class="sc">}</span><span class="ss">"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-error">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
-<span class="ansi-red-fg">AssertionError</span>                            Traceback (most recent call last)
-<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[7]</span><span class="ansi-green-fg">, line 2</span>
-<span class="ansi-green-fg">      1</span> t = -<span class="ansi-green-fg">12</span>
-<span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">2</span> <span style="font-weight:bold;color:rgb(0,135,0)">assert</span> t &gt; <span class="ansi-green-fg">0</span>, f"thickness must be positive, got {t}"
-
-<span class="ansi-red-fg">AssertionError</span>: thickness must be positive, got -12</pre>
-</div>
-</div>
-</div>
-</section>
-<section id="handling-expected-problems-try-except" class="slide level2">
-<h2>Handling expected problems: <code>try</code> / <code>except</code></h2>
-<div id="e5fe213b" class="cell" data-execution_count="8">
-<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a aria-hidden="true" tabindex="-1"></a>values <span class="op">=</span> [<span class="st">"12.5"</span>, <span class="st">"13"</span>, <span class="st">"n/a"</span>, <span class="st">"11.8"</span>]</span>
-<span id="cb13-2"><a aria-hidden="true" tabindex="-1"></a>clean <span class="op">=</span> []</span>
-<span id="cb13-3"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> v <span class="kw">in</span> values:</span>
-<span id="cb13-4"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
-<span id="cb13-5"><a aria-hidden="true" tabindex="-1"></a>        clean.append(<span class="bu">float</span>(v))</span>
-<span id="cb13-6"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> <span class="pp">ValueError</span>:</span>
-<span id="cb13-7"><a aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"skipped bad value: </span><span class="sc">{</span>v<span class="sc">!r}</span><span class="ss">"</span>)</span>
-<span id="cb13-8"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(clean)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>skipped bad value: 'n/a'
-[12.5, 13.0, 11.8]</code></pre>
-</div>
-</div>
-<div class="muted">
-<p>Catch only errors you expect and know how to handle. Never hide all errors with a bare <code>except:</code>.</p>
-</div>
-</section>
-<section id="else-and-finally" class="slide level2">
-<h2><code>else</code> and <code>finally</code></h2>
-<div id="2f777ead" class="cell" data-execution_count="9">
-<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> parse_load(text):</span>
-<span id="cb15-2"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
-<span id="cb15-3"><a aria-hidden="true" tabindex="-1"></a>        value <span class="op">=</span> <span class="bu">float</span>(text.replace(<span class="st">","</span>, <span class="st">"."</span>))</span>
-<span id="cb15-4"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> <span class="pp">ValueError</span>:</span>
-<span id="cb15-5"><a aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f"cannot read load from </span><span class="sc">{</span>text<span class="sc">!r}</span><span class="ss">"</span>) <span class="im">from</span> <span class="va">None</span></span>
-<span id="cb15-6"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
-<span id="cb15-7"><a aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> value</span>
-<span id="cb15-8"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-9"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(parse_load(<span class="st">"1,5"</span>), parse_load(<span class="st">"2000"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>1.5 2000.0</code></pre>
-</div>
-</div>
-<ul>
-<li><code>else</code> runs when nothing went wrong; <code>finally</code> runs always (e.g.&nbsp;closing a connection)</li>
-<li>re-raise with a <strong>clearer message</strong> rather than silently returning <code>None</code></li>
-</ul>
-</section></section>
-<section>
-<section id="objects-attributes-methods" class="title-slide slide level1 divider center">
-<h1>Objects, attributes, methods</h1>
-
-</section>
-<section id="everything-is-an-object" class="slide level2">
-<h2>Everything is an object</h2>
-<div id="d1ffad51" class="cell" data-execution_count="10">
-<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a aria-hidden="true" tabindex="-1"></a>material <span class="op">=</span> <span class="st">"  S355 steel "</span></span>
-<span id="cb17-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(material.strip().upper())          <span class="co"># methods: functions attached to the value</span></span>
-<span id="cb17-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(material.count(<span class="st">"s"</span>), material.split())</span>
-<span id="cb17-4"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-5"><a aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> <span class="dv">3</span> <span class="op">+</span> <span class="ot">4j</span></span>
-<span id="cb17-6"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(z.real, z.imag, <span class="bu">abs</span>(z))            <span class="co"># attributes: values attached to the object</span></span>
-<span id="cb17-7"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-8"><a aria-hidden="true" tabindex="-1"></a>loads <span class="op">=</span> [<span class="dv">1500</span>, <span class="dv">500</span>, <span class="dv">1000</span>]</span>
-<span id="cb17-9"><a aria-hidden="true" tabindex="-1"></a>loads.sort()</span>
-<span id="cb17-10"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(loads)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>S355 STEEL
-1 ['S355', 'steel']
-3.0 4.0 5.0
-[500, 1000, 1500]</code></pre>
-</div>
-</div>
-<ul>
-<li><code>obj.method(...)</code> does something with the object; <code>obj.attribute</code> is data stored in it</li>
-<li><code>dir(obj)</code> lists what is available; <code>help(obj.method)</code> explains it</li>
-<li>pandas DataFrames work the same way: <code>df.shape</code>, <code>df.describe()</code></li>
-</ul>
-</section></section>
-<section>
-<section id="files-and-paths" class="title-slide slide level1 divider center">
-<h1>Files and paths</h1>
-
-</section>
-<section id="paths-with-pathlib" class="slide level2">
-<h2>Paths with <code>pathlib</code></h2>
-<div id="37183dfe" class="cell" data-execution_count="11">
-<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
-<span id="cb19-2"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-3"><a aria-hidden="true" tabindex="-1"></a>data_dir <span class="op">=</span> Path(<span class="st">"data"</span>)</span>
-<span id="cb19-4"><a aria-hidden="true" tabindex="-1"></a>csv_path <span class="op">=</span> data_dir <span class="op">/</span> <span class="st">"bracket.csv"</span>        <span class="co"># joins with the right separator</span></span>
-<span id="cb19-5"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(csv_path, csv_path.exists(), csv_path.suffix)</span>
-<span id="cb19-6"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">sorted</span>(p.name <span class="cf">for</span> p <span class="kw">in</span> data_dir.glob(<span class="st">"*.csv"</span>)))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>data/bracket.csv True .csv
-['bracket.csv', 'bracket_loadcases.csv', 'bracket_raw.csv', 'materials.csv']</code></pre>
-</div>
-</div>
-<ul>
-<li><code>/</code> joins path parts — works on Windows and macOS alike</li>
-<li>use <strong>relative</strong> paths (<code>data/bracket.csv</code>), not <code>C:\Users\Name\...</code> — others can run your code</li>
-</ul>
-</section>
-<section id="writing-and-reading-a-text-file" class="slide level2">
-<h2>Writing and reading a text file</h2>
-<div id="b5993848" class="cell" data-execution_count="12">
-<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"results.txt"</span>, <span class="st">"w"</span>) <span class="im">as</span> f:</span>
-<span id="cb21-2"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> t <span class="kw">in</span> [<span class="dv">10</span>, <span class="dv">12</span>, <span class="dv">14</span>]:</span>
-<span id="cb21-3"><a aria-hidden="true" tabindex="-1"></a>        f.write(<span class="ss">f"</span><span class="sc">{</span>t<span class="sc">}</span><span class="ss">,</span><span class="sc">{</span>bending_stress(<span class="dv">1500</span>, t)<span class="sc">:.1f}</span><span class="ch">\n</span><span class="ss">"</span>)</span>
-<span id="cb21-4"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-5"><a aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"results.txt"</span>) <span class="im">as</span> f:</span>
-<span id="cb21-6"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> line <span class="kw">in</span> f:</span>
-<span id="cb21-7"><a aria-hidden="true" tabindex="-1"></a>        t, s <span class="op">=</span> line.strip().split(<span class="st">","</span>)</span>
-<span id="cb21-8"><a aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="bu">float</span>(t), <span class="bu">float</span>(s))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>10.0 337.5
-12.0 234.4
-14.0 172.2</code></pre>
-</div>
-</div>
-<ul>
-<li><code>with open(...) as f:</code> closes the file automatically</li>
-<li><code>"w"</code> write (overwrites), <code>"a"</code> append, default <code>"r"</code> read</li>
-<li>each line is a <strong>string</strong>: <code>.strip()</code>, <code>.split(",")</code>, then convert</li>
-</ul>
-</section>
-<section id="csv-with-the-standard-library" class="slide level2">
-<h2>CSV with the standard library</h2>
-<div id="2ffd38ee" class="cell" data-execution_count="13">
-<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
-<span id="cb23-2"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-3"><a aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"data/bracket.csv"</span>, newline<span class="op">=</span><span class="st">""</span>) <span class="im">as</span> f:</span>
-<span id="cb23-4"><a aria-hidden="true" tabindex="-1"></a>    reader <span class="op">=</span> csv.DictReader(f)</span>
-<span id="cb23-5"><a aria-hidden="true" tabindex="-1"></a>    first <span class="op">=</span> <span class="bu">next</span>(reader)</span>
-<span id="cb23-6"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>({k: first[k] <span class="cf">for</span> k <span class="kw">in</span> [<span class="st">"run_id"</span>, <span class="st">"thickness_mm"</span>, <span class="st">"load_N"</span>]})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>{'run_id': 'R001', 'thickness_mm': '17.3', 'load_N': '1537.0'}</code></pre>
-</div>
-</div>
-<ul>
-<li>each row becomes a dictionary — but all values are <strong>strings</strong></li>
-<li>from Session 9 we let pandas do this work</li>
-</ul>
-</section></section>
-<section>
-<section id="modules-and-packages" class="title-slide slide level1 divider center">
-<h1>Modules and packages</h1>
-
-</section>
-<section id="import-use-code-written-by-others" class="slide level2">
-<h2><code>import</code>: use code written by others</h2>
-<div id="24b4915d" class="cell" data-execution_count="14">
-<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
-<span id="cb25-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(math.pi, math.sqrt(<span class="dv">2</span>), math.radians(<span class="dv">30</span>))</span>
-<span id="cb25-3"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-4"><a aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> sin, cos</span>
-<span id="cb25-5"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(sin(math.pi <span class="op">/</span> <span class="dv">6</span>), <span class="dv">3</span>))</span>
-<span id="cb25-6"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-7"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statistics <span class="im">as</span> st</span>
-<span id="cb25-8"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(st.mean([<span class="fl">1.2</span>, <span class="fl">1.5</span>, <span class="fl">1.9</span>]), st.stdev([<span class="fl">1.2</span>, <span class="fl">1.5</span>, <span class="fl">1.9</span>]))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>3.141592653589793 1.4142135623730951 0.5235987755982988
-0.5
-1.5333333333333332 0.3511884584284246</code></pre>
-</div>
-</div>
-<ul>
-<li><strong>module</strong> = one <code>.py</code> file; <strong>package</strong> = a folder of modules (e.g.&nbsp;<code>pandas</code>)</li>
-<li><strong>standard library</strong> — comes with Python (<code>math</code>, <code>statistics</code>, <code>pathlib</code>, <code>csv</code>, <code>json</code>, <code>datetime</code>, …)</li>
-<li>other packages (NumPy, pandas) are installed separately — Session 5</li>
-</ul>
-</section>
-<section id="your-own-module" class="slide level2">
-<h2>Your own module</h2>
-<p>Save the functions in a file <code>bracket.py</code>:</p>
-<div class="sourceCode" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a aria-hidden="true" tabindex="-1"></a><span class="co"># bracket.py</span></span>
-<span id="cb27-2"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> bending_stress(F, t, L<span class="op">=</span><span class="dv">150</span>, b<span class="op">=</span><span class="dv">40</span>):</span>
-<span id="cb27-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">6</span> <span class="op">*</span> F <span class="op">*</span> L <span class="op">/</span> (b <span class="op">*</span> t <span class="op">**</span> <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>Then, in a notebook or another script in the same folder:</p>
-<div class="sourceCode" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">from</span> bracket <span class="im">import</span> bending_stress</span>
-<span id="cb28-2"><a aria-hidden="true" tabindex="-1"></a>bending_stress(<span class="dv">1500</span>, <span class="dv">12</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="tip">
-<p>Once a formula is checked, put it in a module. Every notebook then uses the same, tested version.</p>
-</div>
-</section>
-<section id="good-habits" class="slide level2">
-<h2>Good habits</h2>
-<ul>
-<li>meaningful names: <code>stress_MPa</code>, not <code>x2</code></li>
-<li>one function = one job; docstring with units</li>
-<li>comments explain <strong>why</strong>, the code shows <strong>what</strong></li>
-<li>run the notebook top to bottom (<em>Runtime → Restart and run all</em>) before you trust it</li>
-<li>style guide: PEP 8 — 4 spaces, <code>snake_case</code>, lines not too long</li>
-</ul>
-</section>
-<section id="practice-30-min" class="slide level2">
-<h2>Practice <span class="time">30 min</span></h2>
+<section id="your-turn-15-min" class="slide level2">
+<h2>Your turn <span class="time">15 min</span></h2>
 <div class="exercise">
 <p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session04-working-with-code.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
-<ol type="1">
-<li>Write five runs (<code>run_id</code>, <code>thickness_mm</code>, <code>load_N</code>, <code>stress_MPa</code>) to <code>runs.csv</code> (header line + one line per run).</li>
-<li>Read the file back, convert the numbers and compute the mean stress with <code>statistics.mean</code>.</li>
-<li>Add one broken line (<code>R099,abc,1500</code>) to the file and make your reader skip it with <code>try</code> / <code>except</code>, printing a warning with the line number.</li>
-<li>Print a neat aligned report table with f-strings.</li>
-<li>Move your functions into <code>bracket.py</code> and import them.</li>
-</ol>
+<p><strong>Part 1 — fix the code</strong>: steps 1–10. Every cell has <strong>one</strong> mistake. Run it, read the last line of the error, fix it.</p>
+</div>
+</section></section>
+<section>
+<section id="printing-numbers-nicely" class="title-slide slide level1 divider center">
+<h1>Printing numbers nicely</h1>
+
+</section>
+<section id="f-strings-with-decimals" class="slide level2">
+<h2>f-strings with decimals</h2>
+<div id="42ccad4d" class="cell" data-execution_count="9">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-hidden="true" tabindex="-1"></a>sigma <span class="op">=</span> <span class="fl">234.375</span></span>
+<span id="cb10-2"><a aria-hidden="true" tabindex="-1"></a>sf <span class="op">=</span> <span class="dv">355</span> <span class="op">/</span> sigma</span>
+<span id="cb10-3"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sigma, sf)                        <span class="co"># all the digits</span></span>
+<span id="cb10-5"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"stress = </span><span class="sc">{</span>sigma<span class="sc">:.1f}</span><span class="ss"> MPa"</span>)      <span class="co"># 1 decimal</span></span>
+<span id="cb10-6"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"SF = </span><span class="sc">{</span>sf<span class="sc">:.2f}</span><span class="ss">"</span>)                 <span class="co"># 2 decimals</span></span>
+<span id="cb10-7"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"load = </span><span class="sc">{</span><span class="dv">1500</span> <span class="op">/</span> <span class="dv">1000</span><span class="sc">:.1f}</span><span class="ss"> kN"</span>)   <span class="co"># a calculation inside { }</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>234.375 1.5146666666666666
+stress = 234.4 MPa
+SF = 1.51
+load = 1.5 kN</code></pre>
+</div>
+</div>
+<ul>
+<li><code>{value:.1f}</code>: a number with <strong>1</strong> decimal; <code>.2f</code> two, <code>.0f</code> none</li>
+<li>the number itself does not change, only how it is printed</li>
+</ul>
+</section>
+<section id="a-report-line-in-a-loop" class="slide level2">
+<h2>A report line in a loop</h2>
+<div id="8d7ee193" class="cell" data-execution_count="10">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> [<span class="dv">8</span>, <span class="dv">10</span>, <span class="dv">12</span>, <span class="dv">16</span>]:</span>
+<span id="cb12-2"><a aria-hidden="true" tabindex="-1"></a>    sigma <span class="op">=</span> <span class="dv">6</span> <span class="op">*</span> <span class="dv">1500</span> <span class="op">*</span> <span class="dv">150</span> <span class="op">/</span> (<span class="dv">40</span> <span class="op">*</span> t <span class="op">**</span> <span class="dv">2</span>)</span>
+<span id="cb12-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"t = </span><span class="sc">{</span>t<span class="sc">}</span><span class="ss"> mm: stress </span><span class="sc">{</span>sigma<span class="sc">:.1f}</span><span class="ss"> MPa, SF </span><span class="sc">{</span><span class="dv">355</span> <span class="op">/</span> sigma<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>t = 8 mm: stress 527.3 MPa, SF 0.67
+t = 10 mm: stress 337.5 MPa, SF 1.05
+t = 12 mm: stress 234.4 MPa, SF 1.51
+t = 16 mm: stress 131.8 MPa, SF 2.69</code></pre>
+</div>
+</div>
+<div class="tip">
+<p>Always print the <strong>unit</strong> next to the number. “234.4” alone means nothing in a report.</p>
+</div>
+</section></section>
+<section>
+<section id="using-ready-made-code-import" class="title-slide slide level1 divider center">
+<h1>Using ready-made code: <code>import</code></h1>
+
+</section>
+<section id="import-math-модуль" class="slide level2">
+<h2><code>import math</code> <span class="ua">модуль</span></h2>
+<div id="1e60cada" class="cell" data-execution_count="11">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
+<span id="cb14-2"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(math.sqrt(<span class="dv">144</span>))       <span class="co"># square root</span></span>
+<span id="cb14-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(math.pi)</span>
+<span id="cb14-5"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(math.ceil(<span class="fl">13.2</span>))      <span class="co"># round UP: 14</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>12.0
+3.141592653589793
+14</code></pre>
+</div>
+</div>
+<ul>
+<li><code>import</code> loads a <strong>module</strong>: code written by others</li>
+<li><code>math.</code> + Tab in Colab shows everything inside the module</li>
+<li><code>math.ceil</code> is useful in design: a thickness of 13.2 mm needed → choose 14 mm</li>
+</ul>
+</section>
+<section id="you-already-know-the-next-one" class="slide level2">
+<h2>You already know the next one</h2>
+<div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd          <span class="co"># pd: a short name (an alias)</span></span>
+<span id="cb16-2"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a aria-hidden="true" tabindex="-1"></a>pd.DataFrame(runs)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<ul>
+<li><code>import ... as ...</code> gives a module a short name</li>
+<li><code>numpy as np</code>, <code>pandas as pd</code>, <code>matplotlib.pyplot as plt</code>: everybody uses the same short names</li>
+</ul>
+</section>
+<section id="practice-35-min" class="slide level2">
+<h2>Practice <span class="time">35 min</span></h2>
+<div class="exercise">
+<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session04-working-with-code.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
+<p><strong>Part 2 — f-strings</strong> (steps 11–14), <strong>Part 3 — <code>import math</code></strong> (steps 15–16), then <strong>Part 4 — a bracket report</strong>, step by step (steps 17–22).</p>
+<p>Finished early? <strong>Part 5 — extra</strong>: the thickness each failing bracket needs.</p>
 </div>
 </section>
 <section id="summary" class="slide level2">
 <h2>Summary</h2>
 <ul>
-<li>f-strings: <code>:.2f</code>, <code>:.3e</code>, alignment, <code>{x=}</code> for debugging</li>
-<li>read tracebacks from the bottom; most errors are typos or wrong types</li>
-<li><code>try</code> / <code>except</code> only for problems you expect; re-raise with a clear message</li>
-<li>objects have attributes and methods</li>
-<li><code>pathlib</code> and relative paths; <code>with open(...)</code>, lines are strings</li>
-<li><code>import</code> modules; put checked functions in your own <code>.py</code> file</li>
+<li>read an error from the <strong>bottom</strong>: the type, the message, then the line with the arrow</li>
+<li>most errors are a typo, a missing <code>:</code> or indentation, a cell not run, or a <code>str</code> instead of a number</li>
+<li><code>f"{x:.1f} MPa"</code>: a number with 1 decimal and its unit</li>
+<li><code>import math</code> → <code>math.sqrt</code>, <code>math.pi</code>, <code>math.ceil</code>; <code>import pandas as pd</code></li>
 </ul>
-<p><strong>Next session:</strong> your own Python environment and reproducibility <span class="ua">(відтворюваність)</span>.</p>
+<p><strong>Next session:</strong> NumPy: one calculation on a whole array of values.</p>
 </section>
-<section id="practice-at-home-1-h" class="slide level2">
-<h2>Practice at home (~1 h)</h2>
+<section id="practice-at-home-45-min" class="slide level2">
+<h2>Practice at home (~45 min)</h2>
 <ul>
-<li>finish the exercises</li>
-<li>write <code>read_runs(path)</code> that returns a list of dictionaries with numbers converted</li>
-<li>before Session 6: create a free account on <strong>github.com</strong></li>
+<li>finish the notebook; Part 5 if you like</li>
+<li>go back to the Session 1–3 notebooks: any task you skipped?</li>
+<li>when you get an error this week, read the last line <strong>before</strong> you change anything</li>
 </ul>
 
 
@@ -658,7 +542,7 @@ R001       287.5</code></pre>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p>Session 4 · Working with code</p>
+<p>Session 4 · Practice and reading errors</p>
 </div>
 </div></div>
 
