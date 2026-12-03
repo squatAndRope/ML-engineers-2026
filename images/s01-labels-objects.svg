@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" font-family="Source Sans Pro, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#185FA5"/>
+    </marker>
+    <style>
+      .code { font-family: "Source Code Pro", Menlo, Consolas, monospace; }
+      .lab rect { fill: #E6F1FB; stroke: #185FA5; stroke-width: 2; }
+      .lab text { fill: #0C447C; font-size: 17px; text-anchor: middle; }
+      .obj rect { fill: #FFFFFF; stroke: #4B5563; stroke-width: 2; }
+      .obj text { fill: #1E2329; font-size: 15px; text-anchor: middle; }
+      .new { fill: #B4441F; font-weight: 700; }
+      .arr { stroke: #185FA5; stroke-width: 2; fill: none; marker-end: url(#ar); }
+      .head { font-size: 16px; fill: #1E2329; }
+      .num  { fill: #185FA5; }
+      .num-t { fill: #fff; font-size: 15px; font-weight: 700; text-anchor: middle; }
+      .cap { font-size: 16px; fill: #4B5563; text-anchor: middle; }
+      .panel { fill: #F8FAFC; stroke: #D7DEE8; stroke-width: 1.5; }
+    </style>
+  </defs>
+
+  <!-- ===== Row 1: lists (mutable) ===== -->
+  <!-- panel 1 -->
+  <rect class="panel" x="0" y="0" width="300" height="270" rx="10"/>
+  <circle class="num" cx="24" cy="28" r="13"/><text class="num-t" x="24" y="33">1</text>
+  <text class="head code" x="46" y="34">loads_b = loads_a</text>
+  <g class="lab"><rect x="15" y="80" width="100" height="36" rx="6"/><text class="code" x="65" y="104">loads_a</text></g>
+  <g class="lab"><rect x="15" y="168" width="100" height="36" rx="6"/><text class="code" x="65" y="192">loads_b</text></g>
+  <g class="obj"><rect x="140" y="121" width="145" height="42" rx="6"/><text class="code" x="212" y="147">[500, 1000]</text></g>
+  <path class="arr" d="M115,98 C128,98 128,132 138,134"/>
+  <path class="arr" d="M115,186 C128,186 128,152 138,150"/>
+  <text class="cap" x="150" y="245">two labels, <tspan font-weight="700">one</tspan> list</text>
+
+  <!-- panel 2 -->
+  <rect class="panel" x="315" y="0" width="300" height="270" rx="10"/>
+  <circle class="num" cx="339" cy="28" r="13"/><text class="num-t" x="339" y="33">2</text>
+  <text class="head code" x="361" y="34">loads_b.append(9999)</text>
+  <g class="lab"><rect x="330" y="80" width="90" height="36" rx="6"/><text class="code" x="375" y="104">loads_a</text></g>
+  <g class="lab"><rect x="330" y="168" width="90" height="36" rx="6"/><text class="code" x="375" y="192">loads_b</text></g>
+  <g class="obj"><rect x="440" y="121" width="168" height="42" rx="6"/><text class="code" x="524" y="147">[500, 1000, <tspan class="new">9999</tspan>]</text></g>
+  <path class="arr" d="M420,98 C432,98 430,132 438,134"/>
+  <path class="arr" d="M420,186 C432,186 430,152 438,150"/>
+  <text class="cap" x="465" y="235">the list itself changed —</text>
+  <text class="cap" x="465" y="256"><tspan class="code">loads_a</tspan> sees it too</text>
+
+  <!-- panel 3 -->
+  <rect class="panel" x="630" y="0" width="370" height="270" rx="10"/>
+  <circle class="num" cx="654" cy="28" r="13"/><text class="num-t" x="654" y="33">3</text>
+  <text class="head code" x="676" y="34">loads_c = loads_a.copy()</text>
+  <text class="head code" x="676" y="56">loads_c.append(1)</text>
+  <g class="lab"><rect x="645" y="80" width="100" height="36" rx="6"/><text class="code" x="695" y="104">loads_a</text></g>
+  <g class="lab"><rect x="645" y="168" width="100" height="36" rx="6"/><text class="code" x="695" y="192">loads_c</text></g>
+  <g class="obj"><rect x="770" y="77" width="220" height="42" rx="6"/><text class="code" x="880" y="103">[500, 1000, 9999]</text></g>
+  <g class="obj"><rect x="770" y="165" width="220" height="42" rx="6"/><text class="code" x="880" y="191">[500, 1000, 9999, <tspan class="new">1</tspan>]</text></g>
+  <path class="arr" d="M745,98 L768,98"/>
+  <path class="arr" d="M745,186 L768,186"/>
+  <text class="cap" x="815" y="245">two labels, <tspan font-weight="700">two</tspan> lists</text>
+
+  <!-- ===== Row 2: numbers (immutable) ===== -->
+  <rect x="0" y="295" width="1000" height="245" rx="10" fill="#FFFFFF" stroke="#D7DEE8" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="20" y="328" font-size="18" font-weight="700" fill="#0C447C">Compare: numbers</text>
+
+  <text class="head code" x="40" y="368">a = 5</text>
+  <text class="head code" x="40" y="390">b = a</text>
+  <g class="lab"><rect x="40" y="410" width="70" height="34" rx="6"/><text class="code" x="75" y="433">a</text></g>
+  <g class="lab"><rect x="40" y="474" width="70" height="34" rx="6"/><text class="code" x="75" y="497">b</text></g>
+  <g class="obj"><rect x="160" y="440" width="60" height="40" rx="6"/><text class="code" x="190" y="466">5</text></g>
+  <path class="arr" d="M110,427 C130,427 135,452 158,455"/>
+  <path class="arr" d="M110,491 C130,491 135,468 158,465"/>
+
+  <text x="270" y="466" font-size="30" fill="#9CA3AF">→</text>
+
+  <text class="head code" x="330" y="368">b = 10</text>
+  <g class="lab"><rect x="330" y="410" width="70" height="34" rx="6"/><text class="code" x="365" y="433">a</text></g>
+  <g class="lab"><rect x="330" y="474" width="70" height="34" rx="6"/><text class="code" x="365" y="497">b</text></g>
+  <g class="obj"><rect x="450" y="407" width="60" height="40" rx="6"/><text class="code" x="480" y="433">5</text></g>
+  <g class="obj"><rect x="450" y="471" width="60" height="40" rx="6"/><text class="code" x="480" y="497"><tspan class="new">10</tspan></text></g>
+  <path class="arr" d="M400,427 L448,427"/>
+  <path class="arr" d="M400,491 L448,491"/>
+
+  <g font-size="18" fill="#1E2329">
+    <text x="580" y="380"><tspan class="code" font-size="17">=</tspan> never copies: it only sticks a label on.</text>
+    <text x="580" y="420"><tspan class="code" font-size="17">b = 10</tspan> <tspan font-weight="700">moves the label</tspan> —</text>
+    <text x="580" y="444">the 5 is untouched, so <tspan class="code" font-size="17">a</tspan> is safe.</text>
+    <text x="580" y="484"><tspan class="code" font-size="17">.append()</tspan> <tspan font-weight="700">changes the object</tspan> —</text>
+    <text x="580" y="508">every label on it sees the change.</text>
+  </g>
+</svg>

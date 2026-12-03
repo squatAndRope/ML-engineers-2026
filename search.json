@@ -1512,6 +1512,13 @@
     "text": "Why it matters: two labels, one object\n\nloads_a = [500, 1000]\nloads_b = loads_a           # NOT a copy: a second label on the same list\nloads_b.append(9999)\nprint(loads_a)\n\nloads_c = loads_a.copy()    # a real copy\nloads_c.append(1)\nprint(loads_a, loads_c)\n\n[500, 1000, 9999]\n[500, 1000, 9999] [500, 1000, 9999, 1]\n\n\n\nThis is the source of many “my original data changed by itself” surprises — in pandas too. When you want an independent copy, say so with .copy()."
   },
   {
+    "objectID": "session01-basics.html#what-happened-move-the-label-or-change-the-object-пересунути-мітку-чи-змінити-обєкт",
+    "href": "session01-basics.html#what-happened-move-the-label-or-change-the-object-пересунути-мітку-чи-змінити-обєкт",
+    "title": "Python language basics",
+    "section": "What happened: move the label or change the object? пересунути мітку чи змінити об’єкт?",
+    "text": "What happened: move the label or change the object? пересунути мітку чи змінити об’єкт?"
+  },
+  {
     "objectID": "session01-basics.html#practice-15-min",
     "href": "session01-basics.html#practice-15-min",
     "title": "Python language basics",
