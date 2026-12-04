@@ -1,12 +1,12 @@
 ---
-title: "Reshaping and aggregation"
-subtitle: "Topic 2.6 · Tue 19 Jan 2027 · 1.5 h"
-session: "Session 11"
+title: "Reshaping and combining tables"
+subtitle: "Extra material, outside the session plan · after Session 11"
+session: "Extra"
 module: "Module 2 · Data"
 format:
   revealjs:
     theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module2.scss]
-    footer: "Session 11 · Reshaping and aggregation"
+    footer: "Extra · Reshaping and combining tables"
 ---
 
 ## Today
@@ -217,7 +217,7 @@ After a merge, always compare the number of rows before and after. Unexpected gr
 ## Your turn [30 min]{.time}
 
 ::: {.exercise}
-[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session11-reshaping.ipynb){.colab-btn target="_blank"}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/extra-reshaping.ipynb){.colab-btn target="_blank"}
 
 1. Classify load into 3 classes with `pd.qcut`. For each load class × thickness class:
    number of runs, mean stress, share of runs with SF < 1.5 (one `pivot_table` per statistic).
@@ -236,7 +236,7 @@ After a merge, always compare the number of rows before and after. Unexpected gr
 - `melt` (wide → long) and `pivot` (long → wide)
 - `concat` stacks, `merge` joins by keys; check row counts after every merge
 
-**Next session:** exploratory data analysis [(розвідувальний аналіз даних)]{.ua} — asking the data questions systematically.
+**See also:** Session 11 for `groupby`, `pd.cut`, `crosstab` and `pivot_table` step by step.
 
 ## Practice at home (~1 h)
 

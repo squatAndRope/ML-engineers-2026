@@ -1931,7 +1931,169 @@ S.append(("extra-data-quality", "Data cleaning in one go", [
 ]))
 
 # --------------------------------------------------------------------------- Session 11
-S.append(("session11-reshaping", "Reshaping and aggregation", [
+# groupby in small steps: one number per group, classes with pd.cut, crosstab and pivot_table.
+S.append(("session11-groupby", "groupby: one number per group", [
+    ("md", "**How this notebook works.** Each step has an **example** (just run it: Shift + Enter) "
+           "and a **task** (write 1–3 lines in the empty cell). Compare your result with **✓ Expected**.\n\n"
+           "**Run the setup cell first.** The steps build on each other: run them from the top."),
+    ("code", URL_SETUP + '\n\ndf = pd.read_csv(url)\n\n\ndef verdict(sf):\n    if sf >= 1.5:\n        return "OK"\n'
+             '    else:\n        return "FAIL"\n\n\ndf["verdict"] = df["safety_factor"].apply(verdict)\n'
+             'df["verdict"].value_counts()'),
+
+    # ---------------------------------------------------------------- Part 1: groupby
+    ("md", "## Part 1 — groupby\n\n### Step 1. One number per group\n\n`df.groupby(\"group\")[\"column\"].mean()`: "
+           "split the rows by the group, take the mean of the column in each group."),
+    ("code", 'df.groupby("verdict")["load_N"].mean().round(0)'),
+    ("task", "**Task 1.** The mean `thickness_mm` of the FAIL runs and of the OK runs (1 decimal).\n\n"
+             "✓ Expected: `FAIL 12.7`, `OK 15.5`",
+     "# your code here\n",
+     'df.groupby("verdict")["thickness_mm"].mean().round(1)'),
+
+    ("md", "### Step 2. The same by hand\n\n`groupby` does nothing new: it is the row selection from Session 7, "
+           "for every group at once."),
+    ("task", "**Task 2.** Choose only the FAIL runs and print their mean thickness (1 decimal). "
+             "The same number as in Task 1?\n\n✓ Expected: `12.7`",
+     "# your code here\n",
+     'fail = df[df["verdict"] == "FAIL"]\nprint(fail["thickness_mm"].mean().round(1))'),
+
+    ("md", "### Step 3. Another group column\n\nThe function `size_class` from Session 8: thin below 12 mm."),
+    ("code", 'def size_class(t):\n    if t < 12:\n        return "thin"\n    else:\n        return "thick"\n\n\n'
+             'df["size"] = df["thickness_mm"].apply(size_class)\ndf["size"].value_counts()'),
+    ("task", "**Task 3.** The mean `max_stress_MPa` per `size` (1 decimal).\n\n✓ Expected: `thick 235.8`, `thin 573.1`",
+     "# your code here\n",
+     'df.groupby("size")["max_stress_MPa"].mean().round(1)'),
+
+    ("md", "### Step 4. Several statistics: `.agg`\n\nA **list** of statistic names: `\"count\"`, `\"mean\"`, "
+           "`\"median\"`, `\"min\"`, `\"max\"`, `\"std\"`."),
+    ("code", 'df.groupby("verdict")["load_N"].agg(["count", "mean", "max"]).round(0)'),
+    ("task", "**Task 4.** The `count`, `min` and `max` of `safety_factor` per `size`.\n\n"
+             "✓ Expected: thick `192`, min `0.483`; thin `108`, min `0.246`",
+     "# your code here\n",
+     'df.groupby("size")["safety_factor"].agg(["count", "min", "max"])'),
+
+    ("md", "### Step 5. Several columns\n\nA **list** of columns: two pairs of brackets."),
+    ("task", "**Task 5.** The mean `max_stress_MPa` and `deflection_mm` per `size` (2 decimals).\n\n"
+             "✓ Expected: thick `235.84` and `0.73`; thin `573.11` and `2.96`",
+     "# your code here\n",
+     'df.groupby("size")[["max_stress_MPa", "deflection_mm"]].mean().round(2)'),
+
+    ("md", "### Step 6. The median"),
+    ("task", "**Task 6.** The **median** `deflection_mm` per `verdict`.\n\n✓ Expected: `FAIL 1.759`, `OK 0.391`",
+     "# your code here\n",
+     'df.groupby("verdict")["deflection_mm"].median()'),
+
+    # ---------------------------------------------------------------- Part 2: classes
+    ("md", "## Part 2 — classes from numbers\n\n### Step 7. `pd.cut`\n\n`bins`: the limits (4 limits → 3 classes). "
+           "`labels`: the names. A value **on** a limit goes to the lower class."),
+    ("code", 'df["t_class"] = pd.cut(df["thickness_mm"], bins=[8, 12, 16, 20], labels=["8-12", "12-16", "16-20"])\n'
+             'df[["run_id", "thickness_mm", "t_class"]].head()'),
+    ("task", "**Task 7.** How many runs are in each thickness class? Use `value_counts()` and `.sort_index()` "
+             "(the order of the classes).\n\n✓ Expected: `8-12 110`, `12-16 94`, `16-20 96`",
+     "# your code here\n",
+     'df["t_class"].value_counts().sort_index()'),
+
+    ("md", "### Step 8. `groupby` on classes\n\nWith `pd.cut` classes always write `observed=True` in `groupby`."),
+    ("task", "**Task 8.** The `count`, `mean` and `min` of `safety_factor` per `t_class` (2 decimals).\n\n"
+             "✓ Expected: mean `1.05`, `2.26`, `3.23` — thicker plate, higher safety factor",
+     "# your code here\n",
+     'df.groupby("t_class", observed=True)["safety_factor"].agg(["count", "mean", "min"]).round(2)'),
+
+    ("md", "### Step 9. Load classes"),
+    ("task", "**Task 9.** Make a column `F_class` from `load_N` with the limits `200, 1000, 2000, 3000` and the "
+             "labels `low`, `medium`, `high`. Count the runs per class.\n\n"
+             "✓ Expected: `low 88`, `medium 102`, `high 110`",
+     "# your code here\n",
+     'df["F_class"] = pd.cut(df["load_N"], bins=[200, 1000, 2000, 3000], labels=["low", "medium", "high"])\n'
+     'df["F_class"].value_counts().sort_index()'),
+
+    ("md", "### Step 10. The mean per load class"),
+    ("task", "**Task 10.** The mean `safety_factor` per `F_class` (2 decimals). In which class is it below 1.5?\n\n"
+             "✓ Expected: `low 4.68`, `medium 1.35`, `high 0.81`",
+     "# your code here\n",
+     'df.groupby("F_class", observed=True)["safety_factor"].mean().round(2)'),
+
+    # ---------------------------------------------------------------- Part 3: two groupings
+    ("md", "## Part 3 — two groupings\n\n### Step 11. Counting combinations: `pd.crosstab`\n\n"
+           "Rows × columns; each cell = how many runs."),
+    ("code", 'pd.crosstab(df["t_class"], df["verdict"])'),
+    ("task", "**Task 11.** A crosstab of `F_class` and `verdict`.\n\n"
+             "✓ Expected: `low 7 81`, `medium 65 37`, `high 107 3` (FAIL, OK)",
+     "# your code here\n",
+     'pd.crosstab(df["F_class"], df["verdict"])'),
+
+    ("md", "### Step 12. Shares\n\n`normalize=\"index\"`: each row adds up to 1."),
+    ("task", "**Task 12.** The same crosstab as shares (2 decimals). Which share of the high-load runs fails?\n\n"
+             "✓ Expected: `0.97`",
+     "# your code here\n",
+     'pd.crosstab(df["F_class"], df["verdict"], normalize="index").round(2)'),
+
+    ("md", "### Step 13. How well is the design space covered?\n\nA cell with 2 runs tells you little."),
+    ("task", "**Task 13.** A crosstab of `t_class` and `F_class`. Which cell has the fewest runs?\n\n"
+             "✓ Expected: `16-20` with `medium` load: `24` runs — every cell has at least 24",
+     "# your code here\n",
+     'pd.crosstab(df["t_class"], df["F_class"])'),
+
+    ("md", "### Step 14. `pivot_table`: a mean in each cell"),
+    ("code", 'pd.pivot_table(df, values="max_stress_MPa", index="t_class", columns="verdict",\n'
+             '               aggfunc="mean", observed=True).round(0)'),
+    ("task", "**Task 14.** A pivot table of the mean `safety_factor`, `t_class` as rows, `F_class` as columns "
+             "(2 decimals). Which cells are below 1.5?\n\n"
+             "✓ Expected: `8-12` medium and high; `12-16` medium and high; `16-20` high",
+     "# your code here\n",
+     'pd.pivot_table(df, values="safety_factor", index="t_class", columns="F_class",\n'
+     '               aggfunc="mean", observed=True).round(2)'),
+
+    # ---------------------------------------------------------------- Part 4: investigation
+    ("md", "## Part 4 — which designs are safe? Step by step\n\nThe third input: the weld fillet radius. "
+           "A small radius means a larger stress concentration (Session 8)."),
+    ("task", "**Step 15.** Make `r_class` from `fillet_radius_mm` with the limits `0, 3, 5.5, 8` and the labels "
+             "`small`, `medium`, `large`. Count the runs per class.\n\n"
+             "✓ Expected: `small 82`, `medium 116`, `large 102`",
+     "# your code here\n",
+     'df["r_class"] = pd.cut(df["fillet_radius_mm"], bins=[0, 3, 5.5, 8], labels=["small", "medium", "large"])\n'
+     'df["r_class"].value_counts().sort_index()'),
+    ("task", "**Step 16.** The mean `max_stress_MPa` per `r_class` (1 decimal).\n\n"
+             "✓ Expected: `small 452.1`, `medium 366.7`, `large 270.3`",
+     "# your code here\n",
+     'df.groupby("r_class", observed=True)["max_stress_MPa"].mean().round(1)'),
+    ("task", "**Step 17.** The share of FAIL and OK per `r_class` (crosstab, shares, 2 decimals).\n\n"
+             "✓ Expected: OK share `0.29`, `0.39`, `0.51`",
+     "# your code here\n",
+     'pd.crosstab(df["r_class"], df["verdict"], normalize="index").round(2)'),
+    ("task", "**Step 18.** Choose the high-load runs (`F_class == \"high\"`) into `high`. How many are OK?\n\n"
+             "✓ Expected: `FAIL 107`, `OK 3`",
+     "# your code here\n",
+     'high = df[df["F_class"] == "high"]\nhigh["verdict"].value_counts()'),
+    ("task", "**Step 19.** Among `high`: the mean `thickness_mm` and `fillet_radius_mm` per `verdict` (1 decimal).\n\n"
+             "✓ Expected: OK `19.4` mm thick, FAIL `13.8` mm",
+     "# your code here\n",
+     'high.groupby("verdict")[["thickness_mm", "fillet_radius_mm"]].mean().round(1)'),
+    ("task", "**Step 20.** Write your conclusion in two or three sentences: which designs are safe?", None, None),
+    ("answer", "The load decides most: 92 % of low-load runs are OK, 97 % of high-load runs fail. The thickness "
+               "comes second, the fillet radius third (a larger radius helps). A high load is survived only by "
+               "the thickest plates (about 19–20 mm)."),
+
+    # ---------------------------------------------------------------- Part 5: extra
+    ("md", "## Part 5 — extra (optional)"),
+    ("task", "**Extra 1.** Named statistics: `.agg(runs=(\"run_id\", \"count\"), sf_min=(\"safety_factor\", \"min\"))` "
+             "gives the columns your own names. Make this table per `t_class`, with a third column `stress_max`.\n\n"
+             "✓ Expected: `stress_max` `1443.1`, `735.6`, `469.8`",
+     "# your code here\n",
+     'df.groupby("t_class", observed=True).agg(\n    runs=("run_id", "count"),\n    sf_min=("safety_factor", "min"),\n'
+     '    stress_max=("max_stress_MPa", "max"),\n)'),
+    ("task", "**Extra 2.** `groupby` with **two** columns: `df.groupby([\"t_class\", \"F_class\"], observed=True)`. "
+             "Take the mean `safety_factor` and add `.unstack()` at the end. Compare with Task 14.\n\n"
+             "✓ Expected: the same table",
+     "# your code here\n",
+     'df.groupby(["t_class", "F_class"], observed=True)["safety_factor"].mean().unstack().round(2)'),
+    ("task", "**Extra 3.** `pd.qcut(column, 4)` makes 4 classes with the **same number** of runs (quartiles). "
+             "Try it on `load_N` and count the runs per class.\n\n✓ Expected: `75` in each class",
+     "# your code here\n",
+     'pd.qcut(df["load_N"], 4).value_counts().sort_index()'),
+]))
+
+# --------------------------------------------------------------------------- Extra: reshaping and combining tables (outside the plan)
+S.append(("extra-reshaping", "Reshaping and combining tables", [
     ("code", PANDAS_SETUP + '\n\ndf["t_class"] = pd.cut(df["thickness_mm"], bins=[8, 12, 16, 20],\n'
              '                       labels=["8–12", "12–16", "16–20"], include_lowest=True)'),
     ("task", "**1.** Classify load into 3 classes with `pd.qcut`. For each load class × thickness class: number of "

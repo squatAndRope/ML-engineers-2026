@@ -1,0 +1,199 @@
+---
+title: "groupby: one number per group"
+subtitle: "Topic 2.6 · Tue 19 Jan 2027 · 1.5 h"
+session: "Session 11"
+module: "Module 2 · Data"
+format:
+  revealjs:
+    theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module2.scss]
+    footer: "Session 11 · groupby"
+---
+
+## Quick recap
+
+```{python}
+#| echo: false
+url = "data/bracket.csv"
+```
+
+```{python}
+import pandas as pd
+
+df = pd.read_csv(url)                     # the clean file from Sessions 6–8: 300 runs
+
+def verdict(sf):
+    if sf >= 1.5:
+        return "OK"
+    else:
+        return "FAIL"
+
+df["verdict"] = df["safety_factor"].apply(verdict)       # Session 8
+df["verdict"].value_counts()
+```
+
+::: {.muted}
+Sessions 9–10: from a messy export to clean data. Today: questions **about** the clean data.
+:::
+
+## Today
+
+::: {.agenda}
+1. One number per group: `groupby`
+2. Classes from numbers: `pd.cut`
+3. Two groupings: tables of counts and means
+:::
+
+**The question for today:** which designs fail, and where in the design space are they?
+
+# One number per group {.divider}
+
+## Do FAIL runs differ from OK runs?
+
+By hand, with what you know (Session 7):
+
+```{python}
+ok = df[df["verdict"] == "OK"]
+fail = df[df["verdict"] == "FAIL"]
+print(ok["load_N"].mean().round(0), fail["load_N"].mean().round(0))
+```
+
+- works for 2 groups. For 3, 5, 20 groups? A line per group…
+
+## The same in one line: `groupby` [групування]{.ua}
+
+```{python}
+df.groupby("verdict")["load_N"].mean().round(0)
+```
+
+```
+df.groupby("verdict")  ["load_N"]  .mean()
+   split by verdict     column      one number per group
+```
+
+- **split** the rows into groups, **apply** a statistic to each, **combine** into one small table
+- the result: one row per group, sorted by the group name
+
+## Several statistics: `.agg`
+
+```{python}
+df.groupby("verdict")["load_N"].agg(["count", "mean", "max"]).round(0)
+```
+
+- a **list** of statistics: `"count"`, `"mean"`, `"median"`, `"min"`, `"max"`, `"std"`
+
+## Several columns
+
+```{python}
+df.groupby("verdict")[["thickness_mm", "load_N", "deflection_mm"]].mean().round(2)
+```
+
+- a **list** of columns: two pairs of brackets, as in Session 7
+- FAIL runs: thinner plates, more than **twice** the load
+
+## Your turn [10 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session11-groupby.ipynb){.colab-btn target="_blank"}
+
+**Part 1 — groupby**: steps 1–6.
+:::
+
+# Classes from numbers {.divider}
+
+## Thickness is a number. Group by what? [класи]{.ua}
+
+`pd.cut`: put each value in a class with limits you choose.
+
+```{python}
+df["t_class"] = pd.cut(df["thickness_mm"], bins=[8, 12, 16, 20],
+                       labels=["8-12", "12-16", "16-20"])
+df[["run_id", "thickness_mm", "t_class"]].head(4)
+```
+
+- `bins`: the limits (4 limits → 3 classes); `labels`: the names
+- a value **on** a limit goes to the lower class: 12.0 → `8-12`
+
+## How many runs per class?
+
+```{python}
+df["t_class"].value_counts().sort_index()
+```
+
+- `.sort_index()`: in the order of the classes, not by the count
+- every class has about 100 runs: enough to compare
+
+## `groupby` on the classes
+
+```{python}
+by_t = df.groupby("t_class", observed=True)
+by_t["safety_factor"].agg(["count", "mean", "min"]).round(2)
+```
+
+- the thicker the plate, the higher the safety factor: as the physics says
+- `observed=True`: only classes that occur. Just always write it with `pd.cut` classes.
+
+## Your turn [10 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session11-groupby.ipynb){.colab-btn target="_blank"}
+
+**Part 2 — classes**: steps 7–10.
+:::
+
+# Two groupings {.divider}
+
+## Counting combinations: `pd.crosstab`
+
+```{python}
+pd.crosstab(df["t_class"], df["verdict"])
+```
+
+- rows × columns, each cell = **how many runs**
+- thin plates: 89 of 110 runs fail
+
+## Shares instead of counts
+
+```{python}
+pd.crosstab(df["t_class"], df["verdict"], normalize="index").round(2)
+```
+
+- `normalize="index"`: each **row** adds up to 1
+- thin plates: 81 % fail; thick plates: 40 %. Thickness alone does not decide it.
+
+## Two classes, one mean: `pivot_table`
+
+```{python}
+df["F_class"] = pd.cut(df["load_N"], bins=[200, 1000, 2000, 3000],
+                       labels=["low", "medium", "high"])
+pd.pivot_table(df, values="safety_factor", index="t_class", columns="F_class",
+               aggfunc="mean", observed=True).round(2)
+```
+
+- like a pivot table in Excel: rows, columns, one statistic in each cell
+- below 1.5 (FAIL on average): every high load, and a medium load on a thin or middle plate
+
+## Practice [25 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session11-groupby.ipynb){.colab-btn target="_blank"}
+
+**Part 3 — two groupings** (steps 11–14) and **Part 4 — which designs are safe?** (steps 15–20).
+
+Finished early? **Part 5 — extra**.
+:::
+
+## Summary
+
+- `df.groupby("group")["column"].mean()`: one number per group
+- `.agg(["count", "mean", "max"])`: several statistics; `[["a", "b"]]`: several columns
+- `pd.cut(column, bins=[...], labels=[...])`: classes from numbers; `observed=True` in `groupby`
+- `pd.crosstab(a, b)`: counts of combinations; `normalize="index"`: shares per row
+- `pd.pivot_table(df, values=..., index=..., columns=..., aggfunc="mean")`
+
+**Next session:** plots: the same questions, as pictures.
+
+## Practice at home (~45 min)
+
+- finish the notebook; Part 5 if you like
+- make your own classes of `fillet_radius_mm` (small, medium, large): which class has the highest mean stress? Why?
+- a table from your own work: which column would you group by?
