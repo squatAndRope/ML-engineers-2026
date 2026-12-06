@@ -384,7 +384,7 @@
 </table>
 <ul>
 <li>many ML methods are sensitive to scales → <strong>normalisation</strong> (Modules 3–4)</li>
-<li>unit mistakes (N vs kN, MPa vs Pa) are the most common data error — Session 10</li>
+<li>unit mistakes (N vs kN, MPa vs Pa) are the most common data error</li>
 </ul>
 </section>
 <section id="file-formats" class="slide level2">
@@ -460,7 +460,7 @@
 </section>
 <section id="full-factorial-grid" class="slide level2">
 <h2>Full factorial grid</h2>
-<div id="111629f8" class="cell" data-execution_count="1">
+<div id="f00b0b5b" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">from</span> itertools <span class="im">import</span> product</span>
 <span id="cb2-2"><a aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-3"><a aria-hidden="true" tabindex="-1"></a>thickness <span class="op">=</span> [<span class="dv">8</span>, <span class="dv">12</span>, <span class="dv">16</span>, <span class="dv">20</span>]</span>
@@ -481,7 +481,7 @@
 </section>
 <section id="random-and-latin-hypercube-sampling" class="slide level2">
 <h2>Random and Latin hypercube sampling</h2>
-<div id="839b2d1f" class="cell" data-fig-height="3.6" data-fig-width="11" data-execution_count="2">
+<div id="36eab349" class="cell" data-fig-height="3.6" data-fig-width="11" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -521,7 +521,7 @@
 </section>
 <section id="reading-a-csv-with-the-standard-library" class="slide level2">
 <h2>Reading a CSV with the standard library</h2>
-<div id="939583d3" class="cell" data-execution_count="3">
+<div id="b5e1b3d7" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
 <span id="cb4-2"><a aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"data/bracket.csv"</span>) <span class="im">as</span> f:</span>
@@ -541,7 +541,7 @@
 </section>
 <section id="computing-statistics-by-hand" class="slide level2">
 <h2>Computing statistics by hand</h2>
-<div id="3e3bcc6c" class="cell" data-execution_count="4">
+<div id="c722eacd" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a>stress <span class="op">=</span> [<span class="bu">float</span>(r[<span class="st">"max_stress_MPa"</span>]) <span class="cf">for</span> r <span class="kw">in</span> rows]</span>
 <span id="cb6-2"><a aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="bu">len</span>(stress)</span>
 <span id="cb6-3"><a aria-hidden="true" tabindex="-1"></a>mean <span class="op">=</span> <span class="bu">sum</span>(stress) <span class="op">/</span> n</span>
@@ -581,7 +581,6 @@
 <li>CSV is the common format; separators and decimal signs vary</li>
 <li>plan calculations: grid for few inputs, LHS for more; cover the extremes</li>
 </ul>
-<p><strong>See also:</strong> Sessions 5–7 (NumPy and pandas) do the same questions in one line each.</p>
 </section>
 <section id="practice-at-home-1-h" class="slide level2">
 <h2>Practice at home (~1 h)</h2>

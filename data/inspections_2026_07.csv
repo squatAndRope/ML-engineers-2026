@@ -1,0 +1,138 @@
+inspection_id;inspection_date;equipment_id;equipment_type;install_year;inspector;temperature_C;pressure_bar ;vibration_mm_s;status;comment;failed_within_30d
+I-00879;2026-07-01;HX-314;heat exchanger;2013;T. Melnyk;79,6;4,0;2,1;OK;;no
+I-00880;2026-07-01;PMP-001;pump;1985;I. Petrenko;61,4;13,6;2,7;ok ;;no
+I-00880;2026-07-01;PMP-001;pump;1985;I. Petrenko;61,4;13,6;2,7;ok ;;no
+I-00881;01.07.2026;PMP-020;pump;2012;T. Melnyk;58,6;13,5;2,7;OK;;no
+I-00882;2026-07-01;VLV-204;valve;2011;O. Kovalenko;47,6;44,9;1,6;OK;;no
+I-00883;2026-07-01;VLV-216;Valve;1986;I. Tkachenko;43,0;56,0;1,2;OK;;no
+I-00884;01.07.2026;VLV-217;valve;2007;A. Bondarenko;47,5;28,5;0,7;ok ;;no
+I-00885;2026-07-02;HX-304;heat exchanger;2009;I. Petrenko;78,3;9,9;1,6;OK;;no
+I-00886;2026-07-02; vlv-211 ;Valve;2003;T. Melnyk;44,9;28,8;1,7;OK;paint damaged;no
+I-00887;02.07.2026;VLV-215;valve;2009;A. Bondarenko;50,9;53,7;1,9;OK;;no
+I-00888;2026-07-03;VLV-214;valve;1996;M. Shevchenko;45,7;51,4;1,0;OK;;no
+I-00889;07/04/2026;hx-307;heat exchanger;2014;A. Bondarenko;80,6;8,0;1,7;Ok;insulation missing;no
+I-00890;04.07.2026;pmp-002;pump;1990;O. Kovalenko;60,4;16,2;2,3;ok ;;no
+I-00891;2026-07-04;PMP-006;pump;1994;I. Tkachenko;63,0;11,3;2,6;OK;;no
+I-00892;2026-07-04;PMP-009;pump;2008;I. Tkachenko;66,9;8,6;2,8;NOK;leak at valve stem;no
+I-00893;04.07.2026;PMP-014;Pump;1999;I. Petrenko;60,1;8,9;3,2;OK;ok;no
+I-00894;2026-07-04;PMP-021;pump;2013;A. Bondarenko;68,9;10,5;2,3;OK;;no
+I-00895;04.07.2026;VLV-203;valve;1986;I. Petrenko;46,4;36,2;2,0;OK;;no
+I-00896;2026-07-04; vlv-219 ;VALVE;1984;I. Petrenko;318,35;28,4;1,9;ok ;;no
+I-00897;2026-07-05;HX-303;heat exchanger;1989;T. Melnyk;81,1;9,7;2,9;Ok;;no
+I-00898;2026-07-06;HX-308 ;heat exchanger;1986;A. Bondarenko;83,4;7,4;1,1;Ok;;no
+I-00899;2026-07-06;hx-312;heat exchanger ;2006;A. Bondarenko;74,7;7,3;1,6;Defect;seal leaking, oil on floor;no
+I-00900;2026-07-06;PMP-010;pump;2000;T. Melnyk;63,4;14,2;2,0;OK;insulation missing;no
+I-00901;2026-07-06;PMP-016;pump;2007;I. Petrenko;68,9;12,3;2,2;OK;;no
+I-00902;2026-07-06;VLV-208;valve;1984;T. Melnyk;50,3;35,2;1,3;OK;access difficult, partial check;no
+I-00903;2026-07-06;VLV-212;VALVE;2003;A. Bondarenko;46,1;52,6;0,7;OK;;no
+I-00904;07/06/2026;VLV-220;valve;2013;M. Shevchenko;49,1;31,3;1,0;OK;;no
+I-00905;07/07/2026;HX-313;heat exchanger;2007;M. Shevchenko;75,3;6,0;1,4;OK;;no
+I-00906;07.07.2026;PMP-019;pump;1985;O. Kovalenko;64,6;11,2;4,2;ok ;bolts retightened;yes
+I-00907;2026-07-07;VLV-207;Valve;1987;I. Petrenko;53,1;23,8;3,3;OK;;yes
+I-00907;2026-07-07;VLV-207;Valve;1987;I. Petrenko;53,1;23,8;3,3;OK;;yes
+I-00908;07/07/2026;VLV-209;valve;2008;O. Kovalenko;45,6;34,3;3,0;OK;;no
+I-00909;07.07.2026; vlv-210 ;valve;1984;I. Petrenko;51,8;43,5;2,2;OK;;no
+I-00910;2026-07-08;HX-309;heat exchanger ;2012;T. Melnyk;76,4;10,2;2,8;OK;;no
+I-00911;08.07.2026;PMP-005;pump;2009;O. Kovalenko;63,4;12,8;3,5;OK;paint damaged;no
+I-00912;08.07.2026;PMP-008;pump;1997;O. Kovalenko;61,4;12,8;4,2;ok ;;no
+I-00913;2026-07-09;pmp-011;pump;2003;I. Tkachenko;60,2;14,7;2,9;OK;;no
+I-00914;2026-07-09;PMP-025;pump;1995;T. Melnyk;62,8;10,9;2,1;OK;;no
+I-00915;2026-07-09;VLV-202;valve;2011;M. Shevchenko;43,1;57,0;1,6;Ok;;no
+I-00916;2026-07-10;HX-315;heat exchanger;1988;I. Tkachenko;75,8;7,0;2,5;Ok;;no
+I-00917;2026-07-10;PMP-004;Pump;1995;I. Petrenko;59,3;12,7;2,6;OK;;no
+I-00918;2026-07-10;PMP-013;pump;2010;;64,6;10,7;2,5;OK;;no
+I-00919;10.07.2026;PMP-023;pump;1987;M. Shevchenko;67,1;12,3;1,9;OK;;no
+I-00920;10.07.2026;VLV-206;valve;1994;A. Bondarenko;50,4;46,2;2,6;OK;;no
+I-00921;2026-07-10;VLV-218;valve;1988;M. Shevchenko;49,2;46,5;1,4;OK;bolts retightened;no
+I-00922;2026-07-11; HX-301;heat exchanger;2015;I. Petrenko;75,4;6,1;2,3;OK;;no
+I-00923;11.07.2026;PMP-015;pump;1999;;57,6;10,2;3,2;ok ;;no
+I-00924;07/11/2026;PMP-024;PUMP;1993;M. Shevchenko;59,4;9,2;3,1;Ok;;no
+I-00925;07/11/2026;VLV-201;valve;2010;I. Petrenko;55,0;44,4;3,3;ok ;;no
+I-00926;12.07.2026;HX-305 ;heat exchanger;2004;M. Shevchenko;83,7;7,8;4,5;OK;;yes
+I-00927;2026-07-12;PMP-018 ;pump;2004;A. Bondarenko;61,2;9,4;2,4;OK;;no
+I-00928;2026-07-13;HX-302;HEAT EXCHANGER;1991;O. Kovalenko;80,4;4,8;4,1;ok ;;no
+I-00929;2026-07-13;HX-310;heat exchanger;2004;T. Melnyk;81,6;9,2;1,9;ok ;;no
+I-00930;2026-07-13;HX-311;heat exchanger;1985;O. Kovalenko;78,4;6,7;4,5;OK;;yes
+I-00931;2026-07-13;PMP-001;pump;1985;M. Shevchenko;54,4;13,8;2,2;Ok;;yes
+I-00932;2026-07-13;VLV-213;valve;1984;A. Bondarenko;51,1;42,7;0,9;ok ;;no
+I-00933;2026-07-14;HX-304;heat exchanger;2009;I. Petrenko;79,2;9,2;1,8;Ok;;no
+I-00934;2026-07-14;HX-306;heat exchanger;2008;;82,1;8,3;1,9;ok ;;no
+I-00935;2026-07-14;PMP-003;pump;2004;M. Shevchenko;61,7;15,8;2,5;OK;paint damaged;no
+I-00936;14.07.2026;PMP-007;pump;2011;A. Bondarenko;67,4;10,2;4,3;OK;;no
+I-00937;2026-07-14;PMP-012;pump;2004;A. Bondarenko;69,9;12,9;1,5;Ok;;no
+I-00938;2026-07-14;PMP-017;pump;2001;I. Tkachenko;66,2;15,2;2,7;Ok;;no
+I-00939;14.07.2026;PMP-020;pump ;2012;A. Bondarenko;57,6;14,2;2,5;ok ;access difficult, partial check;no
+I-00940;2026-07-14;PMP-022;pump;1999;I. Petrenko;63,7;13,1;2,3;OK;;no
+I-00941;2026-07-14;VLV-205;valve;1991;M. Shevchenko;52,9;38,3;1,3;OK;;no
+I-00942;2026-07-14;VLV-216;valve;1986;T. Melnyk;46,0;52,8;1,2;OK;;no
+I-00943;15.07.2026;HX-314;heat exchanger;2013;A. Bondarenko;80,0;4,3;2,7;ok ;;no
+I-00943;15.07.2026;HX-314;heat exchanger;2013;A. Bondarenko;80,0;4,3;2,7;ok ;;no
+I-00944;2026-07-15;VLV-214;valve;1996;O. Kovalenko;43,3;53,8;1,1;OK;;no
+I-00945;2026-07-16;HX-307;heat exchanger;2014;I. Tkachenko;78,0;8,0;1,4;OK;;no
+I-00946;16.07.2026;PMP-014;pump;1999;T. Melnyk;62,6;8,6;3,4;Ok;;no
+I-00947;2026-07-16;PMP-021;pump ;2013;I. Tkachenko;67,8;10,5;2,3;OK;;no
+I-00948;2026-07-16;VLV-203;valve;1986;O. Kovalenko;45,6;35,3;1,7;Ok;;no
+I-00949;2026-07-16;VLV-204;VALVE;2011;I. Petrenko;55,5;41,1;3,0;OK;;no
+I-00950;16.07.2026;VLV-211;valve;2003;M. Shevchenko;46,3;27,8;1,9;OK;;no
+I-00951;16.07.2026; vlv-217 ;valve ;2007;I. Petrenko;50,2;28,3;1,2;OK;;no
+I-00952;16.07.2026;VLV-219;valve;1894;I. Tkachenko;46,4;26,7;1,5;Ok;;no
+I-00953;07/17/2026; PMP-006;pump;1994;O. Kovalenko;60,9;10,5;1,8;defect;leak at valve stem;no
+I-00954;18.07.2026;HX-312;HEAT EXCHANGER;2006;I. Petrenko;76,3;7,3;1,4;OK;bolts retightened;no
+I-00955;18.07.2026;PMP-002;pump;1990;O. Kovalenko;60,4;16,2;3,4;OK;;no
+I-00956;2026-07-18;VLV-208;valve;1984;T. Melnyk;49,9;34,2;1,3;OK;;no
+I-00957;2026-07-18; VLV-215;valve;2009;I. Tkachenko;46,3;49,3;1,3;ok ;;no
+I-00958;19.07.2026;HX-303;heat exchanger;1989;A. Bondarenko;82,1;9,3;3,1;OK;;no
+I-00959;2026-07-19;VLV-207;valve;1987;I. Petrenko;58,3;23,7;4,9;OK;;no
+I-00960;2026-07-19; vlv-209 ;valve ;2008;I. Tkachenko;50,6;34,9;4,7;OK;;no
+I-00961;20.07.2026;HX-308;heat exchanger;1986;;;7,1;1,7;ok ;ok;yes
+I-00962;20.07.2026;HX-309;heat exchanger;2012;I. Petrenko;79,0;10,4;5,0;OK;ok;yes
+I-00963;2026-07-20;PMP-008;pump;1997;T. Melnyk;58,5;13,4;3,3;OK;;no
+I-00964;20.07.2026;PMP-009;pump;2008;I. Tkachenko;71,6;8,7;5,9;OK;;yes
+I-00965;2026-07-21;PMP-010;pump;2000;A. Bondarenko;62,9;13,6;2,3;OK;;no
+I-00966;2026-07-21;PMP-011;PUMP;2003;I. Tkachenko;66,5;13,7;5,1;OK;;yes
+I-00967;2026-07-21;PMP-016;pump ;2007;I. Petrenko;67,4;12,0;-1;Ok;;no
+I-00968;2026-07-21;VLV-212;valve;2003;A. Bondarenko;49,6;50,8;0,3;ok ;insulation missing;no
+I-00969;2026-07-22; hx-313 ;heat exchanger;2007;A. Bondarenko;76,9;6,1;1,2;Ok;;no
+I-00970;2026-07-22;PMP-005;pump;2009;A. Bondarenko;69,9;12,8;6,5;Ok;;yes
+I-00971;2026-07-22;VLV-206;valve;1994;A. Bondarenko;53,8;53,0;4,3;Defect;leak at valve stem;yes
+I-00972;2026-07-22;VLV-210;valve;1984;I. Petrenko;59,0;46,9;4,2;OK;;no
+I-00973;2026-07-22;VLV-218;Valve;1988;T. Melnyk;44,2;49,4;1,6;OK;;no
+I-00974;22.07.2026;VLV-220;valve;2013;A. Bondarenko;48,3;31,8;0,8;ok ;ok;no
+I-00975;07/23/2026;HX-315;heat exchanger;1988;I. Petrenko;77,8;7,0;2,2;OK;;no
+I-00976;2026-07-23;PMP-019;pump ;1985;M. Shevchenko;64,5;11,7;6,3;defect;seal leaking, oil on floor;yes
+I-00977;2026-07-23;pmp-024;pump;1993;A. Bondarenko;61,3;9,4;3,1;Ok;;yes
+I-00978;2026-07-23;VLV-202;valve;2011;T. Melnyk;42,1;57,3;1,4;OK;;no
+I-00979;2026-07-24;HX-305;heat exchanger;2004;O. Kovalenko;362,75;7,1;5,7;ok ;;no
+I-00980;24.07.2026;PMP-013;pump;2010;A. Bondarenko;61,7;10,9;1,5;OK;;no
+I-00981;2026-07-24;PMP-025;pump;1995;I. Tkachenko;67,0;11,5;2,4;OK;;no
+I-00982;2026-07-25;HX-301 ;heat exchanger;2015;I. Petrenko;71,7;6,1;1,7;OK;;no
+I-00983;25.07.2026;HX-310;heat exchanger;2004;M. Shevchenko;79,7;9,0;1,9;NOK;seal leaking, oil on floor;no
+I-00984;2026-07-26;PMP-001 ;pump;1985;O. Kovalenko;55,3;13,3;2,1;OK;;no
+I-00985;2026-07-26;PMP-004 ;pump;1995;I. Tkachenko;60,2;12,0;2,7;OK;;no
+I-00986;26.07.2026;PMP-018;pump;2004;M. Shevchenko;58,8;9,8;2,4;Ok;;no
+I-00987;2026-07-26;pmp-023;pump ;1987;M. Shevchenko;67,4;12,4;1,9;OK;;no
+I-00988;2026-07-26;VLV-201;Valve;2010;M. Shevchenko;59,2;41,7;5,7;OK;bolts retightened;yes
+I-00989;27.07.2026;HX-304;heat exchanger;2009;I. Tkachenko;81,5;9,8;2,4;Ok;;no
+I-00990;07/27/2026;HX-306;heat exchanger ;2008;A. Bondarenko;n/a;8,3;1,6;OK;;no
+I-00991;2026-07-27;HX-311;heat exchanger;1985;I. Tkachenko;86,8;7,1;6,2;OK;;no
+I-00992;2026-07-27; PMP-003;pump;2004;I. Tkachenko;60,8;15,2;2,5;defect;seal leaking, oil on floor;no
+I-00993;2026-07-27;PMP-007;pump;2011;M. Shevchenko;71,5;10,4;6,9;defect;seal leaking, oil on floor;yes
+I-00994;2026-07-27;PMP-012;pump;2004;O. Kovalenko;70,7;12,9;1,7;OK;;no
+I-00995;27.07.2026;PMP-015;pump;1999;M. Shevchenko;58,9;11,0;3,0;OK;;no
+I-00996;27.07.2026;PMP-022;pump;1999;;63,9;14,0;1,9;OK;insulation missing;no
+I-00997;2026-07-28;HX-302;heat exchanger;1991;I. Tkachenko;84,7;4,6;7,3;Defect;leak at valve stem;yes
+I-00998;2026-07-28;PMP-014;pump;1999;I. Tkachenko;60,4;8,8;3,7;OK;;no
+I-00999;2026-07-28;VLV-216;valve;1986;M. Shevchenko;45,0;57,2;1,3;OK;;no
+I-01000;28.07.2026;VLV-217;Valve;2007;;46,0;29,2;0,6;Ok;paint damaged;no
+I-01001;07/29/2026;PMP-017;pump;2001;O. Kovalenko;68,1;14,6;3,4;Defect;small leak at flange;no
+I-01002;07/29/2026;VLV-205;valve;1991;M. Shevchenko;51,6;43,2;1,2;Ok;;no
+I-01003;2026-07-29;VLV-213;VALVE;1984;T. Melnyk;52,3;44,7;1,3;ok ;insulation missing;no
+I-01004;2026-07-30;HX-312;heat exchanger;2006;O. Kovalenko;77,2;7,3;1,8;OK;;no
+I-01005;07/30/2026;PMP-020;pump;2012;A. Bondarenko;58,5;13,4;2,2;Ok;;no
+I-01006;30.07.2026;VLV-204;valve;2011;A. Bondarenko;60,3;42,0;5,9;OK;;no
+I-01007;2026-07-31;HX-314;heat exchanger;2013;M. Shevchenko;76,8;4,2;1,9;OK;;no
+I-01008;2026-07-31;VLV-209;valve;2008;M. Shevchenko;49,8;33,9;5,9;ok ;;yes
+I-01009;2026-07-31;VLV-214;valve;1996;M. Shevchenko;43,6;52,7;1,3;ok ;insulation missing;no
+I-01010;2026-07-31;VLV-219;valve;1984;I. Petrenko;47,2;26,7;2,0;OK;bolts retightened;no
+I-01011;2026-07-16; vlv-203 ;valve;1986;O. Kovalenko;45,6;35,3;1,7;Ok;;no
+I-01012;2026-07-24;pmp-025;pump;1995;I. Tkachenko;67,0;11,5;2,4;OK;;no

@@ -9,7 +9,7 @@
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-2a590c65dd780d72b3f42eaa1bcb4705.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.7.33">
 
-  <title>Python &amp; Data for Engineers – Visualisation</title>
+  <title>Python &amp; Data for Engineers – Visualisation in more depth</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -185,9 +185,9 @@
 
 <section id="title-slide" class="quarto-title-block center">
   <p class="module-pill">Module 2 · Data</p>
-  <p class="session-no">Session 13</p>
-  <h1 class="title">Visualisation</h1>
-  <p class="subtitle">Topic 2.8 · Tue 26 Jan 2027 · 1.5 h</p>
+  <p class="session-no">Extra</p>
+  <h1 class="title">Visualisation in more depth</h1>
+  <p class="subtitle">Extra material, outside the session plan</p>
 </section>
 <section id="today" class="slide level2">
 <h2>Today</h2>
@@ -206,7 +206,7 @@
 </section>
 <section id="setup-for-today" class="slide level2">
 <h2>Setup for today</h2>
-<div id="035c4e95" class="cell" data-execution_count="2">
+<div id="29ccc4ec" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -220,7 +220,7 @@
 </section>
 <section id="figure-and-axes" class="slide level2 smaller">
 <h2>Figure and Axes</h2>
-<div id="0a32c1fa" class="cell" data-fig-height="3.6" data-execution_count="3">
+<div id="cebba69d" class="cell" data-fig-height="3.6" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="fl">3.6</span>))           <span class="co"># figure = canvas, ax = one plot</span></span>
 <span id="cb2-2"><a aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> np.linspace(<span class="dv">8</span>, <span class="dv">20</span>, <span class="dv">50</span>)</span>
 <span id="cb2-3"><a aria-hidden="true" tabindex="-1"></a>ax.plot(t, <span class="dv">6</span> <span class="op">*</span> <span class="dv">1500</span> <span class="op">*</span> <span class="dv">150</span> <span class="op">/</span> (<span class="dv">40</span> <span class="op">*</span> t <span class="op">**</span> <span class="dv">2</span>), label<span class="op">=</span><span class="st">"F = 1500 N"</span>)</span>
@@ -232,7 +232,7 @@
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="session13-visualisation_files/figure-revealjs/cell-4-output-1.png" width="775" height="406"></p>
+<p><img data-src="extra-visualisation_files/figure-revealjs/cell-4-output-1.png" width="775" height="406"></p>
 </figure>
 </div>
 </div>
@@ -334,7 +334,7 @@
 </section>
 <section id="line-and-scatter" class="slide level2 smaller">
 <h2>Line and scatter</h2>
-<div id="e02b097c" class="cell" data-fig-height="3.8" data-fig-width="12" data-execution_count="4">
+<div id="67cfb824" class="cell" data-fig-height="3.8" data-fig-width="12" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="fl">3.8</span>))</span>
 <span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> F <span class="kw">in</span> [<span class="dv">1000</span>, <span class="dv">2000</span>, <span class="dv">3000</span>]:</span>
 <span id="cb3-3"><a aria-hidden="true" tabindex="-1"></a>    ax[<span class="dv">0</span>].plot(t, <span class="dv">355</span> <span class="op">/</span> (<span class="dv">6</span> <span class="op">*</span> F <span class="op">*</span> <span class="dv">150</span> <span class="op">/</span> (<span class="dv">40</span> <span class="op">*</span> t <span class="op">**</span> <span class="dv">2</span>)), label<span class="op">=</span><span class="ss">f"</span><span class="sc">{</span>F<span class="sc">}</span><span class="ss"> N"</span>)</span>
@@ -346,7 +346,7 @@
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="session13-visualisation_files/figure-revealjs/cell-5-output-1.png" width="1303" height="400"></p>
+<p><img data-src="extra-visualisation_files/figure-revealjs/cell-5-output-1.png" width="1303" height="400"></p>
 </figure>
 </div>
 </div>
@@ -354,7 +354,7 @@
 </section>
 <section id="histogram-and-box-plot" class="slide level2 smaller">
 <h2>Histogram and box plot</h2>
-<div id="f14293ff" class="cell" data-fig-height="3.8" data-fig-width="12" data-execution_count="5">
+<div id="a79e6fbd" class="cell" data-fig-height="3.8" data-fig-width="12" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"t_class"</span>] <span class="op">=</span> pd.cut(df[<span class="st">"thickness_mm"</span>], [<span class="dv">8</span>, <span class="dv">12</span>, <span class="dv">16</span>, <span class="dv">20</span>], labels<span class="op">=</span>[<span class="st">"8–12"</span>, <span class="st">"12–16"</span>, <span class="st">"16–20"</span>],</span>
 <span id="cb4-2"><a aria-hidden="true" tabindex="-1"></a>                       include_lowest<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb4-3"><a aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="fl">3.8</span>))</span>
@@ -367,7 +367,7 @@
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="session13-visualisation_files/figure-revealjs/cell-6-output-1.png" width="1304" height="400"></p>
+<p><img data-src="extra-visualisation_files/figure-revealjs/cell-6-output-1.png" width="1304" height="400"></p>
 </figure>
 </div>
 </div>
@@ -378,7 +378,7 @@
 </section>
 <section id="quick-plots-from-pandas" class="slide level2 smaller">
 <h2>Quick plots from pandas</h2>
-<div id="eaac7fef" class="cell" data-fig-height="3.6" data-execution_count="6">
+<div id="a075cac4" class="cell" data-fig-height="3.6" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> (df.groupby(<span class="st">"t_class"</span>, observed<span class="op">=</span><span class="va">True</span>)[<span class="st">"safety_factor"</span>]</span>
 <span id="cb5-2"><a aria-hidden="true" tabindex="-1"></a>        .<span class="bu">apply</span>(<span class="kw">lambda</span> s: (s <span class="op">&lt;</span> <span class="fl">1.5</span>).mean() <span class="op">*</span> <span class="dv">100</span>)</span>
 <span id="cb5-3"><a aria-hidden="true" tabindex="-1"></a>        .plot.bar(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">3.6</span>), rot<span class="op">=</span><span class="dv">0</span>))</span>
@@ -387,7 +387,7 @@
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="session13-visualisation_files/figure-revealjs/cell-7-output-1.png" width="677" height="380"></p>
+<p><img data-src="extra-visualisation_files/figure-revealjs/cell-7-output-1.png" width="677" height="380"></p>
 </figure>
 </div>
 </div>
@@ -404,7 +404,7 @@
 </section>
 <section id="subplots-with-shared-axes" class="slide level2 smaller">
 <h2>Subplots with shared axes</h2>
-<div id="24dd4620" class="cell" data-fig-height="3.8" data-fig-width="12" data-execution_count="7">
+<div id="4a38c302" class="cell" data-fig-height="3.8" data-fig-width="12" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="fl">3.8</span>), sharey<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb6-2"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, (col, unit) <span class="kw">in</span> <span class="bu">zip</span>(axes, [(<span class="st">"thickness_mm"</span>, <span class="st">"mm"</span>), (<span class="st">"fillet_radius_mm"</span>, <span class="st">"mm"</span>), (<span class="st">"load_N"</span>, <span class="st">"N"</span>)]):</span>
 <span id="cb6-3"><a aria-hidden="true" tabindex="-1"></a>    ax.scatter(df[col], df[<span class="st">"max_stress_MPa"</span>], s<span class="op">=</span><span class="dv">8</span>, alpha<span class="op">=</span><span class="fl">.5</span>)</span>
@@ -415,7 +415,7 @@
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="session13-visualisation_files/figure-revealjs/cell-8-output-1.png" width="1304" height="411"></p>
+<p><img data-src="extra-visualisation_files/figure-revealjs/cell-8-output-1.png" width="1304" height="411"></p>
 </figure>
 </div>
 </div>
@@ -426,7 +426,7 @@
 </section>
 <section id="colour-as-a-third-variable" class="slide level2">
 <h2>Colour as a third variable</h2>
-<div id="b92702d6" class="cell" data-fig-height="4.2" data-execution_count="8">
+<div id="fdee4c16" class="cell" data-fig-height="4.2" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="fl">4.2</span>))</span>
 <span id="cb7-2"><a aria-hidden="true" tabindex="-1"></a>sc <span class="op">=</span> ax.scatter(df[<span class="st">"thickness_mm"</span>], df[<span class="st">"load_N"</span>], c<span class="op">=</span>df[<span class="st">"max_stress_MPa"</span>], cmap<span class="op">=</span><span class="st">"magma_r"</span>, s<span class="op">=</span><span class="dv">25</span>)</span>
 <span id="cb7-3"><a aria-hidden="true" tabindex="-1"></a>fig.colorbar(sc, ax<span class="op">=</span>ax, label<span class="op">=</span><span class="st">"max stress, MPa"</span>)</span>
@@ -434,7 +434,7 @@
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="session13-visualisation_files/figure-revealjs/cell-9-output-1.png" width="785" height="431"></p>
+<p><img data-src="extra-visualisation_files/figure-revealjs/cell-9-output-1.png" width="785" height="431"></p>
 </figure>
 </div>
 </div>
@@ -442,7 +442,7 @@
 </section>
 <section id="contour-plot-of-a-model" class="slide level2 smaller">
 <h2>Contour plot of a model</h2>
-<div id="127d6156" class="cell" data-fig-height="4.2" data-execution_count="9">
+<div id="635a89bd" class="cell" data-fig-height="4.2" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-hidden="true" tabindex="-1"></a>T, F <span class="op">=</span> np.meshgrid(np.linspace(<span class="dv">8</span>, <span class="dv">20</span>, <span class="dv">100</span>), np.linspace(<span class="dv">200</span>, <span class="dv">3000</span>, <span class="dv">100</span>))</span>
 <span id="cb8-2"><a aria-hidden="true" tabindex="-1"></a>SF <span class="op">=</span> <span class="dv">355</span> <span class="op">/</span> (<span class="dv">6</span> <span class="op">*</span> F <span class="op">*</span> <span class="dv">150</span> <span class="op">/</span> (<span class="dv">40</span> <span class="op">*</span> T <span class="op">**</span> <span class="dv">2</span>))</span>
 <span id="cb8-3"><a aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="fl">4.2</span>))</span>
@@ -453,7 +453,7 @@
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="session13-visualisation_files/figure-revealjs/cell-10-output-1.png" width="779" height="438"></p>
+<p><img data-src="extra-visualisation_files/figure-revealjs/cell-10-output-1.png" width="779" height="438"></p>
 </figure>
 </div>
 </div>
@@ -479,7 +479,7 @@
 </section>
 <section id="log-scales" class="slide level2 smaller">
 <h2>Log scales</h2>
-<div id="2816cc92" class="cell" data-fig-height="3.6" data-fig-width="12" data-execution_count="10">
+<div id="da4dbeb4" class="cell" data-fig-height="3.6" data-fig-width="12" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="fl">3.6</span>))</span>
 <span id="cb9-2"><a aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].scatter(df[<span class="st">"load_N"</span>] <span class="op">/</span> df[<span class="st">"thickness_mm"</span>] <span class="op">**</span> <span class="dv">3</span>, df[<span class="st">"deflection_mm"</span>], s<span class="op">=</span><span class="dv">8</span>)</span>
 <span id="cb9-3"><a aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].<span class="bu">set</span>(title<span class="op">=</span><span class="st">"linear axes"</span>, xlabel<span class="op">=</span><span class="st">"F / t³"</span>, ylabel<span class="op">=</span><span class="st">"deflection, mm"</span>)</span>
@@ -489,7 +489,7 @@
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="session13-visualisation_files/figure-revealjs/cell-11-output-1.png" width="1303" height="377"></p>
+<p><img data-src="extra-visualisation_files/figure-revealjs/cell-11-output-1.png" width="1303" height="377"></p>
 </figure>
 </div>
 </div>
@@ -501,7 +501,7 @@
 </section>
 <section id="the-plot-you-will-make-most-in-module-3-predicted-vs-actual" class="slide level2 smaller">
 <h2>The plot you will make most in Module 3: predicted vs actual</h2>
-<div id="4871641b" class="cell" data-fig-height="4.3" data-execution_count="11">
+<div id="fd9d940b" class="cell" data-fig-height="4.3" data-execution_count="11">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-hidden="true" tabindex="-1"></a>nominal <span class="op">=</span> <span class="dv">6</span> <span class="op">*</span> df[<span class="st">"load_N"</span>] <span class="op">*</span> <span class="dv">150</span> <span class="op">/</span> (<span class="dv">40</span> <span class="op">*</span> df[<span class="st">"thickness_mm"</span>] <span class="op">**</span> <span class="dv">2</span>)</span>
 <span id="cb10-2"><a aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">5.2</span>, <span class="fl">4.3</span>))</span>
 <span id="cb10-3"><a aria-hidden="true" tabindex="-1"></a>ax.scatter(df[<span class="st">"max_stress_MPa"</span>], nominal, s<span class="op">=</span><span class="dv">10</span>, alpha<span class="op">=</span><span class="fl">.6</span>)</span>
@@ -513,7 +513,7 @@
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="session13-visualisation_files/figure-revealjs/cell-12-output-1.png" width="489" height="465"></p>
+<p><img data-src="extra-visualisation_files/figure-revealjs/cell-12-output-1.png" width="489" height="465"></p>
 </figure>
 </div>
 </div>
@@ -533,7 +533,7 @@
 </section>
 <section id="saving-figures" class="slide level2">
 <h2>Saving figures</h2>
-<div id="5e7cb23e" class="cell" data-execution_count="12">
+<div id="f2c7e1a0" class="cell" data-execution_count="12">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a aria-hidden="true" tabindex="-1"></a>fig.savefig(<span class="st">"figures/stress_vs_thickness.png"</span>, dpi<span class="op">=</span><span class="dv">300</span>, bbox_inches<span class="op">=</span><span class="st">"tight"</span>)</span>
 <span id="cb11-2"><a aria-hidden="true" tabindex="-1"></a>fig.savefig(<span class="st">"figures/stress_vs_thickness.pdf"</span>, bbox_inches<span class="op">=</span><span class="st">"tight"</span>)   <span class="co"># vector, for reports</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
@@ -546,7 +546,7 @@
 <section id="your-turn-30-min" class="slide level2">
 <h2>Your turn <span class="time">30 min</span></h2>
 <div class="exercise">
-<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session13-visualisation.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
+<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/extra-visualisation.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
 <p>Make a one-page “data sheet” figure for <code>bracket.csv</code> (2 × 2 subplots, saved as PNG and PDF):</p>
 <ol type="1">
 <li>histogram of safety factor <span class="ua">(коефіцієнт запасу)</span> with the line SF = 1</li>
@@ -565,13 +565,11 @@
 <li><code>fig, ax = plt.subplots(...)</code> for anything you will show to others</li>
 <li>predicted vs actual with the 1:1 line — the plot of Module 3</li>
 </ul>
-<p><strong>Next session (Thu 28 Jan):</strong> Modules 1–2 workshop — the whole workflow on one dataset.</p>
 </section>
 <section id="practice-at-home-1-h" class="slide level2">
 <h2>Practice at home (~1 h)</h2>
 <ul>
-<li>finish the data sheet figure and push your repository</li>
-<li>keep <code>clean_bracket</code>, <code>validate</code> and your EDA notebook — you will need them in the workshop and in Case 1</li>
+<li>finish the data sheet figure</li>
 <li>if you have results of your own strength calculations <span class="ua">(розрахунки на міцність)</span>: bring them as a CSV to the workshop</li>
 </ul>
 
@@ -580,7 +578,7 @@
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p>Session 13 · Visualisation</p>
+<p>Extra · Visualisation in more depth</p>
 </div>
 </div></div>
 

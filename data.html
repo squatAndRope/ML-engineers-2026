@@ -176,7 +176,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>All examples use one engineering object: a <strong>welded cantilever bracket</strong> (length 150 mm, width 40 mm, steel S355). Each row is one parametric calculation.</p>
+<p>All data in this course are <strong>invented</strong>: no real people, no real plant. They look like the files you meet at work, problems included, so you can practise on them safely.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -187,28 +187,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<td><a href="data/bracket.csv">bracket.csv</a></td>
-<td>300 clean calculation runs</td>
-<td>2.2 – 2.8</td>
+<td><a href="data/people.csv">people.csv</a></td>
+<td>a small table of 13 employees</td>
+<td>Sessions 2–3</td>
 </tr>
 <tr class="even">
-<td><a href="data/bracket_raw.csv">bracket_raw.csv</a></td>
-<td>the same runs as a messy export (<code>;</code> separator, decimal commas, gaps, errors)</td>
-<td>2.5</td>
+<td><a href="data/vibration_signal.csv">vibration_signal.csv</a></td>
+<td>one vibration sensor on a pump: 100 000 measurements in 10 s</td>
+<td>Session 4</td>
 </tr>
 <tr class="odd">
-<td><a href="data/bracket_loadcases.csv">bracket_loadcases.csv</a></td>
-<td>stress for three load cases in wide format</td>
-<td>2.6</td>
+<td><a href="data/inspections_raw.csv">inspections_raw.csv</a></td>
+<td>the inspection register of a fictional power plant, January–June 2026, <strong>as exported</strong>: not yet cleaned</td>
+<td>Sessions 5–14</td>
 </tr>
 <tr class="even">
-<td><a href="data/materials.csv">materials.csv</a></td>
-<td>yield strength of three steel grades</td>
-<td>2.6</td>
+<td><a href="data/inspections_2026_07.csv">inspections_2026_07.csv</a></td>
+<td>the export for July, from another system</td>
+<td>Sessions 12–13</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Columns of <code>bracket.csv</code></strong></p>
+<p><strong>Columns of <code>inspections_raw.csv</code></strong></p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 34%">
@@ -224,54 +224,109 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>run_id</code></td>
-<td>calculation ID</td>
+<td><code>inspection_id</code></td>
+<td>inspection number</td>
 <td>–</td>
 </tr>
 <tr class="even">
-<td><code>thickness_mm</code></td>
-<td>plate thickness <em>t</em></td>
-<td>mm</td>
-</tr>
-<tr class="odd">
-<td><code>fillet_radius_mm</code></td>
-<td>weld fillet radius <em>r</em></td>
-<td>mm</td>
-</tr>
-<tr class="even">
-<td><code>load_N</code></td>
-<td>tip load <em>F</em></td>
-<td>N</td>
-</tr>
-<tr class="odd">
-<td><code>E_GPa</code></td>
-<td>modulus of elasticity <em>E</em></td>
-<td>GPa</td>
-</tr>
-<tr class="even">
-<td><code>max_stress_MPa</code></td>
-<td>maximum stress at the weld (incl.&nbsp;fillet stress concentration)</td>
-<td>MPa</td>
-</tr>
-<tr class="odd">
-<td><code>deflection_mm</code></td>
-<td>tip deflection</td>
-<td>mm</td>
-</tr>
-<tr class="even">
-<td><code>safety_factor</code></td>
-<td>yield strength / max stress</td>
+<td><code>inspection_date</code></td>
+<td>date of the inspection</td>
 <td>–</td>
+</tr>
+<tr class="odd">
+<td><code>equipment_id</code></td>
+<td>equipment number, e.g.&nbsp;<code>PMP-014</code> (pump), <code>VLV-203</code> (valve), <code>HX-305</code> (heat exchanger)</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td><code>equipment_type</code></td>
+<td>pump, valve or heat exchanger</td>
+<td>–</td>
+</tr>
+<tr class="odd">
+<td><code>install_year</code></td>
+<td>year the equipment was installed</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td><code>inspector</code></td>
+<td>who did the inspection</td>
+<td>–</td>
+</tr>
+<tr class="odd">
+<td><code>temperature_C</code></td>
+<td>surface temperature</td>
+<td>°C</td>
+</tr>
+<tr class="even">
+<td><code>pressure_bar</code></td>
+<td>operating pressure</td>
+<td>bar</td>
+</tr>
+<tr class="odd">
+<td><code>vibration_mm_s</code></td>
+<td>vibration velocity</td>
+<td>mm/s</td>
+</tr>
+<tr class="even">
+<td><code>status</code></td>
+<td>the inspector’s verdict: OK or defect</td>
+<td>–</td>
+</tr>
+<tr class="odd">
+<td><code>comment</code></td>
+<td>free text</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td><code>failed_within_30d</code></td>
+<td>did the equipment fail within 30 days after the inspection?</td>
+<td>yes / no</td>
 </tr>
 </tbody>
 </table>
-<p>In Colab or Jupyter you can read a file directly from this site, for example:</p>
+<p>The raw file has the kind of problems a real export has. Finding them is part of the course.</p>
+<p>In Colab you read a file directly from this site:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>url <span class="op">=</span> <span class="st">"https://squatandrope.github.io/ML-engineers-2026/data/bracket.csv"</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>url <span class="op">=</span> <span class="st">"https://squatandrope.github.io/ML-engineers-2026/data/inspections_raw.csv"</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(url)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>The data come from a simplified analytical model (<code>scripts/make_data.py</code>), so you can check every result by hand. Later in the course you can swap in your own calculations.</p>
+<p>The files are made by a script (<code>scripts/make_course_data.py</code>), so every expected result in the notebooks is known exactly.</p>
+<section id="data-for-the-extra-materials" class="level2">
+<h2 class="anchored" data-anchor-id="data-for-the-extra-materials">Data for the extra materials</h2>
+<p>The extra materials use a <strong>welded cantilever bracket</strong> (length 150 mm, width 40 mm, steel S355). Each row is one parametric strength calculation.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>File</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="data/bracket.csv">bracket.csv</a></td>
+<td>300 clean calculation runs</td>
+</tr>
+<tr class="even">
+<td><a href="data/bracket_raw.csv">bracket_raw.csv</a></td>
+<td>the same runs as a messy export</td>
+</tr>
+<tr class="odd">
+<td><a href="data/bracket_step1.csv">bracket_step1.csv</a></td>
+<td>the runs after the first cleaning steps</td>
+</tr>
+<tr class="even">
+<td><a href="data/bracket_loadcases.csv">bracket_loadcases.csv</a></td>
+<td>stress for three load cases in wide format</td>
+</tr>
+<tr class="odd">
+<td><a href="data/materials.csv">materials.csv</a></td>
+<td>yield strength of three steel grades</td>
+</tr>
+</tbody>
+</table>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

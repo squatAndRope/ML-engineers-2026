@@ -351,7 +351,7 @@
 <h2>1. Pinned versions</h2>
 <div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> freeze <span class="op">&gt;</span> requirements.txt     <span class="co"># exact versions of everything installed</span></span>
 <span id="cb4-2"><a aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-r</span> requirements.txt   <span class="co"># recreate on another machine</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div id="114d4a15" class="cell" data-execution_count="1">
+<div id="1132d5c8" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys, numpy, pandas</span>
 <span id="cb5-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sys.version.split()[<span class="dv">0</span>], numpy.__version__, pandas.__version__)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -364,14 +364,14 @@
 </section>
 <section id="random-seeds" class="slide level2">
 <h2>2. Random seeds</h2>
-<div id="d01cfe95" class="cell" data-execution_count="2">
+<div id="99fff359" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb7-2"><a aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.random.default_rng().normal(size<span class="op">=</span><span class="dv">3</span>).<span class="bu">round</span>(<span class="dv">3</span>))   <span class="co"># different every run</span></span>
 <span id="cb7-4"><a aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">42</span>)</span>
 <span id="cb7-5"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(rng.normal(size<span class="op">=</span><span class="dv">3</span>).<span class="bu">round</span>(<span class="dv">3</span>))                       <span class="co"># the same every run</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[-1.152  0.397 -0.449]
+<pre><code>[-0.624 -0.034  0.207]
 [ 0.305 -1.04   0.75 ]</code></pre>
 </div>
 </div>
@@ -396,7 +396,7 @@
 <li>before you trust or share a result: <em>Kernel → Restart Kernel and Run All Cells</em> (Colab: <em>Runtime → Restart and run all</em>)</li>
 <li>if it fails or gives different numbers — the notebook was not reproducible</li>
 </ul>
-<div id="aa77ada7" class="cell" data-execution_count="3">
+<div id="e17d1be4" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-hidden="true" tabindex="-1"></a><span class="co"># after a restart: `yield_MPa` came from a cell that was deleted long ago</span></span>
 <span id="cb10-2"><a aria-hidden="true" tabindex="-1"></a>stress_MPa <span class="op">=</span> <span class="dv">6</span> <span class="op">*</span> <span class="dv">1500</span> <span class="op">*</span> <span class="dv">150</span> <span class="op">/</span> (<span class="dv">40</span> <span class="op">*</span> <span class="dv">12</span> <span class="op">**</span> <span class="dv">2</span>)</span>
 <span id="cb10-3"><a aria-hidden="true" tabindex="-1"></a>sf <span class="op">=</span> yield_MPa <span class="op">/</span> stress_MPa</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -453,7 +453,7 @@
 <p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/extra-environment.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
 <ol type="1">
 <li>Create the project structure <code>data/</code>, <code>notebooks/</code>, <code>bracket.py</code>.</li>
-<li>In a notebook: load <code>data/bracket.csv</code> with the <code>csv</code> module (Session 4) using a relative path.</li>
+<li>In a notebook: load <code>data/bracket.csv</code> with the <code>csv</code> module using a relative path.</li>
 <li>Draw 20 random loads between 500 and 3000 N with <code>np.random.default_rng(seed)</code>; compute the mean stress. Run twice with and without a seed — compare.</li>
 <li><code>pip freeze &gt; requirements.txt</code>.</li>
 <li><em>Restart and run all.</em> Fix whatever breaks.</li>
@@ -474,7 +474,7 @@
 <h2>Practice at home (~1 h)</h2>
 <ul>
 <li>make sure <code>jupyter lab</code> starts from your environment (or Colab works)</li>
-<li>move your Session 1–4 exercises into the project folder</li>
+<li>move your course notebooks into the project folder</li>
 <li>create a free account on <strong>github.com</strong> if you have not yet</li>
 </ul>
 

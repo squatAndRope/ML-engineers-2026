@@ -9,7 +9,7 @@
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-2a590c65dd780d72b3f42eaa1bcb4705.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.7.33">
 
-  <title>Python &amp; Data for Engineers – Data quality 2: impossible values, failed runs, one cleaning function</title>
+  <title>Python &amp; Data for Engineers – A first table: people, rows and types</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -86,7 +86,7 @@
     code span.va { color: #1e2329; } /* Variable */
     code span.vs { color: #2e6b4f; } /* VerbatimString */
   </style>
-  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-1f0dfe5fac2c4f03ed95be955ebcb8e3.css">
+  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-881c1f63be5556b8418a2089f01d52e8.css">
   <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -187,68 +187,79 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <p class="module-pill">Module 2 · Data</p>
-  <p class="session-no">Session 10</p>
-  <h1 class="title">Data quality 2: impossible values, failed runs, one cleaning function</h1>
-  <p class="subtitle">Topic 2.5 · Thu 14 Jan 2027 · 1.5 h</p>
+  <p class="module-pill">Module 1 · Python</p>
+  <p class="session-no">Session 2</p>
+  <h1 class="title">A first table: people, rows and types</h1>
+  <p class="subtitle">Topic 1.2 · Tue 8 Dec 2026 · 1.5 h</p>
 </section>
 <section id="quick-recap" class="slide level2">
 <h2>Quick recap</h2>
-<p>Last time, the messy export, step by step:</p>
+<div class="predict">
+<p>What does each line give? Write your answers in the chat.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">type</span>(<span class="fl">12.5</span>)</span>
+<span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">int</span>(<span class="st">"300"</span>) <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb1-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">"300"</span> <span class="op">+</span> <span class="dv">1</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="muted">
+<p>Session 1 on one page: <a href="./session01-cheatsheet.html" target="_blank">Session 1 in one page</a>. Keep it open next to Colab.</p>
+</div>
+</section>
+<section id="python-colab-vs-code" class="slide level2">
+<h2>Python, Colab, VS Code</h2>
 <table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
 <thead>
 <tr class="header">
-<th>Step</th>
-<th>Rows</th>
+<th></th>
+<th>What it is</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>read_csv(..., sep=";", decimal=",")</code>, <code>pd.to_numeric</code></td>
-<td>303</td>
+<td><strong>Python</strong></td>
+<td>the language, and the program that runs it <span class="ua">(інтерпретатор)</span></td>
 </tr>
 <tr class="even">
-<td><code>E_GPa</code>: filled 4 missing values with 200 GPa</td>
-<td>303</td>
+<td><strong>Google Colab</strong></td>
+<td>a website where you write Python; it runs on Google’s computers</td>
 </tr>
 <tr class="odd">
-<td>dropped runs without stress or deflection</td>
-<td>294</td>
-</tr>
-<tr class="even">
-<td>dropped duplicated rows</td>
-<td><strong>291</strong></td>
+<td><strong>VS Code</strong></td>
+<td>an editor on <strong>your</strong> computer; it uses the Python you install there</td>
 </tr>
 </tbody>
 </table>
-<div class="muted">
-<p>The result was saved as <code>bracket_step1.csv</code>. Today we start from it. Is it clean now? Not yet.</p>
-</div>
+<ul>
+<li>the same Python code works in Colab and in VS Code</li>
+<li>today and in the coming weeks: Colab. Before Session 5: Python and VS Code on your computer</li>
+</ul>
 </section>
 <section id="today" class="slide level2">
 <h2>Today</h2>
 <div class="agenda">
 <ol type="1">
-<li>Values that cannot be right: ranges and units</li>
-<li>Failed calculations</li>
-<li>One cleaning function, built from small functions</li>
+<li>A table from a file</li>
+<li>Something is wrong: a sum that is not a number, and how to fix it</li>
 </ol>
 </div>
+<p>Our data: a small table of <strong>13 people</strong>. Small enough to see everything at once.</p>
 </section>
 <section>
-<section id="values-that-cannot-be-right" class="title-slide slide level1 divider center">
-<h1>Values that cannot be right</h1>
+<section id="a-table-from-a-file" class="title-slide slide level1 divider center">
+<h1>A table from a file</h1>
 
 </section>
-<section id="start-from-last-times-result" class="slide level2">
-<h2>Start from last time’s result</h2>
-<div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a>step1_url <span class="op">=</span> <span class="st">"https://squatandrope.github.io/ML-engineers-2026/data/bracket_step1.csv"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div id="f6f6e808" class="cell" data-execution_count="2">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<section id="one-line-one-table-таблиця" class="slide level2">
+<h2>One line, one table <span class="ua">таблиця</span></h2>
+<div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb2-2"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-3"><a aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(step1_url)</span>
-<span id="cb2-4"><a aria-hidden="true" tabindex="-1"></a>cols <span class="op">=</span> [<span class="st">"thickness_mm"</span>, <span class="st">"load_N"</span>, <span class="st">"max_stress_MPa"</span>]</span>
-<span id="cb2-5"><a aria-hidden="true" tabindex="-1"></a>df[cols].describe().loc[[<span class="st">"min"</span>, <span class="st">"max"</span>]]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb2-3"><a aria-hidden="true" tabindex="-1"></a>url <span class="op">=</span> <span class="st">"https://squatandrope.github.io/ML-engineers-2026/data/people.csv"</span></span>
+<span id="cb2-4"><a aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(url)</span>
+<span id="cb2-5"><a aria-hidden="true" tabindex="-1"></a>df.head()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="4191e0b0" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display" data-execution_count="2">
 <div>
 <style scoped="">
@@ -269,23 +280,59 @@
 <thead>
 <tr class="header" style="text-align: right;">
 <th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">thickness_mm</th>
-<th data-quarto-table-cell-role="th">load_N</th>
-<th data-quarto-table-cell-role="th">max_stress_MPa</th>
+<th data-quarto-table-cell-role="th">name</th>
+<th data-quarto-table-cell-role="th">city</th>
+<th data-quarto-table-cell-role="th">birth_date</th>
+<th data-quarto-table-cell-role="th">height_cm</th>
+<th data-quarto-table-cell-role="th">years_experience</th>
+<th data-quarto-table-cell-role="th">department</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">min</td>
-<td>-13.4</td>
-<td>0.51</td>
-<td>0.0</td>
+<td data-quarto-table-cell-role="th">0</td>
+<td>Olena Kovalenko</td>
+<td>Kyiv</td>
+<td>1988-04-12</td>
+<td>172</td>
+<td>12</td>
+<td>inspection</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">max</td>
-<td>196.0</td>
-<td>2996.00</td>
-<td>1443.1</td>
+<td data-quarto-table-cell-role="th">1</td>
+<td>ivan petrenko</td>
+<td>kyiv</td>
+<td>1979-11-03</td>
+<td>181</td>
+<td>21</td>
+<td>analysis</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>Maria Shevchenko</td>
+<td>Lviv</td>
+<td>1992-07-25</td>
+<td>165</td>
+<td>8</td>
+<td>inspection</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>Andrii Bondarenko</td>
+<td>KYIV</td>
+<td>1985-01-30</td>
+<td>175 cm</td>
+<td>15</td>
+<td>analysis</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>Taras Melnyk</td>
+<td>Kharkiv</td>
+<td>1990-09-14</td>
+<td>178</td>
+<td>10</td>
+<td>inspection</td>
 </tr>
 </tbody>
 </table>
@@ -294,412 +341,160 @@
 </div>
 </div>
 <ul>
-<li>the calculation plan: thickness <strong>8–20 mm</strong>, load <strong>200–3000 N</strong></li>
-<li>thickness −13.4 and 196 mm? A load of 0.51 N? Not possible.</li>
+<li><code>pd.read_csv(url)</code>: a CSV file → a table. We call it <code>df</code> (<em>data frame</em>)</li>
+<li><code>df.head()</code>: the first 5 rows. With a big file you look at a few rows, not all</li>
 </ul>
 </section>
-<section id="outside-the-plan-.between-діапазон" class="slide level2">
-<h2>Outside the plan: <code>.between</code> <span class="ua">діапазон</span></h2>
-<div id="6b42c95c" class="cell" data-execution_count="3">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>ok_load <span class="op">=</span> df[<span class="st">"load_N"</span>].between(<span class="dv">200</span>, <span class="dv">3000</span>)       <span class="co"># True inside the range</span></span>
-<span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>((<span class="op">~</span>ok_load).<span class="bu">sum</span>(), <span class="st">"loads outside 200–3000 N"</span>)</span>
-<span id="cb3-3"><a aria-hidden="true" tabindex="-1"></a>df[<span class="op">~</span>ok_load][[<span class="st">"run_id"</span>, <span class="st">"thickness_mm"</span>, <span class="st">"load_N"</span>, <span class="st">"max_stress_MPa"</span>]]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<section id="look-before-you-calculate" class="slide level2">
+<h2>Look before you calculate</h2>
+<div id="49a57963" class="cell" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.shape)                      <span class="co"># (rows, columns)</span></span>
+<span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"years_experience"</span>].mean()) <span class="co"># one column → one number</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>6 loads outside 200–3000 N</code></pre>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="3">
-<div>
-<style scoped="">
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-
-<table class="dataframe caption-top" data-quarto-postprocess="true" data-border="1">
-<thead>
-<tr class="header" style="text-align: right;">
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">run_id</th>
-<th data-quarto-table-cell-role="th">thickness_mm</th>
-<th data-quarto-table-cell-role="th">load_N</th>
-<th data-quarto-table-cell-role="th">max_stress_MPa</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">38</td>
-<td>R078</td>
-<td>15.9</td>
-<td>1.59</td>
-<td>223.0</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">99</td>
-<td>R045</td>
-<td>18.0</td>
-<td>1.94</td>
-<td>206.7</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">126</td>
-<td>R036</td>
-<td>10.3</td>
-<td>0.51</td>
-<td>150.6</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">166</td>
-<td>R264</td>
-<td>9.7</td>
-<td>1.80</td>
-<td>606.1</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">221</td>
-<td>R161</td>
-<td>9.3</td>
-<td>2.19</td>
-<td>805.4</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">277</td>
-<td>R253</td>
-<td>13.4</td>
-<td>2.60</td>
-<td>575.3</td>
-</tr>
-</tbody>
-</table>
-
-</div>
+<pre><code>(13, 6)
+12.923076923076923</code></pre>
 </div>
 </div>
 <ul>
-<li><code>~</code> means <strong>not</strong>: <code>~ok_load</code> = the rows outside the range</li>
-<li>the stress is normal for loads of 500–2600 N: these loads were written in <strong>kN</strong></li>
+<li><code>df["name of the column"]</code>: one column; the name in quotes, written exactly</li>
+<li><code>.mean()</code>, <code>.sum()</code>, <code>.max()</code>, <code>.min()</code>: one number from a column</li>
 </ul>
-</section>
-<section id="fixing-a-unit-.locrows-column" class="slide level2">
-<h2>Fixing a unit: <code>.loc[rows, column]</code></h2>
-<div id="90a9d165" class="cell" data-execution_count="4">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-hidden="true" tabindex="-1"></a>in_kN <span class="op">=</span> df[<span class="st">"load_N"</span>] <span class="op">&lt;</span> <span class="dv">200</span></span>
-<span id="cb5-2"><a aria-hidden="true" tabindex="-1"></a>df.loc[in_kN, <span class="st">"load_N"</span>] <span class="op">=</span> df.loc[in_kN, <span class="st">"load_N"</span>] <span class="op">*</span> <span class="dv">1000</span>      <span class="co"># kN → N</span></span>
-<span id="cb5-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"load_N"</span>].between(<span class="dv">200</span>, <span class="dv">3000</span>).<span class="bu">all</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>True</code></pre>
-</div>
-</div>
-<ul>
-<li><code>df.loc[rows, "column"] = ...</code> changes <strong>only</strong> these rows of this column</li>
-<li><code>.all()</code>: <code>True</code> if every value is <code>True</code></li>
-</ul>
-<div class="tip">
-<p>Fix only what you can <strong>explain</strong>. kN → N is certain: the stress confirms it.</p>
-</div>
-</section>
-<section id="thickness-we-cannot-know-the-right-value" class="slide level2">
-<h2>Thickness: we cannot know the right value</h2>
-<div id="519b077f" class="cell" data-execution_count="5">
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-hidden="true" tabindex="-1"></a>ok_t <span class="op">=</span> df[<span class="st">"thickness_mm"</span>].between(<span class="dv">8</span>, <span class="dv">20</span>)</span>
-<span id="cb7-2"><a aria-hidden="true" tabindex="-1"></a>df[<span class="op">~</span>ok_t][[<span class="st">"run_id"</span>, <span class="st">"thickness_mm"</span>, <span class="st">"load_N"</span>, <span class="st">"max_stress_MPa"</span>]]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display" data-execution_count="5">
-<div>
-<style scoped="">
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-
-<table class="dataframe caption-top" data-quarto-postprocess="true" data-border="1">
-<thead>
-<tr class="header" style="text-align: right;">
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">run_id</th>
-<th data-quarto-table-cell-role="th">thickness_mm</th>
-<th data-quarto-table-cell-role="th">load_N</th>
-<th data-quarto-table-cell-role="th">max_stress_MPa</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">82</td>
-<td>R107</td>
-<td>-13.4</td>
-<td>2418.0</td>
-<td>502.7</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">117</td>
-<td>R032</td>
-<td>196.0</td>
-<td>2503.0</td>
-<td>277.6</td>
-</tr>
-</tbody>
-</table>
-
-</div>
-</div>
-</div>
-<div id="cba912e9" class="cell" data-execution_count="6">
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> df[ok_t]              <span class="co"># unclear what is right → remove and write it down</span></span>
-<span id="cb8-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(df), <span class="st">"runs left"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>289 runs left</code></pre>
-</div>
-</div>
-<div class="mistake">
-<p>196 → 19.6? −13.4 → 13.4? Maybe. But that is a <strong>guess</strong>. Exclude the run and ask for it to be recalculated.</p>
-</div>
 </section>
 <section id="your-turn-10-min" class="slide level2">
 <h2>Your turn <span class="time">10 min</span></h2>
 <div class="exercise">
-<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session10-data-quality2.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
-<p><strong>Part 1 — ranges and units</strong>: steps 1–6.</p>
+<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session02-first-table.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
+<p><strong>Part 1 — a table from a file</strong>: steps 1–4.</p>
 </div>
 </section></section>
 <section>
-<section id="failed-calculations" class="title-slide slide level1 divider center">
-<h1>Failed calculations</h1>
+<section id="something-is-wrong" class="title-slide slide level1 divider center">
+<h1>Something is wrong</h1>
 
 </section>
-<section id="the-solver-status-статус-розрахунку" class="slide level2">
-<h2>The solver status <span class="ua">статус розрахунку</span></h2>
-<div id="49265702" class="cell" data-execution_count="7">
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"solver_status"</span>].value_counts()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display" data-execution_count="7">
-<pre><code>solver_status
-converged    285
-diverged       4
-Name: count, dtype: int64</code></pre>
+<section id="add-up-the-heights" class="slide level2">
+<h2>Add up the heights</h2>
+<div class="predict">
+<p>13 people, each about 170 cm. About how much should the sum be?</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"height_cm"</span>].<span class="bu">sum</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-</div>
-<div id="41ed17ea" class="cell" data-execution_count="8">
-<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a aria-hidden="true" tabindex="-1"></a>df[df[<span class="st">"solver_status"</span>] <span class="op">==</span> <span class="st">"diverged"</span>][[<span class="st">"run_id"</span>, <span class="st">"max_stress_MPa"</span>, <span class="st">"deflection_mm"</span>]]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display" data-execution_count="8">
-<div>
-<style scoped="">
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-
-<table class="dataframe caption-top" data-quarto-postprocess="true" data-border="1">
-<thead>
-<tr class="header" style="text-align: right;">
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">run_id</th>
-<th data-quarto-table-cell-role="th">max_stress_MPa</th>
-<th data-quarto-table-cell-role="th">deflection_mm</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">63</td>
-<td>R086</td>
-<td>0.0</td>
-<td>2.495</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">175</td>
-<td>R098</td>
-<td>0.0</td>
-<td>4.370</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">195</td>
-<td>R213</td>
-<td>0.0</td>
-<td>4.419</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">243</td>
-<td>R232</td>
-<td>0.0</td>
-<td>1.342</td>
-</tr>
-</tbody>
-</table>
-
-</div>
+</section>
+<section id="not-a-number" class="slide level2">
+<h2>Not a number</h2>
+<div id="9bfb696f" class="cell" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"height_cm"</span>].<span class="bu">sum</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="4">
+<pre><code>'172181165175 cm178168183170176162185167178'</code></pre>
 </div>
 </div>
 <ul>
-<li><em>diverged</em>: the solver did not converge <span class="ua">(розрахунок не зійшовся)</span>; the stress 0.0 is <strong>not</strong> a result</li>
-<li>a model would learn “stress 0 = infinitely safe”</li>
+<li>pandas did not add the heights. It <strong>glued</strong> them together: <code>172</code> <code>181</code> <code>165</code> <code>175 cm</code> …</li>
+<li>why would it do that?</li>
 </ul>
 </section>
-<section id="keep-only-the-converged-runs" class="slide level2">
-<h2>Keep only the converged runs</h2>
-<div id="4a446be5" class="cell" data-execution_count="9">
-<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> df[df[<span class="st">"solver_status"</span>] <span class="op">==</span> <span class="st">"converged"</span>]</span>
-<span id="cb13-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(df), <span class="st">"runs left"</span>)</span>
-<span id="cb13-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.isna().<span class="bu">sum</span>().<span class="bu">sum</span>(), <span class="st">"missing values left"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<section id="the-same-thing-without-pandas" class="slide level2">
+<h2>🔍 The same thing without pandas</h2>
+<div id="246d189d" class="cell" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"172"</span> <span class="op">+</span> <span class="st">"181"</span>)</span>
+<span id="cb8-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">172</span> <span class="op">+</span> <span class="dv">181</span>)</span>
+<span id="cb8-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(<span class="st">"172"</span>), <span class="bu">type</span>(<span class="dv">172</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>285 runs left
-0 missing values left</code></pre>
-</div>
-</div>
-</section>
-<section id="a-check-between-columns" class="slide level2">
-<h2>A check between columns</h2>
-<p>The safety factor was calculated as 355 / stress. Does it agree?</p>
-<div id="49f1f9cb" class="cell" data-execution_count="10">
-<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a aria-hidden="true" tabindex="-1"></a>sf_check <span class="op">=</span> <span class="dv">355</span> <span class="op">/</span> df[<span class="st">"max_stress_MPa"</span>]</span>
-<span id="cb15-2"><a aria-hidden="true" tabindex="-1"></a>diff <span class="op">=</span> (sf_check <span class="op">-</span> df[<span class="st">"safety_factor"</span>]).<span class="bu">abs</span>()</span>
-<span id="cb15-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(diff.<span class="bu">max</span>().<span class="bu">round</span>(<span class="dv">4</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>0.0005</code></pre>
+<pre><code>172181
+353
+&lt;class 'str'&gt; &lt;class 'int'&gt;</code></pre>
 </div>
 </div>
 <ul>
-<li>below 0.001: only rounding. The two columns <strong>agree</strong>.</li>
-<li>a column calculated from others must agree with them: a quick test for a broken export</li>
+<li><code>"172"</code> is <strong>text</strong> <span class="ua">(рядок)</span>: <code>+</code> glues texts together</li>
+<li><code>172</code> is a <strong>number</strong>: <code>+</code> adds</li>
+<li>on the screen of a table they look the same</li>
 </ul>
 </section>
-<section id="your-turn-10-min-1" class="slide level2">
-<h2>Your turn <span class="time">10 min</span></h2>
+<section id="which-columns-are-text-тип-даних" class="slide level2">
+<h2>Which columns are text? <span class="ua">тип даних</span></h2>
+<div id="ab78ce7e" class="cell" data-execution_count="6">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-hidden="true" tabindex="-1"></a>df.dtypes</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="6">
+<pre><code>name                  str
+city                  str
+birth_date            str
+height_cm             str
+years_experience    int64
+department            str
+dtype: object</code></pre>
+</div>
+</div>
+<ul>
+<li><code>int64</code>: whole numbers; <code>float64</code>: decimal numbers</li>
+<li>text: <code>object</code> (in newer pandas: <code>str</code>)</li>
+<li><code>height_cm</code> should be a number. Why is it text?</li>
+</ul>
+</section>
+<section id="the-error-tells-you-where" class="slide level2">
+<h2>The error tells you where</h2>
+<p><code>.astype(int)</code> turns every value into a whole number, like <code>int("172")</code>:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"height_cm"</span>].astype(<span class="bu">int</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<pre><code>ValueError: invalid literal for int() with base 10: '175 cm'</code></pre>
+<ul>
+<li>read the <strong>last line</strong>: the value that does not fit is <code>'175 cm'</code></li>
+<li><strong>one</strong> text value turns the <strong>whole column</strong> into text</li>
+</ul>
+</section>
+<section id="fix-it" class="slide level2">
+<h2>Fix it</h2>
+<div id="d8c7ebd2" class="cell" data-execution_count="7">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"height_cm"</span>] <span class="op">=</span> df[<span class="st">"height_cm"</span>].replace(<span class="st">"175 cm"</span>, <span class="st">"175"</span>)</span>
+<span id="cb14-2"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"height_cm"</span>] <span class="op">=</span> df[<span class="st">"height_cm"</span>].astype(<span class="bu">int</span>)</span>
+<span id="cb14-3"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"height_cm"</span>].dtype)</span>
+<span id="cb14-5"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"height_cm"</span>].<span class="bu">sum</span>(), df[<span class="st">"height_cm"</span>].mean().<span class="bu">round</span>(<span class="dv">1</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>int64
+2260 173.8</code></pre>
+</div>
+</div>
+<ul>
+<li><code>.replace("175 cm", "175")</code>: swap one value</li>
+<li><code>df["height_cm"] = …</code>: <strong>store</strong> the result back in the table</li>
+</ul>
+</section>
+<section id="your-turn-25-min" class="slide level2">
+<h2>Your turn <span class="time">25 min</span></h2>
 <div class="exercise">
-<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session10-data-quality2.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
-<p><strong>Part 2 — failed calculations</strong>: steps 7–10.</p>
+<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session02-first-table.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
+<p><strong>Part 2 — something is wrong</strong> (steps 5–8) and <strong>Part 3 — fix it</strong> (step 9, tasks 9–11).</p>
+<p>Finished early? <strong>Part 6 — extra</strong>.</p>
 </div>
-</section></section>
-<section>
-<section id="one-cleaning-function" class="title-slide slide level1 divider center">
-<h1>One cleaning function</h1>
-
 </section>
-<section id="why-a-function" class="slide level2">
-<h2>Why a function?</h2>
+<section id="what-happened" class="slide level2">
+<h2>What happened?</h2>
 <ul>
-<li>next week: a <strong>new</strong> export from the solver, with the same problems</li>
-<li>Sessions 9–10: about 15 steps. Again by hand? No: <strong>one call</strong>.</li>
-<li>Session 2: a function = a name for steps you repeat</li>
+<li>every value has a <strong>type</strong>; the type decides what <code>+</code>, <code>*</code> and <code>.sum()</code> do</li>
+<li>a column has <strong>one</strong> type: one text value makes the whole column text</li>
+<li>so: <code>df.dtypes</code> <strong>before</strong> you calculate</li>
+<li><code>.astype(int)</code> changes the type; when it fails, the last line of the error names the value</li>
 </ul>
-<div class="muted">
-<p>Plan: one small function per step. Each takes a table and gives back a table.</p>
-</div>
+<p><strong>Add to <em>My commands</em>:</strong> <code>pd.read_csv</code>, <code>df.dtypes</code>, <code>.astype(int)</code>, each with your own example.</p>
 </section>
-<section id="small-functions-one-step-each" class="slide level2">
-<h2>Small functions: one step each</h2>
-<div id="67ceb7b4" class="cell" data-execution_count="11">
-<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> fix_types(df):</span>
-<span id="cb17-2"><a aria-hidden="true" tabindex="-1"></a>    df <span class="op">=</span> df.copy()                           <span class="co"># do not change the table that came in</span></span>
-<span id="cb17-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> col <span class="kw">in</span> [<span class="st">"load_N"</span>, <span class="st">"max_stress_MPa"</span>]:</span>
-<span id="cb17-4"><a aria-hidden="true" tabindex="-1"></a>        df[col] <span class="op">=</span> pd.to_numeric(df[col], errors<span class="op">=</span><span class="st">"coerce"</span>)</span>
-<span id="cb17-5"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> df</span>
-<span id="cb17-6"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-7"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> fix_kN(df):</span>
-<span id="cb17-8"><a aria-hidden="true" tabindex="-1"></a>    df <span class="op">=</span> df.copy()</span>
-<span id="cb17-9"><a aria-hidden="true" tabindex="-1"></a>    in_kN <span class="op">=</span> df[<span class="st">"load_N"</span>] <span class="op">&lt;</span> <span class="dv">200</span></span>
-<span id="cb17-10"><a aria-hidden="true" tabindex="-1"></a>    df.loc[in_kN, <span class="st">"load_N"</span>] <span class="op">=</span> df.loc[in_kN, <span class="st">"load_N"</span>] <span class="op">*</span> <span class="dv">1000</span></span>
-<span id="cb17-11"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> df</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
+<section id="at-home-30-min" class="slide level2">
+<h2>At home (~30 min)</h2>
 <ul>
-<li>the same lines as before, with <code>def</code>, a name and <code>return df</code></li>
+<li><strong>our data:</strong> restart Colab, run from the top, and fix the height column without your notes</li>
+<li><strong>your own data</strong>: a table from your work. <strong>Do not upload work files to Colab.</strong> Open the file in Excel and answer on paper:
+<ol type="1">
+<li>how many rows and columns?</li>
+<li>which columns <strong>should</strong> be numbers?</li>
+<li>is there a value in such a column that is not a pure number (a unit, a comma, <code>n/a</code>, a note)?</li>
+</ol></li>
 </ul>
-</section>
-<section id="one-function-that-calls-them-all" class="slide level2">
-<h2>One function that calls them all</h2>
-<div id="7a7c88a8" class="cell" data-execution_count="13">
-<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> clean(path):</span>
-<span id="cb18-2"><a aria-hidden="true" tabindex="-1"></a>    df <span class="op">=</span> pd.read_csv(path, sep<span class="op">=</span><span class="st">";"</span>, decimal<span class="op">=</span><span class="st">","</span>)</span>
-<span id="cb18-3"><a aria-hidden="true" tabindex="-1"></a>    df <span class="op">=</span> fix_types(df)</span>
-<span id="cb18-4"><a aria-hidden="true" tabindex="-1"></a>    df <span class="op">=</span> fill_E(df)</span>
-<span id="cb18-5"><a aria-hidden="true" tabindex="-1"></a>    df <span class="op">=</span> drop_missing_outputs(df)</span>
-<span id="cb18-6"><a aria-hidden="true" tabindex="-1"></a>    df <span class="op">=</span> df.drop_duplicates()</span>
-<span id="cb18-7"><a aria-hidden="true" tabindex="-1"></a>    df <span class="op">=</span> fix_kN(df)</span>
-<span id="cb18-8"><a aria-hidden="true" tabindex="-1"></a>    df <span class="op">=</span> keep_valid(df)</span>
-<span id="cb18-9"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> df</span>
-<span id="cb18-10"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-11"><a aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> clean(raw_url)</span>
-<span id="cb18-12"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(data.shape)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>(285, 9)</code></pre>
-</div>
-</div>
-<ul>
-<li><code>fill_E</code>, <code>drop_missing_outputs</code> and <code>keep_valid</code>: you write them in the notebook</li>
-<li>from the raw file to <strong>285</strong> clean runs in one line</li>
-</ul>
-</section>
-<section id="checks-that-stop-bad-data-assert" class="slide level2">
-<h2>Checks that stop bad data: <code>assert</code></h2>
-<div id="ff6eadbb" class="cell" data-execution_count="14">
-<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> check(df):</span>
-<span id="cb20-2"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> df[<span class="st">"run_id"</span>].is_unique, <span class="st">"duplicated run IDs"</span></span>
-<span id="cb20-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> df.notna().<span class="bu">all</span>().<span class="bu">all</span>(), <span class="st">"missing values left"</span></span>
-<span id="cb20-4"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> df[<span class="st">"load_N"</span>].between(<span class="dv">200</span>, <span class="dv">3000</span>).<span class="bu">all</span>(), <span class="st">"load outside the plan (unit?)"</span></span>
-<span id="cb20-5"><a aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"all checks passed"</span>)</span>
-<span id="cb20-6"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-7"><a aria-hidden="true" tabindex="-1"></a>check(data)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>all checks passed</code></pre>
-</div>
-</div>
-<ul>
-<li><code>assert condition, "message"</code>: nothing happens if <code>True</code>; an <code>AssertionError</code> with your message if <code>False</code></li>
-<li>run <code>check</code> after every cleaning: a new export with a new problem stops <strong>here</strong>, not in the model</li>
-</ul>
-</section>
-<section id="practice-25-min" class="slide level2">
-<h2>Practice <span class="time">25 min</span></h2>
-<div class="exercise">
-<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session10-data-quality2.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
-<p><strong>Part 3 — small functions</strong> (steps 11–16) and <strong>Part 4 — checks</strong> (steps 17–20).</p>
-<p>Finished early? <strong>Part 5 — extra</strong>.</p>
-</div>
-</section>
-<section id="summary" class="slide level2">
-<h2>Summary</h2>
-<ul>
-<li>compare min / max with the calculation plan: <code>.between(low, high)</code>, <code>~</code> = not</li>
-<li>fix with <code>df.loc[rows, "column"] = ...</code> <strong>only</strong> what you can explain (kN → N)</li>
-<li>a guess is not a fix: remove the run and write it down</li>
-<li>keep only converged runs; check columns that are calculated from others</li>
-<li>one small function per step, one <code>clean(path)</code> that calls them, <code>assert</code> checks at the end</li>
-</ul>
-<p><strong>Next session:</strong> <code>groupby</code>: one number per group (per thickness class, per status, …).</p>
-</section>
-<section id="practice-at-home-45-min" class="slide level2">
-<h2>Practice at home (~45 min)</h2>
-<ul>
-<li>finish the notebook; Part 5 if you like</li>
-<li>add one more check to <code>check(df)</code> (e.g.&nbsp;thickness inside 8–20 mm) and test it on the raw data</li>
-<li>think about an export from your own work: which checks would you write for it?</li>
-</ul>
+<p>Bring the <strong>answers</strong>, not the file. <strong>Next session:</strong> text. Why <code>Kyiv</code>, <code>kyiv</code> and <code>KYIV</code> are three cities.</p>
 
 
 </section></section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p>Session 10 · Data quality 2</p>
+<p>Session 2 · A first table</p>
 </div>
 </div></div>
 
