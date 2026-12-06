@@ -94,7 +94,7 @@ information. Knowing which columns are derived avoids surprises later (data leak
 | modulus *E* | 190 000 – 210 000 MPa |
 
 - many ML methods are sensitive to scales → **normalisation** (Modules 3–4)
-- unit mistakes (N vs kN, MPa vs Pa) are the most common data error — Session 10
+- unit mistakes (N vs kN, MPa vs Pa) are the most common data error
 
 ## File formats
 
@@ -252,7 +252,6 @@ Using `bracket.csv` and plain Python:
 - CSV is the common format; separators and decimal signs vary
 - plan calculations: grid for few inputs, LHS for more; cover the extremes
 
-**See also:** Sessions 5–7 (NumPy and pandas) do the same questions in one line each.
 
 ## Practice at home (~1 h)
 

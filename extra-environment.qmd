@@ -208,7 +208,7 @@ sf = yield_MPa / stress_MPa
 [Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/extra-environment.ipynb){.colab-btn target="_blank"}
 
 1. Create the project structure `data/`, `notebooks/`, `bracket.py`.
-2. In a notebook: load `data/bracket.csv` with the `csv` module (Session 4) using a relative path.
+2. In a notebook: load `data/bracket.csv` with the `csv` module using a relative path.
 3. Draw 20 random loads between 500 and 3000 N with `np.random.default_rng(seed)`;
    compute the mean stress. Run twice with and without a seed — compare.
 4. `pip freeze > requirements.txt`.
@@ -227,5 +227,5 @@ sf = yield_MPa / stress_MPa
 ## Practice at home (~1 h)
 
 - make sure `jupyter lab` starts from your environment (or Colab works)
-- move your Session 1–4 exercises into the project folder
+- move your course notebooks into the project folder
 - create a free account on **github.com** if you have not yet

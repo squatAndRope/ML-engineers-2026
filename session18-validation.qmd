@@ -1,6 +1,6 @@
 ---
 title: "Model validation and regularisation"
-subtitle: "Topic 3.4 · Thu 11 Feb 2027 · 1.5 h"
+subtitle: "Topic 3.4 · Tue 16 Feb 2027 · 1.5 h"
 session: "Session 18"
 module: "Module 3 · Machine learning"
 format:

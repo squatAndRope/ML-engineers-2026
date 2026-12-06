@@ -1,0 +1,148 @@
+---
+title: "Session 1 in one page"
+subtitle: "The commands and ideas from Session 1, on one page. Keep it open next to Colab."
+format:
+  html:
+    toc: true
+    toc-depth: 2
+---
+
+## Python, Colab, VS Code: what is what
+
+| | What it is | In this course |
+|---|---|---|
+| **Python** | the language **and** the program that runs it [(інтерпретатор)]{.ua} | the same in Colab and in VS Code |
+| **Google Colab** | a website: you write Python, it runs on Google's computers | where we work in class |
+| **VS Code** | a code editor on **your** computer; it uses the Python you install | where you will work later, and with your own data |
+
+Colab and VS Code are two places to write the same Python. A notebook (`.ipynb`) opens in both.
+More words and commands: [Tools and terms](toolbox.qmd).
+
+## Colab in four moves
+
+| To do this | Do this |
+|---|---|
+| run a cell | **Shift + Enter** |
+| see a value | write it on the **last line** of the cell, or use `print(...)` |
+| start again from zero | *Runtime → Restart session*, then run the cells **from the top** |
+| add a cell | **+ Code** or **+ Text** at the top |
+
+::: {.callout-warning}
+Colab remembers what you **ran**, not what you see. A cell you have not run does not exist yet:
+running cell 3 before cell 1 gives `NameError`.
+:::
+
+## Values and variables
+
+```python
+load_N = 1500            # store 1500 under the name load_N
+load_N = load_N + 250    # right side first, then store
+print(load_N)            # 1750
+```
+
+- `=` means **store**, not "equals"
+- names: letters, digits and `_`; no digit at the start; `Load` and `load` are different names
+- put the unit in the name: `load_N`, `stress_MPa`
+- `#` starts a comment: Python skips it
+
+**Labels, not boxes.** A variable is a label on a value. `y = x` puts a second label on the same value:
+nothing is copied. Remember this: it explains copying of lists and tables later.
+
+```python
+x = 5
+y = x
+x = 10
+print(y)     # 5: x moved to a new value, y stayed
+```
+
+## Types [типи даних]{.ua}
+
+| Type | Example | What it is |
+|---|---|---|
+| `int` | `300` | whole number |
+| `float` | `12.5` | decimal number |
+| `str` | `"S355"` | text, always in quotes |
+| `bool` | `True`, `False` | yes / no |
+| `list` | `[8, 12, 16]` | several values in order |
+
+```python
+type(12.5)           # float
+int("300")           # 300: text to whole number
+float("12.5")        # 12.5: text to decimal number
+str(300)             # "300": number to text
+```
+
+::: {.callout-warning}
+**The type decides what is allowed.** `"355" + 1` gives `TypeError`: text plus a number.
+`"12" * 3` gives `"121212"`: text repeated, not a multiplication.
+:::
+
+## Decimal numbers are approximate
+
+```python
+0.1 + 0.2            # 0.30000000000000004
+0.1 + 0.2 == 0.3     # False
+round(0.1 + 0.2, 6) == 0.3     # True
+```
+
+Never compare decimal results with `==`; round them first.
+
+## Text: positions and slices [індексація та зрізи]{.ua}
+
+```python
+grade = "S355JR"
+grade[0]       # "S": counting starts at 0
+grade[-1]      # "R": the last one
+grade[1:4]     # "355": from position 1 up to, not including, 4
+len(grade)     # 6
+```
+
+## Lists
+
+```python
+t_mm = [8, 12, 16]
+t_mm[0]            # 8
+t_mm.append(20)    # changes the list: [8, 12, 16, 20]
+len(t_mm)          # 4
+```
+
+::: {.callout-warning}
+`b = a` does **not** copy a list. Both names are labels on **one** list:
+
+```python
+a = [1, 2]
+b = a
+b.append(3)
+print(a)          # [1, 2, 3]
+```
+
+For a real copy: `b = a.copy()`.
+:::
+
+## Comparisons: True or False
+
+```python
+sf = 1.8
+sf >= 1.5                  # True
+sf >= 1.5 and sf < 3       # True
+"S355" == "s355"           # False: case matters
+```
+
+`=` stores a value; `==` compares two values.
+
+## Five error messages
+
+Read the **last line** of the message first: it says what went wrong.
+
+| Message | It means | Usual fix |
+|---|---|---|
+| `NameError: name 'load_N' is not defined` | Python does not know this name | run the cell that creates it; check the spelling |
+| `TypeError: can only concatenate str ... to str` | the types do not fit together | convert: `int("355") + 1` |
+| `SyntaxError: invalid syntax` | Python cannot read the line | a missing `"`, `)` or `:` |
+| `IndexError: list index out of range` | there is no element at this position | positions go from `0` to `len(...) - 1` |
+| `KeyError: 'presure'` | there is no such key or column | check the spelling, spaces included |
+
+## My commands
+
+This page is the first page of **My commands**. After each session, add the new commands
+you used, each with one example of your own.

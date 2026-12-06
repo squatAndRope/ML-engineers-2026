@@ -314,7 +314,6 @@ Start from `bracket_raw.csv` yourself (do not copy the slides):
 - ranges: compare with the plan and with physics; fix only what you can explain
 - one cleaning function + `assert` checks = repeatable
 
-**See also:** Sessions 9–10 for the step-by-step version.
 
 ## Practice at home (~1 h)
 

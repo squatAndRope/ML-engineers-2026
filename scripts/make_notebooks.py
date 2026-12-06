@@ -1,4 +1,7 @@
-"""Build the practice notebooks for Sessions 1-14.
+"""Build the practice notebooks for Sessions 1-14 and the extra materials.
+
+Only decks whose <deck>.qmd is in the project root are built; the blocks of the old
+Sessions 2-14 (moved to _archive/ in Dec 2026) stay here for reference.
 
 For every session this writes
     notebooks/<deck>.ipynb                      exercises with empty cells
@@ -2126,6 +2129,208 @@ S.append(("extra-reshaping", "Reshaping and combining tables", [
 ]))
 
 # --------------------------------------------------------------------------- Session 12
+# Plots in small steps: scatter, histogram, box plot, line, bar, subplots, saving.
+S.append(("session12-plots", "Plots: one question, one picture", [
+    ("md", "**How this notebook works.** Each step has an **example** (just run it: Shift + Enter) "
+           "and a **task** (write a few lines in the empty cell). Compare your plot with **✓ Expected**.\n\n"
+           "**Run the setup cell first.** Every plot follows the same pattern:\n\n"
+           "```python\nfig, ax = plt.subplots()\nax.something(x, y)\nax.set_xlabel(\"quantity, unit\")\n"
+           "ax.set_ylabel(\"quantity, unit\")\nplt.show()\n```"),
+    ("code", URL_SETUP + '\nimport numpy as np\nimport matplotlib.pyplot as plt\n\ndf = pd.read_csv(url)\n'
+             'df["t_class"] = pd.cut(df["thickness_mm"], bins=[8, 12, 16, 20], labels=["8-12", "12-16", "16-20"])\n'
+             'ok = df[df["safety_factor"] >= 1.5]\nfail = df[df["safety_factor"] < 1.5]\nprint(len(ok), len(fail))'),
+
+    # ---------------------------------------------------------------- Part 1: scatter
+    ("md", "## Part 1 — scatter\n\n### Step 1. A first scatter plot\n\n`ax.scatter(x, y)`: one point per run."),
+    ("code", 'fig, ax = plt.subplots()\nax.scatter(df["thickness_mm"], df["max_stress_MPa"])\n'
+             'ax.set_xlabel("thickness, mm")\nax.set_ylabel("max stress, MPa")\nplt.show()'),
+    ("task", "**Task 1.** A scatter plot of `load_N` (x) against `max_stress_MPa` (y), with both axis labels "
+             "and units.\n\n✓ Expected: the stress rises with the load, with a wide spread (the thickness differs)",
+     "# your code here\n",
+     'fig, ax = plt.subplots()\nax.scatter(df["load_N"], df["max_stress_MPa"])\nax.set_xlabel("load, N")\n'
+     'ax.set_ylabel("max stress, MPa")\nplt.show()'),
+
+    ("md", "### Step 2. A title with the message\n\n`s=10`: smaller points. `ax.set_title(\"...\")`: what should the "
+           "reader see?"),
+    ("task", "**Task 2.** The same plot with `s=10` and a title that says the message in a few words.\n\n"
+             "✓ Expected: e.g. *Higher load, higher stress*",
+     "# your code here\n",
+     'fig, ax = plt.subplots()\nax.scatter(df["load_N"], df["max_stress_MPa"], s=10)\nax.set_xlabel("load, N")\n'
+     'ax.set_ylabel("max stress, MPa")\nax.set_title("Higher load, higher stress")\nplt.show()'),
+
+    ("md", "### Step 3. A limit line\n\n`ax.axhline(value)`: a horizontal line; `linestyle=\"--\"`: dashed."),
+    ("task", "**Task 3.** A scatter plot of `thickness_mm` against `safety_factor`, with a dashed line at 1.5.\n\n"
+             "✓ Expected: most thin plates (below 12 mm) lie below the line",
+     "# your code here\n",
+     'fig, ax = plt.subplots()\nax.scatter(df["thickness_mm"], df["safety_factor"], s=10)\n'
+     'ax.axhline(1.5, color="black", linestyle="--")\nax.set_xlabel("thickness, mm")\nax.set_ylabel("safety factor")\n'
+     'plt.show()'),
+
+    ("md", "### Step 4. Two groups, two colours\n\nTwo `ax.scatter` calls, each with a `label=`; `ax.legend()` shows "
+           "the labels. `ok` and `fail` are made in the setup cell."),
+    ("code", 'fig, ax = plt.subplots()\nax.scatter(ok["load_N"], ok["max_stress_MPa"], s=10, label="OK")\n'
+             'ax.scatter(fail["load_N"], fail["max_stress_MPa"], s=10, label="FAIL")\nax.set_xlabel("load, N")\n'
+             'ax.set_ylabel("max stress, MPa")\nax.legend()\nplt.show()'),
+    ("task", "**Task 4.** `thickness_mm` against `deflection_mm`, OK and FAIL in two colours, with a legend.\n\n"
+             "✓ Expected: the large deflections are at thin plates, and they are mostly FAIL",
+     "# your code here\n",
+     'fig, ax = plt.subplots()\nax.scatter(ok["thickness_mm"], ok["deflection_mm"], s=10, label="OK")\n'
+     'ax.scatter(fail["thickness_mm"], fail["deflection_mm"], s=10, label="FAIL")\nax.set_xlabel("thickness, mm")\n'
+     'ax.set_ylabel("deflection, mm")\nax.legend()\nplt.show()'),
+
+    ("md", "### Step 5. The deflection limit\n\nThe allowed deflection is 1 mm."),
+    ("task", "**Task 5.** Add a dashed line at 1 mm to the plot of Task 4 (copy it). Then count the runs above "
+             "the line.\n\n✓ Expected: `136`",
+     "# your code here\n",
+     'fig, ax = plt.subplots()\nax.scatter(ok["thickness_mm"], ok["deflection_mm"], s=10, label="OK")\n'
+     'ax.scatter(fail["thickness_mm"], fail["deflection_mm"], s=10, label="FAIL")\n'
+     'ax.axhline(1.0, color="black", linestyle="--", label="limit 1 mm")\nax.set_xlabel("thickness, mm")\n'
+     'ax.set_ylabel("deflection, mm")\nax.legend()\nplt.show()\n\nprint((df["deflection_mm"] > 1.0).sum())'),
+
+    # ---------------------------------------------------------------- Part 2: spread
+    ("md", "## Part 2 — histogram and box plot\n\n### Step 6. A histogram\n\n`ax.hist(column, bins=30)`: 30 bars; "
+           "each bar = how many runs fall into its range. `ax.axvline`: a vertical line."),
+    ("code", 'fig, ax = plt.subplots()\nax.hist(df["safety_factor"], bins=30)\n'
+             'ax.axvline(1.5, color="black", linestyle="--")\nax.set_xlabel("safety factor")\n'
+             'ax.set_ylabel("number of runs")\nplt.show()'),
+    ("task", "**Task 6.** A histogram of `max_stress_MPa` (30 bars) with a dashed line at the yield strength 355 MPa. "
+             "How many runs are above it?\n\n✓ Expected: most runs below 400 MPa, a long tail to the right; `118` above",
+     "# your code here\n",
+     'fig, ax = plt.subplots()\nax.hist(df["max_stress_MPa"], bins=30)\nax.axvline(355, color="black", linestyle="--")\n'
+     'ax.set_xlabel("max stress, MPa")\nax.set_ylabel("number of runs")\nplt.show()\n\n'
+     'print((df["max_stress_MPa"] > 355).sum())'),
+
+    ("md", "### Step 7. How was the plan filled?"),
+    ("task", "**Task 7.** A histogram of `thickness_mm` with 12 bars. Is every thickness about equally common?\n\n"
+             "✓ Expected: bars of similar height: the calculation plan covers 8–20 mm evenly",
+     "# your code here\n",
+     'fig, ax = plt.subplots()\nax.hist(df["thickness_mm"], bins=12)\nax.set_xlabel("thickness, mm")\n'
+     'ax.set_ylabel("number of runs")\nplt.show()'),
+
+    ("md", "### Step 8. A box plot\n\n`ax.boxplot([group1, group2, ...], tick_labels=[...])`: one box per group. "
+           "The line in the box is the median."),
+    ("code", 'thin = df[df["t_class"] == "8-12"]["max_stress_MPa"]\nmid = df[df["t_class"] == "12-16"]["max_stress_MPa"]\n'
+             'thick = df[df["t_class"] == "16-20"]["max_stress_MPa"]\n\nfig, ax = plt.subplots()\n'
+             'ax.boxplot([thin, mid, thick], tick_labels=["8-12", "12-16", "16-20"])\n'
+             'ax.set_xlabel("thickness class, mm")\nax.set_ylabel("max stress, MPa")\nplt.show()'),
+    ("task", "**Task 8.** A box plot of `safety_factor` per thickness class, with a dashed line at 1.5.\n\n"
+             "✓ Expected: the medians rise (about 0.6, 1.4, 1.9); only the thickest class has its median above 1.5",
+     "# your code here\n",
+     'sf_thin = df[df["t_class"] == "8-12"]["safety_factor"]\nsf_mid = df[df["t_class"] == "12-16"]["safety_factor"]\n'
+     'sf_thick = df[df["t_class"] == "16-20"]["safety_factor"]\n\nfig, ax = plt.subplots()\n'
+     'ax.boxplot([sf_thin, sf_mid, sf_thick], tick_labels=["8-12", "12-16", "16-20"])\n'
+     'ax.axhline(1.5, color="black", linestyle="--")\nax.set_xlabel("thickness class, mm")\n'
+     'ax.set_ylabel("safety factor")\nplt.show()'),
+
+    ("md", "### Step 9. OK against FAIL"),
+    ("task", "**Task 9.** A box plot of `load_N` with two boxes: OK and FAIL.\n\n"
+             "✓ Expected: the FAIL box lies much higher (median about 2200 N against 750 N)",
+     "# your code here\n",
+     'fig, ax = plt.subplots()\nax.boxplot([ok["load_N"], fail["load_N"]], tick_labels=["OK", "FAIL"])\n'
+     'ax.set_ylabel("load, N")\nplt.show()'),
+
+    # ---------------------------------------------------------------- Part 3: line, bar, saving
+    ("md", "## Part 3 — line, bar, saving\n\n### Step 10. A line: a formula as a curve\n\n`ax.plot(x, y)`: points joined "
+           "by a line. For a **function**, not for separate runs."),
+    ("code", 't = np.linspace(8, 20, 50)\nstress = 6 * 1500 * 150 / (40 * t ** 2)\n\nfig, ax = plt.subplots()\n'
+             'ax.plot(t, stress, label="1500 N")\nax.set_xlabel("thickness, mm")\nax.set_ylabel("beam stress, MPa")\n'
+             'ax.legend()\nplt.show()'),
+    ("task", "**Task 10.** Three curves in one plot: loads 1000, 2000 and 3000 N (three `ax.plot` calls, each with "
+             "a `label`), and a dashed line at 355 MPa.\n\n"
+             "✓ Expected: at 3000 N the beam stress stays above 355 MPa up to about 14 mm",
+     "# your code here\n",
+     'fig, ax = plt.subplots()\nfor F in [1000, 2000, 3000]:\n    ax.plot(t, 6 * F * 150 / (40 * t ** 2), label=f"{F} N")\n'
+     'ax.axhline(355, color="black", linestyle="--", label="yield strength")\nax.set_xlabel("thickness, mm")\n'
+     'ax.set_ylabel("beam stress, MPa")\nax.legend()\nplt.show()'),
+
+    ("md", "### Step 11. A bar chart from `groupby`\n\n`ax.bar(names, values)`. The class names come from the index: "
+           "`.index.astype(str)`."),
+    ("code", 'mean_sf = df.groupby("t_class", observed=True)["safety_factor"].mean()\n\nfig, ax = plt.subplots()\n'
+             'ax.bar(mean_sf.index.astype(str), mean_sf)\nax.set_xlabel("thickness class, mm")\n'
+             'ax.set_ylabel("mean safety factor")\nplt.show()'),
+    ("task", "**Task 11.** A bar chart of the mean `max_stress_MPa` per thickness class.\n\n"
+             "✓ Expected: bars of about 567, 282 and 190 MPa",
+     "# your code here\n",
+     'mean_stress = df.groupby("t_class", observed=True)["max_stress_MPa"].mean()\nprint(mean_stress.round(0))\n\n'
+     'fig, ax = plt.subplots()\nax.bar(mean_stress.index.astype(str), mean_stress)\n'
+     'ax.set_xlabel("thickness class, mm")\nax.set_ylabel("mean max stress, MPa")\nplt.show()'),
+
+    ("md", "### Step 12. Two plots side by side\n\n`plt.subplots(1, 2, figsize=(11, 4))`: 1 row, 2 plots: `ax[0]` "
+           "and `ax[1]`. `plt.tight_layout()`: no overlapping labels."),
+    ("task", "**Task 12.** Left: a histogram of `thickness_mm`; right: a histogram of `fillet_radius_mm` "
+             "(12 bars each, labels with units).\n\n✓ Expected: both flat-ish: the plan covers both inputs evenly",
+     "# your code here\n",
+     'fig, ax = plt.subplots(1, 2, figsize=(11, 4))\nax[0].hist(df["thickness_mm"], bins=12)\n'
+     'ax[0].set_xlabel("thickness, mm")\nax[0].set_ylabel("number of runs")\nax[1].hist(df["fillet_radius_mm"], bins=12)\n'
+     'ax[1].set_xlabel("fillet radius, mm")\nplt.tight_layout()\nplt.show()'),
+
+    ("md", "### Step 13. Saving\n\n`fig.savefig(\"name.png\", dpi=200, bbox_inches=\"tight\")`. The file appears in the "
+           "*Files* panel on the left; right-click → *Download*."),
+    ("task", "**Task 13.** Save the figure of Task 12 as `inputs.png`. Check that the file exists.\n\n"
+             "✓ Expected: `True`",
+     "import os\n\n# your code here\n",
+     'import os\n\nfig.savefig("inputs.png", dpi=200, bbox_inches="tight")\nprint(os.path.exists("inputs.png"))'),
+
+    # ---------------------------------------------------------------- Part 4: report figure
+    ("md", "## Part 4 — a figure for a report, step by step\n\n**Goal:** one figure with two plots that answers "
+           "*which runs fail?*"),
+    ("task", "**Step 14.** Make load classes (`low`, `medium`, `high`; limits 200, 1000, 2000, 3000) and the share of "
+             "FAIL runs per class in percent, as `share_fail`. Print it rounded.\n\n"
+             "✓ Expected: `low 8`, `medium 64`, `high 97`",
+     "# your code here\n",
+     'df["F_class"] = pd.cut(df["load_N"], bins=[200, 1000, 2000, 3000], labels=["low", "medium", "high"])\n'
+     'share_fail = (df["safety_factor"] < 1.5).groupby(df["F_class"], observed=True).mean() * 100\n'
+     'print(share_fail.round(0))'),
+    ("task", "**Step 15.** The left plot alone: `thickness_mm` against `load_N`, OK and FAIL in two colours, legend, "
+             "labels.\n\n✓ Expected: FAIL in the top-left corner (thin and heavily loaded)",
+     "# your code here\n",
+     'fig, ax = plt.subplots()\nax.scatter(ok["thickness_mm"], ok["load_N"], s=10, label="OK")\n'
+     'ax.scatter(fail["thickness_mm"], fail["load_N"], s=10, label="FAIL")\nax.set_xlabel("thickness, mm")\n'
+     'ax.set_ylabel("load, N")\nax.legend()\nplt.show()'),
+    ("task", "**Step 16.** The right plot alone: a bar chart of `share_fail` per load class.\n\n"
+             "✓ Expected: three bars rising to almost 100 %",
+     "# your code here\n",
+     'fig, ax = plt.subplots()\nax.bar(share_fail.index.astype(str), share_fail)\nax.set_xlabel("load class")\n'
+     'ax.set_ylabel("runs with SF < 1.5, %")\nplt.show()'),
+    ("task", "**Step 17.** Both in one figure: `plt.subplots(1, 2, figsize=(11, 4))`, `ax[0]` and `ax[1]`. "
+             "Add one title for the whole figure: `fig.suptitle(\"...\")`.\n\n"
+             "✓ Expected: two plots side by side, one title above them",
+     "# your code here\n",
+     'fig, ax = plt.subplots(1, 2, figsize=(11, 4))\nax[0].scatter(ok["thickness_mm"], ok["load_N"], s=10, label="OK")\n'
+     'ax[0].scatter(fail["thickness_mm"], fail["load_N"], s=10, label="FAIL")\nax[0].set_xlabel("thickness, mm")\n'
+     'ax[0].set_ylabel("load, N")\nax[0].legend()\nax[1].bar(share_fail.index.astype(str), share_fail)\n'
+     'ax[1].set_xlabel("load class")\nax[1].set_ylabel("runs with SF < 1.5, %")\n'
+     'fig.suptitle("High load fails, unless the plate is thick")\nplt.tight_layout()\nplt.show()'),
+    ("task", "**Step 18.** Save it as `which_runs_fail.png` and check that the file exists.\n\n✓ Expected: `True`",
+     "# your code here\n",
+     'fig.savefig("which_runs_fail.png", dpi=200, bbox_inches="tight")\nprint(os.path.exists("which_runs_fail.png"))'),
+
+    # ---------------------------------------------------------------- Part 5: extra
+    ("md", "## Part 5 — extra (optional)"),
+    ("task", "**Extra 1.** Colour as a third variable: `sc = ax.scatter(x, y, c=df[\"safety_factor\"], cmap=\"viridis\")` "
+             "and `fig.colorbar(sc, label=\"safety factor\")`. Plot `thickness_mm` against `load_N`, coloured by the "
+             "safety factor. Use `vmax=5` so that a few very safe runs do not take all the colours.\n\n"
+             "✓ Expected: the colour changes smoothly from the top left (low SF) to the bottom right (high SF)",
+     "# your code here\n",
+     'fig, ax = plt.subplots()\nsc = ax.scatter(df["thickness_mm"], df["load_N"], c=df["safety_factor"], cmap="viridis",\n'
+     '                vmax=5, s=15)\nfig.colorbar(sc, label="safety factor")\nax.set_xlabel("thickness, mm")\n'
+     'ax.set_ylabel("load, N")\nplt.show()'),
+    ("task", "**Extra 2.** Predicted against calculated: compute the beam stress `6 * F * 150 / (40 * t**2)` for every "
+             "run and plot it (y) against `max_stress_MPa` (x), with the line y = x (`ax.plot([0, 1500], [0, 1500], "
+             "\"k--\")`).\n\n✓ Expected: all points **below** the line: the beam formula misses the weld "
+             "stress concentration (Session 8)",
+     "# your code here\n",
+     'beam = 6 * df["load_N"] * 150 / (40 * df["thickness_mm"] ** 2)\nfig, ax = plt.subplots()\n'
+     'ax.scatter(df["max_stress_MPa"], beam, s=10)\nax.plot([0, 1500], [0, 1500], "k--", label="perfect agreement")\n'
+     'ax.set_xlabel("calculated stress, MPa")\nax.set_ylabel("beam formula, MPa")\nax.legend()\nplt.show()'),
+    ("task", "**Extra 3.** pandas can plot directly: `df.plot.scatter(x=\"load_N\", y=\"deflection_mm\", s=10)` "
+             "and `df[\"deflection_mm\"].plot.hist(bins=30)`. Try both. Good for a quick look; for a report use "
+             "`fig, ax`.\n\n✓ Expected: two plots in two lines of code",
+     "# your code here\n",
+     'df.plot.scatter(x="load_N", y="deflection_mm", s=10)\nplt.show()\ndf["deflection_mm"].plot.hist(bins=30)\nplt.show()'),
+]))
+
+# --------------------------------------------------------------------------- Old Session 12: EDA (reworked as Session 13 next)
 S.append(("session12-eda", "Exploratory analysis", [
     ("code", PANDAS_SETUP),
     ("md", "Full EDA of `bracket.csv` — finish with a findings list at the end."),
@@ -2161,7 +2366,7 @@ S.append(("session12-eda", "Exploratory analysis", [
                "(5) E barely matters for stress (statically determinate beam)."),
 ]))
 
-# --------------------------------------------------------------------------- Session 13
+# --------------------------------------------------------------------------- Extra: visualisation in more depth (outside the plan)
 DATASHEET = '''\
 import numpy as np
 
@@ -2199,7 +2404,7 @@ fig.tight_layout()
 fig.savefig("datasheet.png", dpi=150)
 fig.savefig("datasheet.pdf")'''
 
-S.append(("session13-visualisation", "Visualisation", [
+S.append(("extra-visualisation", "Visualisation in more depth", [
     ("code", PANDAS_SETUP),
     ("task", "Make a one-page **data sheet** figure for `bracket.csv` (2 × 2 subplots, saved as PNG and PDF):\n\n"
              "1. histogram of safety factor with the line SF = 1\n"
@@ -2262,6 +2467,132 @@ S.append(("session14-workshop", "Modules 1–2 workshop: from raw export to find
 ]))
 
 
+# =========================================================================== NEW COURSE (from Dec 2026)
+# Colab-centred and inductive: run → what do you see → predict → 🔍 the pitfall in pure Python → your turn.
+# --------------------------------------------------------------------------- Session 2
+PEOPLE_SETUP = ('# Setup: run this cell first\nimport pandas as pd\n\n'
+                'url = "https://squatandrope.github.io/ML-engineers-2026/data/people.csv"')
+
+S.append(("session02-first-table", "A first table: people, rows and types", [
+    ("md", "**How this notebook works.** Run the cells from the top: click a cell and press **Shift + Enter**. "
+           "Some cells are examples: just run them and look. Some are **tasks**: write 1–2 lines in the empty "
+           "cell and compare with **✓ Expected**.\n\n"
+           "Some cells give an **error on purpose**. That is part of the lesson: read the **last line** of the message."),
+    ("code", PEOPLE_SETUP),
+
+    # ---------------------------------------------------------------- Part 1: a table from a file
+    ("md", "## Part 1 — a table from a file\n\n### Step 1. One line, one table\n\n"
+           "`pd.read_csv(url)` reads a CSV file into a **table** (*таблиця*). We call the table `df` (*data frame*)."),
+    ("code", "df = pd.read_csv(url)\ndf"),
+    ("task", "**Task 1.** How many rows and columns does the table have? Run `df.shape`.\n\n"
+             "✓ Expected: `(13, 6)`: 13 rows, 6 columns",
+     "# your code here\n", "df.shape"),
+
+    ("md", "### Step 2. The first and the last rows\n\n`df.head()` shows the first 5 rows. "
+           "With a big file you never print everything: you look at a few rows."),
+    ("code", "df.head()"),
+    ("task", "**Task 2.** Show the **last 3** rows with `df.tail(3)`. Have you seen the last name before?\n\n"
+             "✓ Expected: Oleh Savchenko, Kateryna Rudenko, Taras Melnyk. Taras Melnyk is in the table **twice** "
+             "(we come back to this in Session 5)",
+     "# your code here\n", "df.tail(3)"),
+
+    ("md", "### Step 3. One column\n\n`df[\"name of the column\"]`: the name in quotes, written exactly."),
+    ("code", 'df["years_experience"]'),
+    ("task", "**Task 3.** Show the column `city`.\n\n✓ Expected: 13 cities; some look strange "
+             "(`kyiv `, ` KYIV`): Session 3",
+     "# your code here\n", 'df["city"]'),
+
+    ("md", "### Step 4. A number from a column"),
+    ("code", 'df["years_experience"].mean()'),
+    ("task", "**Task 4.** The longest and the shortest experience: `.max()` and `.min()`.\n\n✓ Expected: `25` and `4`",
+     "# your code here\n", 'print(df["years_experience"].max())\nprint(df["years_experience"].min())'),
+
+    # ---------------------------------------------------------------- Part 2: the pitfall
+    ("md", "## Part 2 — something is wrong\n\n### Step 5. Add up the heights\n\n"
+           "**Predict first:** the heights are around 170 cm, there are 13 people. "
+           "About how much should the sum be? Write your guess, then run the cell."),
+    ("code", 'df["height_cm"].sum()'),
+    ("task", "**Task 5.** Is the result a number? What did pandas do with the heights?", None, None),
+    ("answer", "It is not a number but one long text: `'172181165175 cm178…'`. pandas **glued the texts together** "
+               "instead of adding numbers."),
+
+    ("md", "### Step 6. 🔍 The same thing without pandas\n\nRun each line. Then change the numbers and run again."),
+    ("code", 'print("172" + "181")\nprint(172 + 181)\nprint(type("172"), type(172))'),
+    ("task", "**Task 6.** Predict, then run: `\"12\" * 3` and `int(\"12\") * 3`.\n\n"
+             "✓ Expected: `'121212'` and `36`",
+     "# your code here\n", 'print("12" * 3)\nprint(int("12") * 3)'),
+    ("md", "**The rule:** the **type** decides what `+` and `*` do. Text + text = text glued together. "
+           "Number + number = a sum. It looks the same on the screen: `172` and `\"172\"`."),
+
+    ("md", "### Step 7. Which columns are text?\n\n`df.dtypes` shows the type of every column. "
+           "`int64` = whole numbers, `float64` = decimal numbers. **Text** shows as `object` "
+           "(in newer pandas: `str`)."),
+    ("code", "df.dtypes"),
+    ("task", "**Task 7.** Which column is a number? Which columns are text, but should be numbers?\n\n"
+             "✓ Expected: only `years_experience` is a number. `height_cm` should be a number too",
+     None, None),
+
+    ("md", "### Step 8. Turn the column into numbers\n\n`.astype(int)` turns every value into a whole number, "
+           "like `int(\"172\")` in Session 1. **This cell gives an error on purpose.**"),
+    ("code", 'df["height_cm"].astype(int)'),
+    ("task", "**Task 8.** Read the **last line** of the error. Which value could Python not turn into a number? "
+             "Find that person in the table.\n\n✓ Expected: `'175 cm'`: Andrii Bondarenko (index 3)",
+     "# your code here\n", 'df["height_cm"]'),
+    ("md", "**One** value with text turns the **whole column** into text. That is why the sum glued everything."),
+
+    # ---------------------------------------------------------------- Part 3: the fix
+    ("md", "## Part 3 — fix it\n\n### Step 9. Replace the bad value, then change the type\n\n"
+           "`.replace(\"175 cm\", \"175\")` swaps this one value. The `df[\"height_cm\"] = …` on the left "
+           "**stores** the result back in the table."),
+    ("code", 'df["height_cm"] = df["height_cm"].replace("175 cm", "175")\n'
+             'df["height_cm"] = df["height_cm"].astype(int)\ndf.dtypes'),
+    ("task", "**Task 9.** Now add up the heights again, and take the mean (1 decimal: `.round(1)`).\n\n"
+             "✓ Expected: sum `2260`, mean `173.8`",
+     "# your code here\n", 'print(df["height_cm"].sum())\nprint(df["height_cm"].mean().round(1))'),
+    ("task", "**Task 10.** The mean height in **metres** (2 decimals).\n\n✓ Expected: `1.74`",
+     "# your code here\n", '(df["height_cm"].mean() / 100).round(2)'),
+    ("task", "**Task 11.** `birth_date` is text too. Run `df[\"birth_date\"].max()`. Who is the youngest person? "
+             "Why does it work on text here?\n\n✓ Expected: `'1996-06-16'`: Kateryna Rudenko",
+     "# your code here\n", 'df["birth_date"].max()'),
+    ("answer", "Text is compared **letter by letter**, from the left. In the form year-month-day this gives the "
+               "right order by chance. With `16.06.1996` it would not: we make real dates in Session 11."),
+
+    # ---------------------------------------------------------------- Part 4: what happened
+    ("md", "## Part 4 — what happened?\n\n"
+           "- `pd.read_csv(url)` → a table; `df.shape`, `df.head()`, `df.tail()` → look at it\n"
+           "- `df[\"column\"]` → one column; `.sum()`, `.mean()`, `.max()`, `.min()` → one number\n"
+           "- `df.dtypes` → the type of every column. **Check it before you calculate.**\n"
+           "- one text value makes the whole column text: `+` then glues instead of adding\n"
+           "- `.astype(int)` changes the type; its error message names the value that does not fit\n\n"
+           "**Add to *My commands*:** `pd.read_csv`, `df.dtypes`, `.astype(int)`, each with your own example."),
+
+    # ---------------------------------------------------------------- Part 5: at home
+    ("md", "## Part 5 — at home\n\n"
+           "**On our data (15 min).** Load the file again from the top (Runtime → Restart session, then run all). "
+           "Without looking at your notes: find the column with the problem, find the bad value, fix it, "
+           "and compute the mean height.\n\n"
+           "**On your own data (15 min).** Take a table from your work.\n\n"
+           "⚠️ **Do not upload work files to Colab**: Colab runs on Google's computers. Until Python is installed "
+           "on your own computer (before Session 5), open the file in Excel and answer on paper:\n\n"
+           "1. How many rows and columns does it have?\n"
+           "2. Which columns **should** be numbers?\n"
+           "3. Is there a value in such a column that is not a pure number (a unit, a comma, `n/a`, a note)?\n\n"
+           "Bring the **answers**, not the file. Next time we start with: *what did you find?*"),
+
+    # ---------------------------------------------------------------- Part 6: extra
+    ("md", "## Part 6 — extra (optional)"),
+    ("task", "**Extra 1.** `df.describe()` gives several numbers for every number column at once. "
+             "Which columns does it show?\n\n✓ Expected: `height_cm` and `years_experience` (after the fix)",
+     "# your code here\n", "df.describe()"),
+    ("task", "**Extra 2.** `df.info()`: rows, columns, types and how many values are filled in, in one view.",
+     "# your code here\n", "df.info()"),
+    ("task", "**Extra 3.** Make a new column: the height in metres. "
+             "`df[\"height_m\"] = df[\"height_cm\"] / 100`. Show the table.\n\n"
+             "✓ Expected: a 7th column, e.g. `1.72` for Olena Kovalenko",
+     "# your code here\n", 'df["height_m"] = df["height_cm"] / 100\ndf.head()'),
+]))
+
+
 # --------------------------------------------------------------------------- build
 def colab_url(path):
     return f"https://colab.research.google.com/github/{REPO}/blob/main/{path}"
@@ -2313,5 +2644,7 @@ def build(deck, title, cells, solutions):
 
 if __name__ == "__main__":
     for deck, title, cells in S:
+        if not Path(f"{deck}.qmd").exists():      # old decks moved to _archive/: skip them
+            continue
         for sol in (False, True):
             print(build(deck, title, cells, sol))

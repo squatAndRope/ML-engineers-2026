@@ -58,10 +58,10 @@ write to me by e-mail.
 
 ## Christmas break and key dates
 
-- last session before the break: **Thu 17 Dec** (Session 6)
+- last session before the break: **Thu 17 Dec** (Session 5)
 - break: **20 Dec – 4 Jan**
-- first session after the break: **Tue 5 Jan** (Session 7)
-- last session of the course: **Thu 11 Mar** (Session 26)
+- first session after the break: **Tue 5 Jan** (Session 6)
+- last session of the course: **Tue 16 Mar** (Session 26)
 
 ::: {.muted}
 If some dates are impossible for many of you (reporting deadlines, duty schedules),

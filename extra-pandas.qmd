@@ -257,7 +257,6 @@ df.to_parquet("bracket.parquet")              # fast binary, keeps types
 - filter with masks or `query`; sort with `sort_values`
 - new columns by vectorised arithmetic; `to_csv` to save
 
-**See also:** Sessions 6–8 for the step-by-step version; Session 9 for messy files.
 
 ## Practice at home (~1 h)
 

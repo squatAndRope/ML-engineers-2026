@@ -1,6 +1,6 @@
 ---
 title: "Classification: logistic regression"
-subtitle: "Topic 3.3 · Tue 9 Feb 2027 · 1.5 h"
+subtitle: "Topic 3.3 · Thu 11 Feb 2027 · 1.5 h"
 session: "Session 17"
 module: "Module 3 · Machine learning"
 format:
@@ -80,7 +80,7 @@ TODO: slides
 
 ::: {.case}
 **Machine learning: an engineering ML model with NumPy and scikit-learn.**
-Full cycle from calculation results to a model choice. Review: Session 21 (Tue 23 Feb).
+Full cycle from calculation results to a model choice. Review: Session 21 (Thu 25 Feb).
 Estimated work: 6–8 h between sessions.
 :::
 

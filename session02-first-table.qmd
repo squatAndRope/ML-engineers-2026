@@ -1,0 +1,193 @@
+---
+title: "A first table: people, rows and types"
+subtitle: "Topic 1.2 · Tue 8 Dec 2026 · 1.5 h"
+session: "Session 2"
+module: "Module 1 · Python"
+format:
+  revealjs:
+    footer: "Session 2 · A first table"
+---
+
+## Quick recap
+
+::: {.predict}
+What does each line give? Write your answers in the chat.
+
+```python
+type(12.5)
+int("300") + 1
+"300" + 1
+```
+:::
+
+::: {.muted}
+Session 1 on one page: [Session 1 in one page](session01-cheatsheet.qmd){target="_blank"}.
+Keep it open next to Colab.
+:::
+
+## Python, Colab, VS Code
+
+| | What it is |
+|---|---|
+| **Python** | the language, and the program that runs it [(інтерпретатор)]{.ua} |
+| **Google Colab** | a website where you write Python; it runs on Google's computers |
+| **VS Code** | an editor on **your** computer; it uses the Python you install there |
+
+- the same Python code works in Colab and in VS Code
+- today and in the coming weeks: Colab. Before Session 5: Python and VS Code on your computer
+
+## Today
+
+::: {.agenda}
+1. A table from a file
+2. Something is wrong: a sum that is not a number, and how to fix it
+:::
+
+Our data: a small table of **13 people**. Small enough to see everything at once.
+
+# A table from a file {.divider}
+
+## One line, one table [таблиця]{.ua}
+
+```{python}
+#| echo: false
+url = "data/people.csv"
+```
+
+```python
+import pandas as pd
+
+url = "https://squatandrope.github.io/ML-engineers-2026/data/people.csv"
+df = pd.read_csv(url)
+df.head()
+```
+
+```{python}
+#| echo: false
+import pandas as pd
+
+df = pd.read_csv(url)
+df.head()
+```
+
+- `pd.read_csv(url)`: a CSV file → a table. We call it `df` (*data frame*)
+- `df.head()`: the first 5 rows. With a big file you look at a few rows, not all
+
+## Look before you calculate
+
+```{python}
+print(df.shape)                      # (rows, columns)
+print(df["years_experience"].mean()) # one column → one number
+```
+
+- `df["name of the column"]`: one column; the name in quotes, written exactly
+- `.mean()`, `.sum()`, `.max()`, `.min()`: one number from a column
+
+## Your turn [10 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session02-first-table.ipynb){.colab-btn target="_blank"}
+
+**Part 1 — a table from a file**: steps 1–4.
+:::
+
+# Something is wrong {.divider}
+
+## Add up the heights
+
+::: {.predict}
+13 people, each about 170 cm. About how much should the sum be?
+
+```python
+df["height_cm"].sum()
+```
+:::
+
+## Not a number
+
+```{python}
+df["height_cm"].sum()
+```
+
+- pandas did not add the heights. It **glued** them together: `172` `181` `165` `175 cm` …
+- why would it do that?
+
+## 🔍 The same thing without pandas
+
+```{python}
+print("172" + "181")
+print(172 + 181)
+print(type("172"), type(172))
+```
+
+- `"172"` is **text** [(рядок)]{.ua}: `+` glues texts together
+- `172` is a **number**: `+` adds
+- on the screen of a table they look the same
+
+## Which columns are text? [тип даних]{.ua}
+
+```{python}
+df.dtypes
+```
+
+- `int64`: whole numbers; `float64`: decimal numbers
+- text: `object` (in newer pandas: `str`)
+- `height_cm` should be a number. Why is it text?
+
+## The error tells you where
+
+`.astype(int)` turns every value into a whole number, like `int("172")`:
+
+```python
+df["height_cm"].astype(int)
+```
+
+```
+ValueError: invalid literal for int() with base 10: '175 cm'
+```
+
+- read the **last line**: the value that does not fit is `'175 cm'`
+- **one** text value turns the **whole column** into text
+
+## Fix it
+
+```{python}
+df["height_cm"] = df["height_cm"].replace("175 cm", "175")
+df["height_cm"] = df["height_cm"].astype(int)
+
+print(df["height_cm"].dtype)
+print(df["height_cm"].sum(), df["height_cm"].mean().round(1))
+```
+
+- `.replace("175 cm", "175")`: swap one value
+- `df["height_cm"] = …`: **store** the result back in the table
+
+## Your turn [25 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session02-first-table.ipynb){.colab-btn target="_blank"}
+
+**Part 2 — something is wrong** (steps 5–8) and **Part 3 — fix it** (step 9, tasks 9–11).
+
+Finished early? **Part 6 — extra**.
+:::
+
+## What happened?
+
+- every value has a **type**; the type decides what `+`, `*` and `.sum()` do
+- a column has **one** type: one text value makes the whole column text
+- so: `df.dtypes` **before** you calculate
+- `.astype(int)` changes the type; when it fails, the last line of the error names the value
+
+**Add to *My commands*:** `pd.read_csv`, `df.dtypes`, `.astype(int)`, each with your own example.
+
+## At home (~30 min)
+
+- **our data:** restart Colab, run from the top, and fix the height column without your notes
+- **your own data**: a table from your work. **Do not upload work files to Colab.** Open the file
+  in Excel and answer on paper:
+  1. how many rows and columns?
+  2. which columns **should** be numbers?
+  3. is there a value in such a column that is not a pure number (a unit, a comma, `n/a`, a note)?
+
+Bring the **answers**, not the file. **Next session:** text. Why `Kyiv`, `kyiv ` and ` KYIV` are three cities.

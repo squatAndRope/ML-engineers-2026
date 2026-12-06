@@ -1,6 +1,6 @@
 ---
 title: "Unsupervised learning"
-subtitle: "Topic 3.6 · Thu 18 Feb 2027 · 1.5 h"
+subtitle: "Topic 3.6 · Tue 23 Feb 2027 · 1.5 h"
 session: "Session 20"
 module: "Module 3 · Machine learning"
 format:

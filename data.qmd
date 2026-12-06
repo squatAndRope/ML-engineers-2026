@@ -3,36 +3,55 @@ format: html
 title: "Course data"
 ---
 
-All examples use one engineering object: a **welded cantilever bracket**
-(length 150 mm, width 40 mm, steel S355). Each row is one parametric calculation.
+All data in this course are **invented**: no real people, no real plant. They look like the files
+you meet at work, problems included, so you can practise on them safely.
 
 | File | What it is | Used in |
 |------|------------|---------|
-| [bracket.csv](data/bracket.csv) | 300 clean calculation runs | 2.2 – 2.8 |
-| [bracket_raw.csv](data/bracket_raw.csv) | the same runs as a messy export (`;` separator, decimal commas, gaps, errors) | 2.5 |
-| [bracket_loadcases.csv](data/bracket_loadcases.csv) | stress for three load cases in wide format | 2.6 |
-| [materials.csv](data/materials.csv) | yield strength of three steel grades | 2.6 |
+| [people.csv](data/people.csv) | a small table of 13 employees | Sessions 2–3 |
+| [vibration_signal.csv](data/vibration_signal.csv) | one vibration sensor on a pump: 100 000 measurements in 10 s | Session 4 |
+| [inspections_raw.csv](data/inspections_raw.csv) | the inspection register of a fictional power plant, January–June 2026, **as exported**: not yet cleaned | Sessions 5–14 |
+| [inspections_2026_07.csv](data/inspections_2026_07.csv) | the export for July, from another system | Sessions 12–13 |
 
-**Columns of `bracket.csv`**
+**Columns of `inspections_raw.csv`**
 
 | Column | Meaning | Unit |
 |--------|---------|------|
-| `run_id` | calculation ID | – |
-| `thickness_mm` | plate thickness *t* | mm |
-| `fillet_radius_mm` | weld fillet radius *r* | mm |
-| `load_N` | tip load *F* | N |
-| `E_GPa` | modulus of elasticity *E* | GPa |
-| `max_stress_MPa` | maximum stress at the weld (incl. fillet stress concentration) | MPa |
-| `deflection_mm` | tip deflection | mm |
-| `safety_factor` | yield strength / max stress | – |
+| `inspection_id` | inspection number | – |
+| `inspection_date` | date of the inspection | – |
+| `equipment_id` | equipment number, e.g. `PMP-014` (pump), `VLV-203` (valve), `HX-305` (heat exchanger) | – |
+| `equipment_type` | pump, valve or heat exchanger | – |
+| `install_year` | year the equipment was installed | – |
+| `inspector` | who did the inspection | – |
+| `temperature_C` | surface temperature | °C |
+| `pressure_bar` | operating pressure | bar |
+| `vibration_mm_s` | vibration velocity | mm/s |
+| `status` | the inspector's verdict: OK or defect | – |
+| `comment` | free text | – |
+| `failed_within_30d` | did the equipment fail within 30 days after the inspection? | yes / no |
 
-In Colab or Jupyter you can read a file directly from this site, for example:
+The raw file has the kind of problems a real export has. Finding them is part of the course.
+
+In Colab you read a file directly from this site:
 
 ```python
 import pandas as pd
-url = "https://squatandrope.github.io/ML-engineers-2026/data/bracket.csv"
+url = "https://squatandrope.github.io/ML-engineers-2026/data/inspections_raw.csv"
 df = pd.read_csv(url)
 ```
 
-The data come from a simplified analytical model (`scripts/make_data.py`), so you can
-check every result by hand. Later in the course you can swap in your own calculations.
+The files are made by a script (`scripts/make_course_data.py`), so every expected result in the
+notebooks is known exactly.
+
+## Data for the extra materials
+
+The extra materials use a **welded cantilever bracket** (length 150 mm, width 40 mm, steel S355).
+Each row is one parametric strength calculation.
+
+| File | What it is |
+|------|------------|
+| [bracket.csv](data/bracket.csv) | 300 clean calculation runs |
+| [bracket_raw.csv](data/bracket_raw.csv) | the same runs as a messy export |
+| [bracket_step1.csv](data/bracket_step1.csv) | the runs after the first cleaning steps |
+| [bracket_loadcases.csv](data/bracket_loadcases.csv) | stress for three load cases in wide format |
+| [materials.csv](data/materials.csv) | yield strength of three steel grades |

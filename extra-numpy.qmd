@@ -1,6 +1,6 @@
 ---
 title: "NumPy in more depth"
-subtitle: "Extra material, outside the session plan · after Session 5"
+subtitle: "Extra material, outside the session plan"
 session: "Extra"
 module: "Module 2 · Data"
 format:
@@ -289,7 +289,6 @@ print(data.shape)
 - broadcasting combines arrays of different shapes
 - `default_rng(seed)` for reproducible random numbers
 
-**See also:** Session 5 for the basics; Sessions 6–8 for pandas.
 
 ## Practice at home (~1 h)
 

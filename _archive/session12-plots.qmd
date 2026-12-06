@@ -1,0 +1,254 @@
+---
+title: "Plots: one question, one picture"
+subtitle: "Topic 2.7 · Thu 21 Jan 2027 · 1.5 h"
+session: "Session 12"
+module: "Module 2 · Data"
+format:
+  revealjs:
+    theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module2.scss]
+    footer: "Session 12 · Plots"
+---
+
+```{python}
+#| include: false
+import matplotlib.pyplot as plt
+plt.style.use("assets/course.mplstyle")
+```
+
+## Quick recap
+
+```{python}
+#| echo: false
+url = "data/bracket.csv"
+```
+
+```{python}
+import pandas as pd
+
+df = pd.read_csv(url)
+df["t_class"] = pd.cut(df["thickness_mm"], bins=[8, 12, 16, 20],
+                       labels=["8-12", "12-16", "16-20"])
+df.groupby("t_class", observed=True)["safety_factor"].mean().round(2)
+```
+
+::: {.muted}
+Last time: a table of numbers per group. Today: the same questions as **pictures**. A plot shows in one second
+what a table of 300 rows hides.
+:::
+
+## Today
+
+::: {.agenda}
+1. A first plot: scatter
+2. How values are spread: histogram and box plot
+3. Line, bar, two plots side by side, saving
+:::
+
+Every plot today: `fig, ax = plt.subplots()`, then `ax.something(...)`, then labels **with units**.
+
+# A first plot {.divider}
+
+## Stress against thickness [діаграма розсіювання]{.ua} {.smaller}
+
+```{python}
+#| fig-width: 9
+#| fig-height: 2.6
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots(figsize=(9, 2.6))
+ax.scatter(df["thickness_mm"], df["max_stress_MPa"])
+plt.show()
+```
+
+- `fig`: the whole picture; `ax`: one plot in it
+- `ax.scatter(x, y)`: one point per run. But: what is on the axes?
+
+## Labels with units {.smaller}
+
+```{python}
+#| fig-width: 9
+#| fig-height: 2.6
+fig, ax = plt.subplots(figsize=(9, 2.6))
+ax.scatter(df["thickness_mm"], df["max_stress_MPa"], s=12)
+ax.set_xlabel("thickness, mm")
+ax.set_ylabel("max stress, MPa")
+ax.set_title("Thinner plate, higher stress")
+plt.show()
+```
+
+- every axis: the **quantity** and the **unit**; the title: the **message**
+- `s=12`: smaller points
+
+## A limit line and two groups {.smaller}
+
+```{python}
+#| fig-width: 9
+#| fig-height: 2.6
+ok = df[df["safety_factor"] >= 1.5]
+fail = df[df["safety_factor"] < 1.5]
+
+fig, ax = plt.subplots(figsize=(9, 2.6))
+ax.scatter(ok["load_N"], ok["max_stress_MPa"], s=12, label="OK")
+ax.scatter(fail["load_N"], fail["max_stress_MPa"], s=12, label="FAIL")
+ax.axhline(355, color="black", linestyle="--", label="yield strength")
+ax.set_xlabel("load, N")
+ax.set_ylabel("max stress, MPa")
+ax.legend()
+plt.show()
+```
+
+## Your turn [10 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session12-plots.ipynb){.colab-btn target="_blank"}
+
+**Part 1 — scatter**: steps 1–5.
+:::
+
+# How values are spread {.divider}
+
+## Histogram [гістограма]{.ua} {.smaller}
+
+```{python}
+#| fig-width: 9
+#| fig-height: 2.6
+fig, ax = plt.subplots(figsize=(9, 2.6))
+ax.hist(df["safety_factor"], bins=30)
+ax.axvline(1.5, color="black", linestyle="--")
+ax.set_xlabel("safety factor")
+ax.set_ylabel("number of runs")
+plt.show()
+```
+
+- `bins=30`: 30 bars; each bar = how many runs fall into that range
+- most runs below 3, a long tail up to 15: the mean (2.1) says less than the picture
+
+## Box plot: groups side by side [діаграма розмаху]{.ua} {.smaller}
+
+```{python}
+#| fig-width: 9
+#| fig-height: 2.6
+thin = df[df["t_class"] == "8-12"]["max_stress_MPa"]
+mid = df[df["t_class"] == "12-16"]["max_stress_MPa"]
+thick = df[df["t_class"] == "16-20"]["max_stress_MPa"]
+
+fig, ax = plt.subplots(figsize=(9, 2.6))
+ax.boxplot([thin, mid, thick], tick_labels=["8-12", "12-16", "16-20"])
+ax.set_xlabel("thickness class, mm")
+ax.set_ylabel("max stress, MPa")
+plt.show()
+```
+
+## How to read a box plot
+
+- the line in the box: the **median**; the box: the middle half of the runs
+- the whiskers: the usual range; the circles: runs far from the rest [(викиди)]{.ua}
+- three distributions compared in one picture: the thin plates spread much more
+
+::: {.mistake}
+A circle is not automatically an error. Session 10: check against the physics first.
+:::
+
+## Your turn [10 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session12-plots.ipynb){.colab-btn target="_blank"}
+
+**Part 2 — histogram and box plot**: steps 6–9.
+:::
+
+# Line, bar, saving {.divider}
+
+## A line: the formula as a curve {.smaller}
+
+```{python}
+#| fig-width: 9
+#| fig-height: 2.6
+import numpy as np
+
+t = np.linspace(8, 20, 50)                       # 50 thicknesses (Session 5)
+stress = 6 * 1500 * 150 / (40 * t ** 2)          # beam formula, F = 1500 N
+
+fig, ax = plt.subplots(figsize=(9, 2.6))
+ax.plot(t, stress, label="beam formula, 1500 N")
+ax.set_xlabel("thickness, mm")
+ax.set_ylabel("stress, MPa")
+ax.legend()
+plt.show()
+```
+
+- `ax.plot(x, y)`: points joined by a line: for a **function**, not for separate runs
+
+## A bar chart from `groupby` {.smaller}
+
+```{python}
+#| fig-width: 9
+#| fig-height: 2.6
+is_fail = df["safety_factor"] < 1.5
+share_fail = is_fail.groupby(df["t_class"], observed=True).mean() * 100
+
+fig, ax = plt.subplots(figsize=(9, 2.6))
+ax.bar(share_fail.index.astype(str), share_fail)
+ax.set_xlabel("thickness class, mm")
+ax.set_ylabel("runs with SF < 1.5, %")
+plt.show()
+```
+
+- one bar per group: Session 11's table, as a picture. Bars always start at **zero**.
+
+## Two plots side by side {.smaller}
+
+```{python}
+#| fig-height: 2.8
+fig, ax = plt.subplots(1, 2, figsize=(11, 2.8))      # 1 row, 2 plots
+ax[0].hist(df["load_N"], bins=20)
+ax[0].set_xlabel("load, N")
+ax[1].scatter(df["load_N"], df["safety_factor"], s=10)
+ax[1].set_xlabel("load, N")
+ax[1].set_ylabel("safety factor")
+plt.tight_layout()
+plt.show()
+```
+
+- `ax[0]`, `ax[1]`: a list of plots; `tight_layout()`: no overlapping labels
+
+## Saving for a report
+
+```{python}
+#| eval: false
+fig.savefig("load_plots.png", dpi=200, bbox_inches="tight")
+```
+
+- a file instead of a screenshot: run the cell again when the data change
+- in Colab: *Files* panel → right-click → *Download*
+
+::: {.tip}
+**Honest plots:** a unit on every axis; bars from zero; the limit that matters drawn in (yield, SF = 1.5);
+one plot, one message, written in the title.
+:::
+
+## Practice [25 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session12-plots.ipynb){.colab-btn target="_blank"}
+
+**Part 3 — line, bar, saving** (steps 10–13) and **Part 4 — a figure for a report, step by step** (steps 14–18).
+
+Finished early? **Part 5 — extra**.
+:::
+
+## Summary
+
+- `fig, ax = plt.subplots()`, then `ax.scatter` / `ax.hist` / `ax.boxplot` / `ax.plot` / `ax.bar`
+- `ax.set_xlabel("quantity, unit")`, `ax.set_title("message")`, `label=` + `ax.legend()`
+- limits: `ax.axhline(355)`, `ax.axvline(1.5)`
+- several plots: `plt.subplots(1, 2)` → `ax[0]`, `ax[1]`; save: `fig.savefig("file.png", dpi=200)`
+- choose the plot for the question: relationship → scatter; spread → histogram; groups → box or bar; function → line
+
+**Next session:** exploratory analysis: tables and plots together, to answer one question about the data.
+
+## Practice at home (~45 min)
+
+- finish the notebook; Part 5 if you like
+- a plot of `deflection_mm` against `thickness_mm`, coloured OK / FAIL, with the limit 1 mm
+- a table from your own work: which plot would show its most important message?
