@@ -252,15 +252,54 @@
 <h1>A table from a file</h1>
 
 </section>
+<section id="python-and-pandas-a-language-and-its-vocabulary-бібліотека" class="slide level2">
+<h2>Python and pandas: a language and its vocabulary <span class="ua">бібліотека</span></h2>
+
+<img data-src="assets/language-libraries.svg" class="quarto-figure quarto-figure-center r-stretch" style="width:88.0%"><ul>
+<li><strong>Python</strong> is the language: grammar and basic words (<code>=</code>, <code>if</code>, <code>print</code>, lists)</li>
+<li><strong>pandas</strong> is a <strong>library</strong> <span class="ua">(бібліотека)</span>: extra words for one field, tables. Like the professional dialect of engineers: still Ukrainian, with the words for the job</li>
+</ul>
+</section>
+<section id="import-pandas-as-pd" class="slide level2">
+<h2><code>import pandas as pd</code></h2>
+<div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<ul>
+<li><code>import</code>: “in this notebook I use pandas”. Without it: <code>NameError: name 'pd' is not defined</code></li>
+<li><code>as pd</code>: a <strong>nickname</strong> <span class="ua">(псевдонім)</span>. Python accepts any name:</li>
+</ul>
+<div id="aacc519f" class="cell" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> tables</span>
+<span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a>tables.read_csv(url).shape</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="2">
+<pre><code>(13, 6)</code></pre>
+</div>
+</div>
+<ul>
+<li>but <strong>everyone</strong> writes <code>pd</code>: the documentation, Stack Overflow, chatbots. Use <code>pd</code> and you read their code without translating. The same habit: <code>import numpy as np</code></li>
+</ul>
+</section>
+<section id="how-popular-is-pandas" class="slide level2">
+<h2>How popular is pandas?</h2>
+<ul>
+<li><strong>2008</strong>: Wes McKinney, an analyst at a financial company, writes it for his own tables. Free since 2009</li>
+<li>the name comes from <em><strong>pan</strong>el <strong>da</strong>ta</em> (data about many objects over time)</li>
+<li>about <strong>700 million downloads a month</strong> in 2026: over 20 million a day</li>
+<li>about <strong>290 000 questions</strong> on Stack Overflow: whatever error you get, someone had it before you</li>
+<li>already installed in Google Colab; the tables of machine learning in Python (Module 3) are pandas tables</li>
+</ul>
+<div class="muted">
+<p>Downloads: pypistats.org; questions: stackoverflow.com/tags/pandas (December 2026).</p>
+</div>
+</section>
 <section id="one-line-one-table-таблиця" class="slide level2">
 <h2>One line, one table <span class="ua">таблиця</span></h2>
-<div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb2-2"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-3"><a aria-hidden="true" tabindex="-1"></a>url <span class="op">=</span> <span class="st">"https://squatandrope.github.io/ML-engineers-2026/data/people.csv"</span></span>
-<span id="cb2-4"><a aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(url)</span>
-<span id="cb2-5"><a aria-hidden="true" tabindex="-1"></a>df.head()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div id="4191e0b0" class="cell" data-execution_count="2">
-<div class="cell-output cell-output-display" data-execution_count="2">
+<div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb5-2"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a aria-hidden="true" tabindex="-1"></a>url <span class="op">=</span> <span class="st">"https://squatandrope.github.io/ML-engineers-2026/data/people.csv"</span></span>
+<span id="cb5-4"><a aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(url)</span>
+<span id="cb5-5"><a aria-hidden="true" tabindex="-1"></a>df.head()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="5535432a" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display" data-execution_count="3">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -347,9 +386,9 @@
 </section>
 <section id="look-before-you-calculate" class="slide level2">
 <h2>Look before you calculate</h2>
-<div id="49a57963" class="cell" data-execution_count="3">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.shape)                      <span class="co"># (rows, columns)</span></span>
-<span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"years_experience"</span>].mean()) <span class="co"># one column → one number</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="9274056e" class="cell" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.shape)                      <span class="co"># (rows, columns)</span></span>
+<span id="cb6-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"years_experience"</span>].mean()) <span class="co"># one column → one number</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>(13, 6)
 12.923076923076923</code></pre>
@@ -376,14 +415,14 @@
 <h2>Add up the heights</h2>
 <div class="predict">
 <p>13 people, each about 170 cm. About how much should the sum be?</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"height_cm"</span>].<span class="bu">sum</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"height_cm"</span>].<span class="bu">sum</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="not-a-number" class="slide level2">
 <h2>Not a number</h2>
-<div id="9bfb696f" class="cell" data-execution_count="4">
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"height_cm"</span>].<span class="bu">sum</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display" data-execution_count="4">
+<div id="12ba5f3c" class="cell" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"height_cm"</span>].<span class="bu">sum</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="5">
 <pre><code>'172181165175 cm178168183170176162185167178'</code></pre>
 </div>
 </div>
@@ -394,10 +433,10 @@
 </section>
 <section id="the-same-thing-without-pandas" class="slide level2">
 <h2>🔍 The same thing without pandas</h2>
-<div id="246d189d" class="cell" data-execution_count="5">
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"172"</span> <span class="op">+</span> <span class="st">"181"</span>)</span>
-<span id="cb8-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">172</span> <span class="op">+</span> <span class="dv">181</span>)</span>
-<span id="cb8-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(<span class="st">"172"</span>), <span class="bu">type</span>(<span class="dv">172</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="e2cbdfeb" class="cell" data-execution_count="6">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"172"</span> <span class="op">+</span> <span class="st">"181"</span>)</span>
+<span id="cb11-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">172</span> <span class="op">+</span> <span class="dv">181</span>)</span>
+<span id="cb11-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(<span class="st">"172"</span>), <span class="bu">type</span>(<span class="dv">172</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>172181
 353
@@ -412,9 +451,9 @@
 </section>
 <section id="which-columns-are-text-тип-даних" class="slide level2">
 <h2>Which columns are text? <span class="ua">тип даних</span></h2>
-<div id="ab78ce7e" class="cell" data-execution_count="6">
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-hidden="true" tabindex="-1"></a>df.dtypes</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display" data-execution_count="6">
+<div id="1e83b47c" class="cell" data-execution_count="7">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a aria-hidden="true" tabindex="-1"></a>df.dtypes</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="7">
 <pre><code>name                  str
 city                  str
 birth_date            str
@@ -433,7 +472,7 @@ dtype: object</code></pre>
 <section id="the-error-tells-you-where" class="slide level2">
 <h2>The error tells you where</h2>
 <p><code>.astype(int)</code> turns every value into a whole number, like <code>int("172")</code>:</p>
-<div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"height_cm"</span>].astype(<span class="bu">int</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"height_cm"</span>].astype(<span class="bu">int</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <pre><code>ValueError: invalid literal for int() with base 10: '175 cm'</code></pre>
 <ul>
 <li>read the <strong>last line</strong>: the value that does not fit is <code>'175 cm'</code></li>
@@ -442,12 +481,12 @@ dtype: object</code></pre>
 </section>
 <section id="fix-it" class="slide level2">
 <h2>Fix it</h2>
-<div id="d8c7ebd2" class="cell" data-execution_count="7">
-<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"height_cm"</span>] <span class="op">=</span> df[<span class="st">"height_cm"</span>].replace(<span class="st">"175 cm"</span>, <span class="st">"175"</span>)</span>
-<span id="cb14-2"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"height_cm"</span>] <span class="op">=</span> df[<span class="st">"height_cm"</span>].astype(<span class="bu">int</span>)</span>
-<span id="cb14-3"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"height_cm"</span>].dtype)</span>
-<span id="cb14-5"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"height_cm"</span>].<span class="bu">sum</span>(), df[<span class="st">"height_cm"</span>].mean().<span class="bu">round</span>(<span class="dv">1</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="06ced141" class="cell" data-execution_count="8">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"height_cm"</span>] <span class="op">=</span> df[<span class="st">"height_cm"</span>].replace(<span class="st">"175 cm"</span>, <span class="st">"175"</span>)</span>
+<span id="cb17-2"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"height_cm"</span>] <span class="op">=</span> df[<span class="st">"height_cm"</span>].astype(<span class="bu">int</span>)</span>
+<span id="cb17-3"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"height_cm"</span>].dtype)</span>
+<span id="cb17-5"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"height_cm"</span>].<span class="bu">sum</span>(), df[<span class="st">"height_cm"</span>].mean().<span class="bu">round</span>(<span class="dv">1</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>int64
 2260 173.8</code></pre>

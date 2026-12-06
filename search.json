@@ -413,6 +413,27 @@
     "text": "Today\n\n\nA table from a file\nSomething is wrong: a sum that is not a number, and how to fix it\n\n\nOur data: a small table of 13 people. Small enough to see everything at once."
   },
   {
+    "objectID": "session02-first-table.html#python-and-pandas-a-language-and-its-vocabulary-бібліотека",
+    "href": "session02-first-table.html#python-and-pandas-a-language-and-its-vocabulary-бібліотека",
+    "title": "A first table: people, rows and types",
+    "section": "Python and pandas: a language and its vocabulary бібліотека",
+    "text": "Python and pandas: a language and its vocabulary бібліотека\n\n\nPython is the language: grammar and basic words (=, if, print, lists)\npandas is a library (бібліотека): extra words for one field, tables. Like the professional dialect of engineers: still Ukrainian, with the words for the job"
+  },
+  {
+    "objectID": "session02-first-table.html#import-pandas-as-pd",
+    "href": "session02-first-table.html#import-pandas-as-pd",
+    "title": "A first table: people, rows and types",
+    "section": "import pandas as pd",
+    "text": "import pandas as pd\nimport pandas as pd\n\nimport: “in this notebook I use pandas”. Without it: NameError: name 'pd' is not defined\nas pd: a nickname (псевдонім). Python accepts any name:\n\n\nimport pandas as tables\ntables.read_csv(url).shape\n\n(13, 6)\n\n\n\nbut everyone writes pd: the documentation, Stack Overflow, chatbots. Use pd and you read their code without translating. The same habit: import numpy as np"
+  },
+  {
+    "objectID": "session02-first-table.html#how-popular-is-pandas",
+    "href": "session02-first-table.html#how-popular-is-pandas",
+    "title": "A first table: people, rows and types",
+    "section": "How popular is pandas?",
+    "text": "How popular is pandas?\n\n2008: Wes McKinney, an analyst at a financial company, writes it for his own tables. Free since 2009\nthe name comes from panel data (data about many objects over time)\nabout 700 million downloads a month in 2026: over 20 million a day\nabout 290 000 questions on Stack Overflow: whatever error you get, someone had it before you\nalready installed in Google Colab; the tables of machine learning in Python (Module 3) are pandas tables\n\n\nDownloads: pypistats.org; questions: stackoverflow.com/tags/pandas (December 2026)."
+  },
+  {
     "objectID": "session02-first-table.html#one-line-one-table-таблиця",
     "href": "session02-first-table.html#one-line-one-table-таблиця",
     "title": "A first table: people, rows and types",
