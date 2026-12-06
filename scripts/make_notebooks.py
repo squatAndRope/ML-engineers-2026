@@ -2482,6 +2482,8 @@ S.append(("session02-first-table", "A first table: people, rows and types", [
 
     # ---------------------------------------------------------------- Part 1: a table from a file
     ("md", "## Part 1 — a table from a file\n\n### Step 1. One line, one table\n\n"
+           "The setup cell did `import pandas as pd`: it brings in **pandas**, a library for tables, under the "
+           "short name `pd`. Everyone uses this name, so code from the internet looks the same as yours.\n\n"
            "`pd.read_csv(url)` reads a CSV file into a **table** (*таблиця*). We call the table `df` (*data frame*)."),
     ("code", "df = pd.read_csv(url)\ndf"),
     ("task", "**Task 1.** How many rows and columns does the table have? Run `df.shape`.\n\n"
@@ -2590,6 +2592,11 @@ S.append(("session02-first-table", "A first table: people, rows and types", [
              "`df[\"height_m\"] = df[\"height_cm\"] / 100`. Show the table.\n\n"
              "✓ Expected: a 7th column, e.g. `1.72` for Olena Kovalenko",
      "# your code here\n", 'df["height_m"] = df["height_cm"] / 100\ndf.head()'),
+    ("task", "**Extra 4.** `pd` is only a nickname. Run `import pandas as tables` and read the file with "
+             "`tables.read_csv(url)`. Does it work? Why do we still write `pd`?\n\n✓ Expected: `(13, 6)`: it works",
+     "# your code here\n", 'import pandas as tables\ntables.read_csv(url).shape'),
+    ("answer", "Any name works. `pd` is a habit of the whole pandas community: the documentation, Stack Overflow "
+               "and chatbots all write `pd`, so their code reads the same as yours."),
 ]))
 
 

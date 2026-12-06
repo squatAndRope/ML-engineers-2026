@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 430" font-family="'Source Sans Pro', 'Source Sans 3', Helvetica, Arial, sans-serif">
+  <!-- left: the Ukrainian language -->
+  <text x="270" y="34" text-anchor="middle" font-size="26" font-weight="700" fill="#1E2329">Ukrainian</text>
+  <circle cx="270" cy="230" r="118" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="2"/>
+  <text x="270" y="222" text-anchor="middle" font-size="26" font-weight="700" fill="#374151">українська</text>
+  <text x="270" y="252" text-anchor="middle" font-size="18" fill="#6B7280">grammar, everyday words</text>
+
+  <g font-size="18" text-anchor="middle">
+    <rect x="30" y="62" width="180" height="62" rx="10" fill="#fff" stroke="#9CA3AF"/>
+    <text x="120" y="88" font-weight="700" fill="#374151">medical</text>
+    <text x="120" y="111" fill="#6B7280">діагноз, рецепт</text>
+    <rect x="330" y="62" width="180" height="62" rx="10" fill="#fff" stroke="#9CA3AF"/>
+    <text x="420" y="88" font-weight="700" fill="#374151">legal</text>
+    <text x="420" y="111" fill="#6B7280">позов, вирок</text>
+    <rect x="30" y="338" width="180" height="62" rx="10" fill="#fff" stroke="#9CA3AF"/>
+    <text x="120" y="364" font-weight="700" fill="#374151">engineering</text>
+    <text x="120" y="387" fill="#6B7280">тиск, клапан</text>
+    <rect x="330" y="338" width="180" height="62" rx="10" fill="#fff" stroke="#9CA3AF"/>
+    <text x="420" y="364" font-weight="700" fill="#374151">nuclear safety</text>
+    <text x="420" y="387" fill="#6B7280">реактор, бар'єр</text>
+  </g>
+
+  <!-- middle: "is like" -->
+  <text x="580" y="222" text-anchor="middle" font-size="40" fill="#9CA3AF">≈</text>
+  <text x="580" y="256" text-anchor="middle" font-size="17" fill="#6B7280">is like</text>
+
+  <!-- right: Python and its libraries -->
+  <text x="890" y="34" text-anchor="middle" font-size="26" font-weight="700" fill="#1E2329">Python</text>
+  <circle cx="890" cy="230" r="118" fill="#E6F1FB" stroke="#185FA5" stroke-width="2"/>
+  <text x="890" y="222" text-anchor="middle" font-size="26" font-weight="700" fill="#0C447C">Python</text>
+  <text x="890" y="252" text-anchor="middle" font-size="18" fill="#185FA5">=, if, for, print, lists …</text>
+
+  <g font-size="18" text-anchor="middle">
+    <rect x="650" y="62" width="180" height="62" rx="10" fill="#185FA5"/>
+    <text x="740" y="88" font-weight="700" fill="#fff">pandas</text>
+    <text x="740" y="111" fill="#E6F1FB">tables</text>
+    <rect x="950" y="62" width="180" height="62" rx="10" fill="#fff" stroke="#185FA5"/>
+    <text x="1040" y="88" font-weight="700" fill="#0C447C">NumPy</text>
+    <text x="1040" y="111" fill="#185FA5">numbers, arrays</text>
+    <rect x="650" y="338" width="180" height="62" rx="10" fill="#fff" stroke="#185FA5"/>
+    <text x="740" y="364" font-weight="700" fill="#0C447C">Matplotlib</text>
+    <text x="740" y="387" fill="#185FA5">plots</text>
+    <rect x="950" y="338" width="180" height="62" rx="10" fill="#fff" stroke="#185FA5"/>
+    <text x="1040" y="364" font-weight="700" fill="#0C447C">scikit-learn</text>
+    <text x="1040" y="387" fill="#185FA5">machine learning</text>
+  </g>
+</svg>

@@ -47,12 +47,49 @@ Our data: a small table of **13 people**. Small enough to see everything at once
 
 # A table from a file {.divider}
 
-## One line, one table [таблиця]{.ua}
-
 ```{python}
 #| echo: false
 url = "data/people.csv"
 ```
+
+## Python and pandas: a language and its vocabulary [бібліотека]{.ua}
+
+![](assets/language-libraries.svg){width="88%" fig-align="center"}
+
+- **Python** is the language: grammar and basic words (`=`, `if`, `print`, lists)
+- **pandas** is a **library** [(бібліотека)]{.ua}: extra words for one field, tables. Like the professional
+  dialect of engineers: still Ukrainian, with the words for the job
+
+## `import pandas as pd`
+
+```python
+import pandas as pd
+```
+
+- `import`: "in this notebook I use pandas". Without it: `NameError: name 'pd' is not defined`
+- `as pd`: a **nickname** [(псевдонім)]{.ua}. Python accepts any name:
+
+```{python}
+import pandas as tables
+tables.read_csv(url).shape
+```
+
+- but **everyone** writes `pd`: the documentation, Stack Overflow, chatbots. Use `pd` and you read their code
+  without translating. The same habit: `import numpy as np`
+
+## How popular is pandas?
+
+- **2008**: Wes McKinney, an analyst at a financial company, writes it for his own tables. Free since 2009
+- the name comes from ***pan**el **da**ta* (data about many objects over time)
+- about **700 million downloads a month** in 2026: over 20 million a day
+- about **290 000 questions** on Stack Overflow: whatever error you get, someone had it before you
+- already installed in Google Colab; the tables of machine learning in Python (Module 3) are pandas tables
+
+::: {.muted}
+Downloads: pypistats.org; questions: stackoverflow.com/tags/pandas (December 2026).
+:::
+
+## One line, one table [таблиця]{.ua}
 
 ```python
 import pandas as pd
