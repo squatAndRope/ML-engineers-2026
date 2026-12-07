@@ -221,9 +221,14 @@ before you calculate.
 | `bool` | `True` / `False` | `bool` |
 
 - `64`: each number gets 64 bits of memory, enough up to about 9 × 10^18^. For us: `int64` is `int`
-- `object` = a box for **anything**. pandas has no special type for text (newer pandas: `str`), so text
-  goes into `object`: for text columns, and when numbers and text got **mixed**, like `height_cm`
+- `object` = a box for **anything**. pandas 2 has no special type for text, so text goes into `object`:
+  for text columns, and when numbers and text got **mixed**, like `height_cm`
 - the last line, `dtype: object`, describes the list of types itself, not your data: skip it
+
+::: {.muted}
+**Which pandas?** Colab has pandas **2.2**: text shows as `object`. On your own computer (VS Code) you will
+probably install pandas **3**: there text shows as `str`. Same meaning. Check with `pd.__version__`.
+:::
 
 ## The error tells you where
 

@@ -2537,11 +2537,13 @@ S.append(("session02-first-table", "A first table: people, rows and types", [
            "| `int64` | whole numbers | `int` |\n| `float64` | decimal numbers | `float` |\n"
            "| `object` | **anything**: in practice, text | `str` |\n\n"
            "`64`: each number gets 64 bits of memory. For us `int64` is simply `int`. "
-           "`object` = a box for **anything**. pandas has no special type for text (newer pandas: `str`), so text goes "
+           "`object` = a box for **anything**. pandas 2 has no special type for text, so text goes "
            "into `object`: for text columns, and when numbers and text got **mixed**. "
            "**Warning sign:** `object` on a column that should hold numbers. "
-           "The last line, `dtype: object`, is about the list of types itself: skip it."),
-    ("code", "df.dtypes"),
+           "The last line, `dtype: object`, is about the list of types itself: skip it.\n\n"
+           "**Which pandas?** Colab has pandas 2.2: text shows as `object`. On your own computer (VS Code) you will "
+           "probably install pandas 3: there text shows as `str`. Same meaning. Check: `pd.__version__`."),
+    ("code", "print(pd.__version__)\ndf.dtypes"),
     ("task", "**Task 7.** Which column is a number? Which columns are text, but should be numbers?\n\n"
              "✓ Expected: only `years_experience` is a number. `height_cm` should be a number too",
      None, None),
