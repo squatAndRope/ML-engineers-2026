@@ -151,6 +151,9 @@ print(df["years_experience"].mean()) # one column → one number
 ::: {.exercise}
 [Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session02-first-table.ipynb){.colab-btn target="_blank"}
 
+**First:** *File → Save a copy in Drive* (*Файл → Зберегти копію на Диску*). Work in the copy that opens:
+without it, your work is lost when you close the tab.
+
 **Part 1 — a table from a file**: steps 1–4.
 :::
 

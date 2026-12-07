@@ -2474,7 +2474,10 @@ PEOPLE_SETUP = ('# Setup: run this cell first\nimport pandas as pd\n\n'
                 'url = "https://squatandrope.github.io/ML-engineers-2026/data/people.csv"')
 
 S.append(("session02-first-table", "A first table: people, rows and types", [
-    ("md", "**How this notebook works.** Run the cells from the top: click a cell and press **Shift + Enter**. "
+    ("md", "**First: save your own copy.** *File → Save a copy in Drive* (*Файл → Зберегти копію на Диску*). "
+           "A new tab opens with \"Copy of session02-first-table\": work there. Without a copy, your work is lost "
+           "when you close the tab. Your copy is in the folder **Colab Notebooks** on your Google Drive.\n\n"
+           "**How this notebook works.** Run the cells from the top: click a cell and press **Shift + Enter**. "
            "Some cells are examples: just run them and look. Some are **tasks**: write 1–2 lines in the empty "
            "cell and compare with **✓ Expected**.\n\n"
            "Some cells give an **error on purpose**. That is part of the lesson: read the **last line** of the message."),
