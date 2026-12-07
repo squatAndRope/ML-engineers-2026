@@ -2746,6 +2746,132 @@ S.append(("session03-text", "Text: cleaning names and categories", [
 ]))
 
 
+# --------------------------------------------------------------------------- Session 4
+SIGNAL_SETUP = ('# Setup: run this cell first\nimport numpy as np\nimport pandas as pd\n\n'
+                'url = "https://squatandrope.github.io/ML-engineers-2026/data/vibration_signal.csv"')
+
+S.append(("session04-numpy", "NumPy: thousands of numbers at once", [
+    ("md", SAVE_COPY + "**How this notebook works.** Run the cells from the top with **Shift + Enter**. "
+           "Examples: run them and look. **Tasks**: write 1–2 lines and compare with **✓ Expected**. "
+           "Where it says **Predict**, write your guess first, then run."),
+    ("code", SIGNAL_SETUP + "\n\nsig = pd.read_csv(url)\nsig.head()"),
+
+    # ---------------------------------------------------------------- Part 1: the signal
+    ("md", "## Part 1 — one sensor, many numbers\n\n### Step 1. What is in the file?\n\n"
+           "One vibration sensor on a pump. `time_s`: the time in seconds. "
+           "`acceleration_g`: the acceleration in **g** (1 g = 9.81 m/s²)."),
+    ("task", "**Task 1.** How many rows does the table have? Use `.shape` (Session 2).\n\n"
+             "✓ Expected: `(100000, 2)`: 100 000 measurements",
+     "# your code here\n", "sig.shape"),
+    ("task", "**Task 2.** How long is the recording? Find the largest `time_s`.\n\n"
+             "✓ Expected: `9.9999`: 10 seconds, so 10 000 measurements per second",
+     "# your code here\n", 'print(sig["time_s"].max())'),
+
+    ("md", "### Step 2. Look at it\n\nOne line draws the signal. We learn plots later: for now, run it and look."),
+    ("code", 'sig.plot(x="time_s", y="acceleration_g")'),
+    ("task", "**Task 3.** Look at the plot. How many sharp peaks (impacts) do you see, and at about which seconds?\n\n"
+             "✓ Expected: 5 impacts, at about 1.3, 3.8, 5.1, 7.6 and 9.2 s",
+     "", None),
+
+    # ---------------------------------------------------------------- Part 2: list vs array
+    ("md", "## Part 2 — 🔍 a list is not an array\n\n### Step 3. Convert g to m/s²\n\n"
+           "Here are the first 5 values, typed as a Python **list** (Session 1). "
+           "To get m/s², multiply by 9.81. **Predict:** what will happen?"),
+    ("code", "first = [-0.0021, 0.1737, -0.1261, 0.3883, 0.2951]\nfirst * 9.81"),
+    ("md", "An error: *can't multiply sequence*. Python does not know what \"a list times 9.81\" means. "
+           "And times 2?"),
+    ("task", "**Task 4.** **Predict, then run:** `[1, 2] * 2` and `[0.5, 1.0] * 3`.\n\n"
+             "✓ Expected: `[1, 2, 1, 2]` and `[0.5, 1.0, 0.5, 1.0, 0.5, 1.0]`: the list is **repeated**, "
+             "not multiplied",
+     "# your code here\n", "print([1, 2] * 2)\nprint([0.5, 1.0] * 3)"),
+
+    ("md", "### Step 4. A NumPy array: maths on every number\n\n"
+           "`np.array(list)` turns a list into an **array** (масив). On an array, `* 9.81` multiplies "
+           "**every** number."),
+    ("code", "print(np.array([1, 2]) * 2)"),
+    ("task", "**Task 5.** Turn `first` into an array `a5` and convert it to m/s².\n\n"
+             "✓ Expected: `[-0.020601  1.703997 -1.237041  3.809223  2.894931]`",
+     "# your code here\n", "a5 = np.array(first)\nprint(a5 * 9.81)"),
+
+    ("md", "### Step 5. An array has one type\n\nAll numbers in an array have **the same type**. "
+           "**Predict** each line, then run."),
+    ("code", 'print(np.array([1, 2.5]))\nprint(np.array([1, "2"]))'),
+    ("task", "**Task 6.** **Predict:** what does `np.array([1.5, \"2 g\"])` give? Run it. Do you know this "
+             "problem from Session 2?\n\n"
+             "✓ Expected: `'1.5'` and `'2 g'`, both in quotes: **all** values became text, like `\"175 cm\"` made `height_cm` text",
+     "# your code here\n", 'np.array([1.5, "2 g"])'),
+    ("md", "**The rule:** a list repeats with `*`, an array calculates. An array has one type: one text "
+           "makes **all** values text."),
+
+    # ---------------------------------------------------------------- Part 3: the whole signal
+    ("md", "## Part 3 — 100 000 numbers at once\n\n### Step 6. A column as an array\n\n"
+           "`.to_numpy()` gives the values of a column as a NumPy array. A pandas column **is** an array inside."),
+    ("code", 'a = sig["acceleration_g"].to_numpy()\nt = sig["time_s"].to_numpy()\nprint(type(a))\nprint(a.size)\nprint(a)'),
+    ("task", "**Task 7.** Convert the whole signal to m/s² and store it in `a_ms2`. Then print its mean, "
+             "maximum and minimum (rounded to 2 decimals with `.round(2)`).\n\n"
+             "✓ Expected: mean `0.01`, max `33.97`, min `-33.42`. The mean is about 0: the pump shakes "
+             "back and forth",
+     "# your code here\n",
+     "a_ms2 = a * 9.81\nprint(a_ms2.mean().round(2))\nprint(a_ms2.max().round(2))\nprint(a_ms2.min().round(2))"),
+    ("md", "100 000 multiplications in one line, without a loop, in a fraction of a second."),
+
+    ("md", "### Step 7. A condition: `True` / `False` for every number\n\n"
+           "`a_ms2 > 15` compares **every** value with 15. `True` counts as 1, so `.sum()` counts them."),
+    ("code", "big = a_ms2 > 15\nprint(big)\nprint(big.sum())"),
+    ("md", "`a_ms2[big]` keeps only the values where `big` is `True`."),
+    ("code", "a_ms2[big]"),
+    ("task", "**Task 8.** **When** did it happen? Use the same `big` on the time array `t`.\n\n"
+             "✓ Expected: 48 times, all near 1.3, 3.8, 5.1, 7.6 and 9.2 s: the 5 impacts from the plot",
+     "# your code here\n", "t[big]"),
+    ("task", "**Task 9.** What share of all measurements is above 15 m/s², in %? "
+             "(Hint: `big.mean()` is the share of `True`.)\n\n✓ Expected: `0.048` %",
+     "# your code here\n", "print((big.mean() * 100).round(3))"),
+
+    # ---------------------------------------------------------------- Part 4: pandas and NumPy
+    ("md", "## Part 4 — pandas and NumPy\n\n### Step 8. The same numbers\n\n"
+           "pandas keeps every column as a NumPy array. That is why `df[\"col\"].mean()` and `.max()` "
+           "worked in Session 2."),
+    ("task", "**Task 10.** Compare `sig[\"acceleration_g\"].mean()` with `a.mean()` (3 decimals).\n\n"
+             "✓ Expected: both `0.001`",
+     "# your code here\n", 'print(sig["acceleration_g"].mean().round(3))\nprint(a.mean().round(3))'),
+
+    # ---------------------------------------------------------------- Part 5: what happened
+    ("md", "## Part 5 — what happened?\n\n"
+           "- a **list** repeats with `*` and cannot do `* 9.81`; a NumPy **array** calculates on every number\n"
+           "- an array has **one type**: one text makes all values text (like `object` in pandas)\n"
+           "- `.to_numpy()`: a column as an array; a pandas column is an array inside\n"
+           "- `a > 15`: `True` / `False` for every value; `.sum()` counts, `a[a > 15]` keeps them\n"
+           "- the same condition works on another array of the same length: `t[a > 15]`\n\n"
+           "**Add to *My commands*:** `np.array()`, `.to_numpy()`, `a[a > limit]`, each with your own example."),
+
+    # ---------------------------------------------------------------- Part 6: at home
+    ("md", "## Part 6 — at home\n\n"
+           "**On our data (15 min).** Restart the session (*Runtime → Restart session*) and run the setup cell. "
+           "Without your notes: take `time_s` and `acceleration_g` as arrays, convert to m/s², count the "
+           "measurements **below −15** m/s². When did they happen?\n\n"
+           "**On your own data (15 min).** Take a table from your work with one column of measurements. "
+           "⚠️ **Do not upload work files to Colab.** In Excel, answer on paper:\n\n"
+           "1. How many values are in the column?\n"
+           "2. What are the mean and the maximum? (`=AVERAGE()`, `=MAX()`)\n"
+           "3. What limit matters for this measurement in your work? How many values are above it? "
+           "(`=COUNTIF(range; \">limit\")`)\n\n"
+           "Bring the **answers**, not the file. Next time we do the same in Python, on your computer."),
+
+    # ---------------------------------------------------------------- Part 7: extra
+    ("md", "## Part 7 — extra (optional)"),
+    ("task", "**Extra 1.** Impacts go both ways. `np.abs(a_ms2)` makes every value positive. "
+             "How many values are **above 15 or below −15**?\n\n✓ Expected: `74`",
+     "# your code here\n", "print((np.abs(a_ms2) > 15).sum())"),
+    ("task", "**Extra 2.** Plot only the first 0.2 s: `sig.head(2000).plot(x=\"time_s\", y=\"acceleration_g\")`. "
+             "Count the waves: how many in 0.2 s?\n\n"
+             "✓ Expected: about 5: the pump turns about 25 times per second (1475 rpm)",
+     "# your code here\n", 'sig.head(2000).plot(x="time_s", y="acceleration_g")'),
+    ("task", "**Extra 3.** `a.std()`: the standard deviation (стандартне відхилення), how far values usually "
+             "are from the mean. Compute it for `a_ms2` (2 decimals).\n\n✓ Expected: `6.14`",
+     "# your code here\n", "print(a_ms2.std().round(2))"),
+]))
+
+
 # --------------------------------------------------------------------------- build
 def colab_url(path):
     return f"https://colab.research.google.com/github/{REPO}/blob/main/{path}"

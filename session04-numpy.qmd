@@ -1,0 +1,241 @@
+---
+title: "NumPy: thousands of numbers at once"
+subtitle: "Topic 1.4 · Tue 15 Dec 2026 · 1.5 h"
+session: "Session 4"
+module: "Module 1 · Python"
+format:
+  revealjs:
+    footer: "Session 4 · NumPy"
+---
+
+## Quick recap
+
+::: {.predict}
+What does the last line print?
+
+```python
+city = " KYIV"
+city.strip()
+print(city)
+```
+:::
+
+::: {.fragment}
+- `" KYIV"`: unchanged. A method gives a **new** text; store it: `city = city.strip()`
+- on a column: `df["city"] = df["city"].str.strip().str.title()`
+:::
+
+## What did you find in your own files?
+
+- one text column: how many different values?
+- the **same thing written differently**: case, spaces, abbreviations?
+
+::: {.muted}
+5 minutes. We talk about the problems, not about the data.
+:::
+
+## Today
+
+::: {.agenda}
+1. One sensor, 100 000 measurements
+2. A list is not an array: the trap of the day
+3. Calculate on the whole signal at once
+:::
+
+New library: **NumPy** [(numerical Python)]{.ua}. pandas is built on it.
+
+# One sensor, 100 000 numbers {.divider}
+
+```{python}
+#| echo: false
+import numpy as np
+import pandas as pd
+
+url = "data/vibration_signal.csv"
+sig = pd.read_csv(url)
+```
+
+## A vibration sensor on a pump [вібрація]{.ua}
+
+```python
+import numpy as np
+import pandas as pd
+
+sig = pd.read_csv(url)
+```
+
+```{python}
+print(sig.shape)
+sig.head(3)
+```
+
+- `time_s`: seconds; `acceleration_g`: acceleration in **g** (1 g = 9.81 m/s²)
+- 10 000 measurements per second, for 10 seconds
+
+## Look at it
+
+```{python}
+#| fig-width: 10
+#| fig-height: 3.6
+#| out-width: "85%"
+sig.plot(x="time_s", y="acceleration_g");
+```
+
+- the pump shakes back and forth around 0
+- and 5 sharp **impacts** [(удари)]{.ua}. When exactly? We find out today
+
+## Your turn [10 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session04-numpy.ipynb){.colab-btn target="_blank"}
+
+**First:** *File → Save a copy in Drive* (*Файл → Зберегти копію на Диску*).
+
+**Part 1 — one sensor, many numbers** (steps 1–2).
+:::
+
+# A list is not an array {.divider}
+
+## Convert g to m/s²
+
+The first 5 values, typed as a Python **list** (Session 1):
+
+```python
+first = [-0.0021, 0.1737, -0.1261, 0.3883, 0.2951]
+```
+
+::: {.predict}
+To get m/s², multiply by 9.81. What does `first * 9.81` give?
+:::
+
+## An error
+
+```python
+first * 9.81
+```
+
+```
+TypeError: can't multiply sequence by non-int of type 'float'
+```
+
+- Python does not know what "a list times 9.81" means
+- **worse:** times a whole number, there is **no** error. Look
+
+## 🔍 A list repeats [список]{.ua}
+
+```{python}
+print([1, 2] * 2)
+print([0.5, 1.0] * 3)
+```
+
+- a list `* 2`: the list **twice**, not the numbers doubled
+- no error, no warning: a wrong result that looks fine
+
+::: {.mistake}
+Doing maths on a list. `*` repeats it; `+` glues two lists. For maths on many numbers: a NumPy array.
+:::
+
+## A NumPy array calculates [масив]{.ua}
+
+```{python}
+first = [-0.0021, 0.1737, -0.1261, 0.3883, 0.2951]
+a5 = np.array(first)
+print(np.array([1, 2]) * 2)
+print(a5 * 9.81)
+```
+
+- `np.array(list)`: a list becomes an **array**
+- on an array, `* 9.81` multiplies **every** number
+
+## An array has one type
+
+```{python}
+print(np.array([1, 2.5]))
+print(np.array([1, "2"]))
+```
+
+- `1` became `1.`: all numbers became decimals
+- one text, and **all** values became text: `'1'`, `'2'`
+
+::: {.tip}
+You know this from Session 2: one `"175 cm"` made the column `height_cm` text (`object`). A pandas column is a NumPy array inside: one type for the whole column.
+:::
+
+## Your turn [20 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session04-numpy.ipynb){.colab-btn target="_blank"}
+
+**Part 2 — 🔍 a list is not an array** (steps 3–5).
+:::
+
+# The whole signal at once {.divider}
+
+## A column as an array
+
+```{python}
+a = sig["acceleration_g"].to_numpy()
+t = sig["time_s"].to_numpy()
+a_ms2 = a * 9.81
+print(a_ms2.mean().round(2))
+print(a_ms2.max().round(2))
+```
+
+- `.to_numpy()`: the values of a column as an array
+- 100 000 multiplications in one line, no loop, in a blink
+- mean about 0: the pump shakes back and forth
+
+## A condition on every number
+
+::: {.predict}
+What does `a_ms2 > 15` give: one answer, or many?
+:::
+
+::: {.fragment}
+```{python}
+big = a_ms2 > 15
+print(big)
+print(big.sum())
+```
+
+- `True` / `False` for **every** value; `True` counts as 1, so `.sum()` counts them
+:::
+
+## Keep only what matters
+
+```{python}
+print(a_ms2[big].round(1)[:8])
+print(t[big])
+```
+
+- `a_ms2[big]`: only the values where `big` is `True`
+- `t[big]`: the **times** of those values: 1.3, 3.8, 5.1, 7.6, 9.2 s. The 5 impacts
+
+## Your turn [25 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session04-numpy.ipynb){.colab-btn target="_blank"}
+
+**Part 3 — 100 000 numbers at once** (steps 6–7) and **Part 4** (step 8). Finished early? **Part 7 — extra**.
+:::
+
+## What happened?
+
+- a **list** repeats with `*`; a NumPy **array** calculates on every number
+- an array has **one type**: one text makes all values text (like `object` in pandas)
+- `.to_numpy()`: a column as an array. A pandas column **is** an array inside
+- `a > 15`: `True` / `False` for every value. `.sum()` counts them, `a[a > 15]` keeps them
+- the same condition works on another array of the same length: `t[a > 15]`
+
+**Add to *My commands*:** `np.array()`, `.to_numpy()`, `a[a > limit]`.
+
+## At home (~30 min)
+
+- **our data:** restart Colab; without your notes, count the measurements **below −15** m/s². When were they?
+- **your own data:** one column of measurements in a work table.
+  **Do not upload work files to Colab.** In Excel, answer on paper:
+  1. how many values? the mean and the maximum?
+  2. which **limit** matters for this measurement in your work?
+  3. how many values are above it? (`=COUNTIF(…)`)
+
+**Next session:** the inspection register of a power plant: a first look, and duplicates.
