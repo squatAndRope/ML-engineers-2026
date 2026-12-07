@@ -1,0 +1,196 @@
+---
+title: "Numbers written as text"
+subtitle: "Topic 2.3 · Thu 7 Jan 2027 · 1.5 h"
+session: "Session 7"
+module: "Module 2 · Data"
+format:
+  revealjs:
+    theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module2.scss]
+    footer: "Session 7 · Numbers as text"
+---
+
+## Quick recap
+
+::: {.predict}
+High vibration **and** a failure. What is wrong here?
+
+```python
+df[high and failed]
+```
+:::
+
+::: {.fragment}
+- `ValueError`: `and` wants **one** `True` / `False`, it gets 794
+- on columns: `high & failed`, or `(…) & (…)` with brackets. `|` means *or*
+:::
+
+## What did you find in your own files?
+
+- which rows are **suspicious** in your work? The condition in words
+- how many rows met it? How did you write it in Python?
+
+::: {.muted}
+5 minutes. We talk about the problems, not about the data.
+:::
+
+## Today
+
+::: {.agenda}
+1. Pressure is text: a decimal comma
+2. Comma to point, text to number
+3. Decimals are approximate: the trap of the day
+:::
+
+```{python}
+#| echo: false
+import numpy as np
+import pandas as pd
+
+url = "data/inspections_raw.csv"
+df = pd.read_csv(url)
+df = df.drop_duplicates()
+```
+
+# Pressure is text {.divider}
+
+## Can we calculate?
+
+::: {.predict}
+`pressure_bar ` has type `object` (text). What does this give?
+
+```python
+df["pressure_bar "].astype(float)
+```
+:::
+
+::: {.fragment}
+```
+ValueError: could not convert string to float: '13,2'
+```
+
+- `13,2`: a **decimal comma** [(десяткова кома)]{.ua}. Normal in Ukraine and in Excel
+- Python wants a **point**: `13.2`. One comma makes the whole column text
+:::
+
+## How many?
+
+```{python}
+print(df["pressure_bar "].str.contains(",").sum())
+```
+
+- `.str.contains(",")`: `True` / `False` for every value; `.sum()` counts them
+- 239 of 794 values have a comma
+
+# Comma to point, text to number {.divider}
+
+## Two steps
+
+```{python}
+p = df["pressure_bar "].str.replace(",", ".")
+p = pd.to_numeric(p)
+print(p.dtype)
+print(p.mean().round(1), p.max())
+```
+
+- `.str.replace(",", ".")`: in every value, `,` → `.`. Still **text**
+- `pd.to_numeric()`: text → numbers. One bad value? It stops and shows it
+- store it: `df["pressure_bar "] = …`
+
+```{python}
+#| echo: false
+df["pressure_bar "] = p
+```
+
+## Your turn [20 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session07-numbers.ipynb){.colab-btn target="_blank"}
+
+**First:** *File → Save a copy in Drive* (*Файл → Зберегти копію на Диску*).
+
+**Part 1 — pressure is text** (step 1) and **Part 2 — the fix** (steps 2–3).
+:::
+
+# Decimals are approximate {.divider}
+
+## The trap of the day
+
+12 inspections measured **13.8 bar** = 1.38 MPa (1 bar = 0.1 MPa).
+
+::: {.predict}
+How many rows does `mpa == 1.38` find?
+
+```python
+mpa = df["pressure_bar "] * 0.1
+(mpa == 1.38).sum()
+```
+:::
+
+## Zero
+
+```{python}
+mpa = df["pressure_bar "] * 0.1
+print((mpa == 1.38).sum())
+```
+
+::: {.fragment}
+```{python}
+print(13.8 * 0.1)
+```
+
+- `1.3800000000000001`: not exactly 1.38
+:::
+
+## 🔍 0.1 + 0.2 [наближення]{.ua}
+
+```{python}
+print(0.1 + 0.2)
+print(0.1 + 0.2 == 0.3)
+print(np.isclose(0.1 + 0.2, 0.3))
+```
+
+- a computer stores decimals in **binary**. `0.1` has no exact form, like 1/3 = 0.333… in decimal
+- the tiny error appears after a calculation (Session 1: approximate numbers)
+- `np.isclose(a, b)`: **almost** equal?
+
+## Found them
+
+```{python}
+print(np.isclose(mpa, 1.38).sum())
+```
+
+::: {.mistake}
+Comparing calculated decimals with `==`. Use `np.isclose()`, or compare with `>` / `<`.
+:::
+
+::: {.tip}
+Limits in safety work are usually `>` or `<` ("above 16 bar"): those are safe. The trap is `==` after a unit conversion.
+:::
+
+## Your turn [25 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session07-numbers.ipynb){.colab-btn target="_blank"}
+
+**Part 3 — 🔍 decimals** (step 4) and **Part 4 — temperature** (step 5). Finished early? **Part 7 — extra**.
+:::
+
+## What happened?
+
+- one comma, unit or word makes the whole column **text**
+- `.str.replace(",", ".")` fixes the text; `pd.to_numeric()` makes numbers; store it with `=`
+- decimals are **approximate**: `0.1 + 0.2 == 0.3` is `False`
+- compare calculated decimals with `np.isclose()`, not `==`
+- `n/a` and empty cells: `read_csv` makes them `NaN` (missing) by itself
+
+**Add to *My commands*:** `.str.replace()`, `pd.to_numeric()`, `np.isclose()`.
+
+## At home (~30 min)
+
+- **our data:** restart Colab; without your notes: pressure as numbers; how many above 50 bar?
+- **your own data:** a table from work. **Do not upload work files to Colab.** In Excel, answer on paper:
+  1. which columns should be numbers? (Excel puts text on the **left** of a cell)
+  2. decimal commas, units (`12 bar`), words (`n/a`, `—`)?
+  3. which **one line** of Python would fix each one?
+
+**Next session:** missing values: `NaN`, and why `NaN == NaN` is `False`.

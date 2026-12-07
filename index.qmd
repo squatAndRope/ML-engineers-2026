@@ -38,7 +38,7 @@ commands for Windows (PowerShell), macOS and Linux.
 
 ## Calendar
 
-Sessions 7–14 are being prepared: materials appear here before each session.
+Sessions 8–14 are being prepared: materials appear here before each session.
 
 | # | Date | Topic | Slides | Notebook |
 |:-:|------|-------|--------|----------|
@@ -49,7 +49,7 @@ Sessions 7–14 are being prepared: materials appear here before each session.
 | 5 | Thu 17 Dec 2026 | 2.1 A first look at the inspection register; duplicates | [open](session05-duplicates.qmd){target="_blank" .slide-btn} [PDF](pdf/session05-duplicates.pdf){download="" .slide-btn .pdf-btn} | [Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session05-duplicates.ipynb){target="_blank" .slide-btn} [.ipynb](notebooks/session05-duplicates.ipynb){download="" .slide-btn .pdf-btn} [solutions](notebooks/solutions/session05-duplicates-solutions.ipynb){download="" .slide-btn .pdf-btn .sol-btn} |
 | 6 | Tue 5 Jan 2027 | 2.2 Choosing columns and rows | [open](session06-select.qmd){target="_blank" .slide-btn} [PDF](pdf/session06-select.pdf){download="" .slide-btn .pdf-btn} | [Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session06-select.ipynb){target="_blank" .slide-btn} [.ipynb](notebooks/session06-select.ipynb){download="" .slide-btn .pdf-btn} [solutions](notebooks/solutions/session06-select-solutions.ipynb){download="" .slide-btn .pdf-btn .sol-btn} |
 | | 20 Dec – 4 Jan | Christmas break | | |
-| 7 | Thu 7 Jan 2027 | 2.3 Numbers written as text | | |
+| 7 | Thu 7 Jan 2027 | 2.3 Numbers written as text | [open](session07-numbers.qmd){target="_blank" .slide-btn} [PDF](pdf/session07-numbers.pdf){download="" .slide-btn .pdf-btn} | [Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session07-numbers.ipynb){target="_blank" .slide-btn} [.ipynb](notebooks/session07-numbers.ipynb){download="" .slide-btn .pdf-btn} [solutions](notebooks/solutions/session07-numbers-solutions.ipynb){download="" .slide-btn .pdf-btn .sol-btn} |
 | 8 | Tue 12 Jan 2027 | 2.4 Missing values | | |
 | 9 | Thu 14 Jan 2027 | 2.5 Fixing values safely: copies | | |
 | 10 | Tue 19 Jan 2027 | 2.6 Categories and dictionaries; hidden duplicates | | |

@@ -3089,6 +3089,107 @@ S.append(("session06-select", "Choosing columns and rows", [
 ]))
 
 
+# --------------------------------------------------------------------------- Session 7
+S.append(("session07-numbers", "Numbers written as text", [
+    ("md", SAVE_COPY + "**How this notebook works.** Run the cells from the top with **Shift + Enter**. "
+           "Examples: run them and look. **Tasks**: write 1–2 lines and compare with **✓ Expected**. "
+           "Where it says **Predict**, write your guess first, then run."),
+    ("code", REG_SETUP.replace("import pandas as pd", "import numpy as np\nimport pandas as pd")
+             + "\n\ndf = pd.read_csv(url)\ndf = df.drop_duplicates()   # Session 5\ndf.shape"),
+
+    # ---------------------------------------------------------------- Part 1: the problem
+    ("md", "## Part 1 — pressure is text\n\n### Step 1. The warning sign\n\n"
+           "`pressure_bar ` (with the space, Session 6) should be a number. What type is it? "
+           "(`object` in Colab, `str` in pandas 3: text.)"),
+    ("code", 'print(df["pressure_bar "].dtype)'),
+    ("task", "**Task 1.** **Predict:** what does `.astype(float)` on this column give? Run it.\n\n"
+             "✓ Expected: `ValueError: could not convert string to float: '13,2'`",
+     "# your code here\n", '# df["pressure_bar "].astype(float)   # ValueError: \'13,2\''),
+    ("md", "`13,2`: a **decimal comma**. In Ukraine and in Excel with Ukrainian settings it is normal. "
+           "Python wants a **point**: `13.2`."),
+    ("task", "**Task 2.** How many values have a comma? `.str.contains(\",\")` gives `True` / `False` "
+             "for every row (Session 3 extra), and `.sum()` counts them.\n\n✓ Expected: `239`",
+     "# your code here\n", 'print(df["pressure_bar "].str.contains(",").sum())'),
+
+    # ---------------------------------------------------------------- Part 2: the fix
+    ("md", "## Part 2 — comma to point, text to number\n\n### Step 2. `.str.replace()`\n\n"
+           "`.str.replace(\",\", \".\")`: in every value, replace `,` with `.`. The result is still **text**."),
+    ("code", 'df["pressure_bar "].str.replace(",", ".").head(12)'),
+    ("md", "### Step 3. `pd.to_numeric()`: text to numbers\n\n"
+           "`pd.to_numeric(column)` turns a text column into numbers. If one value is not a number, "
+           "it stops with an error and shows it."),
+    ("code", 'pressure = df["pressure_bar "].str.replace(",", ".")\npd.to_numeric(pressure).head()'),
+    ("task", "**Task 3.** Store the numbers back in the column `\"pressure_bar \"` and check its type.\n\n"
+             "✓ Expected: `float64`",
+     "# your code here\n",
+     'df["pressure_bar "] = pd.to_numeric(df["pressure_bar "].str.replace(",", "."))\n'
+     'print(df["pressure_bar "].dtype)'),
+    ("task", "**Task 4.** Now you can calculate: mean, maximum and minimum pressure (1 decimal).\n\n"
+             "✓ Expected: `20.5`, `60.3`, `3.9` bar",
+     "# your code here\n",
+     'p = df["pressure_bar "]\nprint(p.mean().round(1))\nprint(p.max())\nprint(p.min())'),
+
+    # ---------------------------------------------------------------- Part 3: 🔍 decimals
+    ("md", "## Part 3 — 🔍 decimals are approximate\n\n### Step 4. bar to MPa\n\n"
+           "1 bar = 0.1 MPa. 12 inspections measured **13.8 bar**, that is 1.38 MPa. **Predict:** how many "
+           "rows will `mpa == 1.38` find?"),
+    ("code", 'mpa = df["pressure_bar "] * 0.1\nprint((df["pressure_bar "] == 13.8).sum())\nprint((mpa == 1.38).sum())'),
+    ("md", "**Zero!** Look at the numbers exactly:"),
+    ("code", "print(13.8 * 0.1)\nprint(0.1 + 0.2)\nprint(0.1 + 0.2 == 0.3)"),
+    ("md", "The computer stores decimals in **binary**. `0.1` has no exact binary form, like 1/3 has no exact "
+           "decimal form (0.333…). The tiny error shows up after a calculation (Session 1: *approximate numbers*)."),
+    ("task", "**Task 5.** `np.isclose(a, b)` asks: **almost** equal? Count the rows with 1.38 MPa again.\n\n"
+             "✓ Expected: `12`",
+     "# your code here\n", "print(np.isclose(mpa, 1.38).sum())"),
+    ("task", "**Task 6.** **Predict, then run:** `0.1 * 3 == 0.3` and `np.isclose(0.1 * 3, 0.3)`.\n\n"
+             "✓ Expected: `False` and `True`",
+     "# your code here\n", "print(0.1 * 3 == 0.3)\nprint(np.isclose(0.1 * 3, 0.3))"),
+    ("md", "**The rule:** never compare calculated decimals with `==`. Use `np.isclose()`, or compare with "
+           "`>` / `<`."),
+
+    # ---------------------------------------------------------------- Part 4: temperature
+    ("md", "## Part 4 — and temperature?\n\n### Step 5. `n/a` became `NaN`\n\n"
+           "In the file, some temperatures are `n/a` or empty. `temperature_C` is still a number column: "
+           "`read_csv` turned them into `NaN` (*not a number*, a **missing** value) by itself."),
+    ("task", "**Task 7.** How many temperatures are missing? `.isna()` gives `True` for a missing value.\n\n"
+             "✓ Expected: `14` (Session 8 is about missing values)",
+     "# your code here\n", 'print(df["temperature_C"].isna().sum())'),
+
+    # ---------------------------------------------------------------- Part 5: what happened
+    ("md", "## Part 5 — what happened?\n\n"
+           "- one value with a comma, a unit or a word makes the whole column **text**\n"
+           "- `.str.replace(\",\", \".\")`: fix the text; `pd.to_numeric()`: make it numbers; store it with `=`\n"
+           "- decimals are **approximate**: `0.1 + 0.2 == 0.3` is `False`\n"
+           "- compare calculated decimals with `np.isclose()`, not with `==`\n\n"
+           "**Add to *My commands*:** `.str.replace()`, `pd.to_numeric()`, `np.isclose()`, each with your own example."),
+
+    # ---------------------------------------------------------------- Part 6: at home
+    ("md", "## Part 6 — at home\n\n"
+           "**On our data (15 min).** Restart the session (*Runtime → Restart session*) and run the setup cell. "
+           "Without your notes: make `pressure_bar ` a number column. How many inspections had pressure "
+           "above 50 bar?\n\n✓ Expected: `70`\n\n"
+           "**On your own data (15 min).** Take a table from your work. ⚠️ **Do not upload work files to Colab.** "
+           "In Excel, answer on paper:\n\n"
+           "1. Which columns should be numbers? Tip: Excel puts text **on the left** of a cell and numbers on the right.\n"
+           "2. Are there decimal commas, units (`12 bar`), words (`n/a`, `—`, `none`)?\n"
+           "3. Which **one line** of Python would fix each problem?\n\n"
+           "Bring the **answers**, not the file."),
+
+    # ---------------------------------------------------------------- Part 7: extra
+    ("md", "## Part 7 — extra (optional)"),
+    ("task", "**Extra 1.** `pd.to_numeric(..., errors=\"coerce\")` does not stop: every value it cannot read "
+             "becomes `NaN`. Load the file again as `raw` and try it on `pressure_bar ` **without** the "
+             "replace. How many values are lost?\n\n"
+             "✓ Expected: `239`. Dangerous: no error, the data just disappears",
+     "# your code here\n",
+     'raw = pd.read_csv(url).drop_duplicates()\nlost = pd.to_numeric(raw["pressure_bar "], errors="coerce")\n'
+     'print(lost.isna().sum())'),
+    ("task", "**Extra 2.** Another way: round before comparing. **Predict:** `round(0.1 + 0.2, 2) == 0.3`?\n\n"
+             "✓ Expected: `True`",
+     "# your code here\n", "print(round(0.1 + 0.2, 2) == 0.3)"),
+]))
+
+
 # --------------------------------------------------------------------------- build
 def colab_url(path):
     return f"https://colab.research.google.com/github/{REPO}/blob/main/{path}"
