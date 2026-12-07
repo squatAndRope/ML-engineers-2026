@@ -1,0 +1,212 @@
+---
+title: "A first look at the register; duplicates"
+subtitle: "Topic 2.1 · Thu 17 Dec 2026 · 1.5 h"
+session: "Session 5"
+module: "Module 2 · Data"
+format:
+  revealjs:
+    theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module2.scss]
+    footer: "Session 5 · Duplicates"
+---
+
+## Quick recap
+
+::: {.predict}
+`a_ms2` holds 100 000 numbers. What does `(a_ms2 > 15).sum()` give, and why does it work?
+:::
+
+::: {.fragment}
+- `48`: `a_ms2 > 15` is `True` / `False` for every value, and `True` counts as **1**
+- a list repeats with `*`; a NumPy array calculates on every number
+:::
+
+## What did you find in your own files?
+
+- one column of measurements: the mean, the maximum?
+- which **limit** matters, and how many values were above it?
+
+::: {.muted}
+5 minutes. We talk about the problems, not about the data.
+:::
+
+## Today
+
+::: {.agenda}
+1. A new file: the inspection register
+2. How many inspections? Counting repeats
+3. Remove the duplicates, and the trap
+:::
+
+From today until Session 14: **one file**, cleaned step by step.
+
+# The inspection register {.divider}
+
+```{python}
+#| echo: false
+import pandas as pd
+
+url = "data/inspections_raw.csv"
+df = pd.read_csv(url)
+```
+
+## A fictional power plant [реєстр]{.ua}
+
+```python
+df = pd.read_csv(url)
+```
+
+```{python}
+#| echo: false
+df.head(3)[["inspection_id", "inspection_date", "equipment_id", "equipment_type", "status"]]
+```
+
+- pumps, valves, heat exchangers; January to June 2026
+- one row = one inspection. 12 columns; here only 5 of them
+
+## `.info()`: every column on one screen
+
+```python
+df.info()
+```
+
+```
+RangeIndex: 819 entries, 0 to 818
+ #   Column             Non-Null Count  Dtype
+ 0   inspection_id      819 non-null    object
+ 5   inspector          780 non-null    object
+ 6   temperature_C      804 non-null    float64
+ 7   pressure_bar       819 non-null    object
+ …
+```
+
+- **Non-Null**: how many values are **not empty**. `inspector`: 39 empty
+- `pressure_bar` is text (`object`): the warning sign from Session 2
+
+## How many inspections?
+
+::: {.predict}
+819 rows. Every inspection has its own number, `inspection_id`. How many different numbers?
+:::
+
+::: {.fragment}
+```{python}
+print(len(df))
+print(df["inspection_id"].nunique())
+```
+
+- 25 fewer: some inspections are in the table **twice**
+:::
+
+## 🔍 Each value once: `set` [множина]{.ua}
+
+```{python}
+ids = ["I-1", "I-2", "I-2", "I-3", "I-3", "I-3"]
+print(len(ids))
+print(set(ids))
+print(len(set(ids)))
+```
+
+- a **set** keeps every value only once (in any order)
+- 6 − 3 = **3 repeats**. On the register: 819 − 794 = 25
+
+## Your turn [15 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session05-duplicates.ipynb){.colab-btn target="_blank"}
+
+**First:** *File → Save a copy in Drive* (*Файл → Зберегти копію на Диску*).
+
+**Part 1 — a first look** (steps 1–3) and **Part 2 — 🔍 counting repeats** (step 4).
+:::
+
+# Duplicates [дублікати]{.ua} {.divider}
+
+## `.duplicated()`: is this row a repeat?
+
+```{python}
+print(df.duplicated().sum())
+df.duplicated().head(60).tail(4)
+```
+
+- compares **whole rows**: `True` if the same row appeared above
+- `True` counts as 1 (Session 4), so `.sum()` counts them: 25
+
+## Which copy is `True`?
+
+```{python}
+#| echo: false
+df.head(60).tail(4)[["inspection_id", "inspection_date", "equipment_id", "status"]]
+```
+
+- rows 57 and 58: the same inspection `I-00058`
+- only the **second** copy is `True`. The first one stays
+
+## The trap of the day
+
+::: {.predict}
+What does the last line show?
+
+```python
+df.drop_duplicates()
+df.shape
+```
+:::
+
+## Nothing was removed
+
+```{python}
+df.drop_duplicates()
+print(df.shape)
+```
+
+```{python}
+df = df.drop_duplicates()
+print(df.shape)
+```
+
+::: {.mistake}
+The same trap as in Session 3: a method gives a **new** table, and `df` stays as before. Store it: `df = df.drop_duplicates()`. Check the shape before and after.
+:::
+
+## Your turn [25 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session05-duplicates.ipynb){.colab-btn target="_blank"}
+
+**Part 3 — duplicated rows** (steps 5–6) and **Part 4 — remove them** (steps 7–8). Finished early? **Part 7 — extra**.
+:::
+
+## What is still hidden?
+
+```{python}
+print(df["equipment_id"].nunique())
+```
+
+One heat exchanger, four ways to write it:
+
+```
+'HX-309'   'HX-309 '   ' HX-309'   'hx-309'
+```
+
+- the plant has **60** pieces of equipment, the table has 168 IDs
+- the same ID written differently, like the cities in Session 3. When it is cleaned, more duplicates appear: Session 10
+
+## What happened?
+
+- `.info()`: types and empty values of every column, on one screen
+- `nunique()` smaller than the number of rows: something repeats
+- `.duplicated()`: `True` for a row that already appeared above; the **first** copy stays `False`
+- `.drop_duplicates()` gives a **new** table: `df = df.drop_duplicates()`. 819 → 794
+
+**Add to *My commands*:** `.info()`, `.duplicated()`, `.drop_duplicates()`.
+
+## At home (~30 min)
+
+- **our data:** restart Colab; without your notes: rows, duplicates, rows after removing them
+- **your own data:** a table from work. **Do not upload work files to Colab.**
+  On a **copy** in Excel, answer on paper:
+  1. how many rows?
+  2. *Data → Remove Duplicates*: how many did Excel find?
+  3. which column should be **unique**, like `inspection_id`? Is it?
+
+**Next session:** choosing columns and rows: which inspections had high vibration?

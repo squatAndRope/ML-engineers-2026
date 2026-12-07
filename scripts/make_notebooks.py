@@ -2872,6 +2872,119 @@ S.append(("session04-numpy", "NumPy: thousands of numbers at once", [
 ]))
 
 
+# --------------------------------------------------------------------------- Session 5
+REG_SETUP = ('# Setup: run this cell first\nimport pandas as pd\n\n'
+             'url = "https://squatandrope.github.io/ML-engineers-2026/data/inspections_raw.csv"')
+
+S.append(("session05-duplicates", "A first look at the register; duplicates", [
+    ("md", SAVE_COPY + "**How this notebook works.** Run the cells from the top with **Shift + Enter**. "
+           "Examples: run them and look. **Tasks**: write 1–2 lines and compare with **✓ Expected**. "
+           "Where it says **Predict**, write your guess first, then run."),
+    ("code", REG_SETUP + "\n\ndf = pd.read_csv(url)\ndf.head()"),
+
+    # ---------------------------------------------------------------- Part 1: a first look
+    ("md", "## Part 1 — a first look\n\n"
+           "From today until Session 14 we work with one file: the **inspection register** of a fictional "
+           "power plant. Pumps, valves and heat exchangers, January to June 2026. Every row is one inspection.\n\n"
+           "### Step 1. How big is it?"),
+    ("task", "**Task 1.** How many rows and columns? (`.shape`, Session 2)\n\n✓ Expected: `(819, 12)`",
+     "# your code here\n", "df.shape"),
+
+    ("md", "### Step 2. `.info()`: every column on one screen\n\n"
+           "`.info()` shows each column with its **type** and how many values are **not empty** (Non-Null)."),
+    ("code", "df.info()"),
+    ("task", "**Task 2.** Look at the output of `.info()` and answer:\n\n"
+             "1. Which columns have empty values (fewer than 819 non-null)?\n"
+             "2. `pressure_bar` should be a number. What type is it?\n\n"
+             "✓ Expected: 1. `inspector`, `temperature_C`, `comment`. 2. text (`object` in Colab, `str` in "
+             "pandas 3): a warning sign, as in Session 2. We fix it in Session 7",
+     "", None),
+
+    ("md", "### Step 3. How many inspections?\n\nEvery inspection has its own number, `inspection_id`."),
+    ("task", "**Task 3.** **Predict first:** 819 rows, so how many different `inspection_id`? Check with "
+             "`.nunique()` (Session 3).\n\n✓ Expected: `794`. Some numbers appear more than once!",
+     "# your code here\n", 'df["inspection_id"].nunique()'),
+
+    # ---------------------------------------------------------------- Part 2: 🔍 counting repeats
+    ("md", "## Part 2 — 🔍 counting repeats without pandas\n\n### Step 4. Each value once: `set`\n\n"
+           "A **set** (множина) keeps every value only once. The difference in length = the number of repeats."),
+    ("code", 'ids = ["I-001", "I-002", "I-002", "I-003", "I-003", "I-003"]\n'
+             'print(len(ids))\nprint(set(ids))\nprint(len(set(ids)))'),
+    ("task", "**Task 4.** **Predict:** how many repeats are in `ids`? (`len(ids) - len(set(ids))`)\n\n"
+             "✓ Expected: `3`: one extra `I-002` and two extra `I-003`",
+     "# your code here\n", "print(len(ids) - len(set(ids)))"),
+    ("task", "**Task 5.** The same idea on the register: rows minus different IDs.\n\n✓ Expected: `25`",
+     "# your code here\n", 'print(len(df) - df["inspection_id"].nunique())'),
+
+    # ---------------------------------------------------------------- Part 3: duplicated rows
+    ("md", "## Part 3 — duplicated rows\n\n### Step 5. `.duplicated()`: `True` for a repeated row\n\n"
+           "`.duplicated()` compares **whole rows**. It gives `True` for a row that already appeared above. "
+           "`True` counts as 1, so `.sum()` counts them (Session 4)."),
+    ("code", "df.duplicated()"),
+    ("task", "**Task 6.** How many rows are duplicates?\n\n✓ Expected: `25`, the same as in Task 5",
+     "# your code here\n", "print(df.duplicated().sum())"),
+
+    ("md", "### Step 6. Which copy is `True`?\n\n**Predict:** there are 25 pairs. Are both rows of a pair `True`, "
+           "or only one? Look at rows 56–59."),
+    ("code", "df.head(60).tail(4)"),
+    ("code", "df.duplicated().head(60).tail(4)"),
+    ("answer", "Rows 57 and 58 are the same inspection `I-00058`. Only the **second** copy (58) is `True`: "
+               "the first one stays. So `.drop_duplicates()` keeps one copy of each inspection."),
+
+    # ---------------------------------------------------------------- Part 4: the trap
+    ("md", "## Part 4 — remove them, and the trap\n\n### Step 7. `.drop_duplicates()`\n\n"
+           "**Predict:** after the first line, what does `df.shape` show?"),
+    ("code", "df.drop_duplicates()\ndf.shape"),
+    ("task", "**Task 7.** Still 819: the same trap as in Session 3. A method gives a **new** table; `df` did "
+             "not change. Store the result and check the shape.\n\n✓ Expected: `(794, 12)`",
+     "# your code here\n", "df = df.drop_duplicates()\ndf.shape"),
+    ("task", "**Task 8.** Check: now every `inspection_id` appears once. Compare `len(df)` with "
+             "`df[\"inspection_id\"].nunique()`.\n\n✓ Expected: `794` and `794`",
+     "# your code here\n", 'print(len(df))\nprint(df["inspection_id"].nunique())'),
+    ("md", "**The rule:** a method gives a **new** table; store it: `df = df.drop_duplicates()`. "
+           "Always check the shape before and after."),
+
+    ("md", "### Step 8. Our people table"),
+    ("task", "**Task 9.** Load `people.csv` again as `people` and count its duplicated rows. Who is it?\n\n"
+             "✓ Expected: `1`: Taras Melnyk (Session 3)",
+     "people_url = \"https://squatandrope.github.io/ML-engineers-2026/data/people.csv\"\n# your code here\n",
+     "people_url = \"https://squatandrope.github.io/ML-engineers-2026/data/people.csv\"\n"
+     "people = pd.read_csv(people_url)\nprint(people.duplicated().sum())\npeople[people.duplicated()]"),
+
+    # ---------------------------------------------------------------- Part 5: what happened
+    ("md", "## Part 5 — what happened?\n\n"
+           "- `.info()`: types and empty values of every column, on one screen\n"
+           "- `nunique()` smaller than the number of rows: something repeats\n"
+           "- `.duplicated()`: `True` for a row that already appeared above; the **first** copy stays `False`\n"
+           "- `True` counts as 1: `.duplicated().sum()` counts the duplicates\n"
+           "- `.drop_duplicates()` gives a **new** table: `df = df.drop_duplicates()`. Check the shape before and after\n\n"
+           "**Add to *My commands*:** `.info()`, `.duplicated()`, `.drop_duplicates()`, each with your own example."),
+
+    # ---------------------------------------------------------------- Part 6: at home
+    ("md", "## Part 6 — at home\n\n"
+           "**On our data (15 min).** Restart the session (*Runtime → Restart session*) and run the setup cell. "
+           "Without your notes: how many rows, how many duplicates, how many rows after removing them?\n\n"
+           "**On your own data (15 min).** Take a table from your work. ⚠️ **Do not upload work files to Colab.** "
+           "Work on a **copy** of the file in Excel and answer on paper:\n\n"
+           "1. How many rows does it have?\n"
+           "2. *Data → Remove Duplicates* (*Дані → Видалити дублікати*): how many duplicates did Excel find?\n"
+           "3. Which column should be unique, like `inspection_id`? Is it?\n\n"
+           "Bring the **answers**, not the file."),
+
+    # ---------------------------------------------------------------- Part 7: extra
+    ("md", "## Part 7 — extra (optional)"),
+    ("task", "**Extra 1.** The plant has **60** pieces of equipment. How many different `equipment_id` does "
+             "the table have?\n\n✓ Expected: `168`. The same ID is written in different ways (we clean it in Session 10)",
+     "# your code here\n", 'print(df["equipment_id"].nunique())'),
+    ("task", "**Extra 2.** Use what you know from Session 3: `.str.strip().str.upper()` on `equipment_id` "
+             "(do not store it). How many different values now?\n\n✓ Expected: `60`",
+     "# your code here\n", 'print(df["equipment_id"].str.strip().str.upper().nunique())'),
+    ("task", "**Extra 3.** `.duplicated(keep=False)` marks **all** copies, also the first one. How many rows "
+             "did the original file have that belong to a pair? (Load it again as `raw`.)\n\n✓ Expected: `50`",
+     "# your code here\n", "raw = pd.read_csv(url)\nprint(raw.duplicated(keep=False).sum())"),
+]))
+
+
 # --------------------------------------------------------------------------- build
 def colab_url(path):
     return f"https://colab.research.google.com/github/{REPO}/blob/main/{path}"

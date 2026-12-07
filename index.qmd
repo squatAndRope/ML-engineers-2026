@@ -38,7 +38,7 @@ commands for Windows (PowerShell), macOS and Linux.
 
 ## Calendar
 
-Sessions 5–14 are being prepared: materials appear here before each session.
+Sessions 6–14 are being prepared: materials appear here before each session.
 
 | # | Date | Topic | Slides | Notebook |
 |:-:|------|-------|--------|----------|
@@ -46,7 +46,7 @@ Sessions 5–14 are being prepared: materials appear here before each session.
 | 2 | Tue 8 Dec 2026 | 1.2 A first table: people, rows and types | [open](session02-first-table.qmd){target="_blank" .slide-btn} [PDF](pdf/session02-first-table.pdf){download="" .slide-btn .pdf-btn} | [Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session02-first-table.ipynb){target="_blank" .slide-btn} [.ipynb](notebooks/session02-first-table.ipynb){download="" .slide-btn .pdf-btn} [solutions](notebooks/solutions/session02-first-table-solutions.ipynb){download="" .slide-btn .pdf-btn .sol-btn} |
 | 3 | Thu 10 Dec 2026 | 1.3 Text: cleaning names and categories | [open](session03-text.qmd){target="_blank" .slide-btn} [PDF](pdf/session03-text.pdf){download="" .slide-btn .pdf-btn} | [Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session03-text.ipynb){target="_blank" .slide-btn} [.ipynb](notebooks/session03-text.ipynb){download="" .slide-btn .pdf-btn} [solutions](notebooks/solutions/session03-text-solutions.ipynb){download="" .slide-btn .pdf-btn .sol-btn} |
 | 4 | Tue 15 Dec 2026 | 1.4 NumPy: thousands of numbers at once | [open](session04-numpy.qmd){target="_blank" .slide-btn} [PDF](pdf/session04-numpy.pdf){download="" .slide-btn .pdf-btn} | [Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session04-numpy.ipynb){target="_blank" .slide-btn} [.ipynb](notebooks/session04-numpy.ipynb){download="" .slide-btn .pdf-btn} [solutions](notebooks/solutions/session04-numpy-solutions.ipynb){download="" .slide-btn .pdf-btn .sol-btn} |
-| 5 | Thu 17 Dec 2026 | 2.1 A first look at the inspection register; duplicates | | |
+| 5 | Thu 17 Dec 2026 | 2.1 A first look at the inspection register; duplicates | [open](session05-duplicates.qmd){target="_blank" .slide-btn} [PDF](pdf/session05-duplicates.pdf){download="" .slide-btn .pdf-btn} | [Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session05-duplicates.ipynb){target="_blank" .slide-btn} [.ipynb](notebooks/session05-duplicates.ipynb){download="" .slide-btn .pdf-btn} [solutions](notebooks/solutions/session05-duplicates-solutions.ipynb){download="" .slide-btn .pdf-btn .sol-btn} |
 | 6 | Tue 5 Jan 2027 | 2.2 Choosing columns and rows | | |
 | | 20 Dec – 4 Jan | Christmas break | | |
 | 7 | Thu 7 Jan 2027 | 2.3 Numbers written as text | | |
