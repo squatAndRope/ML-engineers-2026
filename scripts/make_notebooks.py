@@ -2706,7 +2706,7 @@ S.append(("session03-text", "Text: cleaning names and categories", [
              "its mean (1 decimal).\n\n✓ Expected: mean age `38.7`",
      "# your code here\n",
      'df["birth_year"] = df["birth_date"].str[:4].astype(int)\ndf["age"] = 2026 - df["birth_year"]\n'
-     'df["age"].mean().round(1)'),
+     'print(df["age"].mean().round(1))'),
     ("task", "**Task 11.** The oldest and the youngest age.\n\n✓ Expected: `50` and `30`",
      "# your code here\n", 'print(df["age"].max())\nprint(df["age"].min())'),
 
@@ -2739,10 +2739,10 @@ S.append(("session03-text", "Text: cleaning names and categories", [
      "# your code here\n", 'df["last_name"] = df["name"].str.split().str[-1]\ndf["last_name"]'),
     ("task", "**Extra 2.** `.str.contains(\"enko\")` gives `True` / `False` for every name. How many last names "
              "contain `enko`? (`True` counts as 1.)\n\n✓ Expected: `9`",
-     "# your code here\n", 'df["name"].str.contains("enko").sum()'),
+     "# your code here\n", 'print(df["name"].str.contains("enko").sum())'),
     ("task", "**Extra 3.** `.str.len()`: the length of every text. What is the longest city name?\n\n"
              "✓ Expected: `7` letters (Kharkiv)",
-     "# your code here\n", 'df["city"].str.len().max()'),
+     "# your code here\n", 'print(df["city"].str.len().max())'),
 ]))
 
 
