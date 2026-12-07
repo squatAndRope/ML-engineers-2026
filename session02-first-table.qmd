@@ -206,17 +206,23 @@ dtype: object
 - only `years_experience` is a number
 - `height_cm` should be a number too. Why is it text?
 
+::: {.mistake}
+Calculating with a column that should hold numbers but shows `object`. **Warning sign:** check `df.dtypes`
+before you calculate.
+:::
+
 ## `int64`, `object`: what do the names mean?
 
 | pandas shows | It means | Python (Session 1) |
 |---|---|---|
 | `int64` | whole numbers | `int` |
 | `float64` | decimal numbers | `float` |
-| `object` | **text** (in newer pandas: `str`) | `str` |
+| `object` | **anything**: in practice, text | `str` |
 | `bool` | `True` / `False` | `bool` |
 
 - `64`: each number gets 64 bits of memory, enough up to about 9 × 10^18^. For us: `int64` is `int`
-- `object` means "any Python object". pandas uses it for text, and for a column with **mixed** values
+- `object` = a box for **anything**. pandas has no special type for text (newer pandas: `str`), so text
+  goes into `object`: for text columns, and when numbers and text got **mixed**, like `height_cm`
 - the last line, `dtype: object`, describes the list of types itself, not your data: skip it
 
 ## The error tells you where

@@ -2535,9 +2535,11 @@ S.append(("session02-first-table", "A first table: people, rows and types", [
     ("md", "### Step 7. Which columns are text?\n\n`df.dtypes` shows the type of every column. "
            "\n\n| pandas shows | It means | Python (Session 1) |\n|---|---|---|\n"
            "| `int64` | whole numbers | `int` |\n| `float64` | decimal numbers | `float` |\n"
-           "| `object` | **text** (in newer pandas: `str`) | `str` |\n\n"
+           "| `object` | **anything**: in practice, text | `str` |\n\n"
            "`64`: each number gets 64 bits of memory. For us `int64` is simply `int`. "
-           "`object` means \"any Python object\": pandas uses it for text, and for columns with mixed values. "
+           "`object` = a box for **anything**. pandas has no special type for text (newer pandas: `str`), so text goes "
+           "into `object`: for text columns, and when numbers and text got **mixed**. "
+           "**Warning sign:** `object` on a column that should hold numbers. "
            "The last line, `dtype: object`, is about the list of types itself: skip it."),
     ("code", "df.dtypes"),
     ("task", "**Task 7.** Which column is a number? Which columns are text, but should be numbers?\n\n"
