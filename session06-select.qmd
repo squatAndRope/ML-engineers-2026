@@ -1,0 +1,202 @@
+---
+title: "Choosing columns and rows"
+subtitle: "Topic 2.2 · Tue 5 Jan 2027 · 1.5 h"
+session: "Session 6"
+module: "Module 2 · Data"
+format:
+  revealjs:
+    theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module2.scss]
+    footer: "Session 6 · Columns and rows"
+---
+
+## Quick recap
+
+::: {.predict}
+What does the last line show, and why?
+
+```python
+df.drop_duplicates()
+df.shape
+```
+:::
+
+::: {.fragment}
+- `(819, 12)`: nothing removed. A method gives a **new** table; store it: `df = df.drop_duplicates()`
+- `.duplicated()`: `True` for the **second** copy; `.sum()` counts them: 25
+:::
+
+## What did you find in your own files?
+
+- how many duplicates did Excel find?
+- which column should be **unique**? Was it?
+
+::: {.muted}
+5 minutes. We talk about the problems, not about the data.
+:::
+
+## Today
+
+::: {.agenda}
+1. Choosing columns, and a column that "does not exist"
+2. Choosing rows with a condition
+3. Two conditions at once: the trap of the day
+:::
+
+Question of the day: **does high vibration come before a failure?**
+
+# Columns {.divider}
+
+```{python}
+#| echo: false
+import pandas as pd
+
+url = "data/inspections_raw.csv"
+df = pd.read_csv(url)
+df = df.drop_duplicates()
+```
+
+## Several columns: a list of names
+
+```{python}
+df[["inspection_id", "vibration_mm_s"]].head(3)
+```
+
+- one column: `df["name"]`
+- several: a **list** of names inside, so **two** pairs of brackets: `df[["a", "b"]]`
+
+## A column that "does not exist"
+
+```python
+df["pressure_bar"]
+```
+
+```
+KeyError: 'pressure_bar'
+```
+
+::: {.fragment}
+```python
+df.columns
+```
+
+```
+Index(['inspection_id', 'inspection_date', 'equipment_id', 'equipment_type',
+       'install_year', 'inspector', 'temperature_C', 'pressure_bar ', …
+```
+
+- `'pressure_bar '`: a **space** at the end, like `'kyiv '` in Session 3
+- for now: `df["pressure_bar "]`. We rename it in Session 10
+:::
+
+## 🔍 `=` stores, `==` asks
+
+```{python}
+x = 5
+print(x == 5)
+print(x == 7)
+print(x > 3 and x < 10)
+```
+
+- `=` **stores** a value in a name; `==` **asks**: equal? Answer: `True` / `False`
+- `and` joins two answers. For **one** value it works
+
+## Your turn [15 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session06-select.ipynb){.colab-btn target="_blank"}
+
+**First:** *File → Save a copy in Drive* (*Файл → Зберегти копію на Диску*).
+
+**Part 1 — columns** (steps 1–2) and **Part 2 — 🔍 `=` and `==`** (step 3).
+:::
+
+# Rows {.divider}
+
+## A condition on every row [умова]{.ua}
+
+```{python}
+high = df["vibration_mm_s"] > 5
+print(high.sum())
+```
+
+`df[high]`, first rows and 4 columns:
+
+```{python}
+#| echo: false
+df[high][["inspection_id", "equipment_id", "vibration_mm_s", "failed_within_30d"]].head(3)
+```
+
+- `high`: `True` / `False` for **every** row, as in NumPy (Session 4)
+- `df[high]`: only the rows where it is `True`, as `a[big]`
+
+## The trap of the day
+
+::: {.predict}
+High vibration **and** a failure. Does this work?
+
+```python
+high = df["vibration_mm_s"] > 5
+failed = df["failed_within_30d"] == "yes"
+df[high and failed]
+```
+:::
+
+## `and` does not work on columns
+
+```
+ValueError: The truth value of a Series is ambiguous.
+```
+
+- `and` wants **one** `True` or `False`. It gets 794
+- on columns: `&` (and), `|` (or), and **brackets** around each condition
+
+```{python}
+failed = df["failed_within_30d"] == "yes"
+both = high & failed
+print(both.sum())
+```
+
+- in one line, brackets around each condition: `(df["a"] > 5) & (df["b"] == "yes")`
+
+::: {.mistake}
+`and` / `or` between two columns, or `&` without brackets. Write `(…) & (…)` and `(…) | (…)`.
+:::
+
+## Does vibration warn?
+
+```{python}
+df[high]["failed_within_30d"].value_counts()
+```
+
+- with vibration above 5 mm/s: **51 of 70** failed within 30 days (73 %)
+- in the whole register: 115 of 794 (14.5 %)
+- a pattern in the data. In Module 3 a model learns it
+
+## Your turn [30 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session06-select.ipynb){.colab-btn target="_blank"}
+
+**Part 3 — rows** (step 4) and **Part 4 — two conditions** (step 5). Finished early? **Part 7 — extra**.
+:::
+
+## What happened?
+
+- `df[["a", "b"]]`: several columns, a list of names inside
+- `KeyError`: the name is not there. Look at `df.columns` in quotes: spaces count
+- `=` stores, `==` asks
+- `df[condition]`: only the rows where the condition is `True`
+- two conditions: `(…) & (…)`, `(…) | (…)`. `and` gives a `ValueError`
+
+**Add to *My commands*:** `df[["a", "b"]]`, `df[condition]`, `&` / `|`.
+
+## At home (~30 min)
+
+- **our data:** restart Colab; without your notes: how many **pumps** had vibration above 5?
+- **your own data:** a table from work. **Do not upload work files to Colab.**
+  In Excel (*Data → Filter*), answer on paper:
+  1. which rows are **suspicious** in your work? Write the condition in words
+  2. how many rows meet it?
+  3. write it as Python, with `&` or `|` and brackets
+
+**Next session:** numbers written as text: `12,5` and `n/a`.
