@@ -2497,6 +2497,12 @@ S.append(("session02-first-table", "A first table: people, rows and types", [
              "✓ Expected: Oleh Savchenko, Kateryna Rudenko, Taras Melnyk. Taras Melnyk is in the table **twice** "
              "(we come back to this in Session 5)",
      "# your code here\n", "df.tail(3)"),
+    ("md", "**A big table.** Our table is small, so `df` shows it whole. Run the next cell: a table with "
+           "800 rows (our data from Session 5). With more than 60 rows pandas shows only the **first 5** and the "
+           "**last 5** rows, `…` in between, and the size at the bottom. Nothing is lost: only the display is short."),
+    ("code", 'big = pd.read_csv("https://squatandrope.github.io/ML-engineers-2026/data/inspections_raw.csv")\nbig'),
+    ("task", "**Task 2b.** How many rows and columns does `big` really have?\n\n✓ Expected: `(819, 12)`",
+     "# your code here\n", "big.shape"),
 
     ("md", "### Step 3. One column\n\n`df[\"name of the column\"]`: the name in quotes, written exactly."),
     ("code", 'df["years_experience"]'),
@@ -2527,8 +2533,12 @@ S.append(("session02-first-table", "A first table: people, rows and types", [
            "Number + number = a sum. It looks the same on the screen: `172` and `\"172\"`."),
 
     ("md", "### Step 7. Which columns are text?\n\n`df.dtypes` shows the type of every column. "
-           "`int64` = whole numbers, `float64` = decimal numbers. **Text** shows as `object` "
-           "(in newer pandas: `str`)."),
+           "\n\n| pandas shows | It means | Python (Session 1) |\n|---|---|---|\n"
+           "| `int64` | whole numbers | `int` |\n| `float64` | decimal numbers | `float` |\n"
+           "| `object` | **text** (in newer pandas: `str`) | `str` |\n\n"
+           "`64`: each number gets 64 bits of memory. For us `int64` is simply `int`. "
+           "`object` means \"any Python object\": pandas uses it for text, and for columns with mixed values. "
+           "The last line, `dtype: object`, is about the list of types itself: skip it."),
     ("code", "df.dtypes"),
     ("task", "**Task 7.** Which column is a number? Which columns are text, but should be numbers?\n\n"
              "✓ Expected: only `years_experience` is a number. `height_cm` should be a number too",
@@ -2558,6 +2568,13 @@ S.append(("session02-first-table", "A first table: people, rows and types", [
      "# your code here\n", 'df["birth_date"].max()'),
     ("answer", "Text is compared **letter by letter**, from the left. In the form year-month-day this gives the "
                "right order by chance. With `16.06.1996` it would not: we make real dates in Session 11."),
+    ("task", "**Task 12.** **Predict first:** is the original value `\"175 cm\"` still in `df`? Check row 3 with "
+             "`df[\"height_cm\"][3]`. Then read the file again and check row 3 there.\n\n"
+             "✓ Expected: `175` in `df`; `'175 cm'` in the file",
+     "# your code here\n", 'print(df["height_cm"][3])\nprint(pd.read_csv(url)["height_cm"][3])'),
+    ("answer", "`df[\"height_cm\"] = …` **overwrote** the column: the old values are gone from `df`. The file did "
+               "not change, so reading it again brings them back. Later (Session 9) we keep the raw data and "
+               "change a **copy**."),
 
     # ---------------------------------------------------------------- Part 4: what happened
     ("md", "## Part 4 — what happened?\n\n"
@@ -2565,7 +2582,8 @@ S.append(("session02-first-table", "A first table: people, rows and types", [
            "- `df[\"column\"]` → one column; `.sum()`, `.mean()`, `.max()`, `.min()` → one number\n"
            "- `df.dtypes` → the type of every column. **Check it before you calculate.**\n"
            "- one text value makes the whole column text: `+` then glues instead of adding\n"
-           "- `.astype(int)` changes the type; its error message names the value that does not fit\n\n"
+           "- `.astype(int)` changes the type; its error message names the value that does not fit\n"
+           "- `df[\"column\"] = …` overwrites the column in `df`; the file stays as it was\n\n"
            "**Add to *My commands*:** `pd.read_csv`, `df.dtypes`, `.astype(int)`, each with your own example."),
 
     # ---------------------------------------------------------------- Part 5: at home

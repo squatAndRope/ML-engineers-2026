@@ -11,7 +11,7 @@ format:
 ## Quick recap
 
 ::: {.predict}
-What does each line give? Write your answers in the chat.
+What does each line give?
 
 ```python
 type(12.5)
@@ -21,8 +21,9 @@ int("300") + 1
 :::
 
 ::: {.muted}
-Session 1 on one page: [Session 1 in one page](session01-cheatsheet.qmd){target="_blank"}.
-Keep it open next to Colab.
+Forgot something from Session 1? All its commands are on one page:
+[Session 1 in one page](session01-cheatsheet.qmd){target="_blank"}. Open it in a second browser tab
+while you work in Colab.
 :::
 
 ## Python, Colab, VS Code
@@ -110,6 +111,31 @@ df.head()
 - `pd.read_csv(url)`: a CSV file → a table. We call it `df` (*data frame*)
 - `df.head()`: the first 5 rows. With a big file you look at a few rows, not all
 
+## And a table with 800 rows? {.smaller}
+
+`df` alone shows a small table **whole**. A big one, pandas cuts. Here `url_big` is the address of
+`inspections_raw.csv`:
+
+```{python}
+#| echo: false
+url_big = "data/inspections_raw.csv"
+```
+
+```python
+big = pd.read_csv(url_big)
+big
+```
+
+```{python}
+#| echo: false
+big = pd.read_csv(url_big)
+big[["inspection_id", "inspection_date", "equipment_id", "equipment_type", "status"]]
+```
+
+- more than 60 rows: the **first 5** and the **last 5**, `…` in between, and the size at the bottom
+- nothing is lost: the table still has all 819 rows. Only the **display** is short
+- this is our data from Session 5 (here only 5 of its 12 columns)
+
 ## Look before you calculate
 
 ```{python}
@@ -163,13 +189,35 @@ print(type("172"), type(172))
 
 ## Which columns are text? [тип даних]{.ua}
 
-```{python}
+```python
 df.dtypes
 ```
 
-- `int64`: whole numbers; `float64`: decimal numbers
-- text: `object` (in newer pandas: `str`)
-- `height_cm` should be a number. Why is it text?
+```
+name                object
+city                object
+birth_date          object
+height_cm           object
+years_experience     int64
+department          object
+dtype: object
+```
+
+- only `years_experience` is a number
+- `height_cm` should be a number too. Why is it text?
+
+## `int64`, `object`: what do the names mean?
+
+| pandas shows | It means | Python (Session 1) |
+|---|---|---|
+| `int64` | whole numbers | `int` |
+| `float64` | decimal numbers | `float` |
+| `object` | **text** (in newer pandas: `str`) | `str` |
+| `bool` | `True` / `False` | `bool` |
+
+- `64`: each number gets 64 bits of memory, enough up to about 9 × 10^18^. For us: `int64` is `int`
+- `object` means "any Python object". pandas uses it for text, and for a column with **mixed** values
+- the last line, `dtype: object`, describes the list of types itself, not your data: skip it
 
 ## The error tells you where
 
@@ -199,12 +247,30 @@ print(df["height_cm"].sum(), df["height_cm"].mean().round(1))
 - `.replace("175 cm", "175")`: swap one value
 - `df["height_cm"] = …`: **store** the result back in the table
 
+## Where is `"175 cm"` now?
+
+::: {.predict}
+After the two lines of the fix, is the original value `"175 cm"` still in `df`?
+:::
+
+::: {.fragment}
+```{python}
+print(df["height_cm"][3])
+print(pd.read_csv(url)["height_cm"][3])
+```
+
+- `[3]`: row 3. In `df`: `175`; in the file: `175 cm`
+- `df["height_cm"] = …` **overwrote** the column: the old values are gone from `df`
+- the file did not change. To start again: read it again
+- a rule we will need often (Session 9): keep the raw data, change a **copy**
+:::
+
 ## Your turn [25 min]{.time}
 
 ::: {.exercise}
 [Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session02-first-table.ipynb){.colab-btn target="_blank"}
 
-**Part 2 — something is wrong** (steps 5–8) and **Part 3 — fix it** (step 9, tasks 9–11).
+**Part 2 — something is wrong** (steps 5–8) and **Part 3 — fix it** (step 9, tasks 9–12).
 
 Finished early? **Part 6 — extra**.
 :::
@@ -215,6 +281,7 @@ Finished early? **Part 6 — extra**.
 - a column has **one** type: one text value makes the whole column text
 - so: `df.dtypes` **before** you calculate
 - `.astype(int)` changes the type; when it fails, the last line of the error names the value
+- `df["column"] = …` overwrites the column in `df`; the file stays as it was
 
 **Add to *My commands*:** `pd.read_csv`, `df.dtypes`, `.astype(int)`, each with your own example.
 
