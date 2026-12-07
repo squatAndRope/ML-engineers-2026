@@ -2625,6 +2625,127 @@ S.append(("session02-first-table", "A first table: people, rows and types", [
 ]))
 
 
+# --------------------------------------------------------------------------- Session 3
+SAVE_COPY = ("**First: save your own copy.** *File → Save a copy in Drive* (*Файл → Зберегти копію на Диску*). "
+             "A new tab opens with \"Copy of …\": work there. Without a copy, your work is lost when you close the tab. "
+             "Your copy is in the folder **Colab Notebooks** on your Google Drive.\n\n")
+
+S.append(("session03-text", "Text: cleaning names and categories", [
+    ("md", SAVE_COPY + "**How this notebook works.** Run the cells from the top with **Shift + Enter**. "
+           "Examples: run them and look. **Tasks**: write 1–2 lines and compare with **✓ Expected**. "
+           "Where it says **Predict**, write your guess first, then run."),
+    ("code", PEOPLE_SETUP + "\n\ndf = pd.read_csv(url)\ndf"),
+
+    # ---------------------------------------------------------------- Part 1: how many cities?
+    ("md", "## Part 1 — how many cities?\n\n### Step 1. Count the values\n\n"
+           "`.value_counts()` counts how often each value appears in a column."),
+    ("code", 'df["department"].value_counts()'),
+    ("task", "**Task 1.** **Predict first:** the 13 people live in how many cities? Then count the values "
+             "of `city`.\n\n✓ Expected: 9 rows. But there are only 5 cities: Kyiv, Kharkiv, Odesa, Lviv, Dnipro",
+     "# your code here\n", 'df["city"].value_counts()'),
+
+    ("md", "### Step 2. See every value exactly\n\n`.value_counts()` does not show spaces. "
+           "`.unique()` shows each different value once, **in quotes**: now you see the spaces."),
+    ("code", 'df["city"].unique()'),
+    ("task", "**Task 2.** How many different values does `city` have? Use `.nunique()` (number of unique values).\n\n"
+             "✓ Expected: `9`",
+     "# your code here\n", 'df["city"].nunique()'),
+
+    # ---------------------------------------------------------------- Part 2: text in pure Python
+    ("md", "## Part 2 — 🔍 text without pandas\n\n### Step 3. Text is compared letter by letter\n\n"
+           "For Python, `\"Kyiv\"` and `\"kyiv\"` are two different texts. A space is a letter too."),
+    ("code", 'print("Kyiv" == "Kyiv")\nprint("Kyiv" == "kyiv")\nprint("Kyiv" == "Kyiv ")\nprint(len("Kyiv "))'),
+    ("task", "**Task 3.** **Predict, then run:** `\" KYIV\" == \"KYIV\"` and `len(\" KYIV\")`.\n\n"
+             "✓ Expected: `False` and `5`",
+     "# your code here\n", 'print(" KYIV" == "KYIV")\nprint(len(" KYIV"))'),
+
+    ("md", "### Step 4. Methods: tools that text carries with it\n\n"
+           "`.strip()`: remove spaces at both ends. `.lower()`: small letters. `.upper()`: capitals. "
+           "`.title()`: First Letter Capital. You can chain them: `.strip().title()`."),
+    ("code", 'city = " KYIV"\nprint(city.strip())\nprint(city.lower())\nprint(city.strip().title())'),
+    ("task", "**Task 4.** Turn `\"kyiv \"` into `\"Kyiv\"` with one line.\n\n✓ Expected: `Kyiv`",
+     "# your code here\n", 'print("kyiv ".strip().title())'),
+
+    ("md", "### Step 5. The trap of the day\n\n**Predict:** after the first line below, what does `print(city)` show?"),
+    ("code", 'city = " KYIV"\ncity.strip()\nprint(city)'),
+    ("task", "**Task 5.** The spaces are still there. Make the change **stick**: store the result back in `city`, "
+             "then print it.\n\n✓ Expected: `Kyiv`",
+     "# your code here\n", 'city = " KYIV"\ncity = city.strip().title()\nprint(city)'),
+    ("md", "**The rule:** a method gives you a **new** text. The old text does not change. "
+           "To keep the result, store it: `city = city.strip()`."),
+
+    # ---------------------------------------------------------------- Part 3: the whole column
+    ("md", "## Part 3 — the whole column\n\n### Step 6. `.str`: the same method on every value\n\n"
+           "`df[\"city\"].str.strip()` does `.strip()` on each of the 13 values."),
+    ("code", 'df["city"].str.strip()'),
+    ("task", "**Task 6.** **Predict:** how many different cities does `df[\"city\"]` have now? Check with `.nunique()`.\n\n"
+             "✓ Expected: still `9`",
+     "# your code here\n", 'df["city"].nunique()'),
+    ("answer", "Step 6 only **showed** the result. `df` did not change: the same trap as in Step 5."),
+
+    ("md", "### Step 7. Store it\n\n`df[\"city\"] = …` stores the result back in the table (as in Session 2)."),
+    ("code", 'df["city"] = df["city"].str.strip()\ndf["city"].unique()'),
+    ("task", "**Task 7.** Still 8 values: `Kyiv`, `kyiv`, `KYIV`. Add `.str.title()`, store it, and count the cities.\n\n"
+             "✓ Expected: `Kyiv 5`, `Kharkiv 3`, `Lviv 2`, `Odesa 2`, `Dnipro 1`",
+     "# your code here\n", 'df["city"] = df["city"].str.title()\ndf["city"].value_counts()'),
+
+    ("md", "### Step 8. The names"),
+    ("task", "**Task 8.** Clean the column `name` the same way (spaces, then First Letter Capital) and show it.\n\n"
+             "✓ Expected: `Ivan Petrenko` and `Dmytro Kravchenko` now look like the others",
+     "# your code here\n", 'df["name"] = df["name"].str.strip().str.title()\ndf["name"]'),
+    ("task", "**Task 9.** Count the values of `name`. Who is in the table twice?\n\n"
+             "✓ Expected: `Taras Melnyk 2` (duplicates: Session 5)",
+     "# your code here\n", 'df["name"].value_counts()'),
+
+    # ---------------------------------------------------------------- Part 4: pieces of text
+    ("md", "## Part 4 — pieces of text\n\n### Step 9. Positions, as in Session 1\n\n"
+           "`[0:4]` or `[:4]`: from position 0 up to (not including) 4. On a column: `.str[:4]`."),
+    ("code", 'print("S355JR"[1:4])\nprint("1988-04-12"[:4])\ndf["birth_date"].str[:4]'),
+    ("task", "**Task 10.** The year of birth is still **text** (`object`). Make it a number with `.astype(int)` "
+             "(Session 2) and store it in a new column `birth_year`. Then compute `age = 2026 - birth_year` and "
+             "its mean (1 decimal).\n\n✓ Expected: mean age `38.7`",
+     "# your code here\n",
+     'df["birth_year"] = df["birth_date"].str[:4].astype(int)\ndf["age"] = 2026 - df["birth_year"]\n'
+     'df["age"].mean().round(1)'),
+    ("task", "**Task 11.** The oldest and the youngest age.\n\n✓ Expected: `50` and `30`",
+     "# your code here\n", 'print(df["age"].max())\nprint(df["age"].min())'),
+
+    # ---------------------------------------------------------------- Part 5: what happened
+    ("md", "## Part 5 — what happened?\n\n"
+           "- for Python, `\"Kyiv\"`, `\"kyiv \"` and `\" KYIV\"` are **three different texts**: case and spaces count\n"
+           "- `.value_counts()` shows the problem (too many groups); `.unique()` shows the values in quotes\n"
+           "- a method gives a **new** text; the old one stays. Store it: `df[\"city\"] = df[\"city\"].str.strip()`\n"
+           "- `.str.something()`: the text method on every value of the column\n"
+           "- `.str[:4]`: a piece of every value\n\n"
+           "**Add to *My commands*:** `.value_counts()`, `.str.strip()` / `.str.title()`, `.str[:4]`, "
+           "each with your own example."),
+
+    # ---------------------------------------------------------------- Part 6: at home
+    ("md", "## Part 6 — at home\n\n"
+           "**On our data (15 min).** Restart the session (*Runtime → Restart session*) and run the setup cell. "
+           "Without your notes: clean `city` and `name` and check with `.value_counts()`. "
+           "Then write the column `department` in capitals (`.str.upper()`).\n\n"
+           "**On your own data (15 min).** Take a table from your work. ⚠️ **Do not upload work files to Colab.** "
+           "Open the file in Excel, choose one text column (a type of equipment, a status, a place) and answer on paper:\n\n"
+           "1. How many different values does it have?\n"
+           "2. Are some of them the **same thing written differently** (case, spaces, abbreviations)?\n"
+           "3. Write down two examples.\n\n"
+           "Bring the **answers**, not the file."),
+
+    # ---------------------------------------------------------------- Part 7: extra
+    ("md", "## Part 7 — extra (optional)"),
+    ("task", "**Extra 1.** `.str.split()` cuts a text at the spaces into a list; `.str[-1]` takes its last element. "
+             "Make a column `last_name`.\n\n✓ Expected: `Kovalenko`, `Petrenko`, …",
+     "# your code here\n", 'df["last_name"] = df["name"].str.split().str[-1]\ndf["last_name"]'),
+    ("task", "**Extra 2.** `.str.contains(\"enko\")` gives `True` / `False` for every name. How many last names "
+             "contain `enko`? (`True` counts as 1.)\n\n✓ Expected: `9`",
+     "# your code here\n", 'df["name"].str.contains("enko").sum()'),
+    ("task", "**Extra 3.** `.str.len()`: the length of every text. What is the longest city name?\n\n"
+             "✓ Expected: `7` letters (Kharkiv)",
+     "# your code here\n", 'df["city"].str.len().max()'),
+]))
+
+
 # --------------------------------------------------------------------------- build
 def colab_url(path):
     return f"https://colab.research.google.com/github/{REPO}/blob/main/{path}"
