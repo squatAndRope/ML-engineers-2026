@@ -494,7 +494,7 @@
     "href": "session02-first-table.html#int64-object-what-do-the-names-mean",
     "title": "A first table: people, rows and types",
     "section": "int64, object: what do the names mean?",
-    "text": "int64, object: what do the names mean?\n\n\n\npandas shows\nIt means\nPython (Session 1)\n\n\n\n\nint64\nwhole numbers\nint\n\n\nfloat64\ndecimal numbers\nfloat\n\n\nobject\nanything: in practice, text\nstr\n\n\nbool\nTrue / False\nbool\n\n\n\n\n64: each number gets 64 bits of memory, enough up to about 9 × 1018. For us: int64 is int\nobject = a box for anything. pandas has no special type for text (newer pandas: str), so text goes into object: for text columns, and when numbers and text got mixed, like height_cm\nthe last line, dtype: object, describes the list of types itself, not your data: skip it"
+    "text": "int64, object: what do the names mean?\n\n\n\npandas shows\nIt means\nPython (Session 1)\n\n\n\n\nint64\nwhole numbers\nint\n\n\nfloat64\ndecimal numbers\nfloat\n\n\nobject\nanything: in practice, text\nstr\n\n\nbool\nTrue / False\nbool\n\n\n\n\n64: each number gets 64 bits of memory, enough up to about 9 × 1018. For us: int64 is int\nobject = a box for anything. pandas 2 has no special type for text, so text goes into object: for text columns, and when numbers and text got mixed, like height_cm\nthe last line, dtype: object, describes the list of types itself, not your data: skip it\n\n\nWhich pandas? Colab has pandas 2.2: text shows as object. On your own computer (VS Code) you will probably install pandas 3: there text shows as str. Same meaning. Check with pd.__version__."
   },
   {
     "objectID": "session02-first-table.html#the-error-tells-you-where",
