@@ -195,13 +195,13 @@
 <section id="quick-recap" class="slide level2">
 <h2>Quick recap</h2>
 <div class="predict">
-<p>What does each line give? Write your answers in the chat.</p>
+<p>What does each line give?</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">type</span>(<span class="fl">12.5</span>)</span>
 <span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">int</span>(<span class="st">"300"</span>) <span class="op">+</span> <span class="dv">1</span></span>
 <span id="cb1-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">"300"</span> <span class="op">+</span> <span class="dv">1</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="muted">
-<p>Session 1 on one page: <a href="./session01-cheatsheet.html" target="_blank">Session 1 in one page</a>. Keep it open next to Colab.</p>
+<p>Forgot something from Session 1? All its commands are on one page: <a href="./session01-cheatsheet.html" target="_blank">Session 1 in one page</a>. Open it in a second browser tab while you work in Colab.</p>
 </div>
 </section>
 <section id="python-colab-vs-code" class="slide level2">
@@ -267,7 +267,7 @@
 <li><code>import</code>: “in this notebook I use pandas”. Without it: <code>NameError: name 'pd' is not defined</code></li>
 <li><code>as pd</code>: a <strong>nickname</strong> <span class="ua">(псевдонім)</span>. Python accepts any name:</li>
 </ul>
-<div id="aacc519f" class="cell" data-execution_count="2">
+<div id="405c6bed" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> tables</span>
 <span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a>tables.read_csv(url).shape</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="2">
@@ -298,7 +298,7 @@
 <span id="cb5-3"><a aria-hidden="true" tabindex="-1"></a>url <span class="op">=</span> <span class="st">"https://squatandrope.github.io/ML-engineers-2026/data/people.csv"</span></span>
 <span id="cb5-4"><a aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(url)</span>
 <span id="cb5-5"><a aria-hidden="true" tabindex="-1"></a>df.head()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div id="5535432a" class="cell" data-execution_count="3">
+<div id="3cb0cc68" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display" data-execution_count="3">
 <div>
 <style scoped="">
@@ -384,11 +384,146 @@
 <li><code>df.head()</code>: the first 5 rows. With a big file you look at a few rows, not all</li>
 </ul>
 </section>
+<section id="and-a-table-with-800-rows" class="slide level2 smaller">
+<h2>And a table with 800 rows?</h2>
+<p><code>df</code> alone shows a small table <strong>whole</strong>. A big one, pandas cuts. Here <code>url_big</code> is the address of <code>inspections_raw.csv</code>:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a>big <span class="op">=</span> pd.read_csv(url_big)</span>
+<span id="cb6-2"><a aria-hidden="true" tabindex="-1"></a>big</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="75ca8247" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-display" data-execution_count="5">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+
+<table class="dataframe caption-top" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header" style="text-align: right;">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">inspection_id</th>
+<th data-quarto-table-cell-role="th">inspection_date</th>
+<th data-quarto-table-cell-role="th">equipment_id</th>
+<th data-quarto-table-cell-role="th">equipment_type</th>
+<th data-quarto-table-cell-role="th">status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>I-00001</td>
+<td>01.01.2026</td>
+<td>PMP-010</td>
+<td>Pump</td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>I-00002</td>
+<td>2026-01-01</td>
+<td>PMP-012</td>
+<td>pump</td>
+<td>OK</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>I-00003</td>
+<td>2026-01-01</td>
+<td>PMP-021</td>
+<td>pump</td>
+<td>OK</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>I-00004</td>
+<td>2026-01-01</td>
+<td>VLV-218</td>
+<td>valve</td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>I-00005</td>
+<td>2026-01-02</td>
+<td>HX-309</td>
+<td>heat exchanger</td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">814</td>
+<td>I-00790</td>
+<td>2026-05-13</td>
+<td>hx-312</td>
+<td>Heat Exchanger</td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">815</td>
+<td>I-00791</td>
+<td>27.01.2026</td>
+<td>VLV-208</td>
+<td>valve</td>
+<td>OK</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">816</td>
+<td>I-00792</td>
+<td>2026-05-06</td>
+<td>PMP-020</td>
+<td>pump</td>
+<td>OK</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">817</td>
+<td>I-00793</td>
+<td>01/09/2026</td>
+<td>HX-308</td>
+<td>HEAT EXCHANGER</td>
+<td>Ok</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">818</td>
+<td>I-00794</td>
+<td>2026-02-19</td>
+<td>vlv-215</td>
+<td>valve</td>
+<td>OK</td>
+</tr>
+</tbody>
+</table>
+
+<p>819 rows × 5 columns</p>
+</div>
+</div>
+</div>
+<ul>
+<li>more than 60 rows: the <strong>first 5</strong> and the <strong>last 5</strong>, <code>…</code> in between, and the size at the bottom</li>
+<li>nothing is lost: the table still has all 819 rows. Only the <strong>display</strong> is short</li>
+<li>this is our data from Session 5 (here only 5 of its 12 columns)</li>
+</ul>
+</section>
 <section id="look-before-you-calculate" class="slide level2">
 <h2>Look before you calculate</h2>
-<div id="9274056e" class="cell" data-execution_count="4">
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.shape)                      <span class="co"># (rows, columns)</span></span>
-<span id="cb6-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"years_experience"</span>].mean()) <span class="co"># one column → one number</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="9621fd89" class="cell" data-execution_count="6">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.shape)                      <span class="co"># (rows, columns)</span></span>
+<span id="cb7-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"years_experience"</span>].mean()) <span class="co"># one column → one number</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>(13, 6)
 12.923076923076923</code></pre>
@@ -415,14 +550,14 @@
 <h2>Add up the heights</h2>
 <div class="predict">
 <p>13 people, each about 170 cm. About how much should the sum be?</p>
-<div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"height_cm"</span>].<span class="bu">sum</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"height_cm"</span>].<span class="bu">sum</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="not-a-number" class="slide level2">
 <h2>Not a number</h2>
-<div id="12ba5f3c" class="cell" data-execution_count="5">
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"height_cm"</span>].<span class="bu">sum</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display" data-execution_count="5">
+<div id="66d68414" class="cell" data-execution_count="7">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"height_cm"</span>].<span class="bu">sum</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="7">
 <pre><code>'172181165175 cm178168183170176162185167178'</code></pre>
 </div>
 </div>
@@ -433,10 +568,10 @@
 </section>
 <section id="the-same-thing-without-pandas" class="slide level2">
 <h2>🔍 The same thing without pandas</h2>
-<div id="e2cbdfeb" class="cell" data-execution_count="6">
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"172"</span> <span class="op">+</span> <span class="st">"181"</span>)</span>
-<span id="cb11-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">172</span> <span class="op">+</span> <span class="dv">181</span>)</span>
-<span id="cb11-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(<span class="st">"172"</span>), <span class="bu">type</span>(<span class="dv">172</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="477f7c65" class="cell" data-execution_count="8">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"172"</span> <span class="op">+</span> <span class="st">"181"</span>)</span>
+<span id="cb12-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">172</span> <span class="op">+</span> <span class="dv">181</span>)</span>
+<span id="cb12-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(<span class="st">"172"</span>), <span class="bu">type</span>(<span class="dv">172</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>172181
 353
@@ -451,28 +586,62 @@
 </section>
 <section id="which-columns-are-text-тип-даних" class="slide level2">
 <h2>Which columns are text? <span class="ua">тип даних</span></h2>
-<div id="1e83b47c" class="cell" data-execution_count="7">
-<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a aria-hidden="true" tabindex="-1"></a>df.dtypes</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display" data-execution_count="7">
-<pre><code>name                  str
-city                  str
-birth_date            str
-height_cm             str
-years_experience    int64
-department            str
+<div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a aria-hidden="true" tabindex="-1"></a>df.dtypes</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<pre><code>name                object
+city                object
+birth_date          object
+height_cm           object
+years_experience     int64
+department          object
 dtype: object</code></pre>
-</div>
-</div>
 <ul>
-<li><code>int64</code>: whole numbers; <code>float64</code>: decimal numbers</li>
-<li>text: <code>object</code> (in newer pandas: <code>str</code>)</li>
-<li><code>height_cm</code> should be a number. Why is it text?</li>
+<li>only <code>years_experience</code> is a number</li>
+<li><code>height_cm</code> should be a number too. Why is it text?</li>
+</ul>
+</section>
+<section id="int64-object-what-do-the-names-mean" class="slide level2">
+<h2><code>int64</code>, <code>object</code>: what do the names mean?</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>pandas shows</th>
+<th>It means</th>
+<th>Python (Session 1)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>int64</code></td>
+<td>whole numbers</td>
+<td><code>int</code></td>
+</tr>
+<tr class="even">
+<td><code>float64</code></td>
+<td>decimal numbers</td>
+<td><code>float</code></td>
+</tr>
+<tr class="odd">
+<td><code>object</code></td>
+<td><strong>text</strong> (in newer pandas: <code>str</code>)</td>
+<td><code>str</code></td>
+</tr>
+<tr class="even">
+<td><code>bool</code></td>
+<td><code>True</code> / <code>False</code></td>
+<td><code>bool</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>64</code>: each number gets 64 bits of memory, enough up to about 9 × 10<sup>18</sup>. For us: <code>int64</code> is <code>int</code></li>
+<li><code>object</code> means “any Python object”. pandas uses it for text, and for a column with <strong>mixed</strong> values</li>
+<li>the last line, <code>dtype: object</code>, describes the list of types itself, not your data: skip it</li>
 </ul>
 </section>
 <section id="the-error-tells-you-where" class="slide level2">
 <h2>The error tells you where</h2>
 <p><code>.astype(int)</code> turns every value into a whole number, like <code>int("172")</code>:</p>
-<div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"height_cm"</span>].astype(<span class="bu">int</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"height_cm"</span>].astype(<span class="bu">int</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <pre><code>ValueError: invalid literal for int() with base 10: '175 cm'</code></pre>
 <ul>
 <li>read the <strong>last line</strong>: the value that does not fit is <code>'175 cm'</code></li>
@@ -481,12 +650,12 @@ dtype: object</code></pre>
 </section>
 <section id="fix-it" class="slide level2">
 <h2>Fix it</h2>
-<div id="06ced141" class="cell" data-execution_count="8">
-<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"height_cm"</span>] <span class="op">=</span> df[<span class="st">"height_cm"</span>].replace(<span class="st">"175 cm"</span>, <span class="st">"175"</span>)</span>
-<span id="cb17-2"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"height_cm"</span>] <span class="op">=</span> df[<span class="st">"height_cm"</span>].astype(<span class="bu">int</span>)</span>
-<span id="cb17-3"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"height_cm"</span>].dtype)</span>
-<span id="cb17-5"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"height_cm"</span>].<span class="bu">sum</span>(), df[<span class="st">"height_cm"</span>].mean().<span class="bu">round</span>(<span class="dv">1</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="b49e37c5" class="cell" data-execution_count="9">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"height_cm"</span>] <span class="op">=</span> df[<span class="st">"height_cm"</span>].replace(<span class="st">"175 cm"</span>, <span class="st">"175"</span>)</span>
+<span id="cb18-2"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"height_cm"</span>] <span class="op">=</span> df[<span class="st">"height_cm"</span>].astype(<span class="bu">int</span>)</span>
+<span id="cb18-3"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"height_cm"</span>].dtype)</span>
+<span id="cb18-5"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"height_cm"</span>].<span class="bu">sum</span>(), df[<span class="st">"height_cm"</span>].mean().<span class="bu">round</span>(<span class="dv">1</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>int64
 2260 173.8</code></pre>
@@ -497,11 +666,33 @@ dtype: object</code></pre>
 <li><code>df["height_cm"] = …</code>: <strong>store</strong> the result back in the table</li>
 </ul>
 </section>
+<section id="where-is-175-cm-now" class="slide level2">
+<h2>Where is <code>"175 cm"</code> now?</h2>
+<div class="predict">
+<p>After the two lines of the fix, is the original value <code>"175 cm"</code> still in <code>df</code>?</p>
+</div>
+<div class="fragment">
+<div id="62cd3c72" class="cell" data-execution_count="10">
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"height_cm"</span>][<span class="dv">3</span>])</span>
+<span id="cb20-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.read_csv(url)[<span class="st">"height_cm"</span>][<span class="dv">3</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>175
+175 cm</code></pre>
+</div>
+</div>
+<ul>
+<li><code>[3]</code>: row 3. In <code>df</code>: <code>175</code>; in the file: <code>175 cm</code></li>
+<li><code>df["height_cm"] = …</code> <strong>overwrote</strong> the column: the old values are gone from <code>df</code></li>
+<li>the file did not change. To start again: read it again</li>
+<li>a rule we will need often (Session 9): keep the raw data, change a <strong>copy</strong></li>
+</ul>
+</div>
+</section>
 <section id="your-turn-25-min" class="slide level2">
 <h2>Your turn <span class="time">25 min</span></h2>
 <div class="exercise">
 <p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session02-first-table.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
-<p><strong>Part 2 — something is wrong</strong> (steps 5–8) and <strong>Part 3 — fix it</strong> (step 9, tasks 9–11).</p>
+<p><strong>Part 2 — something is wrong</strong> (steps 5–8) and <strong>Part 3 — fix it</strong> (step 9, tasks 9–12).</p>
 <p>Finished early? <strong>Part 6 — extra</strong>.</p>
 </div>
 </section>
@@ -512,6 +703,7 @@ dtype: object</code></pre>
 <li>a column has <strong>one</strong> type: one text value makes the whole column text</li>
 <li>so: <code>df.dtypes</code> <strong>before</strong> you calculate</li>
 <li><code>.astype(int)</code> changes the type; when it fails, the last line of the error names the value</li>
+<li><code>df["column"] = …</code> overwrites the column in <code>df</code>; the file stays as it was</li>
 </ul>
 <p><strong>Add to <em>My commands</em>:</strong> <code>pd.read_csv</code>, <code>df.dtypes</code>, <code>.astype(int)</code>, each with your own example.</p>
 </section>

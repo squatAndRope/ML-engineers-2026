@@ -396,7 +396,7 @@
     "href": "session02-first-table.html#quick-recap",
     "title": "A first table: people, rows and types",
     "section": "Quick recap",
-    "text": "Quick recap\n\nWhat does each line give? Write your answers in the chat.\ntype(12.5)\nint(\"300\") + 1\n\"300\" + 1\n\n\nSession 1 on one page: Session 1 in one page. Keep it open next to Colab."
+    "text": "Quick recap\n\nWhat does each line give?\ntype(12.5)\nint(\"300\") + 1\n\"300\" + 1\n\n\nForgot something from Session 1? All its commands are on one page: Session 1 in one page. Open it in a second browser tab while you work in Colab."
   },
   {
     "objectID": "session02-first-table.html#python-colab-vs-code",
@@ -441,6 +441,13 @@
     "text": "One line, one table таблиця\nimport pandas as pd\n\nurl = \"https://squatandrope.github.io/ML-engineers-2026/data/people.csv\"\ndf = pd.read_csv(url)\ndf.head()\n\n\n\n\n\n\n\n\n\nname\ncity\nbirth_date\nheight_cm\nyears_experience\ndepartment\n\n\n\n\n0\nOlena Kovalenko\nKyiv\n1988-04-12\n172\n12\ninspection\n\n\n1\nivan petrenko\nkyiv\n1979-11-03\n181\n21\nanalysis\n\n\n2\nMaria Shevchenko\nLviv\n1992-07-25\n165\n8\ninspection\n\n\n3\nAndrii Bondarenko\nKYIV\n1985-01-30\n175 cm\n15\nanalysis\n\n\n4\nTaras Melnyk\nKharkiv\n1990-09-14\n178\n10\ninspection\n\n\n\n\n\n\n\n\npd.read_csv(url): a CSV file → a table. We call it df (data frame)\ndf.head(): the first 5 rows. With a big file you look at a few rows, not all"
   },
   {
+    "objectID": "session02-first-table.html#and-a-table-with-800-rows",
+    "href": "session02-first-table.html#and-a-table-with-800-rows",
+    "title": "A first table: people, rows and types",
+    "section": "And a table with 800 rows?",
+    "text": "And a table with 800 rows?\ndf alone shows a small table whole. A big one, pandas cuts. Here url_big is the address of inspections_raw.csv:\nbig = pd.read_csv(url_big)\nbig\n\n\n\n\n\n\n\n\n\ninspection_id\ninspection_date\nequipment_id\nequipment_type\nstatus\n\n\n\n\n0\nI-00001\n01.01.2026\nPMP-010\nPump\nok\n\n\n1\nI-00002\n2026-01-01\nPMP-012\npump\nOK\n\n\n2\nI-00003\n2026-01-01\nPMP-021\npump\nOK\n\n\n3\nI-00004\n2026-01-01\nVLV-218\nvalve\nok\n\n\n4\nI-00005\n2026-01-02\nHX-309\nheat exchanger\nok\n\n\n...\n...\n...\n...\n...\n...\n\n\n814\nI-00790\n2026-05-13\nhx-312\nHeat Exchanger\nok\n\n\n815\nI-00791\n27.01.2026\nVLV-208\nvalve\nOK\n\n\n816\nI-00792\n2026-05-06\nPMP-020\npump\nOK\n\n\n817\nI-00793\n01/09/2026\nHX-308\nHEAT EXCHANGER\nOk\n\n\n818\nI-00794\n2026-02-19\nvlv-215\nvalve\nOK\n\n\n\n\n819 rows × 5 columns\n\n\n\n\nmore than 60 rows: the first 5 and the last 5, … in between, and the size at the bottom\nnothing is lost: the table still has all 819 rows. Only the display is short\nthis is our data from Session 5 (here only 5 of its 12 columns)"
+  },
+  {
     "objectID": "session02-first-table.html#look-before-you-calculate",
     "href": "session02-first-table.html#look-before-you-calculate",
     "title": "A first table: people, rows and types",
@@ -480,7 +487,14 @@
     "href": "session02-first-table.html#which-columns-are-text-тип-даних",
     "title": "A first table: people, rows and types",
     "section": "Which columns are text? тип даних",
-    "text": "Which columns are text? тип даних\n\ndf.dtypes\n\nname                  str\ncity                  str\nbirth_date            str\nheight_cm             str\nyears_experience    int64\ndepartment            str\ndtype: object\n\n\n\nint64: whole numbers; float64: decimal numbers\ntext: object (in newer pandas: str)\nheight_cm should be a number. Why is it text?"
+    "text": "Which columns are text? тип даних\ndf.dtypes\nname                object\ncity                object\nbirth_date          object\nheight_cm           object\nyears_experience     int64\ndepartment          object\ndtype: object\n\nonly years_experience is a number\nheight_cm should be a number too. Why is it text?"
+  },
+  {
+    "objectID": "session02-first-table.html#int64-object-what-do-the-names-mean",
+    "href": "session02-first-table.html#int64-object-what-do-the-names-mean",
+    "title": "A first table: people, rows and types",
+    "section": "int64, object: what do the names mean?",
+    "text": "int64, object: what do the names mean?\n\n\n\npandas shows\nIt means\nPython (Session 1)\n\n\n\n\nint64\nwhole numbers\nint\n\n\nfloat64\ndecimal numbers\nfloat\n\n\nobject\ntext (in newer pandas: str)\nstr\n\n\nbool\nTrue / False\nbool\n\n\n\n\n64: each number gets 64 bits of memory, enough up to about 9 × 1018. For us: int64 is int\nobject means “any Python object”. pandas uses it for text, and for a column with mixed values\nthe last line, dtype: object, describes the list of types itself, not your data: skip it"
   },
   {
     "objectID": "session02-first-table.html#the-error-tells-you-where",
@@ -497,18 +511,25 @@
     "text": "Fix it\n\ndf[\"height_cm\"] = df[\"height_cm\"].replace(\"175 cm\", \"175\")\ndf[\"height_cm\"] = df[\"height_cm\"].astype(int)\n\nprint(df[\"height_cm\"].dtype)\nprint(df[\"height_cm\"].sum(), df[\"height_cm\"].mean().round(1))\n\nint64\n2260 173.8\n\n\n\n.replace(\"175 cm\", \"175\"): swap one value\ndf[\"height_cm\"] = …: store the result back in the table"
   },
   {
+    "objectID": "session02-first-table.html#where-is-175-cm-now",
+    "href": "session02-first-table.html#where-is-175-cm-now",
+    "title": "A first table: people, rows and types",
+    "section": "Where is \"175 cm\" now?",
+    "text": "Where is \"175 cm\" now?\n\nAfter the two lines of the fix, is the original value \"175 cm\" still in df?\n\n\n\nprint(df[\"height_cm\"][3])\nprint(pd.read_csv(url)[\"height_cm\"][3])\n\n175\n175 cm\n\n\n\n[3]: row 3. In df: 175; in the file: 175 cm\ndf[\"height_cm\"] = … overwrote the column: the old values are gone from df\nthe file did not change. To start again: read it again\na rule we will need often (Session 9): keep the raw data, change a copy"
+  },
+  {
     "objectID": "session02-first-table.html#your-turn-25-min",
     "href": "session02-first-table.html#your-turn-25-min",
     "title": "A first table: people, rows and types",
     "section": "Your turn 25 min",
-    "text": "Your turn 25 min\n\nOpen in Colab\nPart 2 — something is wrong (steps 5–8) and Part 3 — fix it (step 9, tasks 9–11).\nFinished early? Part 6 — extra."
+    "text": "Your turn 25 min\n\nOpen in Colab\nPart 2 — something is wrong (steps 5–8) and Part 3 — fix it (step 9, tasks 9–12).\nFinished early? Part 6 — extra."
   },
   {
     "objectID": "session02-first-table.html#what-happened",
     "href": "session02-first-table.html#what-happened",
     "title": "A first table: people, rows and types",
     "section": "What happened?",
-    "text": "What happened?\n\nevery value has a type; the type decides what +, * and .sum() do\na column has one type: one text value makes the whole column text\nso: df.dtypes before you calculate\n.astype(int) changes the type; when it fails, the last line of the error names the value\n\nAdd to My commands: pd.read_csv, df.dtypes, .astype(int), each with your own example."
+    "text": "What happened?\n\nevery value has a type; the type decides what +, * and .sum() do\na column has one type: one text value makes the whole column text\nso: df.dtypes before you calculate\n.astype(int) changes the type; when it fails, the last line of the error names the value\ndf[\"column\"] = … overwrites the column in df; the file stays as it was\n\nAdd to My commands: pd.read_csv, df.dtypes, .astype(int), each with your own example."
   },
   {
     "objectID": "session02-first-table.html#at-home-30-min",
