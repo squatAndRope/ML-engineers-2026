@@ -2514,7 +2514,7 @@ S.append(("session02-first-table", "A first table: people, rows and types", [
      "# your code here\n", 'df["city"]'),
 
     ("md", "### Step 4. A number from a column"),
-    ("code", 'df["years_experience"].mean()'),
+    ("code", 'print(df["years_experience"].mean())'),
     ("task", "**Task 4.** The longest and the shortest experience: `.max()` and `.min()`.\n\n✓ Expected: `25` and `4`",
      "# your code here\n", 'print(df["years_experience"].max())\nprint(df["years_experience"].min())'),
 
@@ -2569,7 +2569,7 @@ S.append(("session02-first-table", "A first table: people, rows and types", [
              "✓ Expected: sum `2260`, mean `173.8`",
      "# your code here\n", 'print(df["height_cm"].sum())\nprint(df["height_cm"].mean().round(1))'),
     ("task", "**Task 10.** The mean height in **metres** (2 decimals).\n\n✓ Expected: `1.74`",
-     "# your code here\n", '(df["height_cm"].mean() / 100).round(2)'),
+     "# your code here\n", 'print((df["height_cm"].mean() / 100).round(2))'),
     ("task", "**Task 11.** `birth_date` is text too. Run `df[\"birth_date\"].max()`. Who is the youngest person? "
              "Why does it work on text here?\n\n✓ Expected: `'1996-06-16'`: Kateryna Rudenko",
      "# your code here\n", 'df["birth_date"].max()'),
