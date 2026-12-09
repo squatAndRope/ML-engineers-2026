@@ -64,6 +64,17 @@ df[["inspection_id", "vibration_mm_s"]].head(3)
 - one column: `df["name"]`
 - several: a **list** of names inside, so **two** pairs of brackets: `df[["a", "b"]]`
 
+## One bracket or two?
+
+```{python}
+print(type(df["status"]))
+print(type(df[["status"]]))
+```
+
+- `df["status"]`: a **Series**, one vector (Session 3)
+- `df[["status"]]`: a **DataFrame**, a table (matrix) with one column
+- `.str` works only on a Series: `df[["status"]].str` gives `AttributeError`
+
 ## A column that "does not exist"
 
 ```python
@@ -147,7 +158,7 @@ df[high and failed]
 ValueError: The truth value of a Series is ambiguous.
 ```
 
-- `and` wants **one** `True` or `False`. It gets 794
+- `and` wants **one** `True` or `False`. It gets a Series: a vector of 794
 - on columns: `&` (and), `|` (or), and **brackets** around each condition
 
 ```{python}

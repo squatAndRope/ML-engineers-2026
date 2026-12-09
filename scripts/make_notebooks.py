@@ -2675,39 +2675,53 @@ S.append(("session03-text", "Text: cleaning names and categories", [
            "To keep the result, store it: `city = city.strip()`."),
 
     # ---------------------------------------------------------------- Part 3: the whole column
-    ("md", "## Part 3 — the whole column\n\n### Step 6. `.str`: the same method on every value\n\n"
-           "`df[\"city\"].str.strip()` does `.strip()` on each of the 13 values."),
+    ("md", "## Part 3 — the whole column\n\n### Step 6. A column is a Series: a vector\n\n"
+           "One column, `df[\"years_experience\"]`, is a **Series**. Think of a vector from algebra: "
+           "**v** = (v₁, v₂, …, v₁₃), plus an **index**: the row numbers 0–12. "
+           "The whole table `df` is like a matrix: its columns are vectors of the same length."),
+    ("code", 'exp = df["years_experience"]\nprint(type(exp))\nprint(len(exp))'),
+    ("md", "Colab writes `pandas.core.series.Series`: the long name of the same thing. "
+           "As 12·**v** multiplies **every component**, `exp * 12` works on every value:"),
+    ("code", "exp * 12   # experience in months"),
+    ("task", "**Task 6.** **Predict first:** `\" KYIV\".strip()` works on one text. What does "
+             "`df[\"city\"].strip()` give? Run it.\n\n"
+             "✓ Expected: `AttributeError: 'Series' object has no attribute 'strip'`. "
+             "`.strip()` is a tool of **one** text; a vector of 13 texts does not have it",
+     "# your code here\n", '# df["city"].strip()   # AttributeError'),
+
+    ("md", "### Step 7. `.str`: the same method on every value\n\n"
+           "`df[\"city\"].str.strip()` does `.strip()` on each of the 13 values: on every component of the vector."),
     ("code", 'df["city"].str.strip()'),
-    ("task", "**Task 6.** **Predict:** how many different cities does `df[\"city\"]` have now? Check with `.nunique()`.\n\n"
+    ("task", "**Task 7.** **Predict:** how many different cities does `df[\"city\"]` have now? Check with `.nunique()`.\n\n"
              "✓ Expected: still `9`",
      "# your code here\n", 'df["city"].nunique()'),
-    ("answer", "Step 6 only **showed** the result. `df` did not change: the same trap as in Step 5."),
+    ("answer", "Step 7 only **showed** the result. `df` did not change: the same trap as in Step 5."),
 
-    ("md", "### Step 7. Store it\n\n`df[\"city\"] = …` stores the result back in the table (as in Session 2)."),
+    ("md", "### Step 8. Store it\n\n`df[\"city\"] = …` stores the result back in the table (as in Session 2)."),
     ("code", 'df["city"] = df["city"].str.strip()\ndf["city"].unique()'),
-    ("task", "**Task 7.** Still 8 values: `Kyiv`, `kyiv`, `KYIV`. Add `.str.title()`, store it, and count the cities.\n\n"
+    ("task", "**Task 8.** Still 8 values: `Kyiv`, `kyiv`, `KYIV`. Add `.str.title()`, store it, and count the cities.\n\n"
              "✓ Expected: `Kyiv 5`, `Kharkiv 3`, `Lviv 2`, `Odesa 2`, `Dnipro 1`",
      "# your code here\n", 'df["city"] = df["city"].str.title()\ndf["city"].value_counts()'),
 
-    ("md", "### Step 8. The names"),
-    ("task", "**Task 8.** Clean the column `name` the same way (spaces, then First Letter Capital) and show it.\n\n"
+    ("md", "### Step 9. The names"),
+    ("task", "**Task 9.** Clean the column `name` the same way (spaces, then First Letter Capital) and show it.\n\n"
              "✓ Expected: `Ivan Petrenko` and `Dmytro Kravchenko` now look like the others",
      "# your code here\n", 'df["name"] = df["name"].str.strip().str.title()\ndf["name"]'),
-    ("task", "**Task 9.** Count the values of `name`. Who is in the table twice?\n\n"
+    ("task", "**Task 10.** Count the values of `name`. Who is in the table twice?\n\n"
              "✓ Expected: `Taras Melnyk 2` (duplicates: Session 5)",
      "# your code here\n", 'df["name"].value_counts()'),
 
     # ---------------------------------------------------------------- Part 4: pieces of text
-    ("md", "## Part 4 — pieces of text\n\n### Step 9. Positions, as in Session 1\n\n"
+    ("md", "## Part 4 — pieces of text\n\n### Step 10. Positions, as in Session 1\n\n"
            "`[0:4]` or `[:4]`: from position 0 up to (not including) 4. On a column: `.str[:4]`."),
     ("code", 'print("S355JR"[1:4])\nprint("1988-04-12"[:4])\ndf["birth_date"].str[:4]'),
-    ("task", "**Task 10.** The year of birth is still **text** (`object`). Make it a number with `.astype(int)` "
+    ("task", "**Task 11.** The year of birth is still **text** (`object`). Make it a number with `.astype(int)` "
              "(Session 2) and store it in a new column `birth_year`. Then compute `age = 2026 - birth_year` and "
              "its mean (1 decimal).\n\n✓ Expected: mean age `38.7`",
      "# your code here\n",
      'df["birth_year"] = df["birth_date"].str[:4].astype(int)\ndf["age"] = 2026 - df["birth_year"]\n'
      'print(df["age"].mean().round(1))'),
-    ("task", "**Task 11.** The oldest and the youngest age.\n\n✓ Expected: `50` and `30`",
+    ("task", "**Task 12.** The oldest and the youngest age.\n\n✓ Expected: `50` and `30`",
      "# your code here\n", 'print(df["age"].max())\nprint(df["age"].min())'),
 
     # ---------------------------------------------------------------- Part 5: what happened
@@ -2715,6 +2729,7 @@ S.append(("session03-text", "Text: cleaning names and categories", [
            "- for Python, `\"Kyiv\"`, `\"kyiv \"` and `\" KYIV\"` are **three different texts**: case and spaces count\n"
            "- `.value_counts()` shows the problem (too many groups); `.unique()` shows the values in quotes\n"
            "- a method gives a **new** text; the old one stays. Store it: `df[\"city\"] = df[\"city\"].str.strip()`\n"
+           "- one column = a **Series**: a vector of values with an index\n"
            "- `.str.something()`: the text method on every value of the column\n"
            "- `.str[:4]`: a piece of every value\n\n"
            "**Add to *My commands*:** `.value_counts()`, `.str.strip()` / `.str.title()`, `.str[:4]`, "
@@ -3000,6 +3015,13 @@ S.append(("session06-select", "Choosing columns and rows", [
     ("task", "**Task 1.** Show only `inspection_date`, `inspector` and `status`, first 5 rows.\n\n"
              "✓ Expected: a table with 3 columns",
      "# your code here\n", 'df[["inspection_date", "inspector", "status"]].head()'),
+    ("md", "**One bracket or two?** One bracket gives a **Series**: one vector (Session 3). "
+           "Two brackets give a **DataFrame**: a table, even with one name inside."),
+    ("code", 'print(type(df["status"]))\nprint(type(df[["status"]]))'),
+    ("task", "**Task 1b.** **Predict:** does `df[[\"status\"]].str.lower()` work? Run it, then fix it.\n\n"
+             "✓ Expected: `AttributeError: 'DataFrame' object has no attribute 'str'`. "
+             "`.str` is for one column (a Series): `df[\"status\"].str.lower()`",
+     "# your code here\n", 'df["status"].str.lower().head()'),
 
     ("md", "### Step 2. A column that \"does not exist\"\n\n**Predict:** the column `pressure_bar` is in "
            "`.info()`. What happens?"),
@@ -3039,7 +3061,7 @@ S.append(("session06-select", "Choosing columns and rows", [
            "**Predict:** does this work?"),
     ("code", 'df[(df["vibration_mm_s"] > 5) and (df["failed_within_30d"] == "yes")]'),
     ("md", "`ValueError: The truth value of a Series is ambiguous`. `and` wants **one** `True` or `False`, "
-           "but gets 794 of them. On columns: `&` (and), `|` (or), and **each condition in brackets**."),
+           "but gets a Series: a vector of 794. On columns: `&` (and), `|` (or), and **each condition in brackets**."),
     ("code", 'both = (df["vibration_mm_s"] > 5) & (df["failed_within_30d"] == "yes")\nprint(both.sum())'),
     ("task", "**Task 6.** **Predict:** the same without the brackets. Does it work?\n\n"
              "```python\ndf[\"vibration_mm_s\"] > 5 & df[\"failed_within_30d\"] == \"yes\"\n```\n\n"

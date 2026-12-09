@@ -139,6 +139,41 @@ print(city)
 Calling a method and expecting the old text to change. A method gives a **new** text: store it with `=`.
 :::
 
+## A column is a vector: Series [вектор]{.ua}
+
+```{python}
+exp = df["years_experience"]
+print(type(exp))
+print(len(exp))
+```
+
+```{python}
+(exp * 12).head(3)        # in months
+```
+
+- one column = a **Series**: like a vector $\vec{v} = (v_1, \dots, v_{13})$, plus an index (0, 1, 2 …)
+- `exp * 12` works like $12\,\vec{v}$: on **every** component
+- the table `df` = a matrix: its columns are vectors of the same length
+
+## `.strip()` on a vector?
+
+::: {.predict}
+`" KYIV".strip()` works on one text. What does this give?
+
+```python
+df["city"].strip()
+```
+:::
+
+::: {.fragment}
+```
+AttributeError: 'Series' object has no attribute 'strip'
+```
+
+- `.strip()` is a tool of **one** text. A vector of 13 texts does not have it
+- `.str` = the text tools for **every** component, like $f(v_i)$ for each $i$
+:::
+
 ## The same on a whole column: `.str`
 
 ```{python}
@@ -190,7 +225,7 @@ df[["name", "birth_date", "birth_year", "age"]].head(3)
 - for Python, `"Kyiv"`, `"kyiv "` and `" KYIV"` are **three different texts**: case and spaces count
 - `.value_counts()` shows the problem (too many groups); `.unique()` shows the values in quotes
 - a method gives a **new** text; the old one stays. Store it: `df["city"] = df["city"].str.strip()`
-- `.str.…`: a text method on every value of a column; `.str[:4]`: a piece of every value
+- a column is a **Series**: a vector with an index. `.str.…`: a text method on every component; `.str[:4]`: a piece of every value
 
 **Add to *My commands*:** `.value_counts()`, `.str.strip()` / `.str.title()`, `.str[:4]`.
 
