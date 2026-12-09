@@ -3190,6 +3190,113 @@ S.append(("session07-numbers", "Numbers written as text", [
 ]))
 
 
+# --------------------------------------------------------------------------- Session 8
+REG_NP_SETUP = REG_SETUP.replace("import pandas as pd", "import numpy as np\nimport pandas as pd")
+S.append(("session08-missing", "Missing values", [
+    ("md", SAVE_COPY + "**How this notebook works.** Run the cells from the top with **Shift + Enter**. "
+           "Examples: run them and look. **Tasks**: write 1–2 lines and compare with **✓ Expected**. "
+           "Where it says **Predict**, write your guess first, then run."),
+    ("code", REG_NP_SETUP + "\n\ndf = pd.read_csv(url)\n"
+             "df = df.drop_duplicates()                                                  # Session 5\n"
+             'df["pressure_bar "] = pd.to_numeric(df["pressure_bar "].str.replace(",", "."))   # Session 7\n'
+             "df.shape"),
+
+    # ---------------------------------------------------------------- Part 1: where are the gaps?
+    ("md", "## Part 1 — where are the gaps?\n\n### Step 1. `.isna()`: `True` for a missing value\n\n"
+           "A missing value is shown as `NaN` (*not a number*). `.isna()` gives `True` where a value is "
+           "missing; `.sum()` counts them, for **every column** at once."),
+    ("code", "df.isna().sum()"),
+    ("task", "**Task 1.** Which three columns have missing values, and how many?\n\n"
+             "✓ Expected: `inspector` 39, `temperature_C` 14, `comment` 644",
+     "", None),
+    ("task", "**Task 2.** Show the rows where `temperature_C` is missing (`df[condition]`, Session 6), "
+             "only `inspection_id`, `equipment_id` and `temperature_C`.\n\n✓ Expected: 14 rows with `NaN`",
+     "# your code here\n",
+     'no_temp = df["temperature_C"].isna()\ndf[no_temp][["inspection_id", "equipment_id", "temperature_C"]]'),
+    ("task", "**Task 3.** Think, then write your answer: which of the three is **not** a problem?\n\n"
+             "✓ Expected: `comment`. An empty comment means \"nothing to say\". A missing inspector or "
+             "temperature is lost information",
+     "", None),
+
+    # ---------------------------------------------------------------- Part 2: 🔍 NaN
+    ("md", "## Part 2 — 🔍 `NaN` is not equal to itself\n\n### Step 2. Find the missing temperatures with `==`?\n\n"
+           "**Predict:** how many rows will this find?"),
+    ("code", 'df[df["temperature_C"] == np.nan]'),
+    ("md", "**Zero rows.** Ask Python directly:"),
+    ("code", "x = np.nan\nprint(x == np.nan)\nprint(x == x)\nprint(x is np.nan)"),
+    ("md", "`NaN` means *unknown*. Is one unknown temperature equal to another unknown temperature? "
+           "Nobody knows, so `==` says `False`, **always**, even for `x == x`.\n\n"
+           "`is` asks something else: is it **the same object**? (Session 1: names are labels.) "
+           "Do not use it for values; use `.isna()`."),
+    ("task", "**Task 4.** Count the missing temperatures the right way.\n\n✓ Expected: `14`",
+     "# your code here\n", 'print(df["temperature_C"].isna().sum())'),
+    ("md", "**The rule:** `== np.nan` never finds anything. Missing values: `.isna()`."),
+
+    # ---------------------------------------------------------------- Part 3: what to do with them
+    ("md", "## Part 3 — what to do with them\n\n### Step 3. Remove rows: `.dropna()`\n\n"
+           "`.dropna()` removes every row that has **any** missing value. **Predict:** how many of 794 "
+           "rows stay?"),
+    ("code", "df.dropna().shape"),
+    ("task", "**Task 5.** Only 143! Why? (Look at Task 1.)\n\n"
+             "✓ Expected: `comment` is empty in 644 rows, so `.dropna()` removed them, with all their good data",
+     "", None),
+    ("md", "`.dropna(subset=[\"temperature_C\"])` looks only at the columns in the list."),
+    ("task", "**Task 6.** How many rows have a temperature? Use `subset`. Do not store it.\n\n"
+             "✓ Expected: `(780, 12)`",
+     "# your code here\n", 'df.dropna(subset=["temperature_C"]).shape'),
+
+    ("md", "### Step 4. Fill them: `.fillna()`\n\n"
+           "`.fillna(value)` puts a value in every gap. For a name, `\"unknown\"` is honest."),
+    ("task", "**Task 7.** Fill the missing `inspector` with `\"unknown\"`, **store** it (Session 3), and count "
+             "the values.\n\n✓ Expected: `unknown 39`",
+     "# your code here\n",
+     'df["inspector"] = df["inspector"].fillna("unknown")\ndf["inspector"].value_counts()'),
+
+    ("md", "### Step 5. Do not invent measurements\n\n**Predict:** what happens to the mean temperature "
+           "if we fill the gaps with `0`?"),
+    ("task", "**Task 8.** Compare `df[\"temperature_C\"].mean()` with `df[\"temperature_C\"].fillna(0).mean()` "
+             "(1 decimal). Do not store it.\n\n"
+             "✓ Expected: `67.6` and `66.4`. 14 inspections at 0 °C never happened. `.mean()` skips `NaN` by itself: "
+             "leave the gaps as they are",
+     "# your code here\n",
+     'print(df["temperature_C"].mean().round(1))\nprint(df["temperature_C"].fillna(0).mean().round(1))'),
+    ("md", "**Our decision:** `inspector` → `\"unknown\"`; `temperature_C` stays `NaN`; `comment` stays empty. "
+           "Write it down: a decision about data is part of the result."),
+
+    # ---------------------------------------------------------------- Part 4: what happened
+    ("md", "## Part 4 — what happened?\n\n"
+           "- `.isna().sum()`: missing values in every column at once\n"
+           "- `NaN == NaN` is `False`: `== np.nan` never finds anything. Use `.isna()`\n"
+           "- `.dropna()` removes a row if **any** value is missing: check the shape, use `subset=[...]`\n"
+           "- `.fillna()` fills gaps: fine for a name (`\"unknown\"`), dangerous for a measurement\n"
+           "- not every gap is a problem: an empty comment is normal\n\n"
+           "**Add to *My commands*:** `.isna()`, `.dropna(subset=[...])`, `.fillna()`, each with your own example."),
+
+    # ---------------------------------------------------------------- Part 5: at home
+    ("md", "## Part 5 — at home\n\n"
+           "**On our data (15 min).** Restart the session (*Runtime → Restart session*) and run the setup cell. "
+           "Without your notes: count the gaps per column, fill `inspector`, and check that `temperature_C` "
+           "still has 14 gaps.\n\n"
+           "**On your own data (15 min).** Take a table from your work. ⚠️ **Do not upload work files to Colab.** "
+           "In Excel (*Filter → (Blanks)*, *Фільтр → (Пусті)*), answer on paper:\n\n"
+           "1. How many empty cells has each important column?\n"
+           "2. Which gaps are **normal** (like `comment`), which are lost information?\n"
+           "3. Which may you fill, and with what? Which must stay empty?\n\n"
+           "Bring the **answers**, not the file."),
+
+    # ---------------------------------------------------------------- Part 6: extra
+    ("md", "## Part 6 — extra (optional)"),
+    ("task", "**Extra 1.** `.count()` counts the values that are **not** missing. Check: "
+             "`count` + `isna().sum()` = number of rows.\n\n✓ Expected: `780 + 14 = 794`",
+     "# your code here\n",
+     'print(df["temperature_C"].count())\nprint(df["temperature_C"].isna().sum())\nprint(len(df))'),
+    ("task", "**Extra 2.** What share of inspections has no inspector, in %? (`.isna().mean()`, 1 decimal; "
+             "load the file again as `raw`, because you filled `inspector`.)\n\n✓ Expected: `4.9`",
+     "# your code here\n",
+     'raw = pd.read_csv(url).drop_duplicates()\nprint((raw["inspector"].isna().mean() * 100).round(1))'),
+]))
+
+
 # --------------------------------------------------------------------------- build
 def colab_url(path):
     return f"https://colab.research.google.com/github/{REPO}/blob/main/{path}"

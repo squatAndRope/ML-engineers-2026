@@ -1,0 +1,193 @@
+---
+title: "Missing values"
+subtitle: "Topic 2.4 · Tue 12 Jan 2027 · 1.5 h"
+session: "Session 8"
+module: "Module 2 · Data"
+format:
+  revealjs:
+    theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module2.scss]
+    footer: "Session 8 · Missing values"
+---
+
+## Quick recap
+
+::: {.predict}
+`mpa = df["pressure_bar "] * 0.1`. 12 rows had 13.8 bar. What does `(mpa == 1.38).sum()` give?
+:::
+
+::: {.fragment}
+- `0`: `13.8 * 0.1` is `1.3800000000000001`. Decimals are approximate
+- `np.isclose(mpa, 1.38).sum()` finds all 12. And text to numbers: `.str.replace()`, `pd.to_numeric()`
+:::
+
+## What did you find in your own files?
+
+- which columns should be numbers, but are text?
+- commas, units, words? Which one line would fix them?
+
+::: {.muted}
+5 minutes. We talk about the problems, not about the data.
+:::
+
+## Today
+
+::: {.agenda}
+1. Where are the gaps?
+2. `NaN` is not equal to itself: the trap of the day
+3. Remove, fill, or leave them?
+:::
+
+```{python}
+#| echo: false
+import numpy as np
+import pandas as pd
+
+url = "data/inspections_raw.csv"
+df = pd.read_csv(url)
+df = df.drop_duplicates()
+df["pressure_bar "] = pd.to_numeric(df["pressure_bar "].str.replace(",", "."))
+```
+
+# Where are the gaps? {.divider}
+
+## `.isna()`: every column at once [пропуски]{.ua}
+
+```{python}
+df.isna().sum()
+```
+
+## Three columns, three stories
+
+- `NaN` [(not a number)]{.ua}: a **missing** value. `.isna()`: `True` where it is missing
+- `inspector` 39: who did it? Lost
+- `temperature_C` 14: `n/a` or empty in the file. Lost measurement
+- `comment` 644: **normal**. An empty comment means "nothing to say"
+
+::: {.tip}
+Not every gap is an error. First ask: why is it empty? Then decide.
+:::
+
+# `NaN` is not equal to itself {.divider}
+
+## The trap of the day
+
+::: {.predict}
+Find the 14 missing temperatures. How many rows does this give?
+
+```python
+df[df["temperature_C"] == np.nan]
+```
+:::
+
+## Zero rows
+
+```{python}
+print(len(df[df["temperature_C"] == np.nan]))
+print(df["temperature_C"].isna().sum())
+```
+
+- `== np.nan` finds **nothing**, ever
+- `.isna()` finds all 14
+
+::: {.mistake}
+Looking for gaps with `== np.nan`. Use `.isna()`.
+:::
+
+## 🔍 Unknown = unknown? [невідоме]{.ua}
+
+```{python}
+x = np.nan
+print(x == np.nan)
+print(x == x)
+print(x is np.nan)
+```
+
+- `NaN` means *unknown*. Is one unknown temperature equal to another? Nobody knows: `False`
+- even `x == x` is `False`
+- `is` asks: the **same object**? (Session 1: names are labels.) Not for values
+
+## Your turn [20 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session08-missing.ipynb){.colab-btn target="_blank"}
+
+**First:** *File → Save a copy in Drive* (*Файл → Зберегти копію на Диску*).
+
+**Part 1 — where are the gaps?** (step 1) and **Part 2 — 🔍 `NaN`** (step 2).
+:::
+
+# Remove, fill, or leave? {.divider}
+
+## `.dropna()`: remove rows
+
+::: {.predict}
+`.dropna()` removes every row with **any** missing value. How many of 794 rows stay?
+:::
+
+::: {.fragment}
+```{python}
+print(df.dropna().shape)
+print(df.dropna(subset=["temperature_C"]).shape)
+```
+
+- 143: `comment` is empty in 644 rows, so they went too, with all their good data
+- `subset=[...]`: look only at these columns
+:::
+
+## `.fillna()`: fill the gaps
+
+```{python}
+df["inspector"] = df["inspector"].fillna("unknown")
+print(df["inspector"].value_counts().tail(2))
+```
+
+```{python}
+t = df["temperature_C"]
+print(t.mean().round(1))
+print(t.fillna(0).mean().round(1))
+```
+
+- a name: `"unknown"` is honest
+- a measurement: `0` is **invented**. 14 inspections at 0 °C never happened
+- `.mean()` skips `NaN` by itself: leave the gaps
+
+## Our decision
+
+| Column | Gaps | Decision |
+|---|---|---|
+| `inspector` | 39 | fill: `"unknown"` |
+| `temperature_C` | 14 | leave `NaN` |
+| `comment` | 644 | leave empty: normal |
+
+::: {.tip}
+Write your decisions down. In a safety analysis, *how* the data was cleaned is part of the result.
+:::
+
+## Your turn [25 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session08-missing.ipynb){.colab-btn target="_blank"}
+
+**Part 3 — what to do with them** (steps 3–5). Finished early? **Part 6 — extra**.
+:::
+
+## What happened?
+
+- `.isna().sum()`: the gaps in every column at once
+- `NaN == NaN` is `False`: `== np.nan` never finds anything. Use `.isna()`
+- `.dropna()` removes a row if **any** value is missing: check the shape, use `subset=[...]`
+- `.fillna()`: fine for a name, dangerous for a measurement
+- not every gap is a problem
+
+**Add to *My commands*:** `.isna()`, `.dropna(subset=[...])`, `.fillna()`.
+
+## At home (~30 min)
+
+- **our data:** restart Colab; without your notes: the gaps per column, fill `inspector`, keep 14 temperature gaps
+- **your own data:** a table from work. **Do not upload work files to Colab.**
+  In Excel (*Filter → (Blanks)*), answer on paper:
+  1. how many empty cells in each important column?
+  2. which gaps are **normal**, which are lost information?
+  3. which may you fill, and with what? Which must stay empty?
+
+**Next session:** fixing impossible values (Kelvin, `-1`), and why `clean = raw` is not a copy.

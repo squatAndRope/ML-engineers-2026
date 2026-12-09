@@ -8,17 +8,6 @@ format:
     footer: "Session 3 · Text"
 ---
 
-## Quick recap
-
-::: {.predict}
-`height_cm` had one value `"175 cm"`. What did `df["height_cm"].sum()` give, and why?
-:::
-
-::: {.fragment}
-- `'172181165175 cm…'`: one text value made the whole column text (`object`), so `+` **glued**
-- the warning sign: `object` on a column that should hold numbers. Check `df.dtypes` first
-:::
-
 ## What did you find in your own files?
 
 - which columns **should** be numbers, but are not?
