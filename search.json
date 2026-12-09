@@ -525,6 +525,13 @@
     "text": "Several columns: a list of names\n\ndf[[\"inspection_id\", \"vibration_mm_s\"]].head(3)\n\n\n\n\n\n\n\n\ninspection_id\nvibration_mm_s\n\n\n\n\n0\nI-00001\n2.3\n\n\n1\nI-00002\n1.6\n\n\n2\nI-00003\n2.0\n\n\n\n\n\n\n\n\none column: df[\"name\"]\nseveral: a list of names inside, so two pairs of brackets: df[[\"a\", \"b\"]]"
   },
   {
+    "objectID": "session06-select.html#one-bracket-or-two",
+    "href": "session06-select.html#one-bracket-or-two",
+    "title": "Choosing columns and rows",
+    "section": "One bracket or two?",
+    "text": "One bracket or two?\n\nprint(type(df[\"status\"]))\nprint(type(df[[\"status\"]]))\n\n&lt;class 'pandas.Series'&gt;\n&lt;class 'pandas.DataFrame'&gt;\n\n\n\ndf[\"status\"]: a Series, one vector (Session 3)\ndf[[\"status\"]]: a DataFrame, a table (matrix) with one column\n.str works only on a Series: df[[\"status\"]].str gives AttributeError"
+  },
+  {
     "objectID": "session06-select.html#a-column-that-does-not-exist",
     "href": "session06-select.html#a-column-that-does-not-exist",
     "title": "Choosing columns and rows",
@@ -564,7 +571,7 @@
     "href": "session06-select.html#and-does-not-work-on-columns",
     "title": "Choosing columns and rows",
     "section": "and does not work on columns",
-    "text": "and does not work on columns\nValueError: The truth value of a Series is ambiguous.\n\nand wants one True or False. It gets 794\non columns: & (and), | (or), and brackets around each condition\n\n\nfailed = df[\"failed_within_30d\"] == \"yes\"\nboth = high & failed\nprint(both.sum())\n\n51\n\n\n\nin one line, brackets around each condition: (df[\"a\"] &gt; 5) & (df[\"b\"] == \"yes\")\n\n\nand / or between two columns, or & without brackets. Write (…) & (…) and (…) | (…)."
+    "text": "and does not work on columns\nValueError: The truth value of a Series is ambiguous.\n\nand wants one True or False. It gets a Series: a vector of 794\non columns: & (and), | (or), and brackets around each condition\n\n\nfailed = df[\"failed_within_30d\"] == \"yes\"\nboth = high & failed\nprint(both.sum())\n\n51\n\n\n\nin one line, brackets around each condition: (df[\"a\"] &gt; 5) & (df[\"b\"] == \"yes\")\n\n\nand / or between two columns, or & without brackets. Write (…) & (…) and (…) | (…)."
   },
   {
     "objectID": "session06-select.html#does-vibration-warn",
@@ -2415,6 +2422,20 @@
     "text": "The text did not change\n\ncity = \" KYIV\"\ncity.strip()\nprint(city)\n\n KYIV\n\n\n\ncity.strip() gave a new text, but nobody stored it. city is as before\nto keep it: store it, as in Session 2\n\n\ncity = city.strip().title()\nprint(city)\n\nKyiv\n\n\n\nCalling a method and expecting the old text to change. A method gives a new text: store it with =."
   },
   {
+    "objectID": "session03-text.html#a-column-is-a-vector-series-вектор",
+    "href": "session03-text.html#a-column-is-a-vector-series-вектор",
+    "title": "Text: cleaning names and categories",
+    "section": "A column is a vector: Series вектор",
+    "text": "A column is a vector: Series вектор\n\nexp = df[\"years_experience\"]\nprint(type(exp))\nprint(len(exp))\n\n&lt;class 'pandas.Series'&gt;\n13\n\n\n\n(exp * 12).head(3)        # in months\n\n0    144\n1    252\n2     96\nName: years_experience, dtype: int64\n\n\n\none column = a Series: like a vector \\(\\vec{v} = (v_1, \\dots, v_{13})\\), plus an index (0, 1, 2 …)\nexp * 12 works like \\(12\\,\\vec{v}\\): on every component\nthe table df = a matrix: its columns are vectors of the same length"
+  },
+  {
+    "objectID": "session03-text.html#strip-on-a-vector",
+    "href": "session03-text.html#strip-on-a-vector",
+    "title": "Text: cleaning names and categories",
+    "section": ".strip() on a vector?",
+    "text": ".strip() on a vector?\n\n\" KYIV\".strip() works on one text. What does this give?\ndf[\"city\"].strip()\n\n\nAttributeError: 'Series' object has no attribute 'strip'\n\n.strip() is a tool of one text. A vector of 13 texts does not have it\n.str = the text tools for every component, like \\(f(v_i)\\) for each \\(i\\)"
+  },
+  {
     "objectID": "session03-text.html#the-same-on-a-whole-column-.str",
     "href": "session03-text.html#the-same-on-a-whole-column-.str",
     "title": "Text: cleaning names and categories",
@@ -2447,7 +2468,7 @@
     "href": "session03-text.html#what-happened",
     "title": "Text: cleaning names and categories",
     "section": "What happened?",
-    "text": "What happened?\n\nfor Python, \"Kyiv\", \"kyiv \" and \" KYIV\" are three different texts: case and spaces count\n.value_counts() shows the problem (too many groups); .unique() shows the values in quotes\na method gives a new text; the old one stays. Store it: df[\"city\"] = df[\"city\"].str.strip()\n.str.…: a text method on every value of a column; .str[:4]: a piece of every value\n\nAdd to My commands: .value_counts(), .str.strip() / .str.title(), .str[:4]."
+    "text": "What happened?\n\nfor Python, \"Kyiv\", \"kyiv \" and \" KYIV\" are three different texts: case and spaces count\n.value_counts() shows the problem (too many groups); .unique() shows the values in quotes\na method gives a new text; the old one stays. Store it: df[\"city\"] = df[\"city\"].str.strip()\na column is a Series: a vector with an index. .str.…: a text method on every component; .str[:4]: a piece of every value\n\nAdd to My commands: .value_counts(), .str.strip() / .str.title(), .str[:4]."
   },
   {
     "objectID": "session03-text.html#at-home-30-min",
