@@ -192,18 +192,6 @@
   <h1 class="title">Text: cleaning names and categories</h1>
   <p class="subtitle">Topic 1.3 · Thu 10 Dec 2026 · 1.5 h</p>
 </section>
-<section id="quick-recap" class="slide level2">
-<h2>Quick recap</h2>
-<div class="predict">
-<p><code>height_cm</code> had one value <code>"175 cm"</code>. What did <code>df["height_cm"].sum()</code> give, and why?</p>
-</div>
-<div class="fragment">
-<ul>
-<li><code>'172181165175 cm…'</code>: one text value made the whole column text (<code>object</code>), so <code>+</code> <strong>glued</strong></li>
-<li>the warning sign: <code>object</code> on a column that should hold numbers. Check <code>df.dtypes</code> first</li>
-</ul>
-</div>
-</section>
 <section id="what-did-you-find-in-your-own-files" class="slide level2">
 <h2>What did you find in your own files?</h2>
 <ul>
@@ -239,7 +227,7 @@
 </section>
 <section id="cities" class="slide level2">
 <h2>9 cities?</h2>
-<div id="b5e1e066" class="cell" data-execution_count="2">
+<div id="5356284f" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"city"</span>].value_counts()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="2">
 <pre><code>city
@@ -272,7 +260,7 @@ Name: count, dtype: int64</code></pre>
 </section>
 <section id="text-is-compared-letter-by-letter-рядок" class="slide level2">
 <h2>🔍 Text is compared letter by letter <span class="ua">рядок</span></h2>
-<div id="b7fbc0d4" class="cell" data-execution_count="3">
+<div id="3ab1eddc" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Kyiv"</span> <span class="op">==</span> <span class="st">"Kyiv"</span>)</span>
 <span id="cb6-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Kyiv"</span> <span class="op">==</span> <span class="st">"kyiv"</span>)</span>
 <span id="cb6-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Kyiv"</span> <span class="op">==</span> <span class="st">"Kyiv "</span>)</span>
@@ -305,7 +293,7 @@ False
 </section>
 <section id="methods-tools-that-text-carries-метод" class="slide level2">
 <h2>Methods: tools that text carries <span class="ua">метод</span></h2>
-<div id="00c7e363" class="cell" data-execution_count="4">
+<div id="f0974339" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-hidden="true" tabindex="-1"></a>city <span class="op">=</span> <span class="st">" KYIV"</span></span>
 <span id="cb8-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(city.strip())          <span class="co"># no spaces</span></span>
 <span id="cb8-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(city.lower())          <span class="co"># small</span></span>
@@ -332,7 +320,7 @@ Kyiv</code></pre>
 </section>
 <section id="the-text-did-not-change" class="slide level2">
 <h2>The text did not change</h2>
-<div id="f5fa38ec" class="cell" data-execution_count="5">
+<div id="a3f063ac" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a aria-hidden="true" tabindex="-1"></a>city <span class="op">=</span> <span class="st">" KYIV"</span></span>
 <span id="cb11-2"><a aria-hidden="true" tabindex="-1"></a>city.strip()</span>
 <span id="cb11-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(city)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -344,7 +332,7 @@ Kyiv</code></pre>
 <li><code>city.strip()</code> <strong>gave</strong> a new text, but nobody stored it. <code>city</code> is as before</li>
 <li>to keep it: store it, as in Session 2</li>
 </ul>
-<div id="7adc3681" class="cell" data-execution_count="6">
+<div id="388cbd22" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a aria-hidden="true" tabindex="-1"></a>city <span class="op">=</span> city.strip().title()</span>
 <span id="cb13-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(city)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -357,14 +345,14 @@ Kyiv</code></pre>
 </section>
 <section id="the-same-on-a-whole-column-.str" class="slide level2">
 <h2>The same on a whole column: <code>.str</code></h2>
-<div id="15d0e1d2" class="cell" data-execution_count="7">
+<div id="37d55349" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"city"</span>].<span class="bu">str</span>.strip()     <span class="co"># not stored</span></span>
 <span id="cb15-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"city"</span>].nunique())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>9</code></pre>
 </div>
 </div>
-<div id="c1429e73" class="cell" data-execution_count="8">
+<div id="8d477138" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"city"</span>] <span class="op">=</span> df[<span class="st">"city"</span>].<span class="bu">str</span>.strip().<span class="bu">str</span>.title()</span>
 <span id="cb17-2"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"city"</span>].value_counts()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="8">
@@ -397,7 +385,7 @@ Name: count, dtype: int64</code></pre>
 <section id="a-year-from-a-date-зріз" class="slide level2">
 <h2>A year from a date <span class="ua">зріз</span></h2>
 <p>Positions, as in Session 1: <code>"S355JR"[1:4]</code> is <code>"355"</code>. On a column: <code>.str[:4]</code>.</p>
-<div id="a3b62e43" class="cell" data-execution_count="9">
+<div id="6081a2af" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"birth_year"</span>] <span class="op">=</span> df[<span class="st">"birth_date"</span>].<span class="bu">str</span>[:<span class="dv">4</span>].astype(<span class="bu">int</span>)</span>
 <span id="cb19-2"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"age"</span>] <span class="op">=</span> <span class="dv">2026</span> <span class="op">-</span> df[<span class="st">"birth_year"</span>]</span>
 <span id="cb19-3"><a aria-hidden="true" tabindex="-1"></a>df[[<span class="st">"name"</span>, <span class="st">"birth_date"</span>, <span class="st">"birth_year"</span>, <span class="st">"age"</span>]].head(<span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>

@@ -29,76 +29,80 @@
     <lastmod>2026-12-06T20:11:43.996Z</lastmod>
   </url>
   <url>
-    <loc>https://squatAndRope.github.io/ML-engineers-2026/session07-numbers.html</loc>
-    <lastmod>2026-12-07T21:35:28.081Z</lastmod>
+    <loc>https://squatAndRope.github.io/ML-engineers-2026/session08-missing.html</loc>
+    <lastmod>2026-12-08T05:31:30.137Z</lastmod>
   </url>
   <url>
-    <loc>https://squatAndRope.github.io/ML-engineers-2026/session05-duplicates.html</loc>
-    <lastmod>2026-12-07T21:23:24.918Z</lastmod>
-  </url>
-  <url>
-    <loc>https://squatAndRope.github.io/ML-engineers-2026/session03-text.html</loc>
-    <lastmod>2026-12-07T20:28:14.918Z</lastmod>
-  </url>
-  <url>
-    <loc>https://squatAndRope.github.io/ML-engineers-2026/session01-cheatsheet.html</loc>
-    <lastmod>2026-12-06T20:07:19.246Z</lastmod>
-  </url>
-  <url>
-    <loc>https://squatAndRope.github.io/ML-engineers-2026/index.html</loc>
-    <lastmod>2026-12-07T21:35:33.624Z</lastmod>
-  </url>
-  <url>
-    <loc>https://squatAndRope.github.io/ML-engineers-2026/extra-reshaping.html</loc>
-    <lastmod>2026-12-06T20:10:11.804Z</lastmod>
-  </url>
-  <url>
-    <loc>https://squatAndRope.github.io/ML-engineers-2026/extra-numpy.html</loc>
-    <lastmod>2026-12-06T20:10:11.804Z</lastmod>
-  </url>
-  <url>
-    <loc>https://squatAndRope.github.io/ML-engineers-2026/extra-environment.html</loc>
-    <lastmod>2026-12-06T20:10:11.807Z</lastmod>
-  </url>
-  <url>
-    <loc>https://squatAndRope.github.io/ML-engineers-2026/extra-data-fundamentals.html</loc>
-    <lastmod>2026-12-06T20:10:11.810Z</lastmod>
-  </url>
-  <url>
-    <loc>https://squatAndRope.github.io/ML-engineers-2026/data.html</loc>
-    <lastmod>2026-12-06T20:10:05.376Z</lastmod>
-  </url>
-  <url>
-    <loc>https://squatAndRope.github.io/ML-engineers-2026/extra-data-quality.html</loc>
-    <lastmod>2026-12-06T20:10:11.802Z</lastmod>
-  </url>
-  <url>
-    <loc>https://squatAndRope.github.io/ML-engineers-2026/extra-git.html</loc>
-    <lastmod>2026-12-06T20:10:11.803Z</lastmod>
-  </url>
-  <url>
-    <loc>https://squatAndRope.github.io/ML-engineers-2026/extra-pandas.html</loc>
-    <lastmod>2026-12-06T20:10:11.804Z</lastmod>
-  </url>
-  <url>
-    <loc>https://squatAndRope.github.io/ML-engineers-2026/extra-visualisation.html</loc>
-    <lastmod>2026-12-06T20:10:11.805Z</lastmod>
-  </url>
-  <url>
-    <loc>https://squatAndRope.github.io/ML-engineers-2026/session01-basics.html</loc>
-    <lastmod>2026-12-06T20:11:56.678Z</lastmod>
-  </url>
-  <url>
-    <loc>https://squatAndRope.github.io/ML-engineers-2026/session02-first-table.html</loc>
-    <lastmod>2026-12-07T20:19:15.872Z</lastmod>
+    <loc>https://squatAndRope.github.io/ML-engineers-2026/session06-select.html</loc>
+    <lastmod>2026-12-07T21:31:34.864Z</lastmod>
   </url>
   <url>
     <loc>https://squatAndRope.github.io/ML-engineers-2026/session04-numpy.html</loc>
     <lastmod>2026-12-07T20:39:40.112Z</lastmod>
   </url>
   <url>
-    <loc>https://squatAndRope.github.io/ML-engineers-2026/session06-select.html</loc>
-    <lastmod>2026-12-07T21:31:34.864Z</lastmod>
+    <loc>https://squatAndRope.github.io/ML-engineers-2026/session02-first-table.html</loc>
+    <lastmod>2026-12-07T20:19:15.872Z</lastmod>
+  </url>
+  <url>
+    <loc>https://squatAndRope.github.io/ML-engineers-2026/session01-basics.html</loc>
+    <lastmod>2026-12-06T20:11:56.678Z</lastmod>
+  </url>
+  <url>
+    <loc>https://squatAndRope.github.io/ML-engineers-2026/extra-visualisation.html</loc>
+    <lastmod>2026-12-06T20:10:11.805Z</lastmod>
+  </url>
+  <url>
+    <loc>https://squatAndRope.github.io/ML-engineers-2026/extra-pandas.html</loc>
+    <lastmod>2026-12-06T20:10:11.804Z</lastmod>
+  </url>
+  <url>
+    <loc>https://squatAndRope.github.io/ML-engineers-2026/extra-git.html</loc>
+    <lastmod>2026-12-06T20:10:11.803Z</lastmod>
+  </url>
+  <url>
+    <loc>https://squatAndRope.github.io/ML-engineers-2026/extra-data-quality.html</loc>
+    <lastmod>2026-12-06T20:10:11.802Z</lastmod>
+  </url>
+  <url>
+    <loc>https://squatAndRope.github.io/ML-engineers-2026/data.html</loc>
+    <lastmod>2026-12-06T20:10:05.376Z</lastmod>
+  </url>
+  <url>
+    <loc>https://squatAndRope.github.io/ML-engineers-2026/extra-data-fundamentals.html</loc>
+    <lastmod>2026-12-06T20:10:11.810Z</lastmod>
+  </url>
+  <url>
+    <loc>https://squatAndRope.github.io/ML-engineers-2026/extra-environment.html</loc>
+    <lastmod>2026-12-06T20:10:11.807Z</lastmod>
+  </url>
+  <url>
+    <loc>https://squatAndRope.github.io/ML-engineers-2026/extra-numpy.html</loc>
+    <lastmod>2026-12-06T20:10:11.804Z</lastmod>
+  </url>
+  <url>
+    <loc>https://squatAndRope.github.io/ML-engineers-2026/extra-reshaping.html</loc>
+    <lastmod>2026-12-06T20:10:11.804Z</lastmod>
+  </url>
+  <url>
+    <loc>https://squatAndRope.github.io/ML-engineers-2026/index.html</loc>
+    <lastmod>2026-12-08T05:30:59.025Z</lastmod>
+  </url>
+  <url>
+    <loc>https://squatAndRope.github.io/ML-engineers-2026/session01-cheatsheet.html</loc>
+    <lastmod>2026-12-06T20:07:19.246Z</lastmod>
+  </url>
+  <url>
+    <loc>https://squatAndRope.github.io/ML-engineers-2026/session03-text.html</loc>
+    <lastmod>2026-12-09T17:20:18.608Z</lastmod>
+  </url>
+  <url>
+    <loc>https://squatAndRope.github.io/ML-engineers-2026/session05-duplicates.html</loc>
+    <lastmod>2026-12-07T21:23:24.918Z</lastmod>
+  </url>
+  <url>
+    <loc>https://squatAndRope.github.io/ML-engineers-2026/session07-numbers.html</loc>
+    <lastmod>2026-12-07T21:35:28.081Z</lastmod>
   </url>
   <url>
     <loc>https://squatAndRope.github.io/ML-engineers-2026/session15-ml-intro.html</loc>
