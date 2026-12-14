@@ -2842,17 +2842,17 @@ S.append(("session04-numpy", "NumPy: thousands of numbers at once", [
 
     ("md", "### Step 7. A condition: `True` / `False` for every number\n\n"
            "`a_ms2 > 15` compares **every** value with 15. `True` counts as 1, so `.sum()` counts them."),
-    ("code", "big = a_ms2 > 15\nprint(big)\nprint(big.sum())"),
-    ("md", "`a_ms2[big]` keeps only the values where `big` is `True`."),
-    ("code", "a_ms2[big]"),
-    ("task", "**Task 8.** **When** were the values above 15 m/s²? Use the same `big` on the time array `t`, "
-             "as `a_ms2[big]` above.\n\n"
+    ("code", "is_impact = a_ms2 > 15\nprint(is_impact)\nprint(is_impact.sum())"),
+    ("md", "`a_ms2[is_impact]` keeps only the values where `is_impact` is `True`."),
+    ("code", "a_ms2[is_impact]"),
+    ("task", "**Task 8.** **When** were the values above 15 m/s²? Use the same `is_impact` on the time array `t`, "
+             "as `a_ms2[is_impact]` above.\n\n"
              "✓ Expected: 48 times, all near 1.3, 3.8, 5.1, 7.6 and 9.2 s: the 5 impacts from the plot",
-     "# your code here\n", "t[big]"),
+     "# your code here\n", "t[is_impact]"),
     ("task", "**Task 9.** What percent of all measurements is above 15 m/s²?\n\n"
-             "1. `big.mean()` gives the share of `True`, from 0 to 1.\n"
+             "1. `is_impact.mean()` gives the share of `True`, from 0 to 1.\n"
              "2. Multiply it by 100 to get %, and round to 3 decimals.\n\n✓ Expected: `0.048` %",
-     "# your code here\n", "print((big.mean() * 100).round(3))"),
+     "# your code here\n", "print((is_impact.mean() * 100).round(3))"),
 
     # ---------------------------------------------------------------- Part 4: pandas and NumPy
     ("md", "## Part 4 — pandas and NumPy\n\n### Step 8. The same numbers\n\n"
@@ -2949,18 +2949,18 @@ S.append(("session05-duplicates", "A first look at the register; duplicates", [
     ("md", "## Part 3 — duplicated rows\n\n### Step 5. `.duplicated()`: `True` for a repeated row\n\n"
            "`.duplicated()` compares **whole rows**. It gives `True` for a row that already appeared above. "
            "`True` counts as 1, so `.sum()` counts them (Session 4)."),
-    ("code", "d = df.duplicated()\nd"),
+    ("code", "is_duplicate = df.duplicated()\nis_duplicate"),
     ("task", "**Task 6.** How many rows are duplicates?\n\n✓ Expected: `25`, the same as in Task 5",
-     "# your code here\n", "print(d.sum())"),
+     "# your code here\n", "print(is_duplicate.sum())"),
 
     ("md", "### Step 6. Where are they?\n\n25 repeats in 819 rows. Do not search by eye: **ask pandas**. "
-           "`df[d]` keeps only the rows where `d` is `True`, as `a_ms2[big]` in Session 4."),
-    ("code", "df[d]"),
+           "`df[is_duplicate]` keeps only the rows where `is_duplicate` is `True`, as `a_ms2[is_impact]` in Session 4. A good name reads like a sentence: \"the rows that are duplicates\"."),
+    ("code", "df[is_duplicate]"),
     ("md", "The first repeat is row **58**. It repeats row 57: the same inspection `I-00058`.\n\n"
            "**Predict:** is row 57 `True` too?\n\n"
-           "`keep=False` marks **every** copy, the first one too. Look at `d` for these rows:"),
-    ("code", "both = df.duplicated(keep=False)\nd[both].head(6)"),
-    ("answer", "Rows 57 and 58: only **58** is `True` in `d`. The first copy stays `False`. "
+           "`keep=False` marks **every** copy, the first one too. Look at `is_duplicate` for these rows:"),
+    ("code", "all_copies = df.duplicated(keep=False)\nis_duplicate[all_copies].head(6)"),
+    ("answer", "Rows 57 and 58: only **58** is `True` in `is_duplicate`. The first copy stays `False`. "
                "So `.drop_duplicates()` keeps one copy of each inspection."),
 
     # ---------------------------------------------------------------- Part 4: the trap
@@ -3063,7 +3063,7 @@ S.append(("session06-select", "Choosing columns and rows", [
     ("md", "## Part 3 — rows that meet a condition\n\n### Step 4. A condition: `True` / `False` for every row\n\n"
            "As in NumPy (Session 4): `df[\"vibration_mm_s\"] > 5` compares every row with 5."),
     ("code", 'high = df["vibration_mm_s"] > 5\nprint(high.sum())\nhigh.head()'),
-    ("md", "`df[high]` keeps only the rows where `high` is `True`, as `a[big]` in Session 4."),
+    ("md", "`df[high]` keeps only the rows where `high` is `True`, as `a_ms2[is_impact]` in Session 4."),
     ("code", 'df[high].head()'),
     ("task", "**Task 4.** How many inspections were followed by a failure within 30 days "
              "(`failed_within_30d` is `\"yes\"`)? Use `==`.\n\n✓ Expected: `115`",
@@ -3101,7 +3101,7 @@ S.append(("session06-select", "Choosing columns and rows", [
            "- `df[[\"a\", \"b\"]]`: several columns, a list of names inside\n"
            "- `KeyError`: the name is not there. Look at `df.columns`, in quotes: spaces count\n"
            "- `=` stores, `==` asks\n"
-           "- `df[condition]`: only the rows where the condition is `True` (as `a[big]` in NumPy)\n"
+           "- `df[condition]`: only the rows where the condition is `True` (as `a_ms2[is_impact]` in NumPy)\n"
            "- two conditions: `(…) & (…)`, `(…) | (…)`; `and` gives a `ValueError`\n\n"
            "**Add to *My commands*:** `df[[\"a\", \"b\"]]`, `df[condition]`, `&` / `|`, each with your own example."),
 

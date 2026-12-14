@@ -129,26 +129,27 @@ print(len(set(ids)))
 ## `.duplicated()`: is this row a repeat?
 
 ```{python}
-d = df.duplicated()
-print(d.sum())
+is_duplicate = df.duplicated()
+print(is_duplicate.sum())
 ```
 
 - compares **whole rows**: `True` if the same row appeared above
 - `True` counts as 1 (Session 4), so `.sum()` counts them: 25
+- `is_duplicate`, not `d`: name it so you can read it. `df[is_duplicate]` reads like a sentence
 - 25 repeats. But **where** are they? Nobody reads 819 rows by eye
 
 ## Let pandas show them
 
 ```python
-df[d].head(4)
+df[is_duplicate].head(4)
 ```
 
 ```{python}
 #| echo: false
-df[d].head(4)[["inspection_id", "inspection_date", "equipment_id", "status"]]
+df[is_duplicate].head(4)[["inspection_id", "inspection_date", "equipment_id", "status"]]
 ```
 
-- `df[d]`: only the rows where `d` is `True`, as `a_ms2[big]` in Session 4
+- `df[is_duplicate]`: only the rows where `is_duplicate` is `True`, as `a_ms2[is_impact]` in Session 4
 - all 25 at once: rows 58, 75, 149, … We ask a question; pandas shows the answer
 
 ## Which copy is `True`?
@@ -159,12 +160,12 @@ Row 58 repeats row 57: the same inspection `I-00058`. Is row 57 `True` too?
 
 ::: {.fragment}
 ```{python}
-both = df.duplicated(keep=False)
-print(d[both].head(4))
+all_copies = df.duplicated(keep=False)
+print(is_duplicate[all_copies].head(4))
 ```
 
 - `keep=False`: mark **every** copy, the first one too
-- in `d`, only the **second** copy is `True`. The first one stays
+- in `is_duplicate`, only the **second** copy is `True`. The first one stays
 :::
 
 ## The trap of the day

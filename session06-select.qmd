@@ -141,7 +141,7 @@ df[high][["inspection_id", "equipment_id", "vibration_mm_s", "failed_within_30d"
 ```
 
 - `high`: `True` / `False` for **every** row, as in NumPy (Session 4)
-- `df[high]`: only the rows where it is `True`, as `a[big]`
+- `df[high]`: only the rows where it is `True`, as `a_ms2[is_impact]` (Session 4)
 
 ## The trap of the day
 
