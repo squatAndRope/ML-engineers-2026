@@ -2776,7 +2776,8 @@ S.append(("session04-numpy", "NumPy: thousands of numbers at once", [
            "One vibration sensor on a pump. `time_s`: the time in seconds. "
            "`acceleration_g`: the acceleration in **g** (1 g = 9.81 m/s²)."),
     ("task", "**Task 1.** How many rows does the table have? Use `.shape` (Session 2).\n\n"
-             "✓ Expected: `(100000, 2)`: 100 000 measurements",
+             "✓ Expected: `(100000, 2)`: 100 000 measurements. `.shape` has **no** brackets: it is something the "
+             "table **has** (an attribute). `.head()` has brackets: something the table **does** (a method)",
      "# your code here\n", "sig.shape"),
     ("task", "**Task 2.** How long is the recording? Find the largest `time_s`.\n\n"
              "✓ Expected: `9.9999`: 10 seconds, so 10 000 measurements per second",
@@ -2790,15 +2791,18 @@ S.append(("session04-numpy", "NumPy: thousands of numbers at once", [
 
     # ---------------------------------------------------------------- Part 2: list vs array
     ("md", "## Part 2 — 🔍 a list is not an array\n\n### Step 3. Convert g to m/s²\n\n"
-           "Here are the first 5 values, typed as a Python **list** (Session 1). "
-           "To get m/s², multiply by 9.81. **Predict:** what will happen?"),
-    ("code", "first = [-0.0021, 0.1737, -0.1261, 0.3883, 0.2951]\nfirst * 9.81"),
-    ("md", "An error: *can't multiply sequence*. Python does not know what \"a list times 9.81\" means. "
-           "And times 2?"),
+           "Here are the first 5 values, typed as a Python **list** (Session 1). To get m/s², we want to "
+           "multiply **every** value by 9.81. First a warm-up: what does `*` do to a list?"),
     ("task", "**Task 4.** **Predict, then run:** `[1, 2] * 2` and `[0.5, 1.0] * 3`.\n\n"
              "✓ Expected: `[1, 2, 1, 2]` and `[0.5, 1.0, 0.5, 1.0, 0.5, 1.0]`: the list is **repeated**, "
              "not multiplied",
      "# your code here\n", "print([1, 2] * 2)\nprint([0.5, 1.0] * 3)"),
+    ("md", "`* 2` on a list: the list **twice**. No error, and the result looks fine, but it is not maths.\n\n"
+           "**Predict:** so what does `first * 9.81` give? The list repeated 9.81 times?"),
+    ("code", "first = [-0.0021, 0.1737, -0.1261, 0.3883, 0.2951]\nfirst * 9.81"),
+    ("md", "An error: `can't multiply sequence by non-int of type 'float'`. A list (*sequence*) can be repeated "
+           "only a **whole** number of times (`int`). 9.81 times is impossible.\n\n"
+           "The error is the **lucky** case. `first * 2` gives no error: 10 values instead of 5, and nobody notices."),
 
     ("md", "### Step 4. A NumPy array: maths on every number\n\n"
            "`np.array(list)` turns a list into an **array** (масив). On an array, `* 9.81` multiplies "
@@ -3316,6 +3320,127 @@ S.append(("session08-missing", "Missing values", [
              "load the file again as `raw`, because you filled `inspector`.)\n\n✓ Expected: `4.9`",
      "# your code here\n",
      'raw = pd.read_csv(url).drop_duplicates()\nprint((raw["inspector"].isna().mean() * 100).round(1))'),
+]))
+
+
+S.append(("session09-fix", "Fixing values safely: copies", [
+    ("md", SAVE_COPY + "**How this notebook works.** Run the cells from the top with **Shift + Enter**. "
+           "Examples: run them and look. **Tasks**: write 1–2 lines and compare with **✓ Expected**. "
+           "Where it says **Predict**, write your guess first, then run."),
+    ("code", REG_NP_SETUP + "\n\nraw = pd.read_csv(url).drop_duplicates()   # Session 5\nraw.shape"),
+
+    # ---------------------------------------------------------------- Part 1: the edges
+    ("md", "## Part 1 — the edges\n\n### Step 1. The smallest and the largest value\n\n"
+           "Impossible values hide at the edges. `.max()` and `.min()` (Session 2) show them first."),
+    ("code", 'print(raw["temperature_C"].max())\nprint(raw["temperature_C"].min())'),
+    ("task", "**Task 1.** The smallest `vibration_mm_s` and the smallest `install_year`. Which is impossible?\n\n"
+             "✓ Expected: `-1.0` (a vibration cannot be negative) and `1895` (no power plant then)",
+     "# your code here\n", 'print(raw["vibration_mm_s"].min())\nprint(raw["install_year"].min())'),
+    ("task", "**Task 2.** How many temperatures are above 200? How many vibrations are below 0? "
+             "(A condition, then `.sum()`: Session 6.)\n\n✓ Expected: `13` and `8`",
+     "# your code here\n",
+     'print((raw["temperature_C"] > 200).sum())\nprint((raw["vibration_mm_s"] < 0).sum())'),
+    ("task", "**Task 3.** The 13 hot values minus 273.15, 1 decimal. Only show them, do not store. "
+             "What were they?\n\n"
+             "✓ Expected: 46.0 to 84.8: normal temperatures. Someone wrote **Kelvin**",
+     "# your code here\n",
+     'hot = raw["temperature_C"] > 200\n(raw[hot]["temperature_C"] - 273.15).round(1)'),
+
+    # ---------------------------------------------------------------- Part 2: fix it
+    ("md", "## Part 2 — fix it with `.loc`\n\n### Step 2. Change only some cells\n\n"
+           "`.loc[rows, column] = value` changes only these cells. Rows: a condition (Session 6). "
+           "`-1` means \"no reading\": the value is **unknown**, so `np.nan` (Session 8), not 0.\n\n"
+           "We want to keep `raw` as in the file, so we fix a table called `clean`:"),
+    ("code", 'clean = raw\nneg = clean["vibration_mm_s"] < 0\nclean.loc[neg, "vibration_mm_s"] = np.nan\n'
+             'print(clean["vibration_mm_s"].isna().sum())'),
+    ("task", "**Task 4.** **Predict first:** we changed `clean`. How many `-1` are in `raw` now? "
+             "Then check, and run `print(clean is raw)`.\n\n"
+             "✓ Expected: `0` and `True`. `raw` changed too!",
+     "# your code here\n", 'print((raw["vibration_mm_s"] < 0).sum())\nprint(clean is raw)'),
+    ("md", "**The trap of the day:** `clean = raw` does **not** copy the table. It is a second name for the "
+           "**same** table. Everything you do to `clean` happens to `raw`."),
+
+    # ---------------------------------------------------------------- Part 3: 🔍 two names
+    ("md", "## Part 3 — 🔍 two names, one list\n\n### Step 3. The same with a list\n\n"
+           "Session 1: a name is a label on a value. `b = a` puts a **second label** on the same list."),
+    ("code", "a = [20, 21, 22]\nb = a\nb[0] = 99\nprint(a)\nprint(b is a)"),
+    ("task", "**Task 5.** **Predict, then run:**\n\n```python\nc = a.copy()\nc[0] = 0\nprint(a)\nprint(c is a)\n```\n\n"
+             "✓ Expected: `[99, 21, 22]` and `False`. `.copy()` makes a **new** list: `a` does not change",
+     "# your code here\n", "c = a.copy()\nc[0] = 0\nprint(a)\nprint(c is a)"),
+    ("md", "**The rule:** `=` gives a second name. `.copy()` gives a new object. Tables too: "
+           "`clean = raw.copy()`."),
+
+    # ---------------------------------------------------------------- Part 4: start again
+    ("md", "## Part 4 — start again, with a copy\n\n### Step 4. Read the file again\n\n"
+           "Our `raw` is broken: the `-1` are gone. Read it again, then make a **copy**."),
+    ("code", "raw = pd.read_csv(url).drop_duplicates()\nclean = raw.copy()\nprint(clean is raw)"),
+    ("task", "**Task 6.** In `clean`, change the `-1` vibrations to `np.nan`. Then count the `-1` in `raw` and "
+             "the `NaN` in `clean`.\n\n✓ Expected: `8` in `raw` (unchanged), `8` `NaN` in `clean`",
+     "# your code here\n",
+     'neg = clean["vibration_mm_s"] < 0\nclean.loc[neg, "vibration_mm_s"] = np.nan\n'
+     'print((raw["vibration_mm_s"] < 0).sum())\nprint(clean["vibration_mm_s"].isna().sum())'),
+
+    ("md", "### Step 5. Kelvin back to °C\n\nThe right side is computed first, only for the hot rows; "
+           "then `.loc` puts the result back into the same cells."),
+    ("code", 'hot = clean["temperature_C"] > 200\nkelvin = clean.loc[hot, "temperature_C"]\n'
+             'clean.loc[hot, "temperature_C"] = kelvin - 273.15\nprint((clean["temperature_C"] > 200).sum())'),
+    ("task", "**Task 7.** The largest temperature in `clean` and in `raw`.\n\n✓ Expected: `87.5` and `357.95`",
+     "# your code here\n", 'print(clean["temperature_C"].max())\nprint(raw["temperature_C"].max())'),
+    ("task", "**Task 8.** The mean temperature in `raw` and in `clean` (1 decimal). How much did 13 wrong "
+             "values change it?\n\n✓ Expected: `67.6` and `63.0`: 4.6 °C",
+     "# your code here\n",
+     'print(raw["temperature_C"].mean().round(1))\nprint(clean["temperature_C"].mean().round(1))'),
+
+    ("md", "### Step 6. Swapped digits\n\nWhat did `HX-311` have in its other inspections?"),
+    ("code", 'raw[raw["equipment_id"] == "HX-311"]["install_year"].value_counts()'),
+    ("md", "`1985` ten times, `1895` once: two digits were swapped. `VLV-203` has the same story: "
+           "`1986` twelve times, and `1896` once, in a row where the ID is written `' vlv-203 '` (Session 10). Here we **know** the right value, so we fix it, not `NaN`."),
+    ("task", "**Task 9.** In `clean`, change `1895` to `1985` and `1896` to `1986`. Then the smallest "
+             "`install_year` in `clean` and in `raw`.\n\n✓ Expected: `1984` and `1895`",
+     "# your code here\n",
+     'clean.loc[clean["install_year"] == 1895, "install_year"] = 1985\n'
+     'clean.loc[clean["install_year"] == 1896, "install_year"] = 1986\n'
+     'print(clean["install_year"].min())\nprint(raw["install_year"].min())'),
+    ("md", "**Our cleaning log:** `temperature_C` Kelvin (13) → − 273.15; `vibration_mm_s` `-1` (8) → `NaN`; "
+           "`install_year` swapped digits (2) → 1985, 1986. `raw` + the log: anyone can repeat it."),
+
+    # ---------------------------------------------------------------- Part 5: what happened
+    ("md", "## Part 5 — what happened?\n\n"
+           "- impossible values hide at the edges: `.min()`, `.max()`\n"
+           "- find the reason first: a unit (Kelvin), an error code (`-1`), a typo (1895)\n"
+           "- `.loc[rows, column] = value` changes only these cells\n"
+           "- `clean = raw` is a **second name**, not a copy. `clean = raw.copy()`\n"
+           "- keep `raw` as in the file; fix `clean`; write the log\n\n"
+           "**Add to *My commands*:** `.loc[rows, column] = value`, `.copy()`, each with your own example."),
+
+    # ---------------------------------------------------------------- Part 6: at home
+    ("md", "## Part 6 — at home\n\n"
+           "**On our data (15 min).** Restart the session (*Runtime → Restart session*) and run the setup cell. "
+           "Without your notes: `clean = raw.copy()`, fix the three columns, and compare the mean temperature "
+           "of `raw` and `clean`.\n\n"
+           "**On your own data (15 min).** Take a table from your work. ⚠️ **Do not upload work files to Colab.** "
+           "In Excel, **first save a copy of the file** (the `.copy()` of Excel). Sort a number column both ways "
+           "and answer on paper:\n\n"
+           "1. The smallest and the largest value: are they possible?\n"
+           "2. An impossible one: what is it probably? A unit, an error code, a typo?\n"
+           "3. Can you fix it, or must it stay empty?\n\n"
+           "Bring the **answers**, not the file."),
+
+    # ---------------------------------------------------------------- Part 7: extra
+    ("md", "## Part 7 — extra (optional)"),
+    ("task", "**Extra 1.** Why `.loc`? Try it without: **predict**, then run.\n\n"
+             "```python\ntest = raw.copy()\nhot = test[\"temperature_C\"] > 200\ntest[hot][\"temperature_C\"] = 0\n"
+             "print((test[\"temperature_C\"] > 200).sum())\n```\n\n"
+             "✓ Expected: still `13`, and a warning. `test[hot]` is a temporary piece; the change goes there, "
+             "not into `test`. Use `test.loc[hot, \"temperature_C\"] = 0`",
+     "# your code here\n",
+     'test = raw.copy()\nhot = test["temperature_C"] > 200\ntest.loc[hot, "temperature_C"] = 0\n'
+     'print((test["temperature_C"] > 200).sum())'),
+    ("task", "**Extra 2.** Fill the missing `inspector` in `clean` with `\"unknown\"` (Session 8). "
+             "Then count the missing inspectors in `raw` and in `clean`.\n\n✓ Expected: `39` and `0`",
+     "# your code here\n",
+     'clean["inspector"] = clean["inspector"].fillna("unknown")\n'
+     'print(raw["inspector"].isna().sum())\nprint(clean["inspector"].isna().sum())'),
 ]))
 
 
