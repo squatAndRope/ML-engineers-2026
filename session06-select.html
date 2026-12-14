@@ -218,6 +218,9 @@
 </section>
 <section id="today" class="slide level2">
 <h2>Today</h2>
+<div class="case">
+<p>The register has no duplicates now (Session 5). Your manager: <em>show me only the inspections with high vibration.</em> Did that equipment fail more often?</p>
+</div>
 <div class="agenda">
 <ol type="1">
 <li>Choosing columns, and a column that “does not exist”</li>
@@ -225,7 +228,6 @@
 <li>Two conditions at once: the trap of the day</li>
 </ol>
 </div>
-<p>Question of the day: <strong>does high vibration come before a failure?</strong></p>
 </section>
 <section>
 <section id="columns" class="title-slide slide level1 divider center">
@@ -234,7 +236,7 @@
 </section>
 <section id="several-columns-a-list-of-names" class="slide level2">
 <h2>Several columns: a list of names</h2>
-<div id="5b714e23" class="cell" data-execution_count="2">
+<div id="bf21969c" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a>df[[<span class="st">"inspection_id"</span>, <span class="st">"vibration_mm_s"</span>]].head(<span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="2">
 <div>
@@ -289,7 +291,7 @@
 </section>
 <section id="one-bracket-or-two" class="slide level2">
 <h2>One bracket or two?</h2>
-<div id="0c98feae" class="cell" data-execution_count="3">
+<div id="64e2e789" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(df[<span class="st">"status"</span>]))</span>
 <span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(df[[<span class="st">"status"</span>]]))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -319,7 +321,7 @@
 </section>
 <section id="stores-asks" class="slide level2">
 <h2>🔍 <code>=</code> stores, <code>==</code> asks</h2>
-<div id="5d01868d" class="cell" data-execution_count="4">
+<div id="5e6c86ec" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">5</span></span>
 <span id="cb9-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">==</span> <span class="dv">5</span>)</span>
 <span id="cb9-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">==</span> <span class="dv">7</span>)</span>
@@ -350,7 +352,7 @@ True</code></pre>
 </section>
 <section id="a-condition-on-every-row-умова" class="slide level2">
 <h2>A condition on every row <span class="ua">умова</span></h2>
-<div id="38ed51b1" class="cell" data-execution_count="5">
+<div id="062d3fe5" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a aria-hidden="true" tabindex="-1"></a>high <span class="op">=</span> df[<span class="st">"vibration_mm_s"</span>] <span class="op">&gt;</span> <span class="dv">5</span></span>
 <span id="cb11-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(high.<span class="bu">sum</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -358,7 +360,7 @@ True</code></pre>
 </div>
 </div>
 <p><code>df[high]</code>, first rows and 4 columns:</p>
-<div id="c49fc2ce" class="cell" data-execution_count="6">
+<div id="be82f826" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display" data-execution_count="6">
 <div>
 <style scoped="">
@@ -434,7 +436,7 @@ True</code></pre>
 <li><code>and</code> wants <strong>one</strong> <code>True</code> or <code>False</code>. It gets a Series: a vector of 794</li>
 <li>on columns: <code>&amp;</code> (and), <code>|</code> (or), and <strong>brackets</strong> around each condition</li>
 </ul>
-<div id="0ff48774" class="cell" data-execution_count="7">
+<div id="5c02076f" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a aria-hidden="true" tabindex="-1"></a>failed <span class="op">=</span> df[<span class="st">"failed_within_30d"</span>] <span class="op">==</span> <span class="st">"yes"</span></span>
 <span id="cb15-2"><a aria-hidden="true" tabindex="-1"></a>both <span class="op">=</span> high <span class="op">&amp;</span> failed</span>
 <span id="cb15-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(both.<span class="bu">sum</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -451,7 +453,7 @@ True</code></pre>
 </section>
 <section id="does-vibration-warn" class="slide level2">
 <h2>Does vibration warn?</h2>
-<div id="9d3448bd" class="cell" data-execution_count="8">
+<div id="c6a59900" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a aria-hidden="true" tabindex="-1"></a>df[high][<span class="st">"failed_within_30d"</span>].value_counts()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="8">
 <pre><code>failed_within_30d

@@ -403,7 +403,7 @@
     "href": "session09-fix.html#today",
     "title": "Fixing values safely: copies",
     "section": "Today",
-    "text": "Today\n\n\nImpossible values: find them\nFix them with .loc\nclean = raw is not a copy: the trap of the day"
+    "text": "Today\n\nA colleague calls: 358 °C in a pump? Impossible. You must fix the register, but the auditor wants the original file untouched.\n\n\n\nImpossible values: find them\nFix them with .loc\nclean = raw is not a copy: the trap of the day"
   },
   {
     "objectID": "session09-fix.html#look-at-the-edges-межі",
@@ -515,7 +515,7 @@
     "href": "session07-numbers.html#today",
     "title": "Numbers written as text",
     "section": "Today",
-    "text": "Today\n\n\nPressure is text: a decimal comma\nComma to point, text to number\nDecimals are approximate: the trap of the day"
+    "text": "Today\n\nThe safety report needs pressure in MPa, not bar. One multiplication, five minutes of work. Or not?\n\n\n\nPressure is text: a decimal comma\nComma to point, text to number\nDecimals are approximate: the trap of the day"
   },
   {
     "objectID": "session07-numbers.html#can-we-calculate",
@@ -725,7 +725,7 @@
     "href": "session03-text.html#today",
     "title": "Text: cleaning names and categories",
     "section": "Today",
-    "text": "Today\n\n\nHow many cities? When the same value is written differently\nText methods, and the trap of the day\nPieces of text: a year from a date\n\n\nSame table as last time: 13 people."
+    "text": "Today\n\nThe same list. Management plans travel and asks: from how many cities does the team come? Everyone knows the answer: 5. The file says something else.\n\n\n\nHow many cities? When the same value is written differently\nText methods, and the trap of the day\nPieces of text: a year from a date\n\n\nSame table as last time: 13 people."
   },
   {
     "objectID": "session03-text.html#count-the-values",
@@ -2335,7 +2335,7 @@
     "href": "session02-first-table.html#today",
     "title": "A first table: people, rows and types",
     "section": "Today",
-    "text": "Today\n\n\nA table from a file\nSomething is wrong: a sum that is not a number, and how to fix it\n\n\nOur data: a small table of 13 people. Small enough to see everything at once."
+    "text": "Today\n\nYour team gets new protective suits. HR sends a list of 13 people; the supplier needs the mean height. One line in Python. Or is it?\n\n\n\nA table from a file\nSomething is wrong: a sum that is not a number, and how to fix it\n\n\nOur data: a small table of 13 people. Small enough to see everything at once."
   },
   {
     "objectID": "session02-first-table.html#python-and-pandas-a-language-and-its-vocabulary-бібліотека",
@@ -2475,7 +2475,7 @@
     "href": "session04-numpy.html#today",
     "title": "NumPy: thousands of numbers at once",
     "section": "Today",
-    "text": "Today\n\n\nOne sensor, 100 000 measurements\nA list is not an array: the trap of the day\nCalculate on the whole signal at once\n\n\nNew library: NumPy (numerical Python). pandas is built on it."
+    "text": "Today\n\nA vibration sensor on a pump recorded 10 seconds: 100 000 numbers. The maintenance team heard knocks. When exactly did they happen, and how strong were they?\n\n\n\nOne sensor, 100 000 measurements\nA list is not an array: the trap of the day\nCalculate on the whole signal at once\n\n\nNew library: NumPy (numerical Python). pandas is built on it."
   },
   {
     "objectID": "session04-numpy.html#a-vibration-sensor-on-a-pump-вібрація",
@@ -2601,7 +2601,7 @@
     "href": "session06-select.html#today",
     "title": "Choosing columns and rows",
     "section": "Today",
-    "text": "Today\n\n\nChoosing columns, and a column that “does not exist”\nChoosing rows with a condition\nTwo conditions at once: the trap of the day\n\n\nQuestion of the day: does high vibration come before a failure?"
+    "text": "Today\n\nThe register has no duplicates now (Session 5). Your manager: show me only the inspections with high vibration. Did that equipment fail more often?\n\n\n\nChoosing columns, and a column that “does not exist”\nChoosing rows with a condition\nTwo conditions at once: the trap of the day"
   },
   {
     "objectID": "session06-select.html#several-columns-a-list-of-names",
@@ -2706,7 +2706,7 @@
     "href": "session08-missing.html#today",
     "title": "Missing values",
     "section": "Today",
-    "text": "Today\n\n\nWhere are the gaps?\nNaN is not equal to itself: the trap of the day\nRemove, fill, or leave them?"
+    "text": "Today\n\nAn auditor checks your work: who did each inspection, and at what temperature? Some cells are empty. Delete those rows, fill them, or leave them?\n\n\n\nWhere are the gaps?\nNaN is not equal to itself: the trap of the day\nRemove, fill, or leave them?"
   },
   {
     "objectID": "session08-missing.html#isna-every-column-at-once-пропуски",

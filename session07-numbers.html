@@ -214,6 +214,9 @@
 </section>
 <section id="today" class="slide level2">
 <h2>Today</h2>
+<div class="case">
+<p>The safety report needs pressure in <strong>MPa</strong>, not bar. One multiplication, five minutes of work. Or not?</p>
+</div>
 <div class="agenda">
 <ol type="1">
 <li>Pressure is text: a decimal comma</li>
@@ -243,7 +246,7 @@
 </section>
 <section id="how-many" class="slide level2">
 <h2>How many?</h2>
-<div id="1d955b54" class="cell" data-execution_count="2">
+<div id="4e7681d6" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"pressure_bar "</span>].<span class="bu">str</span>.contains(<span class="st">","</span>).<span class="bu">sum</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>239</code></pre>
@@ -261,7 +264,7 @@
 </section>
 <section id="two-steps" class="slide level2">
 <h2>Two steps</h2>
-<div id="268e21ce" class="cell" data-execution_count="3">
+<div id="aea18bf8" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> df[<span class="st">"pressure_bar "</span>].<span class="bu">str</span>.replace(<span class="st">","</span>, <span class="st">"."</span>)</span>
 <span id="cb6-2"><a aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> pd.to_numeric(p)</span>
 <span id="cb6-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(p.dtype)</span>
@@ -301,7 +304,7 @@
 </section>
 <section id="zero" class="slide level2">
 <h2>Zero</h2>
-<div id="7368dc32" class="cell" data-execution_count="5">
+<div id="fdb4cd90" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a>mpa <span class="op">=</span> df[<span class="st">"pressure_bar "</span>] <span class="op">*</span> <span class="fl">0.1</span></span>
 <span id="cb9-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>((mpa <span class="op">==</span> <span class="fl">1.38</span>).<span class="bu">sum</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -309,7 +312,7 @@
 </div>
 </div>
 <div class="fragment">
-<div id="18b95797" class="cell" data-execution_count="6">
+<div id="18e65d33" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="fl">13.8</span> <span class="op">*</span> <span class="fl">0.1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>1.3800000000000001</code></pre>
@@ -322,7 +325,7 @@
 </section>
 <section id="наближення" class="slide level2">
 <h2>🔍 0.1 + 0.2 <span class="ua">наближення</span></h2>
-<div id="5cc531f6" class="cell" data-execution_count="7">
+<div id="725ea7d2" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span>)</span>
 <span id="cb13-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span> <span class="op">==</span> <span class="fl">0.3</span>)</span>
 <span id="cb13-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.isclose(<span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span>, <span class="fl">0.3</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -340,7 +343,7 @@ True</code></pre>
 </section>
 <section id="found-them" class="slide level2">
 <h2>Found them</h2>
-<div id="7f32f8f0" class="cell" data-execution_count="8">
+<div id="8b4c2784" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.isclose(mpa, <span class="fl">1.38</span>).<span class="bu">sum</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>12</code></pre>

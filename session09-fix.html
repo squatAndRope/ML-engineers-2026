@@ -201,6 +201,9 @@
 </section>
 <section id="today" class="slide level2">
 <h2>Today</h2>
+<div class="case">
+<p>A colleague calls: <em>358 °C in a pump? Impossible.</em> You must fix the register, but the auditor wants the original file <strong>untouched</strong>.</p>
+</div>
 <div class="agenda">
 <ol type="1">
 <li>Impossible values: find them</li>
@@ -217,7 +220,7 @@
 <section id="look-at-the-edges-межі" class="slide level2">
 <h2>Look at the edges <span class="ua">межі</span></h2>
 <p>Pumps, valves and heat exchangers. Which value is impossible?</p>
-<div id="e5948002" class="cell" data-execution_count="2">
+<div id="1921ff88" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(raw[<span class="st">"temperature_C"</span>].<span class="bu">max</span>())</span>
 <span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(raw[<span class="st">"vibration_mm_s"</span>].<span class="bu">min</span>())</span>
 <span id="cb1-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(raw[<span class="st">"install_year"</span>].<span class="bu">min</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -251,7 +254,7 @@
 </section>
 <section id="locrows-column-value-заміна" class="slide level2">
 <h2><code>.loc[rows, column] = value</code> <span class="ua">заміна</span></h2>
-<div id="c8141fee" class="cell" data-execution_count="3">
+<div id="60e82c2f" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>clean <span class="op">=</span> raw</span>
 <span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a>neg <span class="op">=</span> clean[<span class="st">"vibration_mm_s"</span>] <span class="op">&lt;</span> <span class="dv">0</span></span>
 <span id="cb3-3"><a aria-hidden="true" tabindex="-1"></a>clean.loc[neg, <span class="st">"vibration_mm_s"</span>] <span class="op">=</span> np.nan</span>
@@ -275,7 +278,7 @@
 </section>
 <section id="zero" class="slide level2">
 <h2>Zero</h2>
-<div id="ae548ae3" class="cell" data-execution_count="4">
+<div id="562da4c0" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>((raw[<span class="st">"vibration_mm_s"</span>] <span class="op">&lt;</span> <span class="dv">0</span>).<span class="bu">sum</span>())</span>
 <span id="cb6-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(clean <span class="kw">is</span> raw)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -293,7 +296,7 @@ True</code></pre>
 </section>
 <section id="two-names-one-list-копія" class="slide level2">
 <h2>🔍 Two names, one list <span class="ua">копія</span></h2>
-<div id="190afb8c" class="cell" data-execution_count="5">
+<div id="ff1b0889" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> [<span class="dv">20</span>, <span class="dv">21</span>, <span class="dv">22</span>]</span>
 <span id="cb8-2"><a aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> a</span>
 <span id="cb8-3"><a aria-hidden="true" tabindex="-1"></a>b[<span class="dv">0</span>] <span class="op">=</span> <span class="dv">99</span></span>
@@ -302,7 +305,7 @@ True</code></pre>
 <pre><code>[99, 21, 22] True</code></pre>
 </div>
 </div>
-<div id="bbe61568" class="cell" data-execution_count="6">
+<div id="f6224940" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> a.copy()</span>
 <span id="cb10-2"><a aria-hidden="true" tabindex="-1"></a>c[<span class="dv">0</span>] <span class="op">=</span> <span class="dv">0</span></span>
 <span id="cb10-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a, c <span class="kw">is</span> a)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -317,7 +320,7 @@ True</code></pre>
 </section>
 <section id="the-fix-.copy" class="slide level2">
 <h2>The fix: <code>.copy()</code></h2>
-<div id="04f9b77e" class="cell" data-execution_count="7">
+<div id="09112fba" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a aria-hidden="true" tabindex="-1"></a>raw <span class="op">=</span> pd.read_csv(url).drop_duplicates()</span>
 <span id="cb12-2"><a aria-hidden="true" tabindex="-1"></a>clean <span class="op">=</span> raw.copy()</span>
 <span id="cb12-3"><a aria-hidden="true" tabindex="-1"></a>neg <span class="op">=</span> clean[<span class="st">"vibration_mm_s"</span>] <span class="op">&lt;</span> <span class="dv">0</span></span>
@@ -349,7 +352,7 @@ True</code></pre>
 </section>
 <section id="kelvin-back-to-c" class="slide level2">
 <h2>Kelvin back to °C</h2>
-<div id="8be75066" class="cell" data-execution_count="8">
+<div id="eb15cbc8" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a aria-hidden="true" tabindex="-1"></a>hot <span class="op">=</span> clean[<span class="st">"temperature_C"</span>] <span class="op">&gt;</span> <span class="dv">200</span></span>
 <span id="cb14-2"><a aria-hidden="true" tabindex="-1"></a>kelvin <span class="op">=</span> clean.loc[hot, <span class="st">"temperature_C"</span>]</span>
 <span id="cb14-3"><a aria-hidden="true" tabindex="-1"></a>clean.loc[hot, <span class="st">"temperature_C"</span>] <span class="op">=</span> kelvin <span class="op">-</span> <span class="fl">273.15</span></span>
@@ -358,7 +361,7 @@ True</code></pre>
 <pre><code>87.5</code></pre>
 </div>
 </div>
-<div id="92f30b3a" class="cell" data-execution_count="9">
+<div id="80e6d9bb" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(raw[<span class="st">"temperature_C"</span>].mean().<span class="bu">round</span>(<span class="dv">1</span>))</span>
 <span id="cb16-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(clean[<span class="st">"temperature_C"</span>].mean().<span class="bu">round</span>(<span class="dv">1</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">

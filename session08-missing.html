@@ -213,6 +213,9 @@
 </section>
 <section id="today" class="slide level2">
 <h2>Today</h2>
+<div class="case">
+<p>An auditor checks your work: <em>who did each inspection, and at what temperature?</em> Some cells are empty. Delete those rows, fill them, or leave them?</p>
+</div>
 <div class="agenda">
 <ol type="1">
 <li>Where are the gaps?</li>
@@ -228,7 +231,7 @@
 </section>
 <section id="isna-every-column-at-once-пропуски" class="slide level2">
 <h2><code>.isna()</code>: every column at once <span class="ua">пропуски</span></h2>
-<div id="91cd2205" class="cell" data-execution_count="2">
+<div id="cab7f78e" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a>df.isna().<span class="bu">sum</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="2">
 <pre><code>inspection_id          0
@@ -273,7 +276,7 @@ dtype: int64</code></pre>
 </section>
 <section id="zero-rows" class="slide level2">
 <h2>Zero rows</h2>
-<div id="c35f0a1f" class="cell" data-execution_count="3">
+<div id="c4843b6c" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(df[df[<span class="st">"temperature_C"</span>] <span class="op">==</span> np.nan]))</span>
 <span id="cb4-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"temperature_C"</span>].isna().<span class="bu">sum</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -291,7 +294,7 @@ dtype: int64</code></pre>
 </section>
 <section id="unknown-unknown-невідоме" class="slide level2">
 <h2>🔍 Unknown = unknown? <span class="ua">невідоме</span></h2>
-<div id="9122ffe0" class="cell" data-execution_count="4">
+<div id="67b4ed11" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.nan</span>
 <span id="cb6-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">==</span> np.nan)</span>
 <span id="cb6-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">==</span> x)</span>
@@ -327,7 +330,7 @@ True</code></pre>
 <p><code>.dropna()</code> removes every row with <strong>any</strong> missing value. How many of 794 rows stay?</p>
 </div>
 <div class="fragment">
-<div id="f657e77c" class="cell" data-execution_count="5">
+<div id="31d187c5" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.dropna().shape)</span>
 <span id="cb8-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.dropna(subset<span class="op">=</span>[<span class="st">"temperature_C"</span>]).shape)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -343,7 +346,7 @@ True</code></pre>
 </section>
 <section id="fillna-fill-the-gaps" class="slide level2">
 <h2><code>.fillna()</code>: fill the gaps</h2>
-<div id="64878c34" class="cell" data-execution_count="6">
+<div id="fa2e9f6b" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"inspector"</span>] <span class="op">=</span> df[<span class="st">"inspector"</span>].fillna(<span class="st">"unknown"</span>)</span>
 <span id="cb10-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"inspector"</span>].value_counts().tail(<span class="dv">2</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -353,7 +356,7 @@ unknown         39
 Name: count, dtype: int64</code></pre>
 </div>
 </div>
-<div id="07bbe56f" class="cell" data-execution_count="7">
+<div id="3cc21369" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> df[<span class="st">"temperature_C"</span>]</span>
 <span id="cb12-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(t.mean().<span class="bu">round</span>(<span class="dv">1</span>))</span>
 <span id="cb12-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(t.fillna(<span class="dv">0</span>).mean().<span class="bu">round</span>(<span class="dv">1</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
