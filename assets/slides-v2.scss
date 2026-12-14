@@ -68,6 +68,15 @@ $muted: #6B7280;
 }
 .reveal .mistake code { color: #791F1F; }
 
+/* the case of the day (storytelling on the Today slide) */
+.reveal .case {
+  background: #EEF3F9; border-radius: 6px; padding: 0.5em 1em; border-left: 6px solid #2F5D9A;
+  margin-bottom: 0.6em;
+}
+.reveal .case::before {
+  content: "The case"; display: block; font-weight: 700; color: #1F3A5F; margin-bottom: 0.2em;
+}
+
 /* practice slides: time badge in the heading, Colab button in the exercise box */
 .reveal .time {
   display: inline-block; margin-left: 0.6em; padding: 0.15em 0.7em; border-radius: 6px;

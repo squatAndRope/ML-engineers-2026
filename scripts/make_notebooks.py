@@ -2949,16 +2949,19 @@ S.append(("session05-duplicates", "A first look at the register; duplicates", [
     ("md", "## Part 3 — duplicated rows\n\n### Step 5. `.duplicated()`: `True` for a repeated row\n\n"
            "`.duplicated()` compares **whole rows**. It gives `True` for a row that already appeared above. "
            "`True` counts as 1, so `.sum()` counts them (Session 4)."),
-    ("code", "df.duplicated()"),
+    ("code", "d = df.duplicated()\nd"),
     ("task", "**Task 6.** How many rows are duplicates?\n\n✓ Expected: `25`, the same as in Task 5",
-     "# your code here\n", "print(df.duplicated().sum())"),
+     "# your code here\n", "print(d.sum())"),
 
-    ("md", "### Step 6. Which copy is `True`?\n\n**Predict:** there are 25 pairs. Are both rows of a pair `True`, "
-           "or only one? Look at rows 56–59."),
-    ("code", "df.head(60).tail(4)"),
-    ("code", "df.duplicated().head(60).tail(4)"),
-    ("answer", "Rows 57 and 58 are the same inspection `I-00058`. Only the **second** copy (58) is `True`: "
-               "the first one stays. So `.drop_duplicates()` keeps one copy of each inspection."),
+    ("md", "### Step 6. Where are they?\n\n25 repeats in 819 rows. Do not search by eye: **ask pandas**. "
+           "`df[d]` keeps only the rows where `d` is `True`, as `a_ms2[big]` in Session 4."),
+    ("code", "df[d]"),
+    ("md", "The first repeat is row **58**. It repeats row 57: the same inspection `I-00058`.\n\n"
+           "**Predict:** is row 57 `True` too?\n\n"
+           "`keep=False` marks **every** copy, the first one too. Look at `d` for these rows:"),
+    ("code", "both = df.duplicated(keep=False)\nd[both].head(6)"),
+    ("answer", "Rows 57 and 58: only **58** is `True` in `d`. The first copy stays `False`. "
+               "So `.drop_duplicates()` keeps one copy of each inspection."),
 
     # ---------------------------------------------------------------- Part 4: the trap
     ("md", "## Part 4 — remove them, and the trap\n\n### Step 7. `.drop_duplicates()`\n\n"

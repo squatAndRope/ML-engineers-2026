@@ -31,13 +31,18 @@ format:
 
 ## Today
 
+::: {.case}
+A plant sends its inspection register, January to June 2026. Your manager asks: *do high vibrations warn of a failure?*
+Before you answer: can you trust the file? The plant reported **794** inspections.
+:::
+
 ::: {.agenda}
 1. A new file: the inspection register
 2. How many inspections? Counting repeats
 3. Remove the duplicates, and the trap
 :::
 
-From today until Session 14: **one file**, cleaned step by step.
+From today until Session 14: **one file**, cleaned step by step, until we can answer the manager.
 
 # The inspection register {.divider}
 
@@ -124,22 +129,43 @@ print(len(set(ids)))
 ## `.duplicated()`: is this row a repeat?
 
 ```{python}
-print(df.duplicated().sum())
-df.duplicated().head(60).tail(4)
+d = df.duplicated()
+print(d.sum())
 ```
 
 - compares **whole rows**: `True` if the same row appeared above
 - `True` counts as 1 (Session 4), so `.sum()` counts them: 25
+- 25 repeats. But **where** are they? Nobody reads 819 rows by eye
 
-## Which copy is `True`?
+## Let pandas show them
+
+```python
+df[d].head(4)
+```
 
 ```{python}
 #| echo: false
-df.head(60).tail(4)[["inspection_id", "inspection_date", "equipment_id", "status"]]
+df[d].head(4)[["inspection_id", "inspection_date", "equipment_id", "status"]]
 ```
 
-- rows 57 and 58: the same inspection `I-00058`
-- only the **second** copy is `True`. The first one stays
+- `df[d]`: only the rows where `d` is `True`, as `a_ms2[big]` in Session 4
+- all 25 at once: rows 58, 75, 149, … We ask a question; pandas shows the answer
+
+## Which copy is `True`?
+
+::: {.predict}
+Row 58 repeats row 57: the same inspection `I-00058`. Is row 57 `True` too?
+:::
+
+::: {.fragment}
+```{python}
+both = df.duplicated(keep=False)
+print(d[both].head(4))
+```
+
+- `keep=False`: mark **every** copy, the first one too
+- in `d`, only the **second** copy is `True`. The first one stays
+:::
 
 ## The trap of the day
 
@@ -196,6 +222,7 @@ One heat exchanger, four ways to write it:
 - `.info()`: types and empty values of every column, on one screen
 - `nunique()` smaller than the number of rows: something repeats
 - `.duplicated()`: `True` for a row that already appeared above; the **first** copy stays `False`
+- `df[df.duplicated()]`: pandas shows you the repeats. Do not search by eye
 - `.drop_duplicates()` gives a **new** table: `df = df.drop_duplicates()`. 819 → 794
 
 **Add to *My commands*:** `.info()`, `.duplicated()`, `.drop_duplicates()`.
