@@ -8,23 +8,6 @@ format:
     footer: "Session 4 · NumPy"
 ---
 
-## Quick recap
-
-::: {.predict}
-What does the last line print?
-
-```python
-city = " KYIV"
-city.strip()
-print(city)
-```
-:::
-
-::: {.fragment}
-- `" KYIV"`: unchanged. A method gives a **new** text; store it: `city = city.strip()`
-- on a column: `df["city"] = df["city"].str.strip().str.title()`
-:::
-
 ## What did you find in your own files?
 
 - one text column: how many different values?
