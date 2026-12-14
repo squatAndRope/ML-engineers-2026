@@ -2776,10 +2776,11 @@ S.append(("session04-numpy", "NumPy: thousands of numbers at once", [
            "One vibration sensor on a pump. `time_s`: the time in seconds. "
            "`acceleration_g`: the acceleration in **g** (1 g = 9.81 m/s²)."),
     ("task", "**Task 1.** How many rows does the table have? Use `.shape` (Session 2).\n\n"
-             "✓ Expected: `(100000, 2)`: 100 000 measurements. `.shape` has **no** brackets: it is something the "
-             "table **has** (an attribute). `.head()` has brackets: something the table **does** (a method)",
+             "✓ Expected: `(100000, 2)`: 100 000 rows (measurements) and 2 columns",
      "# your code here\n", "sig.shape"),
-    ("task", "**Task 2.** How long is the recording? Find the largest `time_s`.\n\n"
+    ("md", "`.shape` has **no** brackets: it is something the table **has** (an attribute). "
+           "`.head()` has brackets: something the table **does** (a method)."),
+    ("task", "**Task 2.** How long is the recording? Print the largest value of `time_s` (`.max()`, Session 2).\n\n"
              "✓ Expected: `9.9999`: 10 seconds, so 10 000 measurements per second",
      "# your code here\n", 'print(sig["time_s"].max())'),
 
@@ -2808,16 +2809,19 @@ S.append(("session04-numpy", "NumPy: thousands of numbers at once", [
            "`np.array(list)` turns a list into an **array** (масив). On an array, `* 9.81` multiplies "
            "**every** number."),
     ("code", "print(np.array([1, 2]) * 2)"),
-    ("task", "**Task 5.** Turn `first` into an array `a5` and convert it to m/s².\n\n"
+    ("task", "**Task 5.** Convert the 5 values to m/s² with an array.\n\n"
+             "1. Turn the list `first` into an array and store it as `a5`.\n"
+             "2. Print `a5` multiplied by 9.81.\n\n"
              "✓ Expected: `[-0.020601  1.703997 -1.237041  3.809223  2.894931]`",
      "# your code here\n", "a5 = np.array(first)\nprint(a5 * 9.81)"),
 
     ("md", "### Step 5. An array has one type\n\nAll numbers in an array have **the same type**. "
            "**Predict** each line, then run."),
     ("code", 'print(np.array([1, 2.5]))\nprint(np.array([1, "2"]))'),
-    ("task", "**Task 6.** **Predict:** what does `np.array([1.5, \"2 g\"])` give? Run it. Do you know this "
-             "problem from Session 2?\n\n"
-             "✓ Expected: `'1.5'` and `'2 g'`, both in quotes: **all** values became text, like `\"175 cm\"` made `height_cm` text",
+    ("task", "**Task 6.** **Predict, then run:** `np.array([1.5, \"2 g\"])`. Which problem from Session 2 "
+             "is this?\n\n"
+             "✓ Expected: `'1.5'` and `'2 g'`, both in quotes: **both** are text now. The same as `\"175 cm\"`, "
+             "which made the whole `height_cm` column text",
      "# your code here\n", 'np.array([1.5, "2 g"])'),
     ("md", "**The rule:** a list repeats with `*`, an array calculates. An array has one type: one text "
            "makes **all** values text."),
@@ -2826,9 +2830,11 @@ S.append(("session04-numpy", "NumPy: thousands of numbers at once", [
     ("md", "## Part 3 — 100 000 numbers at once\n\n### Step 6. A column as an array\n\n"
            "`.to_numpy()` gives the values of a column as a NumPy array. A pandas column **is** an array inside."),
     ("code", 'a = sig["acceleration_g"].to_numpy()\nt = sig["time_s"].to_numpy()\nprint(type(a))\nprint(a.size)\nprint(a)'),
-    ("task", "**Task 7.** Convert the whole signal to m/s² and store it in `a_ms2`. Then print its mean, "
-             "maximum and minimum (rounded to 2 decimals with `.round(2)`).\n\n"
-             "✓ Expected: mean `0.01`, max `33.97`, min `-33.42`. The mean is about 0: the pump shakes "
+    ("task", "**Task 7.** Convert the whole signal to m/s².\n\n"
+             "1. Multiply `a` by 9.81 and store the result as `a_ms2` (as `a5 * 9.81` in Step 4).\n"
+             "2. Print three numbers of `a_ms2`: the **mean**, the **largest** and the **smallest** value. "
+             "Round each to 2 decimals with `.round(2)`.\n\n"
+             "✓ Expected: mean `0.01`, largest `33.97`, smallest `-33.42`. The mean is about 0: the pump shakes "
              "back and forth",
      "# your code here\n",
      "a_ms2 = a * 9.81\nprint(a_ms2.mean().round(2))\nprint(a_ms2.max().round(2))\nprint(a_ms2.min().round(2))"),
@@ -2839,19 +2845,22 @@ S.append(("session04-numpy", "NumPy: thousands of numbers at once", [
     ("code", "big = a_ms2 > 15\nprint(big)\nprint(big.sum())"),
     ("md", "`a_ms2[big]` keeps only the values where `big` is `True`."),
     ("code", "a_ms2[big]"),
-    ("task", "**Task 8.** **When** did it happen? Use the same `big` on the time array `t`.\n\n"
+    ("task", "**Task 8.** **When** were the values above 15 m/s²? Use the same `big` on the time array `t`, "
+             "as `a_ms2[big]` above.\n\n"
              "✓ Expected: 48 times, all near 1.3, 3.8, 5.1, 7.6 and 9.2 s: the 5 impacts from the plot",
      "# your code here\n", "t[big]"),
-    ("task", "**Task 9.** What share of all measurements is above 15 m/s², in %? "
-             "(Hint: `big.mean()` is the share of `True`.)\n\n✓ Expected: `0.048` %",
+    ("task", "**Task 9.** What percent of all measurements is above 15 m/s²?\n\n"
+             "1. `big.mean()` gives the share of `True`, from 0 to 1.\n"
+             "2. Multiply it by 100 to get %, and round to 3 decimals.\n\n✓ Expected: `0.048` %",
      "# your code here\n", "print((big.mean() * 100).round(3))"),
 
     # ---------------------------------------------------------------- Part 4: pandas and NumPy
     ("md", "## Part 4 — pandas and NumPy\n\n### Step 8. The same numbers\n\n"
            "pandas keeps every column as a NumPy array. That is why `df[\"col\"].mean()` and `.max()` "
            "worked in Session 2."),
-    ("task", "**Task 10.** Compare `sig[\"acceleration_g\"].mean()` with `a.mean()` (3 decimals).\n\n"
-             "✓ Expected: both `0.001`",
+    ("task", "**Task 10.** Print two means, 3 decimals each: of the pandas column `sig[\"acceleration_g\"]` "
+             "and of the array `a`. Are they the same?\n\n"
+             "✓ Expected: both `0.001`: the same numbers inside",
      "# your code here\n", 'print(sig["acceleration_g"].mean().round(3))\nprint(a.mean().round(3))'),
 
     # ---------------------------------------------------------------- Part 5: what happened
@@ -2878,15 +2887,16 @@ S.append(("session04-numpy", "NumPy: thousands of numbers at once", [
 
     # ---------------------------------------------------------------- Part 7: extra
     ("md", "## Part 7 — extra (optional)"),
-    ("task", "**Extra 1.** Impacts go both ways. `np.abs(a_ms2)` makes every value positive. "
-             "How many values are **above 15 or below −15**?\n\n✓ Expected: `74`",
+    ("task", "**Extra 1.** Impacts go both ways, up and down. How many values are **above 15 or below −15**?\n\n"
+             "Hint: `np.abs(a_ms2)` makes every value positive (−20 becomes 20). Then count the values above 15.\n\n"
+             "✓ Expected: `74`",
      "# your code here\n", "print((np.abs(a_ms2) > 15).sum())"),
-    ("task", "**Extra 2.** Plot only the first 0.2 s: `sig.head(2000).plot(x=\"time_s\", y=\"acceleration_g\")`. "
-             "Count the waves: how many in 0.2 s?\n\n"
+    ("task", "**Extra 2.** Plot only the first 0.2 s (the first 2000 rows): "
+             "`sig.head(2000).plot(x=\"time_s\", y=\"acceleration_g\")`. How many waves do you see?\n\n"
              "✓ Expected: about 5: the pump turns about 25 times per second (1475 rpm)",
      "# your code here\n", 'sig.head(2000).plot(x="time_s", y="acceleration_g")'),
-    ("task", "**Extra 3.** `a.std()`: the standard deviation (стандартне відхилення), how far values usually "
-             "are from the mean. Compute it for `a_ms2` (2 decimals).\n\n✓ Expected: `6.14`",
+    ("task", "**Extra 3.** The standard deviation (стандартне відхилення) says how far the values usually are "
+             "from the mean. Print `a_ms2.std()`, 2 decimals.\n\n✓ Expected: `6.14`",
      "# your code here\n", "print(a_ms2.std().round(2))"),
 ]))
 
