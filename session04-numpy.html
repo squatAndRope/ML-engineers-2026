@@ -192,21 +192,6 @@
   <h1 class="title">NumPy: thousands of numbers at once</h1>
   <p class="subtitle">Topic 1.4 · Tue 15 Dec 2026 · 1.5 h</p>
 </section>
-<section id="quick-recap" class="slide level2">
-<h2>Quick recap</h2>
-<div class="predict">
-<p>What does the last line print?</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a>city <span class="op">=</span> <span class="st">" KYIV"</span></span>
-<span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a>city.strip()</span>
-<span id="cb1-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(city)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<div class="fragment">
-<ul>
-<li><code>" KYIV"</code>: unchanged. A method gives a <strong>new</strong> text; store it: <code>city = city.strip()</code></li>
-<li>on a column: <code>df["city"] = df["city"].str.strip().str.title()</code></li>
-</ul>
-</div>
-</section>
 <section id="what-did-you-find-in-your-own-files" class="slide level2">
 <h2>What did you find in your own files?</h2>
 <ul>
@@ -235,13 +220,13 @@
 </section>
 <section id="a-vibration-sensor-on-a-pump-вібрація" class="slide level2">
 <h2>A vibration sensor on a pump <span class="ua">вібрація</span></h2>
-<div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb2-2"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb2-3"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-4"><a aria-hidden="true" tabindex="-1"></a>sig <span class="op">=</span> pd.read_csv(url)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div id="e99962d9" class="cell" data-execution_count="2">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sig.shape)</span>
-<span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a>sig.head(<span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-3"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a aria-hidden="true" tabindex="-1"></a>sig <span class="op">=</span> pd.read_csv(url)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="d099eb2a" class="cell" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sig.shape)</span>
+<span id="cb2-2"><a aria-hidden="true" tabindex="-1"></a>sig.head(<span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>(100000, 2)</code></pre>
 </div>
@@ -298,8 +283,8 @@
 </section>
 <section id="look-at-it" class="slide level2">
 <h2>Look at it</h2>
-<div id="344b5b56" class="cell" data-fig-height="3.6" data-fig-width="10" data-execution_count="3">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-hidden="true" tabindex="-1"></a>sig.plot(x<span class="op">=</span><span class="st">"time_s"</span>, y<span class="op">=</span><span class="st">"acceleration_g"</span>)<span class="op">;</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="7b02685d" class="cell" data-fig-height="3.6" data-fig-width="10" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a>sig.plot(x<span class="op">=</span><span class="st">"time_s"</span>, y<span class="op">=</span><span class="st">"acceleration_g"</span>)<span class="op">;</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -329,14 +314,14 @@
 <section id="convert-g-to-ms²" class="slide level2">
 <h2>Convert g to m/s²</h2>
 <p>The first 5 values, typed as a Python <strong>list</strong> (Session 1):</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a>first <span class="op">=</span> [<span class="op">-</span><span class="fl">0.0021</span>, <span class="fl">0.1737</span>, <span class="op">-</span><span class="fl">0.1261</span>, <span class="fl">0.3883</span>, <span class="fl">0.2951</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-hidden="true" tabindex="-1"></a>first <span class="op">=</span> [<span class="op">-</span><span class="fl">0.0021</span>, <span class="fl">0.1737</span>, <span class="op">-</span><span class="fl">0.1261</span>, <span class="fl">0.3883</span>, <span class="fl">0.2951</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="predict">
 <p>To get m/s², multiply by 9.81. What does <code>first * 9.81</code> give?</p>
 </div>
 </section>
 <section id="an-error" class="slide level2">
 <h2>An error</h2>
-<div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-hidden="true" tabindex="-1"></a>first <span class="op">*</span> <span class="fl">9.81</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a>first <span class="op">*</span> <span class="fl">9.81</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <pre><code>TypeError: can't multiply sequence by non-int of type 'float'</code></pre>
 <ul>
 <li>Python does not know what “a list times 9.81” means</li>
@@ -345,9 +330,9 @@
 </section>
 <section id="a-list-repeats-список" class="slide level2">
 <h2>🔍 A list repeats <span class="ua">список</span></h2>
-<div id="17f857cd" class="cell" data-execution_count="4">
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([<span class="dv">1</span>, <span class="dv">2</span>] <span class="op">*</span> <span class="dv">2</span>)</span>
-<span id="cb9-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([<span class="fl">0.5</span>, <span class="fl">1.0</span>] <span class="op">*</span> <span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="2635d737" class="cell" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([<span class="dv">1</span>, <span class="dv">2</span>] <span class="op">*</span> <span class="dv">2</span>)</span>
+<span id="cb8-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([<span class="fl">0.5</span>, <span class="fl">1.0</span>] <span class="op">*</span> <span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1, 2, 1, 2]
 [0.5, 1.0, 0.5, 1.0, 0.5, 1.0]</code></pre>
@@ -363,11 +348,11 @@
 </section>
 <section id="a-numpy-array-calculates-масив" class="slide level2">
 <h2>A NumPy array calculates <span class="ua">масив</span></h2>
-<div id="c7fc7197" class="cell" data-execution_count="5">
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a aria-hidden="true" tabindex="-1"></a>first <span class="op">=</span> [<span class="op">-</span><span class="fl">0.0021</span>, <span class="fl">0.1737</span>, <span class="op">-</span><span class="fl">0.1261</span>, <span class="fl">0.3883</span>, <span class="fl">0.2951</span>]</span>
-<span id="cb11-2"><a aria-hidden="true" tabindex="-1"></a>a5 <span class="op">=</span> np.array(first)</span>
-<span id="cb11-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.array([<span class="dv">1</span>, <span class="dv">2</span>]) <span class="op">*</span> <span class="dv">2</span>)</span>
-<span id="cb11-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a5 <span class="op">*</span> <span class="fl">9.81</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="50c51ff3" class="cell" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-hidden="true" tabindex="-1"></a>first <span class="op">=</span> [<span class="op">-</span><span class="fl">0.0021</span>, <span class="fl">0.1737</span>, <span class="op">-</span><span class="fl">0.1261</span>, <span class="fl">0.3883</span>, <span class="fl">0.2951</span>]</span>
+<span id="cb10-2"><a aria-hidden="true" tabindex="-1"></a>a5 <span class="op">=</span> np.array(first)</span>
+<span id="cb10-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.array([<span class="dv">1</span>, <span class="dv">2</span>]) <span class="op">*</span> <span class="dv">2</span>)</span>
+<span id="cb10-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a5 <span class="op">*</span> <span class="fl">9.81</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[2 4]
 [-0.020601  1.703997 -1.237041  3.809223  2.894931]</code></pre>
@@ -380,9 +365,9 @@
 </section>
 <section id="an-array-has-one-type" class="slide level2">
 <h2>An array has one type</h2>
-<div id="5607d7bb" class="cell" data-execution_count="6">
-<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.array([<span class="dv">1</span>, <span class="fl">2.5</span>]))</span>
-<span id="cb13-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.array([<span class="dv">1</span>, <span class="st">"2"</span>]))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="2cb2de03" class="cell" data-execution_count="6">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.array([<span class="dv">1</span>, <span class="fl">2.5</span>]))</span>
+<span id="cb12-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.array([<span class="dv">1</span>, <span class="st">"2"</span>]))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1.  2.5]
 ['1' '2']</code></pre>
@@ -410,12 +395,12 @@
 </section>
 <section id="a-column-as-an-array" class="slide level2">
 <h2>A column as an array</h2>
-<div id="c451726e" class="cell" data-execution_count="7">
-<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> sig[<span class="st">"acceleration_g"</span>].to_numpy()</span>
-<span id="cb15-2"><a aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> sig[<span class="st">"time_s"</span>].to_numpy()</span>
-<span id="cb15-3"><a aria-hidden="true" tabindex="-1"></a>a_ms2 <span class="op">=</span> a <span class="op">*</span> <span class="fl">9.81</span></span>
-<span id="cb15-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a_ms2.mean().<span class="bu">round</span>(<span class="dv">2</span>))</span>
-<span id="cb15-5"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a_ms2.<span class="bu">max</span>().<span class="bu">round</span>(<span class="dv">2</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="e94afa70" class="cell" data-execution_count="7">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> sig[<span class="st">"acceleration_g"</span>].to_numpy()</span>
+<span id="cb14-2"><a aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> sig[<span class="st">"time_s"</span>].to_numpy()</span>
+<span id="cb14-3"><a aria-hidden="true" tabindex="-1"></a>a_ms2 <span class="op">=</span> a <span class="op">*</span> <span class="fl">9.81</span></span>
+<span id="cb14-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a_ms2.mean().<span class="bu">round</span>(<span class="dv">2</span>))</span>
+<span id="cb14-5"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a_ms2.<span class="bu">max</span>().<span class="bu">round</span>(<span class="dv">2</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>0.01
 33.97</code></pre>
@@ -433,10 +418,10 @@
 <p>What does <code>a_ms2 &gt; 15</code> give: one answer, or many?</p>
 </div>
 <div class="fragment">
-<div id="46f5082b" class="cell" data-execution_count="8">
-<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a aria-hidden="true" tabindex="-1"></a>big <span class="op">=</span> a_ms2 <span class="op">&gt;</span> <span class="dv">15</span></span>
-<span id="cb17-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(big)</span>
-<span id="cb17-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(big.<span class="bu">sum</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="39a28e4e" class="cell" data-execution_count="8">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a aria-hidden="true" tabindex="-1"></a>big <span class="op">=</span> a_ms2 <span class="op">&gt;</span> <span class="dv">15</span></span>
+<span id="cb16-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(big)</span>
+<span id="cb16-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(big.<span class="bu">sum</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[False False False ... False False False]
 48</code></pre>
@@ -449,9 +434,9 @@
 </section>
 <section id="keep-only-what-matters" class="slide level2">
 <h2>Keep only what matters</h2>
-<div id="d51c3178" class="cell" data-execution_count="9">
-<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a_ms2[big].<span class="bu">round</span>(<span class="dv">1</span>)[:<span class="dv">8</span>])</span>
-<span id="cb19-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(t[big])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="72e294b0" class="cell" data-execution_count="9">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a_ms2[big].<span class="bu">round</span>(<span class="dv">1</span>)[:<span class="dv">8</span>])</span>
+<span id="cb18-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(t[big])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[15.5 21.6 25.8 18.5 17.1 19.4 17.7 16.5]
 [1.3001 1.3002 1.3003 1.3004 1.3013 1.3014 1.3015 1.3024 1.3025 1.3035

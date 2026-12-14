@@ -602,13 +602,6 @@
     "text": "At home (~30 min)\n\nour data: restart Colab; without your notes: how many pumps had vibration above 5?\nyour own data: a table from work. Do not upload work files to Colab. In Excel (Data → Filter), answer on paper:\n\nwhich rows are suspicious in your work? Write the condition in words\nhow many rows meet it?\nwrite it as Python, with & or | and brackets\n\n\nNext session: numbers written as text: 12,5 and n/a."
   },
   {
-    "objectID": "session04-numpy.html#quick-recap",
-    "href": "session04-numpy.html#quick-recap",
-    "title": "NumPy: thousands of numbers at once",
-    "section": "Quick recap",
-    "text": "Quick recap\n\nWhat does the last line print?\ncity = \" KYIV\"\ncity.strip()\nprint(city)\n\n\n\n\" KYIV\": unchanged. A method gives a new text; store it: city = city.strip()\non a column: df[\"city\"] = df[\"city\"].str.strip().str.title()"
-  },
-  {
     "objectID": "session04-numpy.html#what-did-you-find-in-your-own-files",
     "href": "session04-numpy.html#what-did-you-find-in-your-own-files",
     "title": "NumPy: thousands of numbers at once",
