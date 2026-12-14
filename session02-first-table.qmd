@@ -39,6 +39,11 @@ while you work in Colab.
 
 ## Today
 
+::: {.case}
+Your team gets new protective suits. HR sends a list of 13 people; the supplier needs the **mean height**.
+One line in Python. Or is it?
+:::
+
 ::: {.agenda}
 1. A table from a file
 2. Something is wrong: a sum that is not a number, and how to fix it

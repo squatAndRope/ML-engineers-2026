@@ -35,6 +35,11 @@ df[high and failed]
 
 ## Today
 
+::: {.case}
+The safety report needs pressure in **MPa**, not bar. One multiplication, five minutes of work.
+Or not?
+:::
+
 ::: {.agenda}
 1. Pressure is text: a decimal comma
 2. Comma to point, text to number

@@ -36,13 +36,16 @@ df.shape
 
 ## Today
 
+::: {.case}
+The register has no duplicates now (Session 5). Your manager: *show me only the inspections with high vibration.*
+Did that equipment fail more often?
+:::
+
 ::: {.agenda}
 1. Choosing columns, and a column that "does not exist"
 2. Choosing rows with a condition
 3. Two conditions at once: the trap of the day
 :::
-
-Question of the day: **does high vibration come before a failure?**
 
 # Columns {.divider}
 

@@ -20,6 +20,11 @@ format:
 
 ## Today
 
+::: {.case}
+A colleague calls: *358 °C in a pump? Impossible.* You must fix the register,
+but the auditor wants the original file **untouched**.
+:::
+
 ::: {.agenda}
 1. Impossible values: find them
 2. Fix them with `.loc`

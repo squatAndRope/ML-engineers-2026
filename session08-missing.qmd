@@ -31,6 +31,11 @@ format:
 
 ## Today
 
+::: {.case}
+An auditor checks your work: *who did each inspection, and at what temperature?* Some cells are empty.
+Delete those rows, fill them, or leave them?
+:::
+
 ::: {.agenda}
 1. Where are the gaps?
 2. `NaN` is not equal to itself: the trap of the day

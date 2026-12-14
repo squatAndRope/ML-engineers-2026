@@ -19,6 +19,11 @@ format:
 
 ## Today
 
+::: {.case}
+The same list. Management plans travel and asks: *from how many cities does the team come?*
+Everyone knows the answer: 5. The file says something else.
+:::
+
 ::: {.agenda}
 1. How many cities? When the same value is written differently
 2. Text methods, and the trap of the day
