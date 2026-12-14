@@ -147,7 +147,7 @@ print(np.array([1, "2"]))
 - one text, and **all** values became text: `'1'`, `'2'`
 
 ::: {.tip}
-You know this from Session 2: one `"175 cm"` made the column `height_cm` text (`object`). A pandas column is a NumPy array inside: one type for the whole column.
+You know this from Session 2: one `"175 cm"` made the column `height_cm` text (`object`). A pandas column, like an array, has one type for the whole column.
 :::
 
 ## Your turn [20 min]{.time}
@@ -212,7 +212,7 @@ print(t[big])
 
 - a **list** repeats with `*`; a NumPy **array** calculates on every number
 - an array has **one type**: one text makes all values text (like `object` in pandas)
-- `.to_numpy()`: a column as an array. A pandas column **is** an array inside
+- `.to_numpy()`: a column as an array. A **number** column **is** a NumPy array inside
 - `a > 15`: `True` / `False` for every value. `.sum()` counts them, `a[a > 15]` keeps them
 - the same condition works on another array of the same length: `t[a > 15]`
 

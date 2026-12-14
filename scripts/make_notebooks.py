@@ -2828,7 +2828,7 @@ S.append(("session04-numpy", "NumPy: thousands of numbers at once", [
 
     # ---------------------------------------------------------------- Part 3: the whole signal
     ("md", "## Part 3 — 100 000 numbers at once\n\n### Step 6. A column as an array\n\n"
-           "`.to_numpy()` gives the values of a column as a NumPy array. A pandas column **is** an array inside."),
+           "`.to_numpy()` gives the values of a column as a NumPy array. A pandas **number** column **is** a NumPy array inside."),
     ("code", 'a = sig["acceleration_g"].to_numpy()\nt = sig["time_s"].to_numpy()\nprint(type(a))\nprint(a.size)\nprint(a)'),
     ("task", "**Task 7.** Convert the whole signal to m/s².\n\n"
              "1. Multiply `a` by 9.81 and store the result as `a_ms2` (as `a5 * 9.81` in Step 4).\n"
@@ -2856,8 +2856,8 @@ S.append(("session04-numpy", "NumPy: thousands of numbers at once", [
 
     # ---------------------------------------------------------------- Part 4: pandas and NumPy
     ("md", "## Part 4 — pandas and NumPy\n\n### Step 8. The same numbers\n\n"
-           "pandas keeps every column as a NumPy array. That is why `df[\"col\"].mean()` and `.max()` "
-           "worked in Session 2."),
+           "pandas keeps every **number** column as a NumPy array. That is why `df[\"col\"].mean()` and `.max()` "
+           "worked in Session 2. A text column is different: NumPy cannot calculate with text."),
     ("task", "**Task 10.** Print two means, 3 decimals each: of the pandas column `sig[\"acceleration_g\"]` "
              "and of the array `a`. Are they the same?\n\n"
              "✓ Expected: both `0.001`: the same numbers inside",
@@ -2867,7 +2867,7 @@ S.append(("session04-numpy", "NumPy: thousands of numbers at once", [
     ("md", "## Part 5 — what happened?\n\n"
            "- a **list** repeats with `*` and cannot do `* 9.81`; a NumPy **array** calculates on every number\n"
            "- an array has **one type**: one text makes all values text (like `object` in pandas)\n"
-           "- `.to_numpy()`: a column as an array; a pandas column is an array inside\n"
+           "- `.to_numpy()`: a column as an array; a pandas **number** column is a NumPy array inside\n"
            "- `a > 15`: `True` / `False` for every value; `.sum()` counts, `a[a > 15]` keeps them\n"
            "- the same condition works on another array of the same length: `t[a > 15]`\n\n"
            "**Add to *My commands*:** `np.array()`, `.to_numpy()`, `a[a > limit]`, each with your own example."),
