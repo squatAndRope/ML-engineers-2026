@@ -613,7 +613,7 @@
     "href": "session05-duplicates.html#today",
     "title": "A first look at the register; duplicates",
     "section": "Today",
-    "text": "Today\n\n\nA new file: the inspection register\nHow many inspections? Counting repeats\nRemove the duplicates, and the trap\n\n\nFrom today until Session 14: one file, cleaned step by step."
+    "text": "Today\n\nA plant sends its inspection register, January to June 2026. Your manager asks: do high vibrations warn of a failure? Before you answer: can you trust the file? The plant reported 794 inspections.\n\n\n\nA new file: the inspection register\nHow many inspections? Counting repeats\nRemove the duplicates, and the trap\n\n\nFrom today until Session 14: one file, cleaned step by step, until we can answer the manager."
   },
   {
     "objectID": "session05-duplicates.html#a-fictional-power-plant-реєстр",
@@ -641,7 +641,7 @@
     "href": "session05-duplicates.html#each-value-once-set-множина",
     "title": "A first look at the register; duplicates",
     "section": "🔍 Each value once: set множина",
-    "text": "🔍 Each value once: set множина\n\nids = [\"I-1\", \"I-2\", \"I-2\", \"I-3\", \"I-3\", \"I-3\"]\nprint(len(ids))\nprint(set(ids))\nprint(len(set(ids)))\n\n6\n{'I-1', 'I-3', 'I-2'}\n3\n\n\n\na set keeps every value only once (in any order)\n6 − 3 = 3 repeats. On the register: 819 − 794 = 25"
+    "text": "🔍 Each value once: set множина\n\nids = [\"I-1\", \"I-2\", \"I-2\", \"I-3\", \"I-3\", \"I-3\"]\nprint(len(ids))\nprint(set(ids))\nprint(len(set(ids)))\n\n6\n{'I-3', 'I-1', 'I-2'}\n3\n\n\n\na set keeps every value only once (in any order)\n6 − 3 = 3 repeats. On the register: 819 − 794 = 25"
   },
   {
     "objectID": "session05-duplicates.html#your-turn-15-min",
@@ -655,14 +655,21 @@
     "href": "session05-duplicates.html#duplicated-is-this-row-a-repeat",
     "title": "A first look at the register; duplicates",
     "section": ".duplicated(): is this row a repeat?",
-    "text": ".duplicated(): is this row a repeat?\n\nprint(df.duplicated().sum())\ndf.duplicated().head(60).tail(4)\n\n25\n\n\n56    False\n57    False\n58     True\n59    False\ndtype: bool\n\n\n\ncompares whole rows: True if the same row appeared above\nTrue counts as 1 (Session 4), so .sum() counts them: 25"
+    "text": ".duplicated(): is this row a repeat?\n\nd = df.duplicated()\nprint(d.sum())\n\n25\n\n\n\ncompares whole rows: True if the same row appeared above\nTrue counts as 1 (Session 4), so .sum() counts them: 25\n25 repeats. But where are they? Nobody reads 819 rows by eye"
+  },
+  {
+    "objectID": "session05-duplicates.html#let-pandas-show-them",
+    "href": "session05-duplicates.html#let-pandas-show-them",
+    "title": "A first look at the register; duplicates",
+    "section": "Let pandas show them",
+    "text": "Let pandas show them\ndf[d].head(4)\n\n\n\n\n\n\n\n\n\ninspection_id\ninspection_date\nequipment_id\nstatus\n\n\n\n\n58\nI-00058\n13.01.2026\nPMP-017\nOK\n\n\n75\nI-00074\n2026-01-18\nPMP-015\nOK\n\n\n149\nI-00147\n2026-02-04\nHX-306\nOK\n\n\n172\nI-00169\n08.02.2026\nHX-311\nOk\n\n\n\n\n\n\n\n\ndf[d]: only the rows where d is True, as a_ms2[big] in Session 4\nall 25 at once: rows 58, 75, 149, … We ask a question; pandas shows the answer"
   },
   {
     "objectID": "session05-duplicates.html#which-copy-is-true",
     "href": "session05-duplicates.html#which-copy-is-true",
     "title": "A first look at the register; duplicates",
     "section": "Which copy is True?",
-    "text": "Which copy is True?\n\n\n\n\n\n\n\n\n\ninspection_id\ninspection_date\nequipment_id\nstatus\n\n\n\n\n56\nI-00057\n2026-01-13\nHX-305\nOK\n\n\n57\nI-00058\n13.01.2026\nPMP-017\nOK\n\n\n58\nI-00058\n13.01.2026\nPMP-017\nOK\n\n\n59\nI-00059\n2026-01-13\nVLV-220\nOK\n\n\n\n\n\n\n\n\nrows 57 and 58: the same inspection I-00058\nonly the second copy is True. The first one stays"
+    "text": "Which copy is True?\n\nRow 58 repeats row 57: the same inspection I-00058. Is row 57 True too?\n\n\n\nboth = df.duplicated(keep=False)\nprint(d[both].head(4))\n\n57    False\n58     True\n74    False\n75     True\ndtype: bool\n\n\n\nkeep=False: mark every copy, the first one too\nin d, only the second copy is True. The first one stays"
   },
   {
     "objectID": "session05-duplicates.html#the-trap-of-the-day",
@@ -697,7 +704,7 @@
     "href": "session05-duplicates.html#what-happened",
     "title": "A first look at the register; duplicates",
     "section": "What happened?",
-    "text": "What happened?\n\n.info(): types and empty values of every column, on one screen\nnunique() smaller than the number of rows: something repeats\n.duplicated(): True for a row that already appeared above; the first copy stays False\n.drop_duplicates() gives a new table: df = df.drop_duplicates(). 819 → 794\n\nAdd to My commands: .info(), .duplicated(), .drop_duplicates()."
+    "text": "What happened?\n\n.info(): types and empty values of every column, on one screen\nnunique() smaller than the number of rows: something repeats\n.duplicated(): True for a row that already appeared above; the first copy stays False\ndf[df.duplicated()]: pandas shows you the repeats. Do not search by eye\n.drop_duplicates() gives a new table: df = df.drop_duplicates(). 819 → 794\n\nAdd to My commands: .info(), .duplicated(), .drop_duplicates()."
   },
   {
     "objectID": "session05-duplicates.html#at-home-30-min",
