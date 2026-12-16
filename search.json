@@ -3210,7 +3210,7 @@
     "href": "session05-duplicates.html#what-is-duplicated",
     "title": "The register in Excel: sheets and duplicates",
     "section": "What is duplicated?",
-    "text": "What is duplicated?\n\ncounts = df[\"inspection_id\"].value_counts()\nprint(counts.head(3))\nprint((counts &gt; 1).sum())\n\ninspection_id\nI-00058    2\nI-00074    2\nI-00147    2\nName: count, dtype: int64\n25\n\n\n\n.value_counts() (Session 3): how often each number appears\nthe most frequent first: 2 times. Which numbers come first can differ\n25 numbers appear twice, none three times"
+    "text": "What is duplicated?\n\ncounts = df[\"inspection_id\"].value_counts()\nprint(counts.max())\nprint((counts &gt; 1).sum())\n\n2\n25\n\n\n\n.value_counts() (Session 3): how often each number appears\n.max() is 2: every repeat is a pair. None appears three times\n25 numbers appear twice: 25 pairs"
   },
   {
     "objectID": "session05-duplicates.html#both-copies-side-by-side-сортувати",
@@ -3225,5 +3225,26 @@
     "title": "The register in Excel: sheets and duplicates",
     "section": "What do we do with them?",
     "text": "What do we do with them?\n\n\n\n\n\n\n\nWhat you see\nWhat you do\n\n\n\n\ncopies the same in every column\nremove: .drop_duplicates() keeps the first\n\n\nthe same number, other values\ndo not delete: ask the plant which one is right\n\n\nafter any change\nwrite it down: 25 identical copies removed\n\n\n\n\nIn our file: only the first case. The auditor will ask what you removed and why."
+  },
+  {
+    "objectID": "session05-duplicates.html#a-copy-or-two-inspections",
+    "href": "session05-duplicates.html#a-copy-or-two-inspections",
+    "title": "The register in Excel: sheets and duplicates",
+    "section": "A copy, or two inspections?",
+    "text": "A copy, or two inspections?\n25 numbers appear twice. What is behind each pair?\n\na copy: the same inspection, exported twice → remove it\ntwo inspections, one number by mistake → do not delete, ask the plant\n\n\nThe number alone cannot tell. What should we compare?"
+  },
+  {
+    "objectID": "session05-duplicates.html#duplicated-the-same-in-every-column",
+    "href": "session05-duplicates.html#duplicated-the-same-in-every-column",
+    "title": "The register in Excel: sheets and duplicates",
+    "section": ".duplicated(): the same in every column?",
+    "text": ".duplicated(): the same in every column?\n\nis_duplicate = df.duplicated()\nprint(is_duplicate.sum())\n\n25\n\n\n\ncompares whole rows: True if a row above is the same in every column\n25: the same as the 25 pairs. Every pair is a real copy\nis_duplicate, not d: name it so you can read it"
+  },
+  {
+    "objectID": "session05-duplicates.html#which-inspections-are-they",
+    "href": "session05-duplicates.html#which-inspections-are-they",
+    "title": "The register in Excel: sheets and duplicates",
+    "section": "Which inspections are they?",
+    "text": "Which inspections are they?\ndf[is_duplicate].head(4)\n\n\n\n\n\n\n\n\n\ninspection_id\ninspection_date\nequipment_id\nstatus\n\n\n\n\n58\nI-00058\n13.01.2026\nPMP-017\nOK\n\n\n75\nI-00074\n2026-01-18\nPMP-015\nOK\n\n\n152\nI-00147\n2026-02-04\nHX-306\nOK\n\n\n175\nI-00169\n08.02.2026\nHX-311\nOk\n\n\n\n\n\n\n\n\ndf[is_duplicate]: only the rows where is_duplicate is True, as a_ms2[is_impact] in Session 4\n25 copies in 819 rows: nobody finds them by eye. We ask; pandas shows them"
   }
 ]
