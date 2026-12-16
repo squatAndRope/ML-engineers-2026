@@ -2972,14 +2972,33 @@ S.append(("session05-duplicates", "The register in Excel: sheets and duplicates"
      "# your code here\n", 'print(df["inspection_id"].nunique())'),
 
     # ---------------------------------------------------------------- Part 5: duplicates
-    ("md", "## Part 5 — duplicates\n\n### Step 6. `.duplicated()`: `True` for a repeated row\n\n"
+    ("md", "## Part 5 — duplicates\n\n### Step 6. 🔍 What is a duplicate?\n\n"
+           "Three rows written as lists. `==` on two lists compares them value by value."),
+    ("code", 'row_57 = ["I-00058", "13.01.2026", "PMP-017", 2.9]\n'
+             'row_58 = ["I-00058", "13.01.2026", "PMP-017", 2.9]\n'
+             'row_x  = ["I-00058", "13.01.2026", " PMP-017", 2.9]'),
+    ("task", "**Task 7.** **Predict first**, then check: `row_57 == row_58`? And `row_57 == row_x`?\n\n"
+             "✓ Expected: `True`, then `False`. `==` compares **every** value, character by character: "
+             "one space makes a different row. Pandas compares rows the same way",
+     "# your code here\n", "print(row_57 == row_58)\nprint(row_57 == row_x)"),
+
+    ("md", "### Step 7. What is duplicated?\n\n"
+           "`.value_counts()` (Session 3) counts how often each value appears. The most frequent come first."),
+    ("task", "**Task 8.** Count how often each `inspection_id` appears. Show the first 3.\n\n"
+             "✓ Expected: three numbers, each `2` times. Which three come first can differ: they all appear twice",
+     "# your code here\n", 'counts = df["inspection_id"].value_counts()\ncounts.head(3)'),
+    ("task", "**Task 9.** How many numbers appear more than once? (`counts > 1`, then `.sum()`, Session 4)\n\n"
+             "✓ Expected: `25`",
+     "# your code here\n", "print((counts > 1).sum())"),
+
+    ("md", "### Step 8. `.duplicated()`: `True` for a repeated row\n\n"
            "`.duplicated()` compares **whole rows**. It gives `True` for a row that already appeared above. "
            "`True` counts as 1, so `.sum()` counts them (Session 4)."),
     ("code", "is_duplicate = df.duplicated()\nis_duplicate"),
-    ("task", "**Task 7.** How many rows are duplicates?\n\n✓ Expected: `25`: 819 − 794",
+    ("task", "**Task 10.** How many rows are duplicates?\n\n✓ Expected: `25`: 819 − 794",
      "# your code here\n", "print(is_duplicate.sum())"),
 
-    ("md", "### Step 7. Where are they?\n\n25 repeats in 819 rows. Do not search by eye: **ask pandas**. "
+    ("md", "### Step 9. Where are they?\n\n25 repeats in 819 rows. Do not search by eye: **ask pandas**. "
            "`df[is_duplicate]` keeps only the rows where `is_duplicate` is `True`, as `a_ms2[is_impact]` "
            "in Session 4. A good name reads like a sentence: \"the rows that are duplicates\"."),
     ("code", "df[is_duplicate]"),
@@ -2990,9 +3009,24 @@ S.append(("session05-duplicates", "The register in Excel: sheets and duplicates"
     ("answer", "Rows 57 and 58: only **58** is `True` in `is_duplicate`. The first copy stays `False`. "
                "So `.drop_duplicates()` keeps one copy of each inspection."),
 
-    ("md", "### Step 8. Remove them\n\n**Predict:** after the first line, what does `df.shape` show?"),
+    ("md", "### Step 10. Both copies, side by side\n\n"
+           "`df[all_copies]` has all 50 rows of the pairs. `.sort_values(\"inspection_id\")` sorts them by number, "
+           "so the two copies stand together."),
+    ("task", "**Task 11.** Store `df[all_copies].sort_values(\"inspection_id\")` as `pairs` and show the first 6 rows. "
+             "Compare each pair column by column.\n\n"
+             "✓ Expected: 3 pairs (`I-00058`, `I-00074`, `I-00147`). In each pair **every** column is the same: "
+             "a real copy, not two inspections",
+     "# your code here\n", 'pairs = df[all_copies].sort_values("inspection_id")\npairs.head(6)'),
+    ("md", "### What do we do with them?\n\n"
+           "| What you see | What you do |\n|---|---|\n"
+           "| copies the same in **every** column | remove: `.drop_duplicates()` keeps the first |\n"
+           "| the same number, **other** values | do **not** delete: ask the plant which one is right |\n"
+           "| after any change | write it down: *25 identical copies removed* |\n\n"
+           "In our file: only the first case."),
+
+    ("md", "### Step 11. Remove them\n\n**Predict:** after the first line, what does `df.shape` show?"),
     ("code", "df.drop_duplicates()\ndf.shape"),
-    ("task", "**Task 8.** Still 819: the same trap as in Session 3. A method gives a **new** table; `df` did "
+    ("task", "**Task 12.** Still 819: the same trap as in Session 3. A method gives a **new** table; `df` did "
              "not change. Store the result and check the shape.\n\n✓ Expected: `(794, 12)`: the plant's number",
      "# your code here\n", "df = df.drop_duplicates()\ndf.shape"),
 
@@ -3003,8 +3037,10 @@ S.append(("session05-duplicates", "The register in Excel: sheets and duplicates"
            "silently\n"
            "- `+` glues lists; `pd.concat([...], ignore_index=True)` glues tables. Gluing does not check for repeats\n"
            "- `sheet_name=None` + `pd.concat`: all sheets in one table\n"
-           "- `.duplicated()` counts repeats; `df[df.duplicated()]` shows them; `df = df.drop_duplicates()` removes them\n\n"
-           "**Add to *My commands*:** `pd.read_excel`, `pd.concat`, `.duplicated()`, `.drop_duplicates()`, "
+           "- a duplicate: the same in **every** column, character by character. One space makes a different row\n"
+           "- `.value_counts()` shows what repeats; `.duplicated()` counts; `df[df.duplicated()]` shows; "
+           "`.sort_values()` puts the copies together; `df = df.drop_duplicates()` removes them\n\n"
+           "**Add to *My commands*:** `pd.read_excel`, `pd.concat`, `.duplicated()`, `.sort_values()`, `.drop_duplicates()`, "
            "each with your own example."),
 
     # ---------------------------------------------------------------- Part 7: at home
@@ -3030,7 +3066,17 @@ S.append(("session05-duplicates", "The register in Excel: sheets and duplicates"
              "✓ Expected: `168`, then `60`. The same ID is written in different ways: Session 10",
      "# your code here\n",
      'print(df["equipment_id"].nunique())\nprint(df["equipment_id"].str.strip().str.upper().nunique())'),
-    ("task", "**Extra 3.** `.info()` shows every column on one screen: its type and how many values are "
+    ("task", "**Extra 3.** Which columns make two rows \"the same\"? `subset=` compares only the columns you name. "
+             "Load the file again as `raw` (all sheets, `pd.concat`) and count:\n\n"
+             "1. `raw.duplicated(subset=\"inspection_id\")`: the same number\n"
+             "2. `raw.duplicated(subset=[\"equipment_id\", \"inspection_date\"])`: the same equipment on the same day\n\n"
+             "✓ Expected: `25` and `25`. Here the same rows. After cleaning `equipment_id` (Session 10) the second "
+             "number grows: hidden duplicates",
+     "# your code here\n",
+     'raw = pd.concat(pd.read_excel(url, sheet_name=None), ignore_index=True)\n'
+     'print(raw.duplicated(subset="inspection_id").sum())\n'
+     'print(raw.duplicated(subset=["equipment_id", "inspection_date"]).sum())'),
+    ("task", "**Extra 4.** `.info()` shows every column on one screen: its type and how many values are "
              "**not empty**. Which columns have empty values?\n\n"
              "✓ Expected: `inspector`, `temperature_C`, `comment`",
      "# your code here\n", "df.info()"),

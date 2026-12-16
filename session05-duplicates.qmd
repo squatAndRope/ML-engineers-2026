@@ -26,7 +26,7 @@ format:
 - which **limit** matters, and how many values were above it?
 
 ::: {.muted}
-5 minutes. We talk about the problems, not about the data.
+2 minutes. We talk about the problems, not about the data.
 :::
 
 ## Today
@@ -156,6 +156,42 @@ print(df["inspection_id"].nunique())
 - 25 fewer: some inspections are in the table **twice**. The plant reported 794
 :::
 
+## 🔍 What is a duplicate?
+
+Three rows as lists:
+
+```{python}
+row_57 = ["I-00058", "13.01.2026", "PMP-017", 2.9]
+row_58 = ["I-00058", "13.01.2026", "PMP-017", 2.9]
+row_x  = ["I-00058", "13.01.2026", " PMP-017", 2.9]
+```
+
+::: {.predict}
+`row_57 == row_58`? And `row_57 == row_x`?
+:::
+
+::: {.fragment}
+```{python}
+print(row_57 == row_58)
+print(row_57 == row_x)
+```
+
+- `==` compares **every** value, character by character
+- one space: a **different** row. Remember it: Session 10
+:::
+
+## What is duplicated?
+
+```{python}
+counts = df["inspection_id"].value_counts()
+print(counts.head(3))
+print((counts > 1).sum())
+```
+
+- `.value_counts()` (Session 3): how often each number appears
+- the most frequent first: `2` times. Which numbers come first can differ
+- 25 numbers appear **twice**, none three times
+
 ## `.duplicated()`: is this row a repeat?
 
 ```{python}
@@ -197,6 +233,34 @@ print(is_duplicate[all_copies].head(4))
 - in `is_duplicate`, only the **second** copy is `True`. The first one stays
 :::
 
+## Both copies, side by side [сортувати]{.ua}
+
+```python
+pairs = df[all_copies].sort_values("inspection_id")
+pairs.head(6)
+```
+
+```{python}
+#| echo: false
+pairs = df[all_copies].sort_values("inspection_id")
+pairs.head(6)[cols + ["vibration_mm_s"]]
+```
+
+- `.sort_values("inspection_id")`: sorted by number, so the copies stand together
+- compare each pair: **every** column is the same. A real copy, not two inspections
+
+## What do we do with them?
+
+| What you see | What you do |
+|---|---|
+| copies the same in **every** column | remove: `.drop_duplicates()` keeps the first |
+| the same number, **other** values | do **not** delete: ask the plant which one is right |
+| after any change | write it down: *25 identical copies removed* |
+
+::: {.muted}
+In our file: only the first case. The auditor will ask what you removed and why.
+:::
+
 ## Remove them
 
 ```{python}
@@ -212,7 +276,7 @@ print(df.shape)
 ::: {.exercise}
 [Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session05-duplicates.ipynb){.colab-btn target="_blank"}
 
-**Part 5 — duplicates** (steps 6–8). Finished early? **Part 8 — extra**.
+**Part 5 — duplicates** (steps 6–11). Finished early? **Part 8 — extra**.
 :::
 
 ## What is still hidden?
@@ -235,10 +299,11 @@ One heat exchanger, four ways to write it:
 - `pd.ExcelFile(url).sheet_names`: which sheets are in the file
 - `pd.read_excel(url, sheet_name=...)`: one sheet. **Without** `sheet_name`: only the first one
 - `sheet_name=None` + `pd.concat(..., ignore_index=True)`: all sheets in one table
-- `.duplicated()`, `df[df.duplicated()]`: count the repeats, and let pandas show them
+- a duplicate: the same in **every** column, character by character. One space makes it different
+- `.duplicated()` counts, `df[df.duplicated()]` shows, `.sort_values()` puts the copies together
 - `df = df.drop_duplicates()`: 819 → 794
 
-**Add to *My commands*:** `pd.read_excel`, `pd.concat`, `.duplicated()`, `.drop_duplicates()`.
+**Add to *My commands*:** `pd.read_excel`, `pd.concat`, `.duplicated()`, `.sort_values()`, `.drop_duplicates()`.
 
 ## At home (~30 min)
 
