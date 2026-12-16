@@ -2993,7 +2993,8 @@ S.append(("session05-duplicates", "The register in Excel: sheets and duplicates"
     ("task", "**Task 9.** So: how many pairs? How many numbers appear more than once?\n\n"
              "1. `counts > 1`: `True` for every number that repeats\n"
              "2. put it in brackets and add `.sum()`: `True` counts as 1 (Session 4)\n\n"
-             "✓ Expected: `25`",
+             "✓ Expected: `25`. 25 pairs = **50 rows**. In each pair one row is extra: **25 rows** to remove, "
+             "819 − 25 = 794",
      "# your code here\n", "print((counts > 1).sum())"),
 
     ("md", "### Step 8. A copy, or two inspections with one number?\n\n"

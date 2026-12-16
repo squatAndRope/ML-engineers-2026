@@ -179,7 +179,8 @@ print((counts > 1).sum())
 
 - `.value_counts()` (Session 3): how often each number appears
 - `.max()` is 2: every repeat is a **pair**. None appears three times
-- 25 numbers appear **twice**: 25 pairs
+- 25 numbers appear twice: **25 pairs = 50 rows**
+- in each pair one row is extra: **25 rows** to remove. 819 − 25 = 794
 
 ## A copy, or two inspections?
 
