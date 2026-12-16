@@ -173,26 +173,37 @@ print(row_57 == row_x)
 
 ```{python}
 counts = df["inspection_id"].value_counts()
-print(counts.head(3))
+print(counts.max())
 print((counts > 1).sum())
 ```
 
 - `.value_counts()` (Session 3): how often each number appears
-- the most frequent first: `2` times. Which numbers come first can differ
-- 25 numbers appear **twice**, none three times
+- `.max()` is 2: every repeat is a **pair**. None appears three times
+- 25 numbers appear **twice**: 25 pairs
 
-## `.duplicated()`: is this row a repeat?
+## A copy, or two inspections?
+
+25 numbers appear twice. What is behind each pair?
+
+- a **copy**: the same inspection, exported twice → remove it
+- **two inspections**, one number by mistake → do **not** delete, ask the plant
+
+::: {.predict}
+The number alone cannot tell. What should we compare?
+:::
+
+## `.duplicated()`: the same in every column?
 
 ```{python}
 is_duplicate = df.duplicated()
 print(is_duplicate.sum())
 ```
 
-- compares **whole rows**: `True` if the same row appeared above
-- `True` counts as 1 (Session 4), so `.sum()` counts them: 25
+- compares **whole rows**: `True` if a row above is the same in **every** column
+- 25: the same as the 25 pairs. Every pair is a real **copy**
 - `is_duplicate`, not `d`: name it so you can read it
 
-## Let pandas show them
+## Which inspections are they?
 
 ```python
 df[is_duplicate].head(4)
@@ -204,7 +215,7 @@ df[is_duplicate].head(4)[cols]
 ```
 
 - `df[is_duplicate]`: only the rows where `is_duplicate` is `True`, as `a_ms2[is_impact]` in Session 4
-- 25 repeats in 819 rows: nobody finds them by eye. We ask; pandas shows them
+- 25 copies in 819 rows: nobody finds them by eye. We ask; pandas shows them
 
 ## Which copy is `True`?
 

@@ -2986,23 +2986,30 @@ S.append(("session05-duplicates", "The register in Excel: sheets and duplicates"
            "`.value_counts()` (Session 3) counts how often each value appears. The most frequent come first. "
            "We store the result as `counts`: for every `inspection_id`, how many times it appears."),
     ("code", 'counts = df["inspection_id"].value_counts()\ncounts'),
-    ("task", "**Task 8.** Show only the first 3 rows of `counts`.\n\n"
-             "✓ Expected: three numbers, each `2` times. Which three come first can differ: they all appear twice",
-     "# your code here\n", "counts.head(3)"),
-    ("task", "**Task 9.** How many numbers appear more than once?\n\n"
+    ("task", "**Task 8.** Look at `counts` above: at the top, numbers that appear **2** times; at the bottom, "
+             "**1** time.\n\n**Predict:** does any inspection appear **3** times or more? Check with `counts.max()`.\n\n"
+             "✓ Expected: `2`. Every repeat is a **pair**: one number, written twice. None appears three times",
+     "# your code here\n", "print(counts.max())"),
+    ("task", "**Task 9.** So: how many pairs? How many numbers appear more than once?\n\n"
              "1. `counts > 1`: `True` for every number that repeats\n"
              "2. put it in brackets and add `.sum()`: `True` counts as 1 (Session 4)\n\n"
              "✓ Expected: `25`",
      "# your code here\n", "print((counts > 1).sum())"),
 
-    ("md", "### Step 8. `.duplicated()`: `True` for a repeated row\n\n"
-           "`.duplicated()` compares **whole rows**. It gives `True` for a row that already appeared above. "
-           "`True` counts as 1, so `.sum()` counts them (Session 4)."),
+    ("md", "### Step 8. A copy, or two inspections with one number?\n\n"
+           "25 numbers appear twice. What is behind each pair?\n\n"
+           "- a **copy**: the same inspection, exported twice. Every column is the same → we can remove it\n"
+           "- **two inspections** that got the same number by mistake. Other values → do **not** delete, "
+           "ask the plant\n\n"
+           "The number alone cannot tell. We compare **whole rows**: `.duplicated()` gives `True` for a row "
+           "that is the same, in **every** column, as a row above."),
     ("code", "is_duplicate = df.duplicated()\nis_duplicate"),
-    ("task", "**Task 10.** How many rows are duplicates?\n\n✓ Expected: `25`: 819 − 794",
+    ("task", "**Task 10.** How many rows are whole-row duplicates? (`True` counts as 1, so `.sum()`.) "
+             "Compare with the 25 numbers from Task 9.\n\n"
+             "✓ Expected: `25`: the same. Every pair is a real **copy**, not two inspections",
      "# your code here\n", "print(is_duplicate.sum())"),
 
-    ("md", "### Step 9. Where are they?\n\n25 repeats in 819 rows. Do not search by eye: **ask pandas**. "
+    ("md", "### Step 9. Which inspections are they?\n\n25 copies in 819 rows. Do not search by eye: **ask pandas**. "
            "`df[is_duplicate]` keeps only the rows where `is_duplicate` is `True`, as `a_ms2[is_impact]` "
            "in Session 4. A good name reads like a sentence: \"the rows that are duplicates\"."),
     ("code", "df[is_duplicate]"),
