@@ -3210,7 +3210,7 @@
     "href": "session05-duplicates.html#what-is-duplicated",
     "title": "The register in Excel: sheets and duplicates",
     "section": "What is duplicated?",
-    "text": "What is duplicated?\n\ncounts = df[\"inspection_id\"].value_counts()\nprint(counts.max())\nprint((counts &gt; 1).sum())\n\n2\n25\n\n\n\n.value_counts() (Session 3): how often each number appears\n.max() is 2: every repeat is a pair. None appears three times\n25 numbers appear twice: 25 pairs"
+    "text": "What is duplicated?\n\ncounts = df[\"inspection_id\"].value_counts()\nprint(counts.max())\nprint((counts &gt; 1).sum())\n\n2\n25\n\n\n\n.value_counts() (Session 3): how often each number appears\n.max() is 2: every repeat is a pair. None appears three times\n25 numbers appear twice: 25 pairs = 50 rows\nin each pair one row is extra: 25 rows to remove. 819 − 25 = 794"
   },
   {
     "objectID": "session05-duplicates.html#both-copies-side-by-side-сортувати",
