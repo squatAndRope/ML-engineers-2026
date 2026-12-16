@@ -2983,11 +2983,15 @@ S.append(("session05-duplicates", "The register in Excel: sheets and duplicates"
      "# your code here\n", "print(row_57 == row_58)\nprint(row_57 == row_x)"),
 
     ("md", "### Step 7. What is duplicated?\n\n"
-           "`.value_counts()` (Session 3) counts how often each value appears. The most frequent come first."),
-    ("task", "**Task 8.** Count how often each `inspection_id` appears. Show the first 3.\n\n"
+           "`.value_counts()` (Session 3) counts how often each value appears. The most frequent come first. "
+           "We store the result as `counts`: for every `inspection_id`, how many times it appears."),
+    ("code", 'counts = df["inspection_id"].value_counts()\ncounts'),
+    ("task", "**Task 8.** Show only the first 3 rows of `counts`.\n\n"
              "✓ Expected: three numbers, each `2` times. Which three come first can differ: they all appear twice",
-     "# your code here\n", 'counts = df["inspection_id"].value_counts()\ncounts.head(3)'),
-    ("task", "**Task 9.** How many numbers appear more than once? (`counts > 1`, then `.sum()`, Session 4)\n\n"
+     "# your code here\n", "counts.head(3)"),
+    ("task", "**Task 9.** How many numbers appear more than once?\n\n"
+             "1. `counts > 1`: `True` for every number that repeats\n"
+             "2. put it in brackets and add `.sum()`: `True` counts as 1 (Session 4)\n\n"
              "✓ Expected: `25`",
      "# your code here\n", "print((counts > 1).sum())"),
 
