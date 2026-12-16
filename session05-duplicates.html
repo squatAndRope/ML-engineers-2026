@@ -211,7 +211,7 @@
 <li>which <strong>limit</strong> matters, and how many values were above it?</li>
 </ul>
 <div class="muted">
-<p>5 minutes. We talk about the problems, not about the data.</p>
+<p>2 minutes. We talk about the problems, not about the data.</p>
 </div>
 </section>
 <section id="today" class="slide level2">
@@ -235,7 +235,7 @@
 </section>
 <section id="which-sheets-are-in-the-file-аркуш" class="slide level2">
 <h2>Which sheets are in the file? <span class="ua">аркуш</span></h2>
-<div id="58818fc6" class="cell" data-execution_count="2">
+<div id="5351302b" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a>xl <span class="op">=</span> pd.ExcelFile(url)</span>
 <span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(xl.sheet_names)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -249,14 +249,14 @@
 </section>
 <section id="one-sheet" class="slide level2">
 <h2>One sheet</h2>
-<div id="94187c08" class="cell" data-execution_count="3">
+<div id="cb6a9604" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>jan <span class="op">=</span> pd.read_excel(url, sheet_name<span class="op">=</span><span class="st">"Jan"</span>)</span>
 <span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(jan.shape)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>(137, 12)</code></pre>
 </div>
 </div>
-<div id="439a12b5" class="cell" data-execution_count="4">
+<div id="d6b4d989" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display" data-execution_count="4">
 <div>
 <style scoped="">
@@ -326,7 +326,7 @@
 </section>
 <section id="only-january" class="slide level2">
 <h2>Only January</h2>
-<div id="9ed2b088" class="cell" data-execution_count="5">
+<div id="90a36fc9" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_excel(url)</span>
 <span id="cb6-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.shape)</span>
 <span id="cb6-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(jan.shape)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -345,7 +345,7 @@
 </section>
 <section id="gluing-two-lists-склеїти" class="slide level2">
 <h2>🔍 Gluing two lists <span class="ua">склеїти</span></h2>
-<div id="6bd03f09" class="cell" data-execution_count="6">
+<div id="d2046f02" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-hidden="true" tabindex="-1"></a>jan_ids <span class="op">=</span> [<span class="st">"I-1"</span>, <span class="st">"I-2"</span>]</span>
 <span id="cb8-2"><a aria-hidden="true" tabindex="-1"></a>feb_ids <span class="op">=</span> [<span class="st">"I-3"</span>, <span class="st">"I-4"</span>, <span class="st">"I-5"</span>]</span>
 <span id="cb8-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(jan_ids <span class="op">+</span> feb_ids)</span>
@@ -362,7 +362,7 @@
 </section>
 <section id="all-sheets-one-table" class="slide level2">
 <h2>All sheets, one table</h2>
-<div id="2d7a2fa1" class="cell" data-execution_count="7">
+<div id="20f00382" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-hidden="true" tabindex="-1"></a>sheets <span class="op">=</span> pd.read_excel(url, sheet_name<span class="op">=</span><span class="va">None</span>)</span>
 <span id="cb10-2"><a aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.concat(sheets, ignore_index<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb10-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.shape)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -395,7 +395,7 @@
 <p>819 rows. Every inspection has its own number, <code>inspection_id</code>. How many different numbers?</p>
 </div>
 <div class="fragment">
-<div id="3437d5aa" class="cell" data-execution_count="8">
+<div id="4157c6a4" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(df))</span>
 <span id="cb12-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"inspection_id"</span>].nunique())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -408,11 +408,58 @@
 </ul>
 </div>
 </section>
+<section id="what-is-a-duplicate" class="slide level2">
+<h2>🔍 What is a duplicate?</h2>
+<p>Three rows as lists:</p>
+<div id="c51ff128" class="cell" data-execution_count="9">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a aria-hidden="true" tabindex="-1"></a>row_57 <span class="op">=</span> [<span class="st">"I-00058"</span>, <span class="st">"13.01.2026"</span>, <span class="st">"PMP-017"</span>, <span class="fl">2.9</span>]</span>
+<span id="cb14-2"><a aria-hidden="true" tabindex="-1"></a>row_58 <span class="op">=</span> [<span class="st">"I-00058"</span>, <span class="st">"13.01.2026"</span>, <span class="st">"PMP-017"</span>, <span class="fl">2.9</span>]</span>
+<span id="cb14-3"><a aria-hidden="true" tabindex="-1"></a>row_x  <span class="op">=</span> [<span class="st">"I-00058"</span>, <span class="st">"13.01.2026"</span>, <span class="st">" PMP-017"</span>, <span class="fl">2.9</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="predict">
+<p><code>row_57 == row_58</code>? And <code>row_57 == row_x</code>?</p>
+</div>
+<div class="fragment">
+<div id="9bd4f89a" class="cell" data-execution_count="10">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(row_57 <span class="op">==</span> row_58)</span>
+<span id="cb15-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(row_57 <span class="op">==</span> row_x)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>True
+False</code></pre>
+</div>
+</div>
+<ul>
+<li><code>==</code> compares <strong>every</strong> value, character by character</li>
+<li>one space: a <strong>different</strong> row. Remember it: Session 10</li>
+</ul>
+</div>
+</section>
+<section id="what-is-duplicated" class="slide level2">
+<h2>What is duplicated?</h2>
+<div id="6022a2ab" class="cell" data-execution_count="11">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a aria-hidden="true" tabindex="-1"></a>counts <span class="op">=</span> df[<span class="st">"inspection_id"</span>].value_counts()</span>
+<span id="cb17-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(counts.head(<span class="dv">3</span>))</span>
+<span id="cb17-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>((counts <span class="op">&gt;</span> <span class="dv">1</span>).<span class="bu">sum</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>inspection_id
+I-00058    2
+I-00074    2
+I-00147    2
+Name: count, dtype: int64
+25</code></pre>
+</div>
+</div>
+<ul>
+<li><code>.value_counts()</code> (Session 3): how often each number appears</li>
+<li>the most frequent first: <code>2</code> times. Which numbers come first can differ</li>
+<li>25 numbers appear <strong>twice</strong>, none three times</li>
+</ul>
+</section>
 <section id="duplicated-is-this-row-a-repeat" class="slide level2">
 <h2><code>.duplicated()</code>: is this row a repeat?</h2>
-<div id="a1c5ad3d" class="cell" data-execution_count="9">
-<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a aria-hidden="true" tabindex="-1"></a>is_duplicate <span class="op">=</span> df.duplicated()</span>
-<span id="cb14-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(is_duplicate.<span class="bu">sum</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="18cdc049" class="cell" data-execution_count="12">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a aria-hidden="true" tabindex="-1"></a>is_duplicate <span class="op">=</span> df.duplicated()</span>
+<span id="cb19-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(is_duplicate.<span class="bu">sum</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>25</code></pre>
 </div>
@@ -425,9 +472,9 @@
 </section>
 <section id="let-pandas-show-them" class="slide level2">
 <h2>Let pandas show them</h2>
-<div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a aria-hidden="true" tabindex="-1"></a>df[is_duplicate].head(<span class="dv">4</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div id="4066badc" class="cell" data-execution_count="10">
-<div class="cell-output cell-output-display" data-execution_count="10">
+<div class="sourceCode" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a aria-hidden="true" tabindex="-1"></a>df[is_duplicate].head(<span class="dv">4</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="13ddcc23" class="cell" data-execution_count="13">
+<div class="cell-output cell-output-display" data-execution_count="13">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -499,9 +546,9 @@
 <p>Row 58 repeats row 57: the same inspection <code>I-00058</code>. Is row 57 <code>True</code> too?</p>
 </div>
 <div class="fragment">
-<div id="62be1860" class="cell" data-execution_count="11">
-<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a aria-hidden="true" tabindex="-1"></a>all_copies <span class="op">=</span> df.duplicated(keep<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb17-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(is_duplicate[all_copies].head(<span class="dv">4</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="4e760339" class="cell" data-execution_count="14">
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a aria-hidden="true" tabindex="-1"></a>all_copies <span class="op">=</span> df.duplicated(keep<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb22-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(is_duplicate[all_copies].head(<span class="dv">4</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>57    False
 58     True
@@ -516,11 +563,135 @@ dtype: bool</code></pre>
 </ul>
 </div>
 </section>
+<section id="both-copies-side-by-side-сортувати" class="slide level2">
+<h2>Both copies, side by side <span class="ua">сортувати</span></h2>
+<div class="sourceCode" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a aria-hidden="true" tabindex="-1"></a>pairs <span class="op">=</span> df[all_copies].sort_values(<span class="st">"inspection_id"</span>)</span>
+<span id="cb24-2"><a aria-hidden="true" tabindex="-1"></a>pairs.head(<span class="dv">6</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="6e97fb44" class="cell" data-execution_count="15">
+<div class="cell-output cell-output-display" data-execution_count="15">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+
+<table class="dataframe caption-top" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header" style="text-align: right;">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">inspection_id</th>
+<th data-quarto-table-cell-role="th">inspection_date</th>
+<th data-quarto-table-cell-role="th">equipment_id</th>
+<th data-quarto-table-cell-role="th">status</th>
+<th data-quarto-table-cell-role="th">vibration_mm_s</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">57</td>
+<td>I-00058</td>
+<td>13.01.2026</td>
+<td>PMP-017</td>
+<td>OK</td>
+<td>2.9</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">58</td>
+<td>I-00058</td>
+<td>13.01.2026</td>
+<td>PMP-017</td>
+<td>OK</td>
+<td>2.9</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">74</td>
+<td>I-00074</td>
+<td>2026-01-18</td>
+<td>PMP-015</td>
+<td>OK</td>
+<td>2.8</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">75</td>
+<td>I-00074</td>
+<td>2026-01-18</td>
+<td>PMP-015</td>
+<td>OK</td>
+<td>2.8</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">151</td>
+<td>I-00147</td>
+<td>2026-02-04</td>
+<td>HX-306</td>
+<td>OK</td>
+<td>1.3</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">152</td>
+<td>I-00147</td>
+<td>2026-02-04</td>
+<td>HX-306</td>
+<td>OK</td>
+<td>1.3</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<ul>
+<li><code>.sort_values("inspection_id")</code>: sorted by number, so the copies stand together</li>
+<li>compare each pair: <strong>every</strong> column is the same. A real copy, not two inspections</li>
+</ul>
+</section>
+<section id="what-do-we-do-with-them" class="slide level2">
+<h2>What do we do with them?</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>What you see</th>
+<th>What you do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>copies the same in <strong>every</strong> column</td>
+<td>remove: <code>.drop_duplicates()</code> keeps the first</td>
+</tr>
+<tr class="even">
+<td>the same number, <strong>other</strong> values</td>
+<td>do <strong>not</strong> delete: ask the plant which one is right</td>
+</tr>
+<tr class="odd">
+<td>after any change</td>
+<td>write it down: <em>25 identical copies removed</em></td>
+</tr>
+</tbody>
+</table>
+<div class="muted">
+<p>In our file: only the first case. The auditor will ask what you removed and why.</p>
+</div>
+</section>
 <section id="remove-them" class="slide level2">
 <h2>Remove them</h2>
-<div id="3bf5c774" class="cell" data-execution_count="12">
-<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> df.drop_duplicates()</span>
-<span id="cb19-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.shape)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="b017cb08" class="cell" data-execution_count="16">
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> df.drop_duplicates()</span>
+<span id="cb25-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.shape)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>(794, 12)</code></pre>
 </div>
@@ -534,13 +705,13 @@ dtype: bool</code></pre>
 <h2>Your turn <span class="time">20 min</span></h2>
 <div class="exercise">
 <p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session05-duplicates.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
-<p><strong>Part 5 — duplicates</strong> (steps 6–8). Finished early? <strong>Part 8 — extra</strong>.</p>
+<p><strong>Part 5 — duplicates</strong> (steps 6–11). Finished early? <strong>Part 8 — extra</strong>.</p>
 </div>
 </section>
 <section id="what-is-still-hidden" class="slide level2">
 <h2>What is still hidden?</h2>
-<div id="1f868689" class="cell" data-execution_count="13">
-<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"equipment_id"</span>].nunique())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="e8f55e19" class="cell" data-execution_count="17">
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"equipment_id"</span>].nunique())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>168</code></pre>
 </div>
@@ -558,10 +729,11 @@ dtype: bool</code></pre>
 <li><code>pd.ExcelFile(url).sheet_names</code>: which sheets are in the file</li>
 <li><code>pd.read_excel(url, sheet_name=...)</code>: one sheet. <strong>Without</strong> <code>sheet_name</code>: only the first one</li>
 <li><code>sheet_name=None</code> + <code>pd.concat(..., ignore_index=True)</code>: all sheets in one table</li>
-<li><code>.duplicated()</code>, <code>df[df.duplicated()]</code>: count the repeats, and let pandas show them</li>
+<li>a duplicate: the same in <strong>every</strong> column, character by character. One space makes it different</li>
+<li><code>.duplicated()</code> counts, <code>df[df.duplicated()]</code> shows, <code>.sort_values()</code> puts the copies together</li>
 <li><code>df = df.drop_duplicates()</code>: 819 → 794</li>
 </ul>
-<p><strong>Add to <em>My commands</em>:</strong> <code>pd.read_excel</code>, <code>pd.concat</code>, <code>.duplicated()</code>, <code>.drop_duplicates()</code>.</p>
+<p><strong>Add to <em>My commands</em>:</strong> <code>pd.read_excel</code>, <code>pd.concat</code>, <code>.duplicated()</code>, <code>.sort_values()</code>, <code>.drop_duplicates()</code>.</p>
 </section>
 <section id="at-home-30-min" class="slide level2">
 <h2>At home (~30 min)</h2>
@@ -946,7 +1118,7 @@ dtype: bool</code></pre>
         }
           var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
           var mailtoRegex = new RegExp(/^mailto:/);
-            var filterRegex = new RegExp("https:\/\/squatAndRope\.github\.io\/ML-engineers-2026\/");
+            var filterRegex = new RegExp('/' + window.location.host + '/');
           var isInternal = (href) => {
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }

@@ -606,7 +606,7 @@
     "href": "session05-duplicates.html#what-did-you-find-in-your-own-files",
     "title": "The register in Excel: sheets and duplicates",
     "section": "What did you find in your own files?",
-    "text": "What did you find in your own files?\n\none column of measurements: the mean, the maximum?\nwhich limit matters, and how many values were above it?\n\n\n5 minutes. We talk about the problems, not about the data."
+    "text": "What did you find in your own files?\n\none column of measurements: the mean, the maximum?\nwhich limit matters, and how many values were above it?\n\n\n2 minutes. We talk about the problems, not about the data."
   },
   {
     "objectID": "session05-duplicates.html#today",
@@ -704,7 +704,7 @@
     "href": "session05-duplicates.html#your-turn-20-min",
     "title": "The register in Excel: sheets and duplicates",
     "section": "Your turn 20 min",
-    "text": "Your turn 20 min\n\nOpen in Colab\nPart 5 — duplicates (steps 6–8). Finished early? Part 8 — extra."
+    "text": "Your turn 20 min\n\nOpen in Colab\nPart 5 — duplicates (steps 6–11). Finished early? Part 8 — extra."
   },
   {
     "objectID": "session05-duplicates.html#what-is-still-hidden",
@@ -718,7 +718,7 @@
     "href": "session05-duplicates.html#what-happened",
     "title": "The register in Excel: sheets and duplicates",
     "section": "What happened?",
-    "text": "What happened?\n\npd.ExcelFile(url).sheet_names: which sheets are in the file\npd.read_excel(url, sheet_name=...): one sheet. Without sheet_name: only the first one\nsheet_name=None + pd.concat(..., ignore_index=True): all sheets in one table\n.duplicated(), df[df.duplicated()]: count the repeats, and let pandas show them\ndf = df.drop_duplicates(): 819 → 794\n\nAdd to My commands: pd.read_excel, pd.concat, .duplicated(), .drop_duplicates()."
+    "text": "What happened?\n\npd.ExcelFile(url).sheet_names: which sheets are in the file\npd.read_excel(url, sheet_name=...): one sheet. Without sheet_name: only the first one\nsheet_name=None + pd.concat(..., ignore_index=True): all sheets in one table\na duplicate: the same in every column, character by character. One space makes it different\n.duplicated() counts, df[df.duplicated()] shows, .sort_values() puts the copies together\ndf = df.drop_duplicates(): 819 → 794\n\nAdd to My commands: pd.read_excel, pd.concat, .duplicated(), .sort_values(), .drop_duplicates()."
   },
   {
     "objectID": "session05-duplicates.html#at-home-30-min",
@@ -3197,5 +3197,33 @@
     "title": "Інструменти та терміни",
     "section": "Корисні прийоми",
     "text": "Корисні прийоми\n\nTab доповнює назви файлів і папок — введіть cd ml- і натисніть Tab.\n↑ / ↓ повертають попередні команди.\nCtrl + C зупиняє програму, яка працює (або зависла).\nКопіювання й вставлення: у PowerShell і VS Code — як звичайно, Ctrl + C / Ctrl + V; у Terminal на macOS — ⌘ C / ⌘ V; у терміналі Linux — Ctrl + Shift + C / V."
+  },
+  {
+    "objectID": "session05-duplicates.html#what-is-a-duplicate",
+    "href": "session05-duplicates.html#what-is-a-duplicate",
+    "title": "The register in Excel: sheets and duplicates",
+    "section": "🔍 What is a duplicate?",
+    "text": "🔍 What is a duplicate?\nThree rows as lists:\n\nrow_57 = [\"I-00058\", \"13.01.2026\", \"PMP-017\", 2.9]\nrow_58 = [\"I-00058\", \"13.01.2026\", \"PMP-017\", 2.9]\nrow_x  = [\"I-00058\", \"13.01.2026\", \" PMP-017\", 2.9]\n\n\nrow_57 == row_58? And row_57 == row_x?\n\n\n\nprint(row_57 == row_58)\nprint(row_57 == row_x)\n\nTrue\nFalse\n\n\n\n== compares every value, character by character\none space: a different row. Remember it: Session 10"
+  },
+  {
+    "objectID": "session05-duplicates.html#what-is-duplicated",
+    "href": "session05-duplicates.html#what-is-duplicated",
+    "title": "The register in Excel: sheets and duplicates",
+    "section": "What is duplicated?",
+    "text": "What is duplicated?\n\ncounts = df[\"inspection_id\"].value_counts()\nprint(counts.head(3))\nprint((counts &gt; 1).sum())\n\ninspection_id\nI-00058    2\nI-00074    2\nI-00147    2\nName: count, dtype: int64\n25\n\n\n\n.value_counts() (Session 3): how often each number appears\nthe most frequent first: 2 times. Which numbers come first can differ\n25 numbers appear twice, none three times"
+  },
+  {
+    "objectID": "session05-duplicates.html#both-copies-side-by-side-сортувати",
+    "href": "session05-duplicates.html#both-copies-side-by-side-сортувати",
+    "title": "The register in Excel: sheets and duplicates",
+    "section": "Both copies, side by side сортувати",
+    "text": "Both copies, side by side сортувати\npairs = df[all_copies].sort_values(\"inspection_id\")\npairs.head(6)\n\n\n\n\n\n\n\n\n\ninspection_id\ninspection_date\nequipment_id\nstatus\nvibration_mm_s\n\n\n\n\n57\nI-00058\n13.01.2026\nPMP-017\nOK\n2.9\n\n\n58\nI-00058\n13.01.2026\nPMP-017\nOK\n2.9\n\n\n74\nI-00074\n2026-01-18\nPMP-015\nOK\n2.8\n\n\n75\nI-00074\n2026-01-18\nPMP-015\nOK\n2.8\n\n\n151\nI-00147\n2026-02-04\nHX-306\nOK\n1.3\n\n\n152\nI-00147\n2026-02-04\nHX-306\nOK\n1.3\n\n\n\n\n\n\n\n\n.sort_values(\"inspection_id\"): sorted by number, so the copies stand together\ncompare each pair: every column is the same. A real copy, not two inspections"
+  },
+  {
+    "objectID": "session05-duplicates.html#what-do-we-do-with-them",
+    "href": "session05-duplicates.html#what-do-we-do-with-them",
+    "title": "The register in Excel: sheets and duplicates",
+    "section": "What do we do with them?",
+    "text": "What do we do with them?\n\n\n\n\n\n\n\nWhat you see\nWhat you do\n\n\n\n\ncopies the same in every column\nremove: .drop_duplicates() keeps the first\n\n\nthe same number, other values\ndo not delete: ask the plant which one is right\n\n\nafter any change\nwrite it down: 25 identical copies removed\n\n\n\n\nIn our file: only the first case. The auditor will ask what you removed and why."
   }
 ]
