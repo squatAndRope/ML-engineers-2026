@@ -597,121 +597,135 @@
   {
     "objectID": "session05-duplicates.html#quick-recap",
     "href": "session05-duplicates.html#quick-recap",
-    "title": "A first look at the register; duplicates",
+    "title": "The register in Excel: sheets and duplicates",
     "section": "Quick recap",
     "text": "Quick recap\n\na_ms2 holds 100 000 numbers. What does (a_ms2 &gt; 15).sum() give, and why does it work?\n\n\n\n48: a_ms2 &gt; 15 is True / False for every value, and True counts as 1\na list repeats with *; a NumPy array calculates on every number"
   },
   {
     "objectID": "session05-duplicates.html#what-did-you-find-in-your-own-files",
     "href": "session05-duplicates.html#what-did-you-find-in-your-own-files",
-    "title": "A first look at the register; duplicates",
+    "title": "The register in Excel: sheets and duplicates",
     "section": "What did you find in your own files?",
     "text": "What did you find in your own files?\n\none column of measurements: the mean, the maximum?\nwhich limit matters, and how many values were above it?\n\n\n5 minutes. We talk about the problems, not about the data."
   },
   {
     "objectID": "session05-duplicates.html#today",
     "href": "session05-duplicates.html#today",
-    "title": "A first look at the register; duplicates",
+    "title": "The register in Excel: sheets and duplicates",
     "section": "Today",
-    "text": "Today\n\nA plant sends its inspection register, January to June 2026. Your manager asks: do high vibrations warn of a failure? Before you answer: can you trust the file? The plant reported 794 inspections.\n\n\n\nA new file: the inspection register\nHow many inspections? Counting repeats\nRemove the duplicates, and the trap\n\n\nFrom today until Session 14: one file, cleaned step by step, until we can answer the manager."
+    "text": "Today\n\nA plant sends its inspection register as an Excel file: one sheet per month, January to June 2026. Your manager asks: do high vibrations warn of a failure? First you need all months in one table.\n\n\n\nAn Excel file: one sheet, then all sheets\nA file is not a sheet: the trap of the day\nDuplicates: can you trust the file?\n\n\nFrom today until Session 14: one register, cleaned step by step, until we can answer the manager."
   },
   {
-    "objectID": "session05-duplicates.html#a-fictional-power-plant-реєстр",
-    "href": "session05-duplicates.html#a-fictional-power-plant-реєстр",
-    "title": "A first look at the register; duplicates",
-    "section": "A fictional power plant реєстр",
-    "text": "A fictional power plant реєстр\ndf = pd.read_csv(url)\n\n\n\n\n\n\n\n\n\ninspection_id\ninspection_date\nequipment_id\nequipment_type\nstatus\n\n\n\n\n0\nI-00001\n01.01.2026\nPMP-010\nPump\nok\n\n\n1\nI-00002\n2026-01-01\nPMP-012\npump\nOK\n\n\n2\nI-00003\n2026-01-01\nPMP-021\npump\nOK\n\n\n\n\n\n\n\n\npumps, valves, heat exchangers; January to June 2026\none row = one inspection. 12 columns; here only 5 of them"
+    "objectID": "session05-duplicates.html#which-sheets-are-in-the-file-аркуш",
+    "href": "session05-duplicates.html#which-sheets-are-in-the-file-аркуш",
+    "title": "The register in Excel: sheets and duplicates",
+    "section": "Which sheets are in the file? аркуш",
+    "text": "Which sheets are in the file? аркуш\n\nxl = pd.ExcelFile(url)\nprint(xl.sheet_names)\n\n['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']\n\n\n\nopen the file in Excel too: the same 6 tabs at the bottom\none sheet = one month. The same 12 columns in every sheet"
   },
   {
-    "objectID": "session05-duplicates.html#info-every-column-on-one-screen",
-    "href": "session05-duplicates.html#info-every-column-on-one-screen",
-    "title": "A first look at the register; duplicates",
-    "section": ".info(): every column on one screen",
-    "text": ".info(): every column on one screen\ndf.info()\nRangeIndex: 819 entries, 0 to 818\n #   Column             Non-Null Count  Dtype\n 0   inspection_id      819 non-null    object\n 5   inspector          780 non-null    object\n 6   temperature_C      804 non-null    float64\n 7   pressure_bar       819 non-null    object\n …\n\nNon-Null: how many values are not empty. inspector: 39 empty\npressure_bar is text (object): the warning sign from Session 2"
-  },
-  {
-    "objectID": "session05-duplicates.html#how-many-inspections",
-    "href": "session05-duplicates.html#how-many-inspections",
-    "title": "A first look at the register; duplicates",
-    "section": "How many inspections?",
-    "text": "How many inspections?\n\n819 rows. Every inspection has its own number, inspection_id. How many different numbers?\n\n\n\nprint(len(df))\nprint(df[\"inspection_id\"].nunique())\n\n819\n794\n\n\n\n25 fewer: some inspections are in the table twice"
-  },
-  {
-    "objectID": "session05-duplicates.html#each-value-once-set-множина",
-    "href": "session05-duplicates.html#each-value-once-set-множина",
-    "title": "A first look at the register; duplicates",
-    "section": "🔍 Each value once: set множина",
-    "text": "🔍 Each value once: set множина\n\nids = [\"I-1\", \"I-2\", \"I-2\", \"I-3\", \"I-3\", \"I-3\"]\nprint(len(ids))\nprint(set(ids))\nprint(len(set(ids)))\n\n6\n{'I-2', 'I-3', 'I-1'}\n3\n\n\n\na set keeps every value only once (in any order)\n6 − 3 = 3 repeats. On the register: 819 − 794 = 25"
-  },
-  {
-    "objectID": "session05-duplicates.html#your-turn-15-min",
-    "href": "session05-duplicates.html#your-turn-15-min",
-    "title": "A first look at the register; duplicates",
-    "section": "Your turn 15 min",
-    "text": "Your turn 15 min\n\nOpen in Colab\nFirst: File → Save a copy in Drive (Файл → Зберегти копію на Диску).\nPart 1 — a first look (steps 1–3) and Part 2 — 🔍 counting repeats (step 4)."
-  },
-  {
-    "objectID": "session05-duplicates.html#duplicated-is-this-row-a-repeat",
-    "href": "session05-duplicates.html#duplicated-is-this-row-a-repeat",
-    "title": "A first look at the register; duplicates",
-    "section": ".duplicated(): is this row a repeat?",
-    "text": ".duplicated(): is this row a repeat?\n\nis_duplicate = df.duplicated()\nprint(is_duplicate.sum())\n\n25\n\n\n\ncompares whole rows: True if the same row appeared above\nTrue counts as 1 (Session 4), so .sum() counts them: 25\nis_duplicate, not d: name it so you can read it. df[is_duplicate] reads like a sentence\n25 repeats. But where are they? Nobody reads 819 rows by eye"
-  },
-  {
-    "objectID": "session05-duplicates.html#let-pandas-show-them",
-    "href": "session05-duplicates.html#let-pandas-show-them",
-    "title": "A first look at the register; duplicates",
-    "section": "Let pandas show them",
-    "text": "Let pandas show them\ndf[is_duplicate].head(4)\n\n\n\n\n\n\n\n\n\ninspection_id\ninspection_date\nequipment_id\nstatus\n\n\n\n\n58\nI-00058\n13.01.2026\nPMP-017\nOK\n\n\n75\nI-00074\n2026-01-18\nPMP-015\nOK\n\n\n149\nI-00147\n2026-02-04\nHX-306\nOK\n\n\n172\nI-00169\n08.02.2026\nHX-311\nOk\n\n\n\n\n\n\n\n\ndf[is_duplicate]: only the rows where is_duplicate is True, as a_ms2[is_impact] in Session 4\nall 25 at once: rows 58, 75, 149, … We ask a question; pandas shows the answer"
-  },
-  {
-    "objectID": "session05-duplicates.html#which-copy-is-true",
-    "href": "session05-duplicates.html#which-copy-is-true",
-    "title": "A first look at the register; duplicates",
-    "section": "Which copy is True?",
-    "text": "Which copy is True?\n\nRow 58 repeats row 57: the same inspection I-00058. Is row 57 True too?\n\n\n\nall_copies = df.duplicated(keep=False)\nprint(is_duplicate[all_copies].head(4))\n\n57    False\n58     True\n74    False\n75     True\ndtype: bool\n\n\n\nkeep=False: mark every copy, the first one too\nin is_duplicate, only the second copy is True. The first one stays"
+    "objectID": "session05-duplicates.html#one-sheet",
+    "href": "session05-duplicates.html#one-sheet",
+    "title": "The register in Excel: sheets and duplicates",
+    "section": "One sheet",
+    "text": "One sheet\n\njan = pd.read_excel(url, sheet_name=\"Jan\")\nprint(jan.shape)\n\n(137, 12)\n\n\n\n\n\n\n\n\n\n\n\ninspection_id\ninspection_date\nequipment_id\nstatus\n\n\n\n\n0\nI-00001\n01.01.2026\nPMP-010\nok\n\n\n1\nI-00002\n2026-01-01\nPMP-012\nOK\n\n\n2\nI-00003\n2026-01-01\nPMP-021\nOK\n\n\n\n\n\n\n\n\npd.read_excel: like pd.read_csv, but for Excel\nsheet_name=\"Jan\": which sheet. 137 inspections in January"
   },
   {
     "objectID": "session05-duplicates.html#the-trap-of-the-day",
     "href": "session05-duplicates.html#the-trap-of-the-day",
-    "title": "A first look at the register; duplicates",
+    "title": "The register in Excel: sheets and duplicates",
     "section": "The trap of the day",
-    "text": "The trap of the day\n\nWhat does the last line show?\ndf.drop_duplicates()\ndf.shape"
+    "text": "The trap of the day\n\nNo sheet name this time. Do we get the whole file, all 6 months?\ndf = pd.read_excel(url)\nprint(df.shape)"
   },
   {
-    "objectID": "session05-duplicates.html#nothing-was-removed",
-    "href": "session05-duplicates.html#nothing-was-removed",
-    "title": "A first look at the register; duplicates",
-    "section": "Nothing was removed",
-    "text": "Nothing was removed\n\ndf.drop_duplicates()\nprint(df.shape)\n\n(819, 12)\n\n\n\ndf = df.drop_duplicates()\nprint(df.shape)\n\n(794, 12)\n\n\n\nThe same trap as in Session 3: a method gives a new table, and df stays as before. Store it: df = df.drop_duplicates(). Check the shape before and after."
+    "objectID": "session05-duplicates.html#only-january",
+    "href": "session05-duplicates.html#only-january",
+    "title": "The register in Excel: sheets and duplicates",
+    "section": "Only January",
+    "text": "Only January\n\ndf = pd.read_excel(url)\nprint(df.shape)\nprint(jan.shape)\n\n(137, 12)\n(137, 12)\n\n\n\nwithout sheet_name: only the first sheet. 5 months are missing\nno error, no warning: a table that looks fine\n\n\nReading an Excel file without checking the sheets. A file is not a sheet: look at sheet_names, then check the number of rows."
+  },
+  {
+    "objectID": "session05-duplicates.html#gluing-two-lists-склеїти",
+    "href": "session05-duplicates.html#gluing-two-lists-склеїти",
+    "title": "The register in Excel: sheets and duplicates",
+    "section": "🔍 Gluing two lists склеїти",
+    "text": "🔍 Gluing two lists склеїти\n\njan_ids = [\"I-1\", \"I-2\"]\nfeb_ids = [\"I-3\", \"I-4\", \"I-5\"]\nprint(jan_ids + feb_ids)\nprint(len(jan_ids + feb_ids))\n\n['I-1', 'I-2', 'I-3', 'I-4', 'I-5']\n5\n\n\n\n+ glues two lists: the second one after the first (Session 4)\ntables are glued the same way: pd.concat"
+  },
+  {
+    "objectID": "session05-duplicates.html#all-sheets-one-table",
+    "href": "session05-duplicates.html#all-sheets-one-table",
+    "title": "The register in Excel: sheets and duplicates",
+    "section": "All sheets, one table",
+    "text": "All sheets, one table\n\nsheets = pd.read_excel(url, sheet_name=None)\ndf = pd.concat(sheets, ignore_index=True)\nprint(df.shape)\n\n(819, 12)\n\n\n\nsheet_name=None: all sheets, 6 tables\npd.concat(...): glue them, one under another. 137 + 131 + … = 819\nignore_index=True: number the rows again, 0 to 818"
   },
   {
     "objectID": "session05-duplicates.html#your-turn-25-min",
     "href": "session05-duplicates.html#your-turn-25-min",
-    "title": "A first look at the register; duplicates",
+    "title": "The register in Excel: sheets and duplicates",
     "section": "Your turn 25 min",
-    "text": "Your turn 25 min\n\nOpen in Colab\nPart 3 — duplicated rows (steps 5–6) and Part 4 — remove them (steps 7–8). Finished early? Part 7 — extra."
+    "text": "Your turn 25 min\n\nOpen in Colab\nFirst: File → Save a copy in Drive (Файл → Зберегти копію на Диску).\nPart 1 — the sheets to Part 4 — one table (steps 1–5)."
+  },
+  {
+    "objectID": "session05-duplicates.html#how-many-inspections",
+    "href": "session05-duplicates.html#how-many-inspections",
+    "title": "The register in Excel: sheets and duplicates",
+    "section": "How many inspections?",
+    "text": "How many inspections?\n\n819 rows. Every inspection has its own number, inspection_id. How many different numbers?\n\n\n\nprint(len(df))\nprint(df[\"inspection_id\"].nunique())\n\n819\n794\n\n\n\n25 fewer: some inspections are in the table twice. The plant reported 794"
+  },
+  {
+    "objectID": "session05-duplicates.html#duplicated-is-this-row-a-repeat",
+    "href": "session05-duplicates.html#duplicated-is-this-row-a-repeat",
+    "title": "The register in Excel: sheets and duplicates",
+    "section": ".duplicated(): is this row a repeat?",
+    "text": ".duplicated(): is this row a repeat?\n\nis_duplicate = df.duplicated()\nprint(is_duplicate.sum())\n\n25\n\n\n\ncompares whole rows: True if the same row appeared above\nTrue counts as 1 (Session 4), so .sum() counts them: 25\nis_duplicate, not d: name it so you can read it"
+  },
+  {
+    "objectID": "session05-duplicates.html#let-pandas-show-them",
+    "href": "session05-duplicates.html#let-pandas-show-them",
+    "title": "The register in Excel: sheets and duplicates",
+    "section": "Let pandas show them",
+    "text": "Let pandas show them\ndf[is_duplicate].head(4)\n\n\n\n\n\n\n\n\n\ninspection_id\ninspection_date\nequipment_id\nstatus\n\n\n\n\n58\nI-00058\n13.01.2026\nPMP-017\nOK\n\n\n75\nI-00074\n2026-01-18\nPMP-015\nOK\n\n\n152\nI-00147\n2026-02-04\nHX-306\nOK\n\n\n175\nI-00169\n08.02.2026\nHX-311\nOk\n\n\n\n\n\n\n\n\ndf[is_duplicate]: only the rows where is_duplicate is True, as a_ms2[is_impact] in Session 4\n25 repeats in 819 rows: nobody finds them by eye. We ask; pandas shows them"
+  },
+  {
+    "objectID": "session05-duplicates.html#which-copy-is-true",
+    "href": "session05-duplicates.html#which-copy-is-true",
+    "title": "The register in Excel: sheets and duplicates",
+    "section": "Which copy is True?",
+    "text": "Which copy is True?\n\nRow 58 repeats row 57: the same inspection I-00058. Is row 57 True too?\n\n\n\nall_copies = df.duplicated(keep=False)\nprint(is_duplicate[all_copies].head(4))\n\n57    False\n58     True\n74    False\n75     True\ndtype: bool\n\n\n\nkeep=False: mark every copy, the first one too\nin is_duplicate, only the second copy is True. The first one stays"
+  },
+  {
+    "objectID": "session05-duplicates.html#remove-them",
+    "href": "session05-duplicates.html#remove-them",
+    "title": "The register in Excel: sheets and duplicates",
+    "section": "Remove them",
+    "text": "Remove them\n\ndf = df.drop_duplicates()\nprint(df.shape)\n\n(794, 12)\n\n\n\n819 → 794: now it matches the plant’s number\ndf = …: store it. Without it, df stays as before (Session 3)"
+  },
+  {
+    "objectID": "session05-duplicates.html#your-turn-20-min",
+    "href": "session05-duplicates.html#your-turn-20-min",
+    "title": "The register in Excel: sheets and duplicates",
+    "section": "Your turn 20 min",
+    "text": "Your turn 20 min\n\nOpen in Colab\nPart 5 — duplicates (steps 6–8). Finished early? Part 8 — extra."
   },
   {
     "objectID": "session05-duplicates.html#what-is-still-hidden",
     "href": "session05-duplicates.html#what-is-still-hidden",
-    "title": "A first look at the register; duplicates",
+    "title": "The register in Excel: sheets and duplicates",
     "section": "What is still hidden?",
     "text": "What is still hidden?\n\nprint(df[\"equipment_id\"].nunique())\n\n168\n\n\nOne heat exchanger, four ways to write it:\n'HX-309'   'HX-309 '   ' HX-309'   'hx-309'\n\nthe plant has 60 pieces of equipment, the table has 168 IDs\nthe same ID written differently, like the cities in Session 3. When it is cleaned, more duplicates appear: Session 10"
   },
   {
     "objectID": "session05-duplicates.html#what-happened",
     "href": "session05-duplicates.html#what-happened",
-    "title": "A first look at the register; duplicates",
+    "title": "The register in Excel: sheets and duplicates",
     "section": "What happened?",
-    "text": "What happened?\n\n.info(): types and empty values of every column, on one screen\nnunique() smaller than the number of rows: something repeats\n.duplicated(): True for a row that already appeared above; the first copy stays False\ndf[df.duplicated()]: pandas shows you the repeats. Do not search by eye\n.drop_duplicates() gives a new table: df = df.drop_duplicates(). 819 → 794\n\nAdd to My commands: .info(), .duplicated(), .drop_duplicates()."
+    "text": "What happened?\n\npd.ExcelFile(url).sheet_names: which sheets are in the file\npd.read_excel(url, sheet_name=...): one sheet. Without sheet_name: only the first one\nsheet_name=None + pd.concat(..., ignore_index=True): all sheets in one table\n.duplicated(), df[df.duplicated()]: count the repeats, and let pandas show them\ndf = df.drop_duplicates(): 819 → 794\n\nAdd to My commands: pd.read_excel, pd.concat, .duplicated(), .drop_duplicates()."
   },
   {
     "objectID": "session05-duplicates.html#at-home-30-min",
     "href": "session05-duplicates.html#at-home-30-min",
-    "title": "A first look at the register; duplicates",
+    "title": "The register in Excel: sheets and duplicates",
     "section": "At home (~30 min)",
-    "text": "At home (~30 min)\n\nour data: restart Colab; without your notes: rows, duplicates, rows after removing them\nyour own data: a table from work. Do not upload work files to Colab. On a copy in Excel, answer on paper:\n\nhow many rows?\nData → Remove Duplicates: how many did Excel find?\nwhich column should be unique, like inspection_id? Is it?\n\n\nNext session: choosing columns and rows: which inspections had high vibration?"
+    "text": "At home (~30 min)\n\nour data: restart Colab; without your notes: all sheets in one table, duplicates, rows after removing them\nyour own data: an Excel file from work. Do not upload work files to Colab. Answer on paper:\n\nhow many sheets? One sheet per month, per object, per something else?\ndo all sheets have the same columns, in the same order?\nanything that would break the gluing: a title row above the header, a total row at the bottom, merged cells?\n\n\nNext session: choosing columns and rows: which inspections had high vibration?"
   },
   {
     "objectID": "session03-text.html#what-did-you-find-in-your-own-files",
@@ -928,7 +942,7 @@
     "href": "index.html#calendar",
     "title": "Python & Data for Engineers",
     "section": "Calendar",
-    "text": "Calendar\nSessions 10–14 are being prepared: materials appear here before each session.\n\n\n\n#\nDate\nTopic\nSlides\nNotebook\n\n\n\n\n1\nTue 1 Dec 2026\n1.1 Language basics\nopen PDF cheat sheet\nColab .ipynb solutions\n\n\n2\nTue 8 Dec 2026\n1.2 A first table: people, rows and types\nopen PDF\nColab .ipynb solutions\n\n\n3\nThu 10 Dec 2026\n1.3 Text: cleaning names and categories\nopen PDF\nColab .ipynb solutions\n\n\n4\nTue 15 Dec 2026\n1.4 NumPy: thousands of numbers at once\nopen PDF\nColab .ipynb solutions\n\n\n5\nThu 17 Dec 2026\n2.1 A first look at the inspection register; duplicates\nopen PDF\nColab .ipynb solutions\n\n\n\n20 Dec – 4 Jan\nChristmas break\n\n\n\n\n6\nTue 5 Jan 2027\n2.2 Choosing columns and rows\nopen PDF\nColab .ipynb solutions\n\n\n7\nThu 7 Jan 2027\n2.3 Numbers written as text\nopen PDF\nColab .ipynb solutions\n\n\n8\nTue 12 Jan 2027\n2.4 Missing values\nopen PDF\nColab .ipynb solutions\n\n\n9\nThu 14 Jan 2027\n2.5 Fixing values safely: copies\nopen PDF\nColab .ipynb solutions\n\n\n10\nTue 19 Jan 2027\n2.6 Categories and dictionaries; hidden duplicates\n\n\n\n\n11\nThu 21 Jan 2027\n2.7 Dates\n\n\n\n\n12\nTue 26 Jan 2027\n2.8 From cells to functions\n\n\n\n\n13\nThu 28 Jan 2027\n2.9 Scripts: from Colab to a .py file and VS Code\n\n\n\n\n14\nTue 2 Feb 2027\n2.10 Project: from a raw export to a dataset for ML\n\n\n\n\n15\nThu 4 Feb 2027\n3.1 Introduction to machine learning\ndraft PDF\n\n\n\n16\nTue 9 Feb 2027\n3.2 Regression, linear regression\ndraft PDF\n\n\n\n17\nThu 11 Feb 2027\n3.3 Classification, logistic regression · Case 1 issued\ndraft PDF\n\n\n\n18\nTue 16 Feb 2027\n3.4 Model validation, regularisation\ndraft PDF\n\n\n\n19\nThu 18 Feb 2027\n3.5 Decision trees and ensembles\ndraft PDF\n\n\n\n20\nTue 23 Feb 2027\n3.6 Unsupervised learning\ndraft PDF\n\n\n\n21\nThu 25 Feb 2027\nCase 1 review\ndraft PDF\n\n\n\n22\nTue 2 Mar 2027\n4.1 Introduction to neural networks · Case 2 issued\ndraft PDF\n\n\n\n23\nThu 4 Mar 2027\n4.2 Neural network architectures and layers\ndraft PDF\n\n\n\n24\nTue 9 Mar 2027\n4.3 Optimisation and training diagnostics\ndraft PDF\n\n\n\n25\nThu 11 Mar 2027\n4.4 Physics-informed ML (PINNs)\ndraft PDF\n\n\n\n26\nTue 16 Mar 2027\nCase 2 defence\ndraft PDF"
+    "text": "Calendar\nSessions 10–14 are being prepared: materials appear here before each session.\n\n\n\n#\nDate\nTopic\nSlides\nNotebook\n\n\n\n\n1\nTue 1 Dec 2026\n1.1 Language basics\nopen PDF cheat sheet\nColab .ipynb solutions\n\n\n2\nTue 8 Dec 2026\n1.2 A first table: people, rows and types\nopen PDF\nColab .ipynb solutions\n\n\n3\nThu 10 Dec 2026\n1.3 Text: cleaning names and categories\nopen PDF\nColab .ipynb solutions\n\n\n4\nTue 15 Dec 2026\n1.4 NumPy: thousands of numbers at once\nopen PDF\nColab .ipynb solutions\n\n\n5\nThu 17 Dec 2026\n2.1 The register in Excel: sheets and duplicates\nopen PDF\nColab .ipynb solutions\n\n\n\n20 Dec – 4 Jan\nChristmas break\n\n\n\n\n6\nTue 5 Jan 2027\n2.2 Choosing columns and rows\nopen PDF\nColab .ipynb solutions\n\n\n7\nThu 7 Jan 2027\n2.3 Numbers written as text\nopen PDF\nColab .ipynb solutions\n\n\n8\nTue 12 Jan 2027\n2.4 Missing values\nopen PDF\nColab .ipynb solutions\n\n\n9\nThu 14 Jan 2027\n2.5 Fixing values safely: copies\nopen PDF\nColab .ipynb solutions\n\n\n10\nTue 19 Jan 2027\n2.6 Categories and dictionaries; hidden duplicates\n\n\n\n\n11\nThu 21 Jan 2027\n2.7 Dates\n\n\n\n\n12\nTue 26 Jan 2027\n2.8 From cells to functions\n\n\n\n\n13\nThu 28 Jan 2027\n2.9 Scripts: from Colab to a .py file and VS Code\n\n\n\n\n14\nTue 2 Feb 2027\n2.10 Project: from a raw export to a dataset for ML\n\n\n\n\n15\nThu 4 Feb 2027\n3.1 Introduction to machine learning\ndraft PDF\n\n\n\n16\nTue 9 Feb 2027\n3.2 Regression, linear regression\ndraft PDF\n\n\n\n17\nThu 11 Feb 2027\n3.3 Classification, logistic regression · Case 1 issued\ndraft PDF\n\n\n\n18\nTue 16 Feb 2027\n3.4 Model validation, regularisation\ndraft PDF\n\n\n\n19\nThu 18 Feb 2027\n3.5 Decision trees and ensembles\ndraft PDF\n\n\n\n20\nTue 23 Feb 2027\n3.6 Unsupervised learning\ndraft PDF\n\n\n\n21\nThu 25 Feb 2027\nCase 1 review\ndraft PDF\n\n\n\n22\nTue 2 Mar 2027\n4.1 Introduction to neural networks · Case 2 issued\ndraft PDF\n\n\n\n23\nThu 4 Mar 2027\n4.2 Neural network architectures and layers\ndraft PDF\n\n\n\n24\nTue 9 Mar 2027\n4.3 Optimisation and training diagnostics\ndraft PDF\n\n\n\n25\nThu 11 Mar 2027\n4.4 Physics-informed ML (PINNs)\ndraft PDF\n\n\n\n26\nTue 16 Mar 2027\nCase 2 defence\ndraft PDF"
   },
   {
     "objectID": "index.html#extra-materials",
