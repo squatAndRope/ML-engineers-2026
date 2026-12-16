@@ -10,7 +10,8 @@ you meet at work, problems included, so you can practise on them safely.
 |------|------------|---------|
 | [people.csv](data/people.csv) | a small table of 13 employees | Sessions 2–3 |
 | [vibration_signal.csv](data/vibration_signal.csv) | one vibration sensor on a pump: 100 000 measurements in 10 s | Session 4 |
-| [inspections_raw.csv](data/inspections_raw.csv) | the inspection register of a fictional power plant, January–June 2026, **as exported**: not yet cleaned | Sessions 5–14 |
+| [inspections_2026_H1.xlsx](data/inspections_2026_H1.xlsx) | the same register as an **Excel file**, one sheet per month (Jan–Jun) | Session 5 |
+| [inspections_raw.csv](data/inspections_raw.csv) | the inspection register of a fictional power plant, January–June 2026, **as exported**: not yet cleaned. All months in one file | Sessions 5–14 |
 | [inspections_2026_07.csv](data/inspections_2026_07.csv) | the export for July, from another system | Sessions 12–13 |
 
 **Columns of `inspections_raw.csv`**

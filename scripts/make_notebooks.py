@@ -2905,56 +2905,83 @@ S.append(("session04-numpy", "NumPy: thousands of numbers at once", [
 REG_SETUP = ('# Setup: run this cell first\nimport pandas as pd\n\n'
              'url = "https://squatandrope.github.io/ML-engineers-2026/data/inspections_raw.csv"')
 
-S.append(("session05-duplicates", "A first look at the register; duplicates", [
+XL_SETUP = ('# Setup: run this cell first\nimport pandas as pd\n\n'
+            'url = "https://squatandrope.github.io/ML-engineers-2026/data/inspections_2026_H1.xlsx"')
+
+S.append(("session05-duplicates", "The register in Excel: sheets and duplicates", [
     ("md", SAVE_COPY + "**How this notebook works.** Run the cells from the top with **Shift + Enter**. "
            "Examples: run them and look. **Tasks**: write 1–2 lines and compare with **✓ Expected**. "
            "Where it says **Predict**, write your guess first, then run."),
-    ("code", REG_SETUP + "\n\ndf = pd.read_csv(url)\ndf.head()"),
+    ("code", XL_SETUP),
 
-    # ---------------------------------------------------------------- Part 1: a first look
-    ("md", "## Part 1 — a first look\n\n"
-           "From today until Session 14 we work with one file: the **inspection register** of a fictional "
-           "power plant. Pumps, valves and heat exchangers, January to June 2026. Every row is one inspection.\n\n"
-           "### Step 1. How big is it?"),
-    ("task", "**Task 1.** How many rows and columns? (`.shape`, Session 2)\n\n✓ Expected: `(819, 12)`",
-     "# your code here\n", "df.shape"),
+    # ---------------------------------------------------------------- Part 1: the sheets
+    ("md", "## Part 1 — the sheets\n\n"
+           "**The case.** A plant sends its inspection register as an **Excel file**: one sheet per month, "
+           "January to June 2026. Your manager asks: *do high vibrations warn of a failure?* "
+           "First you need all months in **one** table.\n\n"
+           "Want to see the file in Excel too? Download it: "
+           "[inspections_2026_H1.xlsx](https://squatandrope.github.io/ML-engineers-2026/data/inspections_2026_H1.xlsx). "
+           "It is our fictional training file, not a work file.\n\n"
+           "### Step 1. Which sheets are in the file?\n\n"
+           "`pd.ExcelFile(url).sheet_names` lists the sheets: the tabs at the bottom of Excel."),
+    ("code", "xl = pd.ExcelFile(url)\nprint(xl.sheet_names)"),
+    ("task", "**Task 1.** How many sheets does the file have? (`len()`, Session 1)\n\n✓ Expected: `6`: January to June",
+     "# your code here\n", "print(len(xl.sheet_names))"),
 
-    ("md", "### Step 2. `.info()`: every column on one screen\n\n"
-           "`.info()` shows each column with its **type** and how many values are **not empty** (Non-Null)."),
-    ("code", "df.info()"),
-    ("task", "**Task 2.** Look at the output of `.info()` and answer:\n\n"
-             "1. Which columns have empty values (fewer than 819 non-null)?\n"
-             "2. `pressure_bar` should be a number. What type is it?\n\n"
-             "✓ Expected: 1. `inspector`, `temperature_C`, `comment`. 2. text (`object` in Colab, `str` in "
-             "pandas 3): a warning sign, as in Session 2. We fix it in Session 7",
-     "", None),
+    ("md", "### Step 2. One sheet\n\n"
+           "`pd.read_excel` works like `pd.read_csv`. `sheet_name=\"Jan\"` says **which** sheet."),
+    ("code", 'jan = pd.read_excel(url, sheet_name="Jan")\nprint(jan.shape)\njan.head()'),
+    ("task", "**Task 2.** Read the February sheet into `feb` and print its shape.\n\n✓ Expected: `(131, 12)`",
+     "# your code here\n", 'feb = pd.read_excel(url, sheet_name="Feb")\nprint(feb.shape)'),
 
-    ("md", "### Step 3. How many inspections?\n\nEvery inspection has its own number, `inspection_id`."),
-    ("task", "**Task 3.** **Predict first:** 819 rows, so how many different `inspection_id`? Check with "
-             "`.nunique()` (Session 3).\n\n✓ Expected: `794`. Some numbers appear more than once!",
-     "# your code here\n", 'df["inspection_id"].nunique()'),
+    # ---------------------------------------------------------------- Part 2: the trap
+    ("md", "## Part 2 — the trap of the day\n\n### Step 3. No sheet name\n\n"
+           "**Predict:** without `sheet_name`, do we get the whole file, all 6 months?"),
+    ("code", "df = pd.read_excel(url)\nprint(df.shape)"),
+    ("task", "**Task 3.** 137 rows: the same as January? Print `jan.shape` and compare.\n\n"
+             "✓ Expected: `(137, 12)` both times. Without `sheet_name`, pandas reads only the **first** sheet. "
+             "No error, no warning: 5 months are missing",
+     "# your code here\n", 'print(df.shape)\nprint(jan.shape)'),
+    ("md", "**The rule:** a file is not a sheet. Look at `sheet_names` first, then check the number of rows."),
 
-    # ---------------------------------------------------------------- Part 2: 🔍 counting repeats
-    ("md", "## Part 2 — 🔍 counting repeats without pandas\n\n### Step 4. Each value once: `set`\n\n"
-           "A **set** (множина) keeps every value only once. The difference in length = the number of repeats."),
-    ("code", 'ids = ["I-001", "I-002", "I-002", "I-003", "I-003", "I-003"]\n'
-             'print(len(ids))\nprint(set(ids))\nprint(len(set(ids)))'),
-    ("task", "**Task 4.** **Predict:** how many repeats are in `ids`? (`len(ids) - len(set(ids))`)\n\n"
-             "✓ Expected: `3`: one extra `I-002` and two extra `I-003`",
-     "# your code here\n", "print(len(ids) - len(set(ids)))"),
-    ("task", "**Task 5.** The same idea on the register: rows minus different IDs.\n\n✓ Expected: `25`",
-     "# your code here\n", 'print(len(df) - df["inspection_id"].nunique())'),
+    # ---------------------------------------------------------------- Part 3: 🔍 gluing lists
+    ("md", "## Part 3 — 🔍 gluing lists\n\n### Step 4. `+` glues two lists\n\n"
+           "Session 4: `+` glues two lists. The second one comes **after** the first."),
+    ("code", 'jan_ids = ["I-1", "I-2"]\nfeb_ids = ["I-3", "I-4", "I-5"]\nprint(jan_ids + feb_ids)\n'
+             'print(len(jan_ids + feb_ids))'),
+    ("task", "**Task 4.** **Predict, then run:** `jan_ids + feb_ids + jan_ids`. How many values? "
+             "Does `+` notice that January is there twice?\n\n"
+             "✓ Expected: 7 values, `I-1` and `I-2` twice. Gluing does **not** check for repeats",
+     "# your code here\n", "all_ids = jan_ids + feb_ids + jan_ids\nprint(all_ids)\nprint(len(all_ids))"),
 
-    # ---------------------------------------------------------------- Part 3: duplicated rows
-    ("md", "## Part 3 — duplicated rows\n\n### Step 5. `.duplicated()`: `True` for a repeated row\n\n"
+    # ---------------------------------------------------------------- Part 4: one table
+    ("md", "## Part 4 — all sheets in one table\n\n### Step 5. `pd.concat`: glue tables\n\n"
+           "`pd.concat([jan, feb])` glues tables one under another, like `+` for lists. "
+           "`ignore_index=True` numbers the rows again from 0."),
+    ("task", "**Task 5.** Glue `jan` and `feb` into `two_months` and print the shape.\n\n"
+             "✓ Expected: `(268, 12)`: 137 + 131",
+     "# your code here\n", "two_months = pd.concat([jan, feb], ignore_index=True)\nprint(two_months.shape)"),
+    ("md", "Six sheets, one by one, is a lot of typing. `sheet_name=None` reads **all** sheets at once. "
+           "`sheets` then holds 6 tables, each under its sheet name (a *dictionary*: Session 10). "
+           "`pd.concat` glues them all."),
+    ("code", "sheets = pd.read_excel(url, sheet_name=None)\nprint(len(sheets))\n"
+             "df = pd.concat(sheets, ignore_index=True)\nprint(df.shape)"),
+    ("task", "**Task 6.** **Predict first:** 819 rows. Every inspection has its own `inspection_id`. "
+             "How many **different** numbers? Check with `.nunique()` (Session 3).\n\n"
+             "✓ Expected: `794`. The plant reported 794 inspections, but the table has 819 rows!",
+     "# your code here\n", 'print(df["inspection_id"].nunique())'),
+
+    # ---------------------------------------------------------------- Part 5: duplicates
+    ("md", "## Part 5 — duplicates\n\n### Step 6. `.duplicated()`: `True` for a repeated row\n\n"
            "`.duplicated()` compares **whole rows**. It gives `True` for a row that already appeared above. "
            "`True` counts as 1, so `.sum()` counts them (Session 4)."),
     ("code", "is_duplicate = df.duplicated()\nis_duplicate"),
-    ("task", "**Task 6.** How many rows are duplicates?\n\n✓ Expected: `25`, the same as in Task 5",
+    ("task", "**Task 7.** How many rows are duplicates?\n\n✓ Expected: `25`: 819 − 794",
      "# your code here\n", "print(is_duplicate.sum())"),
 
-    ("md", "### Step 6. Where are they?\n\n25 repeats in 819 rows. Do not search by eye: **ask pandas**. "
-           "`df[is_duplicate]` keeps only the rows where `is_duplicate` is `True`, as `a_ms2[is_impact]` in Session 4. A good name reads like a sentence: \"the rows that are duplicates\"."),
+    ("md", "### Step 7. Where are they?\n\n25 repeats in 819 rows. Do not search by eye: **ask pandas**. "
+           "`df[is_duplicate]` keeps only the rows where `is_duplicate` is `True`, as `a_ms2[is_impact]` "
+           "in Session 4. A good name reads like a sentence: \"the rows that are duplicates\"."),
     ("code", "df[is_duplicate]"),
     ("md", "The first repeat is row **58**. It repeats row 57: the same inspection `I-00058`.\n\n"
            "**Predict:** is row 57 `True` too?\n\n"
@@ -2963,57 +2990,50 @@ S.append(("session05-duplicates", "A first look at the register; duplicates", [
     ("answer", "Rows 57 and 58: only **58** is `True` in `is_duplicate`. The first copy stays `False`. "
                "So `.drop_duplicates()` keeps one copy of each inspection."),
 
-    # ---------------------------------------------------------------- Part 4: the trap
-    ("md", "## Part 4 — remove them, and the trap\n\n### Step 7. `.drop_duplicates()`\n\n"
-           "**Predict:** after the first line, what does `df.shape` show?"),
+    ("md", "### Step 8. Remove them\n\n**Predict:** after the first line, what does `df.shape` show?"),
     ("code", "df.drop_duplicates()\ndf.shape"),
-    ("task", "**Task 7.** Still 819: the same trap as in Session 3. A method gives a **new** table; `df` did "
-             "not change. Store the result and check the shape.\n\n✓ Expected: `(794, 12)`",
+    ("task", "**Task 8.** Still 819: the same trap as in Session 3. A method gives a **new** table; `df` did "
+             "not change. Store the result and check the shape.\n\n✓ Expected: `(794, 12)`: the plant's number",
      "# your code here\n", "df = df.drop_duplicates()\ndf.shape"),
-    ("task", "**Task 8.** Check: now every `inspection_id` appears once. Compare `len(df)` with "
-             "`df[\"inspection_id\"].nunique()`.\n\n✓ Expected: `794` and `794`",
-     "# your code here\n", 'print(len(df))\nprint(df["inspection_id"].nunique())'),
-    ("md", "**The rule:** a method gives a **new** table; store it: `df = df.drop_duplicates()`. "
-           "Always check the shape before and after."),
 
-    ("md", "### Step 8. Our people table"),
-    ("task", "**Task 9.** Load `people.csv` again as `people` and count its duplicated rows. Who is it?\n\n"
-             "✓ Expected: `1`: Taras Melnyk (Session 3)",
-     "people_url = \"https://squatandrope.github.io/ML-engineers-2026/data/people.csv\"\n# your code here\n",
-     "people_url = \"https://squatandrope.github.io/ML-engineers-2026/data/people.csv\"\n"
-     "people = pd.read_csv(people_url)\nprint(people.duplicated().sum())\npeople[people.duplicated()]"),
+    # ---------------------------------------------------------------- Part 6: what happened
+    ("md", "## Part 6 — what happened?\n\n"
+           "- `pd.ExcelFile(url).sheet_names`: which sheets are in the file\n"
+           "- `pd.read_excel(url, sheet_name=\"Jan\")`: one sheet. **Without** `sheet_name`: only the first sheet, "
+           "silently\n"
+           "- `+` glues lists; `pd.concat([...], ignore_index=True)` glues tables. Gluing does not check for repeats\n"
+           "- `sheet_name=None` + `pd.concat`: all sheets in one table\n"
+           "- `.duplicated()` counts repeats; `df[df.duplicated()]` shows them; `df = df.drop_duplicates()` removes them\n\n"
+           "**Add to *My commands*:** `pd.read_excel`, `pd.concat`, `.duplicated()`, `.drop_duplicates()`, "
+           "each with your own example."),
 
-    # ---------------------------------------------------------------- Part 5: what happened
-    ("md", "## Part 5 — what happened?\n\n"
-           "- `.info()`: types and empty values of every column, on one screen\n"
-           "- `nunique()` smaller than the number of rows: something repeats\n"
-           "- `.duplicated()`: `True` for a row that already appeared above; the **first** copy stays `False`\n"
-           "- `True` counts as 1: `.duplicated().sum()` counts the duplicates\n"
-           "- `.drop_duplicates()` gives a **new** table: `df = df.drop_duplicates()`. Check the shape before and after\n\n"
-           "**Add to *My commands*:** `.info()`, `.duplicated()`, `.drop_duplicates()`, each with your own example."),
-
-    # ---------------------------------------------------------------- Part 6: at home
-    ("md", "## Part 6 — at home\n\n"
+    # ---------------------------------------------------------------- Part 7: at home
+    ("md", "## Part 7 — at home\n\n"
            "**On our data (15 min).** Restart the session (*Runtime → Restart session*) and run the setup cell. "
-           "Without your notes: how many rows, how many duplicates, how many rows after removing them?\n\n"
-           "**On your own data (15 min).** Take a table from your work. ⚠️ **Do not upload work files to Colab.** "
-           "Work on a **copy** of the file in Excel and answer on paper:\n\n"
-           "1. How many rows does it have?\n"
-           "2. *Data → Remove Duplicates* (*Дані → Видалити дублікати*): how many duplicates did Excel find?\n"
-           "3. Which column should be unique, like `inspection_id`? Is it?\n\n"
+           "Without your notes: all sheets in one table, the number of duplicates, the rows after removing them.\n\n"
+           "**On your own data (15 min).** Take an Excel file from your work. ⚠️ **Do not upload work files to "
+           "Colab.** Answer on paper:\n\n"
+           "1. How many sheets? One sheet per month, per object, per something else?\n"
+           "2. Do all sheets have the **same columns**, in the same order?\n"
+           "3. Anything that would break the gluing: a title row above the header, a total row at the bottom, "
+           "merged cells?\n\n"
            "Bring the **answers**, not the file."),
 
-    # ---------------------------------------------------------------- Part 7: extra
-    ("md", "## Part 7 — extra (optional)"),
-    ("task", "**Extra 1.** The plant has **60** pieces of equipment. How many different `equipment_id` does "
-             "the table have?\n\n✓ Expected: `168`. The same ID is written in different ways (we clean it in Session 10)",
-     "# your code here\n", 'print(df["equipment_id"].nunique())'),
-    ("task", "**Extra 2.** Use what you know from Session 3: `.str.strip().str.upper()` on `equipment_id` "
-             "(do not store it). How many different values now?\n\n✓ Expected: `60`",
-     "# your code here\n", 'print(df["equipment_id"].str.strip().str.upper().nunique())'),
-    ("task", "**Extra 3.** `.duplicated(keep=False)` marks **all** copies, also the first one. How many rows "
-             "did the original file have that belong to a pair? (Load it again as `raw`.)\n\n✓ Expected: `50`",
-     "# your code here\n", "raw = pd.read_csv(url)\nprint(raw.duplicated(keep=False).sum())"),
+    # ---------------------------------------------------------------- Part 8: extra
+    ("md", "## Part 8 — extra (optional)"),
+    ("task", "**Extra 1.** Without `ignore_index=True`, pandas keeps the sheet name in the row number. "
+             "Run `pd.concat(sheets).head()` and look at the left side. Then `pd.concat(sheets).tail()`.\n\n"
+             "✓ Expected: `(Jan, 0)`, `(Jan, 1)`… and `(Jun, …)` at the end: you can see which sheet each row came from",
+     "# your code here\n", "pd.concat(sheets).tail()"),
+    ("task", "**Extra 2.** The plant has **60** pieces of equipment. How many different `equipment_id` does "
+             "the table have? Then try `.str.strip().str.upper()` first (Session 3, do not store it).\n\n"
+             "✓ Expected: `168`, then `60`. The same ID is written in different ways: Session 10",
+     "# your code here\n",
+     'print(df["equipment_id"].nunique())\nprint(df["equipment_id"].str.strip().str.upper().nunique())'),
+    ("task", "**Extra 3.** `.info()` shows every column on one screen: its type and how many values are "
+             "**not empty**. Which columns have empty values?\n\n"
+             "✓ Expected: `inspector`, `temperature_C`, `comment`",
+     "# your code here\n", "df.info()"),
 ]))
 
 

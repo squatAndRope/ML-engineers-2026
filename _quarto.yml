@@ -6,6 +6,7 @@ project:
     - "!notebooks/"
   resources:
     - data/*.csv
+    - data/*.xlsx
     - pdf/*.pdf
     - notebooks/*.ipynb
     - notebooks/solutions/*.ipynb
