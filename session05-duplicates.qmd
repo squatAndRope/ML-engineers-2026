@@ -9,17 +9,6 @@ format:
     footer: "Session 5 · Excel and duplicates"
 ---
 
-## Quick recap
-
-::: {.predict}
-`a_ms2` holds 100 000 numbers. What does `(a_ms2 > 15).sum()` give, and why does it work?
-:::
-
-::: {.fragment}
-- `48`: `a_ms2 > 15` is `True` / `False` for every value, and `True` counts as **1**
-- a list repeats with `*`; a NumPy array calculates on every number
-:::
-
 ## What did you find in your own files?
 
 - one column of measurements: the mean, the maximum?
