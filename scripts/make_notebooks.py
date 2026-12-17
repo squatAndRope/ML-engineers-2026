@@ -2990,12 +2990,15 @@ S.append(("session05-duplicates", "The register in Excel: sheets and duplicates"
              "**1** time.\n\n**Predict:** does any inspection appear **3** times or more? Check with `counts.max()`.\n\n"
              "✓ Expected: `2`. Every repeat is a **pair**: one number, written twice. None appears three times",
      "# your code here\n", "print(counts.max())"),
-    ("task", "**Task 9.** So: how many pairs? How many numbers appear more than once?\n\n"
-             "1. `counts > 1`: `True` for every number that repeats\n"
-             "2. put it in brackets and add `.sum()`: `True` counts as 1 (Session 4)\n\n"
-             "✓ Expected: `25`. 25 pairs = **50 rows**. In each pair one row is extra: **25 rows** to remove, "
+    ("task", "**Task 9.** How many numbers appear twice? Two steps:\n\n"
+             "1. Run `counts > 1`. You get `True` / `False` for every number: `True` = this number repeats\n"
+             "2. Count the `True`: put step 1 in brackets and add `.sum()`: `(counts > 1).sum()`. "
+             "`True` counts as 1 (Session 4)\n\n"
+             "✓ Expected: step 1: a column of `True` / `False`. Step 2: `25`.\n\n"
+             "25 numbers appear twice: 25 pairs = **50 rows**. In each pair one row is extra: **25 rows** to remove, "
              "819 − 25 = 794",
-     "# your code here\n", "print((counts > 1).sum())"),
+     "# step 1\n\n\n# step 2\n",
+     "# step 1\nprint(counts > 1)\n\n# step 2\nprint((counts > 1).sum())"),
 
     ("md", "### Step 8. A copy, or two inspections with one number?\n\n"
            "25 numbers appear twice. What is behind each pair?\n\n"
