@@ -226,27 +226,30 @@ Row 58 repeats row 57: the same inspection `I-00058`. Is row 57 `True` too?
 
 ::: {.fragment}
 ```{python}
-all_copies = df.duplicated(keep=False)
-print(is_duplicate[all_copies].head(4))
+print(is_duplicate[57])
+print(is_duplicate[58])
 ```
 
-- `keep=False`: mark **every** copy, the first one too
-- in `is_duplicate`, only the **second** copy is `True`. The first one stays
+- `is_duplicate[58]`: one value, by row number, as `[0]` in a list (Session 1)
+- only the **second** copy is `True`. The first one stays: it appeared first
 :::
 
 ## Both copies, side by side [сортувати]{.ua}
 
 ```python
+all_copies = df.duplicated(keep=False)
 pairs = df[all_copies].sort_values("inspection_id")
 pairs.head(6)
 ```
 
 ```{python}
 #| echo: false
+all_copies = df.duplicated(keep=False)
 pairs = df[all_copies].sort_values("inspection_id")
 pairs.head(6)[cols + ["vibration_mm_s"]]
 ```
 
+- `keep=False`: `True` for **both** copies, so we see the whole pair. 25 pairs = 50 rows
 - `.sort_values("inspection_id")`: sorted by number, so the copies stand together
 - compare each pair: **every** column is the same. A real copy, not two inspections
 

@@ -3019,14 +3019,17 @@ S.append(("session05-duplicates", "The register in Excel: sheets and duplicates"
     ("code", "df[is_duplicate]"),
     ("md", "The first repeat is row **58**. It repeats row 57: the same inspection `I-00058`.\n\n"
            "**Predict:** is row 57 `True` too?\n\n"
-           "`keep=False` marks **every** copy, the first one too. Look at `is_duplicate` for these rows:"),
-    ("code", "all_copies = df.duplicated(keep=False)\nis_duplicate[all_copies].head(6)"),
+           "`is_duplicate[58]` gives one value, by row number, as `[0]` in a list (Session 1)."),
+    ("code", "print(is_duplicate[57])\nprint(is_duplicate[58])"),
     ("answer", "Rows 57 and 58: only **58** is `True` in `is_duplicate`. The first copy stays `False`. "
                "So `.drop_duplicates()` keeps one copy of each inspection."),
 
     ("md", "### Step 10. Both copies, side by side\n\n"
-           "`df[all_copies]` has all 50 rows of the pairs. `.sort_values(\"inspection_id\")` sorts them by number, "
-           "so the two copies stand together."),
+           "`df[is_duplicate]` shows only the **second** copies. To see the whole pair, we need `True` for **both** "
+           "copies: `keep=False`."),
+    ("code", "all_copies = df.duplicated(keep=False)\nprint(all_copies.sum())"),
+    ("md", "50: 25 pairs = 50 rows. `df[all_copies]` keeps these 50 rows. "
+           "`.sort_values(\"inspection_id\")` sorts them by number, so the two copies stand together."),
     ("task", "**Task 11.** Store `df[all_copies].sort_values(\"inspection_id\")` as `pairs` and show the first 6 rows. "
              "Compare each pair column by column.\n\n"
              "✓ Expected: 3 pairs (`I-00058`, `I-00074`, `I-00147`). In each pair **every** column is the same: "
