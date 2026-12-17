@@ -182,26 +182,39 @@ print((counts > 1).sum())
 - 25 numbers appear twice: **25 pairs = 50 rows**
 - in each pair one row is extra: **25 rows** to remove. 819 − 25 = 794
 
-## A copy, or two inspections?
+## Look at one pair
 
-25 numbers appear twice. What is behind each pair?
+`counts` said: `I-00058` appears twice. Where are these two rows?
 
-- a **copy**: the same inspection, exported twice → remove it
-- **two inspections**, one number by mistake → do **not** delete, ask the plant
+```python
+df[df["inspection_id"] == "I-00058"]
+```
+
+```{python}
+#| echo: false
+df[df["inspection_id"] == "I-00058"][cols + ["vibration_mm_s"]]
+```
 
 ::: {.predict}
-The number alone cannot tell. What should we compare?
+The same inspection written twice, or two inspections with one number?
 :::
 
-## `.duplicated()`: the same in every column?
+::: {.fragment}
+- the same in **every** column: a **copy**. We can remove one
+- one value different: two inspections. Do **not** delete, ask the plant
+:::
+
+## Check all 25 pairs at once
+
+By eye: 25 pairs × 12 columns = 300 comparisons.
 
 ```{python}
 is_duplicate = df.duplicated()
 print(is_duplicate.sum())
 ```
 
-- compares **whole rows**: `True` if a row above is the same in **every** column
-- 25: the same as the 25 pairs. Every pair is a real **copy**
+- `.duplicated()`: every row against the rows above, in **every** column, like `==` on the lists
+- 25: the same as the 25 pairs. Every pair is a copy like `I-00058`
 - `is_duplicate`, not `d`: name it so you can read it
 
 ## Which inspections are they?
@@ -280,7 +293,7 @@ print(df.shape)
 ::: {.exercise}
 [Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session05-duplicates.ipynb){.colab-btn target="_blank"}
 
-**Part 5 — duplicates** (steps 6–11). Finished early? **Part 8 — extra**.
+**Part 5 — duplicates** (steps 6–12). Finished early? **Part 8 — extra**.
 :::
 
 ## What is still hidden?

@@ -3000,20 +3000,28 @@ S.append(("session05-duplicates", "The register in Excel: sheets and duplicates"
      "# step 1\n\n\n# step 2\n",
      "# step 1\nprint(counts > 1)\n\n# step 2\nprint((counts > 1).sum())"),
 
-    ("md", "### Step 8. A copy, or two inspections with one number?\n\n"
-           "25 numbers appear twice. What is behind each pair?\n\n"
-           "- a **copy**: the same inspection, exported twice. Every column is the same → we can remove it\n"
-           "- **two inspections** that got the same number by mistake. Other values → do **not** delete, "
-           "ask the plant\n\n"
-           "The number alone cannot tell. We compare **whole rows**: `.duplicated()` gives `True` for a row "
-           "that is the same, in **every** column, as a row above."),
+    ("md", "### Step 8. Look at one pair\n\n"
+           "`counts` said: `I-00058` appears twice. Where are these two rows? We ask pandas for the rows where "
+           "`inspection_id` is `\"I-00058\"`, like `a_ms2[a_ms2 > 15]` in Session 4 (more in Session 6)."),
+    ("code", 'df[df["inspection_id"] == "I-00058"]'),
+    ("task", "**Task 10.** Compare the two rows column by column. **Predict:** the same inspection written twice, "
+             "or two different inspections that got one number?\n\n"
+             "✓ Expected: the same in **every** column, row 57 and row 58: a **copy**. "
+             "If one value were different, it would be two inspections with one number: then we do **not** delete, "
+             "we ask the plant",
+     "", None),
+
+    ("md", "### Step 9. Check all 25 pairs at once\n\n"
+           "By eye: 25 pairs × 12 columns = 300 comparisons. Pandas does it for us: `.duplicated()` compares every "
+           "row with the rows above, in **every** column, like `==` on the lists in Step 6. "
+           "`True` = this row is the same as a row above."),
     ("code", "is_duplicate = df.duplicated()\nis_duplicate"),
-    ("task", "**Task 10.** How many rows are whole-row duplicates? (`True` counts as 1, so `.sum()`.) "
-             "Compare with the 25 numbers from Task 9.\n\n"
-             "✓ Expected: `25`: the same. Every pair is a real **copy**, not two inspections",
+    ("task", "**Task 11.** How many rows are the same as a row above? (`True` counts as 1, so `.sum()`.) "
+             "Compare with the 25 pairs from Task 9.\n\n"
+             "✓ Expected: `25`: the same. Every pair is a copy like `I-00058`. None is two inspections",
      "# your code here\n", "print(is_duplicate.sum())"),
 
-    ("md", "### Step 9. Which inspections are they?\n\n25 copies in 819 rows. Do not search by eye: **ask pandas**. "
+    ("md", "### Step 10. Which inspections are they?\n\n25 copies in 819 rows. Do not search by eye: **ask pandas**. "
            "`df[is_duplicate]` keeps only the rows where `is_duplicate` is `True`, as `a_ms2[is_impact]` "
            "in Session 4. A good name reads like a sentence: \"the rows that are duplicates\"."),
     ("code", "df[is_duplicate]"),
@@ -3024,13 +3032,13 @@ S.append(("session05-duplicates", "The register in Excel: sheets and duplicates"
     ("answer", "Rows 57 and 58: only **58** is `True` in `is_duplicate`. The first copy stays `False`. "
                "So `.drop_duplicates()` keeps one copy of each inspection."),
 
-    ("md", "### Step 10. Both copies, side by side\n\n"
+    ("md", "### Step 11. Both copies, side by side\n\n"
            "`df[is_duplicate]` shows only the **second** copies. To see the whole pair, we need `True` for **both** "
            "copies: `keep=False`."),
     ("code", "all_copies = df.duplicated(keep=False)\nprint(all_copies.sum())"),
     ("md", "50: 25 pairs = 50 rows. `df[all_copies]` keeps these 50 rows. "
            "`.sort_values(\"inspection_id\")` sorts them by number, so the two copies stand together."),
-    ("task", "**Task 11.** Store `df[all_copies].sort_values(\"inspection_id\")` as `pairs` and show the first 6 rows. "
+    ("task", "**Task 12.** Store `df[all_copies].sort_values(\"inspection_id\")` as `pairs` and show the first 6 rows. "
              "Compare each pair column by column.\n\n"
              "✓ Expected: 3 pairs (`I-00058`, `I-00074`, `I-00147`). In each pair **every** column is the same: "
              "a real copy, not two inspections",
@@ -3042,9 +3050,9 @@ S.append(("session05-duplicates", "The register in Excel: sheets and duplicates"
            "| after any change | write it down: *25 identical copies removed* |\n\n"
            "In our file: only the first case."),
 
-    ("md", "### Step 11. Remove them\n\n**Predict:** after the first line, what does `df.shape` show?"),
+    ("md", "### Step 12. Remove them\n\n**Predict:** after the first line, what does `df.shape` show?"),
     ("code", "df.drop_duplicates()\ndf.shape"),
-    ("task", "**Task 12.** Still 819: the same trap as in Session 3. A method gives a **new** table; `df` did "
+    ("task", "**Task 13.** Still 819: the same trap as in Session 3. A method gives a **new** table; `df` did "
              "not change. Store the result and check the shape.\n\n✓ Expected: `(794, 12)`: the plant's number",
      "# your code here\n", "df = df.drop_duplicates()\ndf.shape"),
 
