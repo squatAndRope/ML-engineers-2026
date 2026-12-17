@@ -704,7 +704,7 @@
     "href": "session05-duplicates.html#your-turn-20-min",
     "title": "The register in Excel: sheets and duplicates",
     "section": "Your turn 20 min",
-    "text": "Your turn 20 min\n\nOpen in Colab\nPart 5 — duplicates (steps 6–11). Finished early? Part 8 — extra."
+    "text": "Your turn 20 min\n\nOpen in Colab\nPart 5 — duplicates (steps 6–12). Finished early? Part 8 — extra."
   },
   {
     "objectID": "session05-duplicates.html#what-is-still-hidden",
@@ -3246,5 +3246,19 @@
     "title": "The register in Excel: sheets and duplicates",
     "section": "Which inspections are they?",
     "text": "Which inspections are they?\ndf[is_duplicate].head(4)\n\n\n\n\n\n\n\n\n\ninspection_id\ninspection_date\nequipment_id\nstatus\n\n\n\n\n58\nI-00058\n13.01.2026\nPMP-017\nOK\n\n\n75\nI-00074\n2026-01-18\nPMP-015\nOK\n\n\n152\nI-00147\n2026-02-04\nHX-306\nOK\n\n\n175\nI-00169\n08.02.2026\nHX-311\nOk\n\n\n\n\n\n\n\n\ndf[is_duplicate]: only the rows where is_duplicate is True, as a_ms2[is_impact] in Session 4\n25 copies in 819 rows: nobody finds them by eye. We ask; pandas shows them"
+  },
+  {
+    "objectID": "session05-duplicates.html#look-at-one-pair",
+    "href": "session05-duplicates.html#look-at-one-pair",
+    "title": "The register in Excel: sheets and duplicates",
+    "section": "Look at one pair",
+    "text": "Look at one pair\ncounts said: I-00058 appears twice. Where are these two rows?\ndf[df[\"inspection_id\"] == \"I-00058\"]\n\n\n\n\n\n\n\n\n\ninspection_id\ninspection_date\nequipment_id\nstatus\nvibration_mm_s\n\n\n\n\n57\nI-00058\n13.01.2026\nPMP-017\nOK\n2.9\n\n\n58\nI-00058\n13.01.2026\nPMP-017\nOK\n2.9\n\n\n\n\n\n\n\n\nThe same inspection written twice, or two inspections with one number?\n\n\n\nthe same in every column: a copy. We can remove one\none value different: two inspections. Do not delete, ask the plant"
+  },
+  {
+    "objectID": "session05-duplicates.html#check-all-25-pairs-at-once",
+    "href": "session05-duplicates.html#check-all-25-pairs-at-once",
+    "title": "The register in Excel: sheets and duplicates",
+    "section": "Check all 25 pairs at once",
+    "text": "Check all 25 pairs at once\nBy eye: 25 pairs × 12 columns = 300 comparisons.\n\nis_duplicate = df.duplicated()\nprint(is_duplicate.sum())\n\n25\n\n\n\n.duplicated(): every row against the rows above, in every column, like == on the lists\n25: the same as the 25 pairs. Every pair is a copy like I-00058\nis_duplicate, not d: name it so you can read it"
   }
 ]
