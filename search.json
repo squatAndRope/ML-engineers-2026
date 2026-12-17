@@ -690,7 +690,7 @@
     "href": "session05-duplicates.html#which-copy-is-true",
     "title": "The register in Excel: sheets and duplicates",
     "section": "Which copy is True?",
-    "text": "Which copy is True?\n\nRow 58 repeats row 57: the same inspection I-00058. Is row 57 True too?\n\n\n\nall_copies = df.duplicated(keep=False)\nprint(is_duplicate[all_copies].head(4))\n\n57    False\n58     True\n74    False\n75     True\ndtype: bool\n\n\n\nkeep=False: mark every copy, the first one too\nin is_duplicate, only the second copy is True. The first one stays"
+    "text": "Which copy is True?\n\nRow 58 repeats row 57: the same inspection I-00058. Is row 57 True too?\n\n\n\nprint(is_duplicate[57])\nprint(is_duplicate[58])\n\nFalse\nTrue\n\n\n\nis_duplicate[58]: one value, by row number, as [0] in a list (Session 1)\nonly the second copy is True. The first one stays: it appeared first"
   },
   {
     "objectID": "session05-duplicates.html#remove-them",
@@ -3217,7 +3217,7 @@
     "href": "session05-duplicates.html#both-copies-side-by-side-сортувати",
     "title": "The register in Excel: sheets and duplicates",
     "section": "Both copies, side by side сортувати",
-    "text": "Both copies, side by side сортувати\npairs = df[all_copies].sort_values(\"inspection_id\")\npairs.head(6)\n\n\n\n\n\n\n\n\n\ninspection_id\ninspection_date\nequipment_id\nstatus\nvibration_mm_s\n\n\n\n\n57\nI-00058\n13.01.2026\nPMP-017\nOK\n2.9\n\n\n58\nI-00058\n13.01.2026\nPMP-017\nOK\n2.9\n\n\n74\nI-00074\n2026-01-18\nPMP-015\nOK\n2.8\n\n\n75\nI-00074\n2026-01-18\nPMP-015\nOK\n2.8\n\n\n151\nI-00147\n2026-02-04\nHX-306\nOK\n1.3\n\n\n152\nI-00147\n2026-02-04\nHX-306\nOK\n1.3\n\n\n\n\n\n\n\n\n.sort_values(\"inspection_id\"): sorted by number, so the copies stand together\ncompare each pair: every column is the same. A real copy, not two inspections"
+    "text": "Both copies, side by side сортувати\nall_copies = df.duplicated(keep=False)\npairs = df[all_copies].sort_values(\"inspection_id\")\npairs.head(6)\n\n\n\n\n\n\n\n\n\ninspection_id\ninspection_date\nequipment_id\nstatus\nvibration_mm_s\n\n\n\n\n57\nI-00058\n13.01.2026\nPMP-017\nOK\n2.9\n\n\n58\nI-00058\n13.01.2026\nPMP-017\nOK\n2.9\n\n\n74\nI-00074\n2026-01-18\nPMP-015\nOK\n2.8\n\n\n75\nI-00074\n2026-01-18\nPMP-015\nOK\n2.8\n\n\n151\nI-00147\n2026-02-04\nHX-306\nOK\n1.3\n\n\n152\nI-00147\n2026-02-04\nHX-306\nOK\n1.3\n\n\n\n\n\n\n\n\nkeep=False: True for both copies, so we see the whole pair. 25 pairs = 50 rows\n.sort_values(\"inspection_id\"): sorted by number, so the copies stand together\ncompare each pair: every column is the same. A real copy, not two inspections"
   },
   {
     "objectID": "session05-duplicates.html#what-do-we-do-with-them",
