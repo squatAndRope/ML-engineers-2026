@@ -3110,11 +3110,18 @@ S.append(("session05-duplicates", "The register in Excel: sheets and duplicates"
 
 
 # --------------------------------------------------------------------------- Session 6
-S.append(("session06-select", "Choosing columns and rows", [
+S.append(("session06-select", "Filtering: ask the register questions", [
     ("md", SAVE_COPY + "**How this notebook works.** Run the cells from the top with **Shift + Enter**. "
            "Examples: run them and look. **Tasks**: write 1–2 lines and compare with **✓ Expected**. "
            "Where it says **Predict**, write your guess first, then run."),
-    ("code", REG_SETUP + "\n\ndf = pd.read_csv(url)\ndf = df.drop_duplicates()   # Session 5\ndf.shape"),
+    ("code", XL_SETUP),
+    ("md", "**Where we stopped (Session 5).** Three lines: read all sheets, glue them, remove the copies."),
+    ("code", "sheets = pd.read_excel(url, sheet_name=None)\n"
+             "df = pd.concat(sheets, ignore_index=True)\n"
+             "df = df.drop_duplicates()\nprint(df.shape)"),
+    ("md", "You should see `(794, 12)`. If not, run the cells again from the top.\n\n"
+           "**The case.** Your manager: *show me only the inspections with high vibration.* "
+           "Did that equipment fail more often?"),
 
     # ---------------------------------------------------------------- Part 1: columns
     ("md", "## Part 1 — columns\n\n### Step 1. One column, or several\n\n"
@@ -3124,16 +3131,9 @@ S.append(("session06-select", "Choosing columns and rows", [
     ("task", "**Task 1.** Show only `inspection_date`, `inspector` and `status`, first 5 rows.\n\n"
              "✓ Expected: a table with 3 columns",
      "# your code here\n", 'df[["inspection_date", "inspector", "status"]].head()'),
-    ("md", "**One bracket or two?** One bracket gives a **Series**: one vector (Session 3). "
-           "Two brackets give a **DataFrame**: a table, even with one name inside."),
-    ("code", 'print(type(df["status"]))\nprint(type(df[["status"]]))'),
-    ("task", "**Task 1b.** **Predict:** does `df[[\"status\"]].str.lower()` work? Run it, then fix it.\n\n"
-             "✓ Expected: `AttributeError: 'DataFrame' object has no attribute 'str'`. "
-             "`.str` is for one column (a Series): `df[\"status\"].str.lower()`",
-     "# your code here\n", 'df["status"].str.lower().head()'),
 
-    ("md", "### Step 2. A column that \"does not exist\"\n\n**Predict:** the column `pressure_bar` is in "
-           "`.info()`. What happens?"),
+    ("md", "### Step 2. A column that \"does not exist\"\n\n**Predict:** the register has a column with the "
+           "pressure in bar. What happens?"),
     ("code", 'df["pressure_bar"]'),
     ("md", "`KeyError`: pandas did not find this name. Look at the names **exactly**, in quotes:"),
     ("code", "df.columns"),
@@ -3142,51 +3142,93 @@ S.append(("session06-select", "Choosing columns and rows", [
              "`df[\"pressure_bar \"].head()` works. We rename it in Session 10",
      "# your code here\n", 'df["pressure_bar "].head()'),
 
-    # ---------------------------------------------------------------- Part 2: 🔍 = and ==
-    ("md", "## Part 2 — 🔍 `=` and `==`\n\n### Step 3. Store, or ask?\n\n"
+    # ---------------------------------------------------------------- Part 2: rows
+    ("md", "## Part 2 — rows that meet a condition\n\n### Step 3. 🔍 `=` stores, `==` asks\n\n"
            "`=` **stores** a value in a name. `==` **asks**: are they equal? The answer is `True` or `False`."),
     ("code", "x = 5\nprint(x == 5)\nprint(x == 7)\nprint(x > 3 and x < 10)"),
     ("task", "**Task 3.** **Predict, then run:** `status = \"OK\"`, then `status == \"ok\"`.\n\n"
              "✓ Expected: `False`: case counts (Session 3)",
      "# your code here\n", 'status = "OK"\nprint(status == "ok")'),
-    ("md", "`and` works for **one** value. On a whole column it does not: see Part 4."),
 
-    # ---------------------------------------------------------------- Part 3: rows
-    ("md", "## Part 3 — rows that meet a condition\n\n### Step 4. A condition: `True` / `False` for every row\n\n"
+    ("md", "### Step 4. A condition: `True` / `False` for every row\n\n"
            "As in NumPy (Session 4): `df[\"vibration_mm_s\"] > 5` compares every row with 5."),
     ("code", 'high = df["vibration_mm_s"] > 5\nprint(high.sum())\nhigh.head()'),
     ("md", "`df[high]` keeps only the rows where `high` is `True`, as `a_ms2[is_impact]` in Session 4."),
     ("code", 'df[high].head()'),
-    ("task", "**Task 4.** How many inspections were followed by a failure within 30 days "
-             "(`failed_within_30d` is `\"yes\"`)? Use `==`.\n\n✓ Expected: `115`",
-     "# your code here\n", 'failed = df["failed_within_30d"] == "yes"\nprint(failed.sum())'),
-    ("task", "**Task 5.** Temperatures are in °C. Show the rows with `temperature_C` **above 200**. "
-             "How many, and what is strange?\n\n"
-             "✓ Expected: 13 rows, about 330–350: these are **Kelvin**, not °C. We fix them in Session 9",
-     "# your code here\n", 'hot = df["temperature_C"] > 200\nprint(hot.sum())\ndf[hot][["equipment_id", "temperature_C"]]'),
+    ("task", "**Task 4.** Old equipment: installed **before 1990**.\n\n"
+             "1. Store the condition on `install_year` as `old`\n"
+             "2. Count the `True` with `.sum()`\n"
+             "3. Show the first 5 of these rows\n\n"
+             "✓ Expected: `198` inspections",
+     "# your code here\n", 'old = df["install_year"] < 1990\nprint(old.sum())\ndf[old].head()'),
 
-    # ---------------------------------------------------------------- Part 4: two conditions
-    ("md", "## Part 4 — two conditions, and the trap\n\n### Step 5. High vibration **and** a failure\n\n"
+    # ---------------------------------------------------------------- Part 3: two conditions
+    ("md", "## Part 3 — two conditions, and the trap\n\n### Step 5. High vibration **and** old equipment\n\n"
            "**Predict:** does this work?"),
-    ("code", 'df[(df["vibration_mm_s"] > 5) and (df["failed_within_30d"] == "yes")]'),
+    ("code", 'df[(df["vibration_mm_s"] > 5) and (df["install_year"] < 1990)]'),
     ("md", "`ValueError: The truth value of a Series is ambiguous`. `and` wants **one** `True` or `False`, "
            "but gets a Series: a vector of 794. On columns: `&` (and), `|` (or), and **each condition in brackets**."),
-    ("code", 'both = (df["vibration_mm_s"] > 5) & (df["failed_within_30d"] == "yes")\nprint(both.sum())'),
-    ("task", "**Task 6.** **Predict:** the same without the brackets. Does it work?\n\n"
-             "```python\ndf[\"vibration_mm_s\"] > 5 & df[\"failed_within_30d\"] == \"yes\"\n```\n\n"
-             "✓ Expected: an error. Python does `5 & df[...]` first. Always put brackets around each condition",
-     "# your code here\n", '# df["vibration_mm_s"] > 5 & df["failed_within_30d"] == "yes"   # error'),
-    ("task", "**Task 7.** Of the 70 inspections with high vibration, how many failed and how many did not? "
-             "(`df[high]`, then `.value_counts()` of `failed_within_30d`)\n\n"
-             "✓ Expected: `yes 51`, `no 19`. 73 % failed, against 14.5 % in the whole register. "
-             "Vibration warns: Module 3 learns this from data",
-     "# your code here\n", 'df[high]["failed_within_30d"].value_counts()'),
-    ("task", "**Task 8.** `|` means **or**. How many rows are suspicious: vibration below 0 **or** "
-             "temperature above 200?\n\n"
-             "✓ Expected: `21` (8 sensor errors `-1` and 13 Kelvin values)",
-     "# your code here\n", 'odd = (df["vibration_mm_s"] < 0) | (df["temperature_C"] > 200)\nprint(odd.sum())'),
+    ("code", 'high_and_old = (df["vibration_mm_s"] > 5) & (df["install_year"] < 1990)\nprint(high_and_old.sum())'),
+    ("task", "**Task 5.** Close to the limit: how many inspections had a vibration **above 4** and **not above 5** "
+             "(`<= 5`)? Two conditions, each in brackets, with `&` between them.\n\n✓ Expected: `48`",
+     "# your code here\n", 'close = (df["vibration_mm_s"] > 4) & (df["vibration_mm_s"] <= 5)\n'
+                           'print(close.sum())'),
     ("md", "**The rule:** a condition on a column gives `True` / `False` for every row. Combine with `&` and `|`, "
            "never with `and` / `or`, and put **brackets** around each condition."),
+
+    # ---------------------------------------------------------------- Part 4: detective round
+    ("md", "## Part 4 — 🕵️ detective round (15 min)\n\n"
+           "Work in pairs. Each question needs one or two lines of code. There is no *Expected* here: "
+           "you are the detective, and we compare the answers together.\n\n"
+           "On paper, for each question: the **command**, the **answer**, and: *is it strange?*\n\n"
+           "| Your tools | What they do | From |\n|---|---|---|\n"
+           "| `df[condition]` | only the rows where it is `True` | today |\n"
+           "| `(…) & (…)` | both conditions | today |\n"
+           "| `condition.sum()` | how many `True` | Session 4 |\n"
+           "| `.min()`, `.max()` | the smallest, the largest | Session 2 |\n"
+           "| `.value_counts()` | how often each value appears | Session 3 |\n\n"
+           "Stuck for 2 minutes? Take the next question."),
+    ("task", "**Question 1.** How many inspections had a vibration above 5 mm/s?",
+     "# your code here\n", 'high = df["vibration_mm_s"] > 5\nprint(high.sum())'),
+    ("answer", "70"),
+    ("task", "**Question 2.** How many inspections were followed by a failure? "
+             "(`failed_within_30d` is `\"yes\"`)",
+     "# your code here\n", 'failed = df["failed_within_30d"] == "yes"\nprint(failed.sum())'),
+    ("answer", "115 of 794: 14.5 %"),
+    ("task", "**Question 3.** How many had **both**: a vibration above 5 **and** a failure?",
+     "# your code here\n", "print((high & failed).sum())"),
+    ("answer", "51 of the 70 with high vibration: 73 %, against 14.5 % in the whole register. Vibration warns."),
+    ("task", "**Question 4.** What is the highest vibration? Which equipment had it?\n\n"
+             "*Hint: first `.max()`, then show the rows that are equal (`==`) to it.*",
+     "# your code here\n", 'top = df["vibration_mm_s"].max()\nprint(top)\n'
+                           'df[df["vibration_mm_s"] == top][["inspection_id", "equipment_id", "vibration_mm_s"]]'),
+    ("answer", "7.5 mm/s, **two** rows: `HX-311` and `PMP-019`"),
+    ("task", "**Question 5.** What is the highest temperature (in °C)?",
+     "# your code here\n", 'print(df["temperature_C"].max())'),
+    ("answer", "357.95. Strange: 13 values are above 300. They are in **Kelvin** (Session 9)"),
+    ("task", "**Question 6.** What is the lowest vibration?",
+     "# your code here\n", 'print(df["vibration_mm_s"].min())'),
+    ("answer", "−1.0. Strange: a vibration cannot be negative. The sensor gave no reading (Session 9)"),
+    ("task", "**Question 7.** In which year was the oldest equipment installed?",
+     "# your code here\n", 'print(df["install_year"].min())'),
+    ("answer", "1895. Strange: a typo (Session 9)"),
+    ("task", "**Question 8.** How many inspections did pump `PMP-017` have? What was its highest vibration?",
+     "# your code here\n", 'pump_17 = df[df["equipment_id"] == "PMP-017"]\nprint(len(pump_17))\n'
+                           'print(pump_17["vibration_mm_s"].max())'),
+    ("answer", "8 inspections, 3.1 mm/s. But 5 more are written another way, for example `pmp-017`: "
+               "really 13, and 3.2 mm/s (Session 10)"),
+    ("task", "**Question 9.** How many inspections of pumps? (`equipment_type` is `\"pump\"`) "
+             "Then check all the spellings with `.value_counts()`.",
+     "# your code here\n", 'print((df["equipment_type"] == "pump").sum())\ndf["equipment_type"].value_counts()'),
+    ("answer", "264 with `== \"pump\"`. But there are also `PUMP`, `Pump` and `pump ` with a space: really 332 (Session 10)"),
+    ("task", "**★ Finished early?** Which inspector did the most inspections?",
+     "# your code here\n", 'df["inspector"].value_counts()'),
+    ("answer", "I. Tkachenko: 147"),
+    ("task", "**Your report.** In your own words: does high vibration warn of a failure? "
+             "Which answers do you **not** trust, and why?",
+     "", None),
+    ("answer", "Yes: 73 % failed, against 14.5 % in the whole register. Not to trust yet: 357.95 °C, −1 mm/s, 1895, "
+               "and the counts for PMP-017 and pumps."),
 
     # ---------------------------------------------------------------- Part 5: what happened
     ("md", "## Part 5 — what happened?\n\n"
@@ -3194,14 +3236,15 @@ S.append(("session06-select", "Choosing columns and rows", [
            "- `KeyError`: the name is not there. Look at `df.columns`, in quotes: spaces count\n"
            "- `=` stores, `==` asks\n"
            "- `df[condition]`: only the rows where the condition is `True` (as `a_ms2[is_impact]` in NumPy)\n"
-           "- two conditions: `(…) & (…)`, `(…) | (…)`; `and` gives a `ValueError`\n\n"
+           "- two conditions: `(…) & (…)`, `(…) | (…)`; `and` gives a `ValueError`\n"
+           "- a correct command can give a wrong answer, if the data is wrong. Look at `.min()` and `.max()` first\n\n"
            "**Add to *My commands*:** `df[[\"a\", \"b\"]]`, `df[condition]`, `&` / `|`, each with your own example."),
 
     # ---------------------------------------------------------------- Part 6: at home
     ("md", "## Part 6 — at home\n\n"
            "**On our data (15 min).** Restart the session (*Runtime → Restart session*) and run the setup cell. "
-           "Without your notes: how many **pumps** (`equipment_type` is `\"pump\"`) had vibration above 5? "
-           "✓ Expected: `24`. But there are 32: some pumps are written `\"Pump\"` or `\"PUMP \"`. Why does `==` miss them?\n\n"
+           "Without your notes, from Excel to the answer: how many **valves** (`equipment_type` is `\"valve\"`) had "
+           "vibration above 5? ✓ Expected: `15`. But there are 19: why does `==` miss some of them?\n\n"
            "**On your own data (15 min).** Take a table from your work. ⚠️ **Do not upload work files to Colab.** "
            "In Excel (*Data → Filter*, *Дані → Фільтр*), answer on paper:\n\n"
            "1. Which rows are **suspicious** in your work (a limit, a status, a date)? Write the condition in words.\n"
@@ -3211,10 +3254,17 @@ S.append(("session06-select", "Choosing columns and rows", [
 
     # ---------------------------------------------------------------- Part 7: extra
     ("md", "## Part 7 — extra (optional)"),
-    ("task", "**Extra 1.** Equipment installed **before 1900**? In a power plant? Show `equipment_id` and "
-             "`install_year` of those rows.\n\n✓ Expected: 2 rows, `1895` and `1896`: typos (Session 9)",
-     "# your code here\n", 'old = df["install_year"] < 1900\ndf[old][["equipment_id", "install_year"]]'),
-    ("task", "**Extra 2.** `.isin([...])` checks against a list. How many inspections have `status` "
+    ("md", "**One bracket or two?** One bracket gives a **Series**: one vector (Session 3). "
+           "Two brackets give a **DataFrame**: a table, even with one name inside."),
+    ("code", 'print(type(df["status"]))\nprint(type(df[["status"]]))'),
+    ("task", "**Extra 1.** **Predict:** does `df[[\"status\"]].str.lower()` work? Run it, then fix it.\n\n"
+             "✓ Expected: `AttributeError: 'DataFrame' object has no attribute 'str'`. "
+             "`.str` is for one column (a Series): `df[\"status\"].str.lower()`",
+     "# your code here\n", 'df["status"].str.lower().head()'),
+    ("task", "**Extra 2.** `|` means **or**. How many rows are suspicious: vibration below 0 **or** "
+             "temperature above 200?\n\n✓ Expected: `21`: 8 with vibration −1 and 13 in Kelvin",
+     "# your code here\n", 'odd = (df["vibration_mm_s"] < 0) | (df["temperature_C"] > 200)\nprint(odd.sum())'),
+    ("task", "**Extra 3.** `.isin([...])` checks against a list. How many inspections have `status` "
              "`\"Defect\"` or `\"NOK\"`?\n\n✓ Expected: `27`. But 7 more are written `\"defect\"`: the real number is 34 (Session 10)",
      "# your code here\n", 'print(df["status"].isin(["Defect", "NOK"]).sum())\ndf["status"].value_counts()'),
 ]))
