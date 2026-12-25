@@ -9,7 +9,7 @@
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-2a590c65dd780d72b3f42eaa1bcb4705.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.7.33">
 
-  <title>Python &amp; Data for Engineers – Choosing columns and rows</title>
+  <title>Python &amp; Data for Engineers – Filtering: ask the register questions</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -189,28 +189,15 @@
 <section id="title-slide" class="quarto-title-block center">
   <p class="module-pill">Module 2 · Data</p>
   <p class="session-no">Session 6</p>
-  <h1 class="title">Choosing columns and rows</h1>
+  <h1 class="title">Filtering: ask the register questions</h1>
   <p class="subtitle">Topic 2.2 · Tue 5 Jan 2027 · 1.5 h</p>
-</section>
-<section id="quick-recap" class="slide level2">
-<h2>Quick recap</h2>
-<div class="predict">
-<p>What does the last line show, and why?</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a>df.drop_duplicates()</span>
-<span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a>df.shape</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<div class="fragment">
-<ul>
-<li><code>(819, 12)</code>: nothing removed. A method gives a <strong>new</strong> table; store it: <code>df = df.drop_duplicates()</code></li>
-<li><code>.duplicated()</code>: <code>True</code> for the <strong>second</strong> copy; <code>.sum()</code> counts them: 25</li>
-</ul>
-</div>
 </section>
 <section id="what-did-you-find-in-your-own-files" class="slide level2">
 <h2>What did you find in your own files?</h2>
 <ul>
-<li>how many duplicates did Excel find?</li>
-<li>which column should be <strong>unique</strong>? Was it?</li>
+<li>how many sheets? One per month, per object, per something else?</li>
+<li>did all sheets have the <strong>same columns</strong>?</li>
+<li>what would break the gluing: a title row, a total row, merged cells?</li>
 </ul>
 <div class="muted">
 <p>5 minutes. We talk about the problems, not about the data.</p>
@@ -219,15 +206,31 @@
 <section id="today" class="slide level2">
 <h2>Today</h2>
 <div class="case">
-<p>The register has no duplicates now (Session 5). Your manager: <em>show me only the inspections with high vibration.</em> Did that equipment fail more often?</p>
+<p>All six months are in one table, without copies (Session 5). Your manager: <em>show me only the inspections with high vibration.</em> Did that equipment fail more often?</p>
 </div>
 <div class="agenda">
 <ol type="1">
 <li>Choosing columns, and a column that “does not exist”</li>
-<li>Choosing rows with a condition</li>
-<li>Two conditions at once: the trap of the day</li>
+<li>Choosing rows with a condition: the trap of the day</li>
+<li>Detective round: 9 questions, you find the commands</li>
 </ol>
 </div>
+</section>
+<section id="where-we-stopped-from-excel-to-one-table" class="slide level2">
+<h2>Where we stopped: from Excel to one table</h2>
+<div id="594e312f" class="cell" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a>sheets <span class="op">=</span> pd.read_excel(url, sheet_name<span class="op">=</span><span class="va">None</span>)</span>
+<span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.concat(sheets, ignore_index<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-3"><a aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> df.drop_duplicates()</span>
+<span id="cb1-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.shape)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>(794, 12)</code></pre>
+</div>
+</div>
+<ul>
+<li>all sheets → one table → no copies: <strong>794</strong> inspections</li>
+<li>three lines from Session 5. Today we start asking questions</li>
+</ul>
 </section>
 <section>
 <section id="columns" class="title-slide slide level1 divider center">
@@ -236,9 +239,9 @@
 </section>
 <section id="several-columns-a-list-of-names" class="slide level2">
 <h2>Several columns: a list of names</h2>
-<div id="2d702dc8" class="cell" data-execution_count="2">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a>df[[<span class="st">"inspection_id"</span>, <span class="st">"vibration_mm_s"</span>]].head(<span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display" data-execution_count="2">
+<div id="0ae0b4aa" class="cell" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>df[[<span class="st">"inspection_id"</span>, <span class="st">"vibration_mm_s"</span>]].head(<span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="3">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -289,28 +292,12 @@
 <li>several: a <strong>list</strong> of names inside, so <strong>two</strong> pairs of brackets: <code>df[["a", "b"]]</code></li>
 </ul>
 </section>
-<section id="one-bracket-or-two" class="slide level2">
-<h2>One bracket or two?</h2>
-<div id="8819f8ad" class="cell" data-execution_count="3">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(df[<span class="st">"status"</span>]))</span>
-<span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(df[[<span class="st">"status"</span>]]))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>&lt;class 'pandas.Series'&gt;
-&lt;class 'pandas.DataFrame'&gt;</code></pre>
-</div>
-</div>
-<ul>
-<li><code>df["status"]</code>: a <strong>Series</strong>, one vector (Session 3)</li>
-<li><code>df[["status"]]</code>: a <strong>DataFrame</strong>, a table (matrix) with one column</li>
-<li><code>.str</code> works only on a Series: <code>df[["status"]].str</code> gives <code>AttributeError</code></li>
-</ul>
-</section>
 <section id="a-column-that-does-not-exist" class="slide level2">
 <h2>A column that “does not exist”</h2>
-<div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"pressure_bar"</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"pressure_bar"</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <pre><code>KeyError: 'pressure_bar'</code></pre>
 <div class="fragment">
-<div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-hidden="true" tabindex="-1"></a>df.columns</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a>df.columns</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <pre><code>Index(['inspection_id', 'inspection_date', 'equipment_id', 'equipment_type',
        'install_year', 'inspector', 'temperature_C', 'pressure_bar ', …</code></pre>
 <ul>
@@ -319,13 +306,26 @@
 </ul>
 </div>
 </section>
+<section id="your-turn-10-min" class="slide level2">
+<h2>Your turn <span class="time">10 min</span></h2>
+<div class="exercise">
+<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session06-select.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
+<p><strong>First:</strong> <em>File → Save a copy in Drive</em> (<em>Файл → Зберегти копію на Диску</em>).</p>
+<p><strong>Part 1 — columns</strong> (steps 1–2).</p>
+</div>
+</section></section>
+<section>
+<section id="rows" class="title-slide slide level1 divider center">
+<h1>Rows</h1>
+
+</section>
 <section id="stores-asks" class="slide level2">
 <h2>🔍 <code>=</code> stores, <code>==</code> asks</h2>
-<div id="7d7fd092" class="cell" data-execution_count="4">
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">5</span></span>
-<span id="cb9-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">==</span> <span class="dv">5</span>)</span>
-<span id="cb9-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">==</span> <span class="dv">7</span>)</span>
-<span id="cb9-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">&gt;</span> <span class="dv">3</span> <span class="kw">and</span> x <span class="op">&lt;</span> <span class="dv">10</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="110766d4" class="cell" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">5</span></span>
+<span id="cb8-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">==</span> <span class="dv">5</span>)</span>
+<span id="cb8-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">==</span> <span class="dv">7</span>)</span>
+<span id="cb8-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">&gt;</span> <span class="dv">3</span> <span class="kw">and</span> x <span class="op">&lt;</span> <span class="dv">10</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>True
 False
@@ -337,30 +337,17 @@ True</code></pre>
 <li><code>and</code> joins two answers. For <strong>one</strong> value it works</li>
 </ul>
 </section>
-<section id="your-turn-15-min" class="slide level2">
-<h2>Your turn <span class="time">15 min</span></h2>
-<div class="exercise">
-<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session06-select.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
-<p><strong>First:</strong> <em>File → Save a copy in Drive</em> (<em>Файл → Зберегти копію на Диску</em>).</p>
-<p><strong>Part 1 — columns</strong> (steps 1–2) and <strong>Part 2 — 🔍 <code>=</code> and <code>==</code></strong> (step 3).</p>
-</div>
-</section></section>
-<section>
-<section id="rows" class="title-slide slide level1 divider center">
-<h1>Rows</h1>
-
-</section>
 <section id="a-condition-on-every-row-умова" class="slide level2">
 <h2>A condition on every row <span class="ua">умова</span></h2>
-<div id="d9fe3576" class="cell" data-execution_count="5">
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a aria-hidden="true" tabindex="-1"></a>high <span class="op">=</span> df[<span class="st">"vibration_mm_s"</span>] <span class="op">&gt;</span> <span class="dv">5</span></span>
-<span id="cb11-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(high.<span class="bu">sum</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="b7129437" class="cell" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-hidden="true" tabindex="-1"></a>high <span class="op">=</span> df[<span class="st">"vibration_mm_s"</span>] <span class="op">&gt;</span> <span class="dv">5</span></span>
+<span id="cb10-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(high.<span class="bu">sum</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>70</code></pre>
 </div>
 </div>
 <p><code>df[high]</code>, first rows and 4 columns:</p>
-<div id="640cf249" class="cell" data-execution_count="6">
+<div id="be1b4977" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display" data-execution_count="6">
 <div>
 <style scoped="">
@@ -383,31 +370,31 @@ True</code></pre>
 <th data-quarto-table-cell-role="th"></th>
 <th data-quarto-table-cell-role="th">inspection_id</th>
 <th data-quarto-table-cell-role="th">equipment_id</th>
+<th data-quarto-table-cell-role="th">install_year</th>
 <th data-quarto-table-cell-role="th">vibration_mm_s</th>
-<th data-quarto-table-cell-role="th">failed_within_30d</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">310</td>
+<td data-quarto-table-cell-role="th">317</td>
 <td>I-00302</td>
 <td>PMP-007</td>
+<td>2011</td>
 <td>5.1</td>
-<td>no</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">365</td>
+<td data-quarto-table-cell-role="th">372</td>
 <td>I-00354</td>
 <td>PMP-007</td>
+<td>2011</td>
 <td>5.4</td>
-<td>yes</td>
 </tr>
 <tr class="odd">
-<td data-quarto-table-cell-role="th">403</td>
+<td data-quarto-table-cell-role="th">412</td>
 <td>I-00391</td>
 <td>PMP-009</td>
+<td>2008</td>
 <td>5.3</td>
-<td>no</td>
 </tr>
 </tbody>
 </table>
@@ -423,10 +410,10 @@ True</code></pre>
 <section id="the-trap-of-the-day" class="slide level2">
 <h2>The trap of the day</h2>
 <div class="predict">
-<p>High vibration <strong>and</strong> a failure. Does this work?</p>
-<div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a aria-hidden="true" tabindex="-1"></a>high <span class="op">=</span> df[<span class="st">"vibration_mm_s"</span>] <span class="op">&gt;</span> <span class="dv">5</span></span>
-<span id="cb13-2"><a aria-hidden="true" tabindex="-1"></a>failed <span class="op">=</span> df[<span class="st">"failed_within_30d"</span>] <span class="op">==</span> <span class="st">"yes"</span></span>
-<span id="cb13-3"><a aria-hidden="true" tabindex="-1"></a>df[high <span class="kw">and</span> failed]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>High vibration <strong>and</strong> old equipment. Does this work?</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a aria-hidden="true" tabindex="-1"></a>high <span class="op">=</span> df[<span class="st">"vibration_mm_s"</span>] <span class="op">&gt;</span> <span class="dv">5</span></span>
+<span id="cb12-2"><a aria-hidden="true" tabindex="-1"></a>old <span class="op">=</span> df[<span class="st">"install_year"</span>] <span class="op">&lt;</span> <span class="dv">1990</span></span>
+<span id="cb12-3"><a aria-hidden="true" tabindex="-1"></a>df[high <span class="kw">and</span> old]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="and-does-not-work-on-columns" class="slide level2">
@@ -436,25 +423,108 @@ True</code></pre>
 <li><code>and</code> wants <strong>one</strong> <code>True</code> or <code>False</code>. It gets a Series: a vector of 794</li>
 <li>on columns: <code>&amp;</code> (and), <code>|</code> (or), and <strong>brackets</strong> around each condition</li>
 </ul>
-<div id="e87abd96" class="cell" data-execution_count="7">
-<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a aria-hidden="true" tabindex="-1"></a>failed <span class="op">=</span> df[<span class="st">"failed_within_30d"</span>] <span class="op">==</span> <span class="st">"yes"</span></span>
-<span id="cb15-2"><a aria-hidden="true" tabindex="-1"></a>both <span class="op">=</span> high <span class="op">&amp;</span> failed</span>
-<span id="cb15-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(both.<span class="bu">sum</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="50e29414" class="cell" data-execution_count="7">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a aria-hidden="true" tabindex="-1"></a>old <span class="op">=</span> df[<span class="st">"install_year"</span>] <span class="op">&lt;</span> <span class="dv">1990</span></span>
+<span id="cb14-2"><a aria-hidden="true" tabindex="-1"></a>high_and_old <span class="op">=</span> high <span class="op">&amp;</span> old</span>
+<span id="cb14-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(high_and_old.<span class="bu">sum</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>51</code></pre>
+<pre><code>18</code></pre>
 </div>
 </div>
 <ul>
-<li>in one line, brackets around each condition: <code>(df["a"] &gt; 5) &amp; (df["b"] == "yes")</code></li>
+<li>in one line, brackets around each condition: <code>(df["a"] &gt; 5) &amp; (df["b"] &lt; 1990)</code></li>
 </ul>
 <div class="mistake">
 <p><code>and</code> / <code>or</code> between two columns, or <code>&amp;</code> without brackets. Write <code>(…) &amp; (…)</code> and <code>(…) | (…)</code>.</p>
 </div>
 </section>
-<section id="does-vibration-warn" class="slide level2">
-<h2>Does vibration warn?</h2>
-<div id="875cd0e4" class="cell" data-execution_count="8">
-<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a aria-hidden="true" tabindex="-1"></a>df[high][<span class="st">"failed_within_30d"</span>].value_counts()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<section id="your-turn-10-min-1" class="slide level2">
+<h2>Your turn <span class="time">10 min</span></h2>
+<div class="exercise">
+<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session06-select.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
+<p><strong>Part 2 — rows</strong> (steps 3–4) and <strong>Part 3 — two conditions</strong> (step 5).</p>
+</div>
+</section></section>
+<section>
+<section id="detective-round" class="title-slide slide level1 divider center">
+<h1>Detective round</h1>
+
+</section>
+<section id="you-are-the-detective-15-min" class="slide level2">
+<h2>🕵️ You are the detective <span class="time">15 min</span></h2>
+<div class="exercise">
+<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session06-select.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
+<p><strong>Part 4 — detective round.</strong> Work in pairs. 9 questions, one or two lines of code each.</p>
+</div>
+<ul>
+<li>on paper, for each question: the <strong>command</strong>, the <strong>answer</strong>, and: <em>is it strange?</em></li>
+<li>your tools: <code>df[condition]</code>, <code>&amp;</code>, <code>.sum()</code>, <code>.min()</code>, <code>.max()</code>, <code>.value_counts()</code></li>
+<li>stuck for 2 minutes? Take the next question</li>
+</ul>
+</section>
+<section id="what-did-you-find" class="slide level2">
+<h2>What did you find?</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th></th>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>vibration above 5 mm/s</td>
+<td>70</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>failures in the whole register</td>
+<td>115 of 794 (14.5 %)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>vibration above 5 <strong>and</strong> a failure</td>
+<td>51 of 70 (73 %)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>highest vibration, and where</td>
+<td>7.5: HX-311 <strong>and</strong> PMP-019</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>highest temperature</td>
+<td>357.95</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>lowest vibration</td>
+<td>−1.0</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>oldest equipment</td>
+<td>1895</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>inspections of PMP-017</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>inspections of pumps</td>
+<td>264</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="the-answer-for-the-manager" class="slide level2">
+<h2>The answer for the manager</h2>
+<div id="1a27936f" class="cell" data-execution_count="8">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a aria-hidden="true" tabindex="-1"></a>df[high][<span class="st">"failed_within_30d"</span>].value_counts()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="8">
 <pre><code>failed_within_30d
 yes    51
@@ -463,17 +533,56 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 <ul>
-<li>with vibration above 5 mm/s: <strong>51 of 70</strong> failed within 30 days (73 %)</li>
-<li>in the whole register: 115 of 794 (14.5 %)</li>
-<li>a pattern in the data. In Module 3 a model learns it</li>
+<li>high vibration: <strong>51 of 70</strong> failed within 30 days (73 %)</li>
+<li>the whole register: 115 of 794 (14.5 %)</li>
+<li>so vibration warns. In Module 3 a model learns it from the data</li>
 </ul>
-</section>
-<section id="your-turn-30-min" class="slide level2">
-<h2>Your turn <span class="time">30 min</span></h2>
-<div class="exercise">
-<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session06-select.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
-<p><strong>Part 3 — rows</strong> (step 4) and <strong>Part 4 — two conditions</strong> (step 5). Finished early? <strong>Part 7 — extra</strong>.</p>
+<div class="predict">
+<p>Would you sign this report today? Look at answers 5 to 9 again.</p>
 </div>
+</section>
+<section id="can-you-trust-these-answers" class="slide level2">
+<h2>Can you trust these answers?</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>What we saw</th>
+<th>What is wrong</th>
+<th>We fix it in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>357.95 °C</td>
+<td>too hot: another unit?</td>
+<td>Session 9</td>
+</tr>
+<tr class="even">
+<td>vibration −1</td>
+<td>impossible: the sensor said nothing</td>
+<td>Session 9</td>
+</tr>
+<tr class="odd">
+<td>installed in 1895</td>
+<td>a typo</td>
+<td>Session 9</td>
+</tr>
+<tr class="even">
+<td>8 × PMP-017, 264 pumps</td>
+<td><code>pmp-017</code>, <code>PUMP</code>, <code>pump</code>: <code>==</code> misses them</td>
+<td>Session 10</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>.min()</code> and <code>.max()</code> show the strange values first: look at the <strong>edges</strong></li>
+<li><code>==</code> finds only the <strong>exact</strong> text. <code>.value_counts()</code> shows all spellings</li>
+</ul>
 </section>
 <section id="what-happened" class="slide level2">
 <h2>What happened?</h2>
@@ -483,13 +592,14 @@ Name: count, dtype: int64</code></pre>
 <li><code>=</code> stores, <code>==</code> asks</li>
 <li><code>df[condition]</code>: only the rows where the condition is <code>True</code></li>
 <li>two conditions: <code>(…) &amp; (…)</code>, <code>(…) | (…)</code>. <code>and</code> gives a <code>ValueError</code></li>
+<li>a correct command can give a wrong answer, if the data is wrong</li>
 </ul>
 <p><strong>Add to <em>My commands</em>:</strong> <code>df[["a", "b"]]</code>, <code>df[condition]</code>, <code>&amp;</code> / <code>|</code>.</p>
 </section>
 <section id="at-home-30-min" class="slide level2">
 <h2>At home (~30 min)</h2>
 <ul>
-<li><strong>our data:</strong> restart Colab; without your notes: how many <strong>pumps</strong> had vibration above 5?</li>
+<li><strong>our data:</strong> restart Colab; without your notes, from Excel to the answer: how many <strong>valves</strong> had vibration above 5?</li>
 <li><strong>your own data:</strong> a table from work. <strong>Do not upload work files to Colab.</strong> In Excel (<em>Data → Filter</em>), answer on paper:
 <ol type="1">
 <li>which rows are <strong>suspicious</strong> in your work? Write the condition in words</li>
@@ -504,7 +614,7 @@ Name: count, dtype: int64</code></pre>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p>Session 6 · Columns and rows</p>
+<p>Session 6 · Filtering</p>
 </div>
 </div></div>
 
