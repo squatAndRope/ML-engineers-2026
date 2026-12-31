@@ -6,76 +6,801 @@ module: "Module 3 · Machine learning"
 format:
   revealjs:
     theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module3.scss]
-    footer: "Session 16 · Regression: linear regression"
+    footer: "Session 16 · Linear regression"
 ---
-
-## Draft {.center}
-
-::: {.muted}
-Placeholder deck — the outline follows the course syllabus.
-Slides and the practice notebook are in preparation.
-:::
 
 ## Today
 
+::: {.case}
+A gamma detector does not show energy. It shows a **channel number**: 700.
+Which energy is that, and how far can you trust the answer?
+:::
+
 ::: {.agenda}
-1. Linear regression
-2. Training the model
-3. Evaluation
-4. Practice
+1. One line: from a channel to an energy
+2. How the computer finds the line
+3. How good is the line?
+4. When the line goes wrong
+5. Practice: 45 minutes in the notebook
 :::
 
-# Linear regression {.divider}
+```{python}
+#| echo: false
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
 
-## Linear regression
+plt.style.use("assets/course.mplstyle")
+plt.rcParams["font.size"] = 14
+LINE, DOT, HOT, GREY = "#534AB7", "#1E2329", "#C2571A", "#6B7280"
 
-- What it is
-- Which assumptions must hold and how to check them
+channel = np.array([19, 388, 589, 676, 830, 983, 999])
+energy = np.array([60, 511, 662, 835, 1173, 1275, 1333])
+w_cal, b_cal = np.polyfit(channel, energy, 1)
 
-::: {.muted}
-TODO: slides
+
+def calibration_axes():
+    fig, ax = plt.subplots(figsize=(7.2, 4.2))
+    xs = np.array([0, 1130])
+    ax.plot(xs, w_cal * xs + b_cal, color=LINE, lw=2.5)
+    ax.set(xlabel="channel", ylabel="energy, keV", xlim=(0, 1150), ylim=(0, 1500))
+    return ax
+
+
+def bare(ax, xlabel, ylabel=""):
+    ax.grid(False)
+    ax.set(xticks=[], yticks=[], xlabel=xlabel, ylabel=ylabel)
+
+
+def descent(ax, rate, start, steps):
+    w = np.linspace(-1.05, 1.05, 200)
+    ax.plot(w, w ** 2, color=LINE, lw=2.5)
+    path = start * (1 - 2 * rate) ** np.arange(steps)
+    ax.plot(path, path ** 2, "o-", color=HOT, lw=1.5, ms=8)
+    ax.set_ylim(-0.05, 1.2)
+    bare(ax, "weight w", "error")
+```
+
+# One line {.divider}
+
+## A detector gives a channel, we need an energy [калібрування]{.ua}
+
+:::: {.columns}
+::: {.column width="50%"}
+1. **A gamma ray arrives.** Cs-137 always emits 662 keV
+2. **The detector sorts it into a channel.** We see only a number: 589
+3. **We ask: which energy is that?** Calibration builds the rule: channel → keV
+
+::: {.muted-small}
+Simulated calibration, scatter exaggerated.
+:::
+:::
+::: {.column width="50%"}
+| Source | Channel we see | Known energy |
+|---|---|---|
+| Am-241 | 19 | 60 keV |
+| Na-22 | 388 | 511 keV |
+| Cs-137 | 589 | 662 keV |
+| Mn-54 | 676 | 835 keV |
+| Co-60 | 830 | 1173 keV |
+| Na-22 | 983 | 1275 keV |
+| Co-60 | 999 | 1333 keV |
+:::
+::::
+
+## The line turns any channel into an energy
+
+:::: {.columns}
+::: {.column width="55%"}
+```{python}
+#| echo: false
+ax = calibration_axes()
+ax.plot(channel, energy, "o", color=DOT, ms=8)
+e700 = w_cal * 700 + b_cal
+ax.plot([700, 700, 0], [0, e700, e700], "--", color=HOT, lw=2)
+ax.plot(700, e700, "o", color=HOT, ms=11)
+ax.text(715, 60, "unknown peak: 700", color=HOT, weight="bold")
+ax.text(20, e700 + 40, f"answer: {e700:.0f} keV", color=HOT, weight="bold")
+plt.show()
+```
+:::
+::: {.column width="45%"}
+The best line through the known points:
+
+$$E = 1.31 \cdot \text{channel} - 5$$
+
+An unknown peak in channel 700:
+**about 914 keV** [(weights not rounded)]{.ua}
+
+- finding the line is **training**
+- using it is **prediction**
+
+You have just done linear regression.
+:::
+::::
+
+## The same in Python
+
+```{python}
+from sklearn.linear_model import LinearRegression
+
+X = pd.DataFrame({"channel": [19, 388, 589, 676, 830, 983, 999]})
+y = [60, 511, 662, 835, 1173, 1275, 1333]
+
+model = LinearRegression()
+model.fit(X, y)
+print(model.coef_, model.intercept_)
+print(model.predict(pd.DataFrame({"channel": [700]})))
+```
+
+- `X`: a **table**, one column per feature. `y`: one column of answers (Session 15)
+- `.fit()` = training, `.predict()` = prediction
+
+## The same idea in two languages
+
+| In the physics | In machine learning | Symbol |
+|---|---|---|
+| Channel number | Feature (input) [(ознака)]{.ua} | $x$ |
+| Known energy | Target (what we predict) [(цільова змінна)]{.ua} | $y$ |
+| Energy read from the line | Prediction | $\hat y$ |
+| Gain and offset | Parameters: weight and bias [(вага і зсув)]{.ua} | $w$, $b$ |
+| Calibration run | Training (fitting) | |
+| Check with another source | Estimate on unseen test data | |
+
+## The model is a weighted sum
+
+$$\hat y = w x + b$$
+
+- one feature: a straight line. $w$ is the slope, $b$ is the value at $x = 0$
+
+$$\hat y = w_1 x_1 + w_2 x_2 + \dots + w_p x_p + b$$
+
+- many features: one weight for each feature
+
+"Linear" means linear in the **weights**. The features may be curved:
+$\hat y = w_1 x + w_2 x^2 + b$ is still linear regression.
+
+# How the line is found {.divider}
+
+## Residual: measured minus predicted [залишок]{.ua}
+
+:::: {.columns}
+::: {.column width="55%"}
+```{python}
+#| echo: false
+ax = calibration_axes()
+ax.vlines(channel, w_cal * channel + b_cal, energy, color=HOT, lw=4)
+ax.plot(channel, energy, "o", color=DOT, ms=8)
+plt.show()
+```
+:::
+::: {.column width="45%"}
+$$e_i = y_i - \hat y_i$$
+
+- every point has its own residual, shown in orange
+- positive: the point is **above** the line
+- negative: it is **below**
+
+A good line keeps **all** residuals small at once.
+:::
+::::
+
+## Which line is better?
+
+Three points: (1, 2), (2, 4), (3, 5). Two candidate lines:
+
+| $x$ | $y$ | $\hat y = x + 1$ | $\hat y = 1.5x + 0.67$ |
+|---|---|---|---|
+| 1 | 2 | 2 | 2.17 |
+| 2 | 4 | 3 | 3.67 |
+| 3 | 5 | 4 | 5.17 |
+
+::: {.predict}
+The first line hits one point exactly. The second hits none. Which one is better, and how would you measure it?
 :::
 
-# Training the model {.divider}
+## Least squares: the smallest sum of squares [метод найменших квадратів]{.ua}
 
-## Training the model
+$$SSE = \sum (y_i - \hat y_i)^2$$
 
-- Least squares method
-- Gradient descent
+- first line: $0^2 + 1^2 + 1^2 =$ **2.00**. Second line: **0.17**. The second wins
 
-::: {.muted}
-TODO: slides
+Why square the residuals?
+
+- plus and minus cannot cancel
+- large misses cost much more
+- the curve is smooth, with one lowest point
+
+The price: one bad point can pull the whole line.
+
+## For a straight line there is an exact answer
+
+$$w = \frac{\sum (x_i - \bar x)(y_i - \bar y)}{\sum (x_i - \bar x)^2} \qquad\qquad b = \bar y - w \bar x$$
+
+- $w$: how $x$ and $y$ vary together, divided by how much $x$ varies
+- $b$: the best line always passes through the average point $(\bar x, \bar y)$
+
+For the points (1, 2), (2, 4), (3, 5):
+
+- $\bar x = 2$, $\bar y = 3.67$
+- $w = 3 / 2 =$ **1.5**, $b = 3.67 - 1.5 \cdot 2 =$ **0.67**
+
+## Gradient descent walks downhill [градієнтний спуск]{.ua}
+
+:::: {.columns}
+::: {.column width="55%"}
+```{python}
+#| echo: false
+fig, ax = plt.subplots(figsize=(7.2, 4.2))
+descent(ax, 0.18, -1, 8)
+ax.text(-0.93, 1.0, "start: a guess", color=HOT)
+ax.text(0, 0.12, "lowest error", ha="center")
+plt.show()
+```
+:::
+::: {.column width="45%"}
+1. Start with any weights
+2. Find which way the error falls
+3. Take a small step that way
+4. Repeat until steps stop helping
+
+Like walking down into a valley in fog: you only feel the slope under your feet.
+:::
+::::
+
+## Four parts of gradient descent
+
+$$w \leftarrow w - \eta \cdot \frac{\partial J}{\partial w}$$
+
+| Part | What it does | For linear regression |
+|---|---|---|
+| Loss $J$ [(функція втрат)]{.ua} | Says how wrong the model is | $J = \frac{1}{n} \sum (\hat y_i - y_i)^2$ |
+| Gradient $\partial J / \partial w$ | Points uphill, so we go the other way | $\frac{2}{n} \sum (\hat y_i - y_i) \, x_i$ |
+| Learning rate $\eta$ [(швидкість навчання)]{.ua} | Sets the step size | You choose it, for example 0.1 |
+| Stopping rule | Says when to finish | Loss stops falling, or a step limit |
+
+## The same answer, step by step
+
+```{python}
+x = np.array([1, 2, 3])
+y = np.array([2, 4, 5])
+w, b = 0, 0
+
+for step in range(1000):
+    error = (w * x + b) - y
+    w = w - 0.1 * 2 * (error * x).mean()
+    b = b - 0.1 * 2 * error.mean()
+
+print(round(w, 2), round(b, 2))
+```
+
+- the exact formula gave 1.5 and 0.67. The same line, found by walking
+
+::: {.predict}
+What happens if we change 0.1 to 0.2?
 :::
 
-# Evaluation {.divider}
+## The learning rate decides whether it works
 
-## Evaluation
+```{python}
+#| echo: false
+#| out-width: "100%"
+fig, axes = plt.subplots(1, 3, figsize=(13, 4))
+for ax, title, rate, start, steps in [
+    (axes[0], "Too small", 0.04, -1, 9),
+    (axes[1], "About right", 0.3, -1, 7),
+    (axes[2], "Too large", 1.06, -0.38, 9),
+]:
+    descent(ax, rate, start, steps)
+    ax.set_title(title, weight="bold", loc="left")
+plt.tight_layout()
+plt.show()
+```
 
-- MAE, MSE / RMSE
-- R², adjusted R²
+- **too small:** safe, but very slow
+- **about right:** reaches the bottom in a few steps
+- **too large:** jumps over the bottom and diverges. In our example, 0.2 does this
 
-::: {.muted}
-TODO: slides
+## Exact formula or gradient descent?
+
+| | Exact solution | Gradient descent |
+|---|---|---|
+| Result | Best weights in one calculation | Gets closer step by step |
+| You must choose | Nothing | Learning rate, number of steps |
+| Large data, many features | Slow, needs much memory | Works well |
+| Other models | Only linear least squares | Neural networks too |
+| In Python | `LinearRegression()` | `SGDRegressor()` |
+
+::: {.mistake}
+Gradient descent without scaling the features. If one feature is about 0.01 and another about 1000,
+no single step size suits both.
 :::
+
+# How good is the line? {.divider}
+
+## Test the model on data it has not seen
+
+```{python}
+#| echo: false
+#| out-width: "100%"
+fig, ax = plt.subplots(figsize=(13, 1.5))
+ax.barh(0, 79.6, color=LINE)
+ax.barh(0, 19.6, left=80.4, color=HOT)
+ax.text(40, 0, "Training set, about 80%", color="white", ha="center", va="center", weight="bold", size=16)
+ax.text(90.2, 0, "Test set, 20%", color="white", ha="center", va="center", weight="bold", size=16)
+ax.set_xlim(0, 100)
+ax.axis("off")
+plt.show()
+```
+
+- **training set** [(навчальна вибірка)]{.ua}: the model finds its weights here
+- **test set** [(тестова вибірка)]{.ua}: we measure the error here
+- a model can memorise its training points and still fail on new ones
+
+The same as checking a calibration with a source that was **not** used to make it.
+
+## Three numbers describe the error
+
+| Metric | Formula | How to read it | Our calibration |
+|---|---|---|---|
+| MAE | $\frac{1}{n} \sum \lvert y_i - \hat y_i \rvert$ | Typical miss, in the units of $y$ | 47 keV |
+| RMSE | $\sqrt{\frac{1}{n} \sum (y_i - \hat y_i)^2}$ | Like MAE, but large misses count more | 58 keV |
+| R² | $1 - \dfrac{SSE}{\sum (y_i - \bar y)^2}$ | Share of the variation explained: 1 is perfect, 0 is no better than the average | 0.982 |
+
+::: {.mistake}
+Looking only at R². 0.982 looks excellent, yet a miss of 58 keV is useless for identifying isotopes.
+Compare the error with what the task needs.
+:::
+
+::: {.muted-small}
+Computed on the same seven points used for the fit.
+:::
+
+## Add a useless column
+
+::: {.predict}
+We add a column of **random numbers** to the features and train again.
+Does R² on the training data go up, go down, or stay the same?
+:::
+
+::: {.fragment}
+It goes **up**, at least a little. On training data, R² **never falls** when you add a feature:
+the model always finds some use for it.
+:::
+
+## Adjusted R² charges a price for every feature
+
+```{python}
+#| echo: false
+possum = pd.read_csv("data/possum.csv").dropna()
+rng = np.random.default_rng(0)
+target = possum["hdlngth"].to_numpy()
+base = np.column_stack([np.ones(len(possum)), possum[["totlngth", "skullw"]]])
+extra = np.arange(0, 31, 2)
+n = len(possum)
+total = ((target - target.mean()) ** 2).sum()
+r2 = np.zeros(len(extra))
+runs = 300
+for _ in range(runs):
+    noise = rng.normal(size=(n, 30))
+    for i, k in enumerate(extra):
+        A = np.column_stack([base, noise[:, :k]])
+        residual = target - A @ np.linalg.lstsq(A, target, rcond=None)[0]
+        r2[i] += (1 - (residual ** 2).sum() / total) / runs
+adjusted = 1 - (1 - r2) * (n - 1) / (n - (2 + extra) - 1)
+```
+
+:::: {.columns}
+::: {.column width="52%"}
+```{python}
+#| echo: false
+fig, ax = plt.subplots(figsize=(7, 4.2))
+ax.plot(extra, r2, color=HOT, lw=3)
+ax.plot(extra, adjusted, color=LINE, lw=3)
+ax.text(16, 0.72, "R²", color=HOT, weight="bold")
+ax.text(16, 0.59, "adjusted R²", color=LINE, weight="bold")
+ax.set(xlabel="useless random columns added", ylabel="score on training data", ylim=(0.4, 0.8), xlim=(0, 30))
+plt.show()
+```
+
+::: {.muted-small}
+Practice data: 2 real features plus random columns, average of 300 runs.
+:::
+:::
+::: {.column width="48%"}
+$$R^2_{adj} = 1 - (1 - R^2)\,\frac{n - 1}{n - p - 1}$$
+
+- $n$ = number of rows, $p$ = number of features
+- it rises only if the new feature helps more than chance would
+
+Use it to compare models with **different numbers of features**.
+:::
+::::
+
+## Each weight has a meaning and a unit
+
+$$E = 1.31 \cdot \text{channel} - 5$$
+
+- **weight 1.31 keV per channel:** one channel further means 1.31 keV more
+- **offset −5 keV:** the energy the line gives at channel 0
+
+Read weights with care:
+
+- many features: the change in $\hat y$ when one feature grows by 1 and **the others stay fixed**
+- compare weights only after **scaling** the features
+- if two features move together, their weights are unstable
+- a weight shows association, not proof of cause
+
+# When the line goes wrong {.divider}
+
+## What linear regression assumes
+
+| Assumption | In plain words | If it fails |
+|---|---|---|
+| Linearity | The model has the right shape | Predictions are systematically off |
+| Independence | One reading does not affect another | Error bars on weights are too small |
+| Equal spread | Noise is about the same everywhere | Noisy points get too much influence |
+| Normal residuals | Errors form a bell curve | Wrong intervals in small samples |
+| No near-duplicate features | No feature repeats another | Weights become unstable |
+
+::: {.tip}
+Counting data often breaks "equal spread": the uncertainty of $N$ counts is about $\sqrt N$.
+:::
+
+## A residual plot checks the model at a glance
+
+```{python}
+#| echo: false
+#| out-width: "100%"
+rng = np.random.default_rng(3)
+s = np.linspace(0, 1, 45)
+fig, axes = plt.subplots(1, 3, figsize=(13, 4))
+for ax, title, res, color in [
+    (axes[0], "Healthy", rng.uniform(-0.6, 0.6, 45), LINE),
+    (axes[1], "Curve", 5 * (s - 0.5) ** 2 - 0.45 + rng.normal(0, 0.12, 45), HOT),
+    (axes[2], "Funnel", rng.normal(0, 1, 45) * (0.05 + 0.6 * s), HOT),
+]:
+    ax.axhline(0, color=GREY, ls="--", lw=1.2)
+    ax.plot(s, res, "o", color=color, ms=7)
+    ax.set_ylim(-1.3, 1.3)
+    bare(ax, "predicted ŷ", "residual")
+    ax.set_title(title, weight="bold", loc="left")
+plt.tight_layout()
+plt.show()
+```
+
+- **healthy:** no pattern, the model shape is fine
+- **curve:** a pattern is left over, add a curved feature
+- **funnel:** the spread grows, use weights or a log scale
+
+::: {.muted-small}
+Simulated data.
+:::
+
+## Features that repeat each other [мультиколінеарність]{.ua}
+
+Measure body length with **two rulers** and give the model both columns:
+
+| Model | Weights | Test RMSE |
+|---|---|---|
+| One ruler | 0.55 | 2.78 mm |
+| Two rulers | **+4.87 and −4.31** | 2.82 mm |
+
+- the two weights still add up to about 0.55, so predictions barely change
+- the model cannot tell which column deserves the credit: single weights lose their meaning
+
+::: {.muted-small}
+Practice data. The second ruler is simulated: the same length, about 1 mm of noise.
+:::
+
+## Multicollinearity: notice it, fix it
+
+**How to notice it**
+
+- two features with correlation above about 0.8
+- a weight with a sign that makes no sense
+- VIF above 5–10, where $VIF = \dfrac{1}{1 - R^2}$ when one feature is predicted from the others
+
+**What to do**
+
+- drop one of the twins, or combine them
+- use Ridge (in a few slides)
+
+## Bias and variance: two ways to be wrong [зміщення і дисперсія]{.ua}
+
+```{python}
+#| echo: false
+#| out-width: "100%"
+rng = np.random.default_rng(104)
+px = np.linspace(0, 1, 11)
+py = np.sin(4.6 * px + 0.3) + rng.normal(0, 0.2, 11)
+grid = np.linspace(0, 1, 400)
+fig, axes = plt.subplots(1, 3, figsize=(13, 3.9))
+for ax, title, degree, color in [
+    (axes[0], "Too simple: degree 1", 1, HOT),
+    (axes[1], "Balanced: degree 3", 3, LINE),
+    (axes[2], "Too flexible: degree 9", 9, HOT),
+]:
+    ax.plot(grid, np.polyval(np.polyfit(px, py, degree), grid), color=color, lw=2.5)
+    ax.plot(px, py, "o", color=DOT, ms=8)
+    ax.set_ylim(-1.8, 1.6)
+    bare(ax, "x", "y")
+    ax.set_title(title, weight="bold", loc="left")
+plt.tight_layout()
+plt.show()
+```
+
+- **high bias:** misses the real shape
+- **balanced:** follows the trend, ignores the noise
+- **high variance:** chases every point. This is overfitting [(перенавчання)]{.ua}
+
+::: {.muted-small}
+Simulated data, the same 11 points in each panel.
+:::
+
+## Training error alone will mislead you
+
+```{python}
+#| echo: false
+rng = np.random.default_rng(1)
+gx = np.linspace(0, 1, 15)
+truth = np.sin(4.6 * gx + 0.3)
+degrees = np.arange(1, 9)
+runs, sigma = 600, 0.22
+train_y = truth + rng.normal(0, sigma, (runs, 15))
+new_y = truth + rng.normal(0, sigma, (runs, 15))
+train_rmse, new_rmse = [], []
+for degree in degrees:
+    V = np.vander(2 * gx - 1, degree + 1)
+    pred = (V @ np.linalg.pinv(V) @ train_y.T).T
+    train_rmse.append(np.sqrt(((train_y - pred) ** 2).mean(axis=1)).mean())
+    new_rmse.append(np.sqrt(((new_y - pred) ** 2).mean(axis=1)).mean())
+```
+
+:::: {.columns}
+::: {.column width="55%"}
+```{python}
+#| echo: false
+fig, ax = plt.subplots(figsize=(7.2, 4.2))
+ax.plot(degrees, new_rmse, "o-", color=HOT, lw=2.5, ms=8)
+ax.plot(degrees, train_rmse, "o-", color=LINE, lw=2.5, ms=8)
+ax.text(6, new_rmse[5] + 0.03, "new data", color=HOT, weight="bold")
+ax.text(6, train_rmse[5] - 0.055, "training data", color=LINE, weight="bold")
+ax.set(xlabel="model flexibility (polynomial degree)", ylabel="RMSE", ylim=(0, None))
+plt.show()
+```
+
+::: {.muted-small}
+Simulated data, average of 600 repeated experiments with 15 points each.
+:::
+:::
+::: {.column width="45%"}
+- **training error** only falls as the model gets more flexible
+- **error on new data** falls, then rises. Here it is lowest at degree 3
+
+Both errors high: the model is **too simple**.
+
+Large gap between them: the model is **too flexible**.
+:::
+::::
+
+## Regularization keeps the weights small [регуляризація]{.ua}
+
+$$\text{loss} = MSE + \lambda \cdot \text{penalty}$$
+
+| | Ridge (L2) | Lasso (L1) |
+|---|---|---|
+| Penalty | $\sum w_j^2$ | $\sum \lvert w_j \rvert$ |
+| Effect | Shrinks all weights | Sets some weights to exactly 0 |
+| Use it when | Features overlap | Few features matter |
+
+- $\lambda = 0$ is ordinary least squares
+- a very large $\lambda$ gives a flat, too simple model
+
+A little more bias for much less variance. More about this in Session 18.
+
+## Ridge: twins agree again
+
+```{python}
+#| echo: false
+rng = np.random.default_rng(4)
+x1 = rng.normal(size=60)
+x2 = x1 + rng.normal(0, 0.25, 60)
+x3 = rng.normal(size=60)
+F = np.column_stack([x1, x2, x3])
+F = (F - F.mean(axis=0)) / F.std(axis=0)
+t = x1 + x2 - 1.1 * x3 + rng.normal(0, 1, 60)
+t = t - t.mean()
+lambdas = np.logspace(-1, 4, 100)
+path = np.array([np.linalg.solve(F.T @ F + lam * np.eye(3), F.T @ t) for lam in lambdas])
+```
+
+:::: {.columns}
+::: {.column width="58%"}
+```{python}
+#| echo: false
+fig, ax = plt.subplots(figsize=(7.4, 4.2))
+for j, (name, color) in enumerate([("x₁", LINE), ("x₂, almost a copy of x₁", HOT), ("x₃", DOT)]):
+    ax.plot(lambdas, path[:, j], color=color, lw=3)
+    below = name.startswith("x₂")
+    ax.text(0.12, path[0, j] + (-0.28 if below else 0.1), name, color=color, weight="bold")
+ax.axhline(0, color=GREY, ls="--", lw=1.2)
+ax.set(xscale="log", xlabel="stronger penalty λ →", ylabel="weight", xlim=(0.1, 1e4), ylim=(-1.4, 2.1))
+plt.show()
+```
+
+::: {.muted-small}
+Ridge on simulated data.
+:::
+:::
+::: {.column width="42%"}
+- on the left, almost no penalty: the twins $x_1$ and $x_2$ get **different** weights
+- a stronger penalty pulls them **together**
+- too strong: every weight goes to 0 and the model says nothing
+:::
+::::
 
 ## In our context
 
 ::: {.tip}
-- Stress vs load in the elastic range is close to linear — a good first model and a sanity check
-- The fit predicts the **mean**; a safety assessment needs a margin: look at residuals and prediction intervals, not only R²
+- Stress vs load in the elastic range is close to linear: a good first model and a sanity check
+- The fit predicts the **mean**. A safety assessment needs a margin: look at residuals and prediction intervals, not only R²
 - Check residuals against each input: a pattern means missing physics (plasticity, contact, geometry effects)
 :::
 
-## Practice [40 min]{.time}
+## The whole method in six steps
+
+| Step | Question to ask | In Python |
+|---|---|---|
+| 1. Look at the data | Is the trend roughly linear? | `df.plot.scatter()` |
+| 2. Split | What will I test on? | `train_test_split()` |
+| 3. Fit | What are the weights? | `model.fit(X_train, y_train)` |
+| 4. Measure | Is the error small enough for the task? | `mean_absolute_error()` |
+| 5. Check residuals | Is there a pattern left? | `plt.scatter(y_pred, residuals)` |
+| 6. Improve | New feature, or regularization? | `Ridge()`, `Lasso()` |
+
+# Practice {.divider}
+
+## Practice data: the head length of a possum
+
+:::: {.columns}
+::: {.column width="52%"}
+```{python}
+#| echo: false
+fig, ax = plt.subplots(figsize=(7, 4.2))
+ax.plot(possum["totlngth"], possum["hdlngth"], "o", color=LINE, ms=7, alpha=0.7)
+ax.set(xlabel="total length, cm", ylabel="head length, mm")
+plt.show()
+```
+
+::: {.muted-small}
+Data: Lindenmayer et al. (1995), *Australian Journal of Zoology* 43, 449–458.
+:::
+:::
+::: {.column width="48%"}
+104 brushtail possums measured in Australia, **101** after removing rows with gaps.
+
+- **target:** head length, mm
+- **first feature:** total length, cm
+- **also measured:** skull width, chest, belly, tail, age
+
+Same steps as a calibration, with much noisier data.
+:::
+::::
+
+## Your turn [45 min]{.time}
 
 ::: {.exercise}
-1. Build a linear regression on the bracket dataset and check the assumptions
-2. Implement gradient descent and compare with least squares
-3. Compute quality metrics
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session16-linear-regression.ipynb){.colab-btn target="_blank"}
+
+**First:** *File → Save a copy in Drive* (*Файл → Зберегти копію на Диску*).
+
+**Together, 15 min** (Part 1). Load the data, plot it, fit the first line, read the weights.
+
+**On your own, 30 min** (Part 2). Fill the gaps in the code, with hints and automatic checks.
+
+**At home** (Part 4). Continue with the same dataset and explain your result.
 :::
 
-## Summary
+Read the file directly from the course site:
 
-::: {.muted}
-TODO
+```python
+url = "https://squatandrope.github.io/ML-engineers-2026/data/possum.csv"
+df = pd.read_csv(url).dropna()
+```
+
+## Together: the first line
+
+```{python}
+#| echo: false
+df = possum
+```
+
+```{python}
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_absolute_error
+
+X = df[["totlngth"]]
+y = df["hdlngth"]
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42)
+
+model = LinearRegression().fit(X_train, y_train)
+y_pred = model.predict(X_test)
+print(model.coef_.round(2), model.intercept_.round(2))
+print(round(mean_absolute_error(y_test, y_pred), 2))
+```
+
+- 1 cm longer possum: the head is about **0.55 mm** longer
+- a typical miss on new possums: about **2.1 mm**
+
+## Two features predict better than one
+
+| Features | MAE, mm | RMSE, mm | R² |
+|---|---|---|---|
+| Total length | 2.13 | 2.78 | 0.41 |
+| Skull width | 1.71 | 2.23 | 0.62 |
+| **Total length and skull width** | **1.46** | **1.92** | **0.72** |
+
+- the test set has only 21 possums: a different split gives noticeably different numbers
+- before trusting a small gain, check it on several splits: that is **cross-validation** (Session 18)
+
+::: {.muted-small}
+Test set, 21 of 101 rows, `random_state=42`.
 :::
+
+## What happened?
+
+- linear regression: $\hat y = w x + b$, one weight per feature
+- **residual** = measured − predicted. Least squares makes the sum of their squares smallest
+- the exact formula and **gradient descent** find the same line
+- measure on the **test set**: MAE and RMSE in the units of $y$, R² without units
+- plot the **residuals**: a pattern means the model misses something
+- twin features make weights meaningless. **Ridge** and **Lasso** keep weights small
+
+**Add to *My commands*:** `LinearRegression()`, `.fit()`, `.predict()`, `train_test_split()`, `mean_absolute_error()`.
+
+## At home (~30 min)
+
+- **our data:** restart Colab; without your notes, predict head length from **skull width**. Do you get MAE 1.71?
+  Then add one more feature of your choice. Is it better on the test set?
+- **explain** the result in 3 sentences: the weight with its unit, the typical miss, and whether you would trust it
+- **your own work.** On paper: one number you could predict with a line. What are $x$ and $y$, and which error would still be acceptable?
+
+**Next session:** classification and logistic regression. Case 1 is issued.
+
+## The exact solution for many features [extra · додатково]{.ua}
+
+Put the data in a matrix $X$: one row per measurement, one column per feature, plus a column of ones for $b$.
+
+$$J(w) = \lVert y - Xw \rVert^2$$
+
+At the minimum the gradient is zero: $-2X^T(y - Xw) = 0$
+
+$$w = (X^T X)^{-1} X^T y$$
+
+- if two columns are almost copies, $X^T X$ is nearly singular and the weights blow up
+- Ridge adds $\lambda$ to its diagonal: $w = (X^T X + \lambda I)^{-1} X^T y$ (in practice not for $b$)
+
+## Where the gradient formula comes from [extra · додатково]{.ua}
+
+$$J = \frac{1}{n} \sum (w x_i + b - y_i)^2$$
+
+Chain rule: the derivative of the square, times the derivative of what is inside.
+
+$$\frac{\partial J}{\partial w} = \frac{2}{n} \sum (\hat y_i - y_i)\, x_i \qquad\qquad \frac{\partial J}{\partial b} = \frac{2}{n} \sum (\hat y_i - y_i)$$
+
+Set both to zero and solve for $w$ and $b$: you get the exact formulas from the lecture.
+
+## Weighted least squares for counting data [extra · додатково]{.ua}
+
+When each point has its own uncertainty $\sigma_i$, divide each residual by it:
+
+$$\chi^2 = \sum \frac{(y_i - \hat y_i)^2}{\sigma_i^2}$$
+
+For counts, $\sigma_i^2 \approx N_i$. Precise points then pull the line harder than noisy ones.
+
+```python
+model.fit(X, y, sample_weight=1 / sigma**2)
+```

@@ -1,4 +1,4 @@
-"""Build the practice notebooks for Sessions 1-14 and the extra materials.
+"""Build the practice notebooks for Sessions 1-14, Session 16 and the extra materials.
 
 Only decks whose <deck>.qmd is in the project root are built; the blocks of the old
 Sessions 2-14 (moved to _archive/ in Dec 2026) stay here for reference.
@@ -3596,6 +3596,221 @@ S.append(("session09-fix", "Fixing values safely: copies", [
      "# your code here\n",
      'clean["inspector"] = clean["inspector"].fillna("unknown")\n'
      'print(raw["inspector"].isna().sum())\nprint(clean["inspector"].isna().sum())'),
+]))
+
+
+# --------------------------------------------------------------------------- Session 16
+# Linear regression on real data (possum). Part 1 together, Part 2 gaps with automatic checks:
+# participants replace FILL (an undefined name, so a forgotten gap stops with a clear NameError).
+REG_SETUP = '''\
+# Setup: run this cell first
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression, Ridge
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+from sklearn.model_selection import train_test_split
+
+url = "https://squatandrope.github.io/ML-engineers-2026/data/possum.csv"
+
+def check(name, value, expected, tolerance=0.01):
+    """Compare your number with the expected one."""
+    if abs(value - expected) <= tolerance:
+        print(f"✓ {name}: {value:.2f}")
+    else:
+        print(f"✗ {name}: you have {value:.2f}, expected {expected:.2f}. Read the hint and try again")'''
+
+S.append(("session16-linear-regression", "Regression: linear regression", [
+    ("md", "**First: save your own copy.** *File → Save a copy in Drive* (*Файл → Зберегти копію на Диску*). "
+           "A new tab opens with \"Copy of …\": work there. Without a copy, your work is lost when you close the tab.\n\n"
+           "**How this notebook works.** Run the cells from the top with **Shift + Enter**.\n\n"
+           "- **Part 1:** we do it together\n"
+           "- **Part 2:** on your own. Replace every `FILL` in the code. The last line checks your number: ✓ or ✗\n"
+           "- `NameError: name 'FILL' is not defined` means: one gap is still empty"),
+    ("code", REG_SETUP),
+    ("md", "**The case.** 104 brushtail possums were measured in Australia. "
+           "Can we predict the **head length** from other measurements? The steps are the same as in a detector "
+           "calibration, with much noisier data."),
+
+    # ---------------------------------------------------------------- Part 1: together
+    ("md", "## Part 1 — together (15 min)\n\n### Step 1. Load the data"),
+    ("code", "raw = pd.read_csv(url)\nprint(raw.shape)\nprint(raw.isna().sum().sum(), \"gaps\")\n\n"
+             "df = raw.dropna()\nprint(df.shape)\ndf.head()"),
+    ("md", "`.dropna()` removes every row with a gap: 104 → **101** possums.\n\n"
+           "| Column | Meaning | Unit |\n|---|---|---|\n"
+           "| `hdlngth` | head length: our **target** | mm |\n"
+           "| `totlngth` | total length: our first **feature** | cm |\n"
+           "| `skullw` | skull width | mm |\n"
+           "| `taill` | tail length | cm |\n"
+           "| `chest`, `belly` | girth of chest and belly | cm |\n"
+           "| `age` | age | years |"),
+    ("md", "### Step 2. Look at the data\n\n**Predict:** do longer possums have longer heads? Is the trend roughly a line?"),
+    ("code", 'df.plot.scatter(x="totlngth", y="hdlngth")\nplt.xlabel("total length, cm")\n'
+             'plt.ylabel("head length, mm")\nplt.show()'),
+    ("md", "### Step 3. Split: what will we test on?\n\n"
+           "`X` is a **table** (two pairs of brackets), `y` is one column. "
+           "The model never sees the test set during training."),
+    ("code", 'X = df[["totlngth"]]\ny = df["hdlngth"]\n\n'
+             'X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n'
+             'print(len(X_train), "for training,", len(X_test), "for the test")'),
+    ("md", "`random_state=42` makes the random split the same for everybody, so we can compare our numbers."),
+    ("md", "### Step 4. Fit the line and read the weights"),
+    ("code", 'model = LinearRegression()\nmodel.fit(X_train, y_train)\n\n'
+             'w = model.coef_[0]\nb = model.intercept_\nprint(f"head = {w:.2f} * length + {b:.2f}")'),
+    ("md", "- **weight 0.55 mm per cm:** one cm longer possum, the head is about 0.55 mm longer\n"
+           "- **offset 45.24 mm:** the head of a possum with length 0. No such possum: do not read it as biology"),
+    ("code", 'xs = pd.DataFrame({"totlngth": [75, 97]})\n\nplt.scatter(X_train, y_train, label="training set")\n'
+             'plt.scatter(X_test, y_test, label="test set")\nplt.plot(xs, model.predict(xs), color="black", label="model")\n'
+             'plt.xlabel("total length, cm")\nplt.ylabel("head length, mm")\nplt.legend()\nplt.show()'),
+
+    # ---------------------------------------------------------------- Part 2: on your own
+    ("md", "## Part 2 — on your own (30 min)\n\nReplace every `FILL`, run the cell, read the check."),
+    ("task", "### Step 5. Predict one possum\n\n"
+             "**Task 5.** A possum is **90 cm** long. Calculate its head length by hand, from `w` and `b`.\n\n"
+             "*Hint: ŷ = w · x + b.*",
+     'head = FILL\n\ncheck("head length, mm", head, 94.32)',
+     'head = w * 90 + b\n\ncheck("head length, mm", head, 94.32)'),
+    ("task", "### Step 6. How big is the error?\n\n"
+             "**Task 6.** Predict the **test** set and calculate three metrics.\n\n"
+             "*Hint: every metric takes the measured values first, then the predicted ones: `(y_test, y_pred)`. "
+             "RMSE is the square root of the mean squared error: `** 0.5`.*",
+     'y_pred = model.predict(FILL)\n\nmae = mean_absolute_error(FILL, FILL)\n'
+     'rmse = mean_squared_error(FILL, FILL) ** 0.5\nr2 = r2_score(FILL, FILL)\n\n'
+     'check("MAE, mm", mae, 2.13)\ncheck("RMSE, mm", rmse, 2.78)\ncheck("R²", r2, 0.41)',
+     'y_pred = model.predict(X_test)\n\nmae = mean_absolute_error(y_test, y_pred)\n'
+     'rmse = mean_squared_error(y_test, y_pred) ** 0.5\nr2 = r2_score(y_test, y_pred)\n\n'
+     'check("MAE, mm", mae, 2.13)\ncheck("RMSE, mm", rmse, 2.78)\ncheck("R²", r2, 0.41)'),
+    ("task", "**In words:** what does MAE = 2.13 tell a biologist? Why is RMSE larger than MAE?", "", None),
+    ("answer", "On new possums the model misses the head length by about 2.1 mm on average; heads are 82–103 mm long. "
+               "RMSE is larger because it squares the errors, so a few large misses count more."),
+    ("task", "### Step 7. Residuals: is a pattern left?\n\n"
+             "**Task 7.** Calculate the residuals of the test set and plot them against the prediction. "
+             "Then find the largest miss, without its sign.\n\n"
+             "*Hint: residual = measured − predicted. `.abs()` removes the sign, `.max()` finds the largest.*",
+     'residuals = FILL - FILL\n\nplt.scatter(y_pred, residuals)\nplt.axhline(0, color="black", linestyle="--")\n'
+     'plt.xlabel("predicted head length, mm")\nplt.ylabel("residual, mm")\nplt.show()\n\n'
+     'largest = FILL\ncheck("largest miss, mm", largest, 7.00)',
+     'residuals = y_test - y_pred\n\nplt.scatter(y_pred, residuals)\nplt.axhline(0, color="black", linestyle="--")\n'
+     'plt.xlabel("predicted head length, mm")\nplt.ylabel("residual, mm")\nplt.show()\n\n'
+     'largest = residuals.abs().max()\ncheck("largest miss, mm", largest, 7.00)'),
+    ("task", "**In words:** which picture from the slides is it: healthy, curve or funnel?", "", None),
+    ("answer", "Closest to *healthy*: no clear curve and no clear funnel. With only 21 points, be careful with strong claims."),
+    ("task", "### Step 8. Two features\n\n"
+             "**Task 8.** Add the **skull width** as a second feature. The split is the same: same `random_state`.\n\n"
+             "*Hint: a list of two names inside the brackets, as in Session 6.*",
+     'X2 = df[[FILL, FILL]]\nX2_train, X2_test, y_train, y_test = train_test_split(\n'
+     '    X2, y, test_size=0.2, random_state=42)\n\n'
+     'model2 = LinearRegression()\nmodel2.fit(FILL, FILL)\ny_pred2 = model2.predict(FILL)\n\n'
+     'print("weights:", model2.coef_.round(2))\ncheck("MAE, mm", mean_absolute_error(y_test, y_pred2), 1.46)\n'
+     'check("R²", r2_score(y_test, y_pred2), 0.72)',
+     'X2 = df[["totlngth", "skullw"]]\nX2_train, X2_test, y_train, y_test = train_test_split(\n'
+     '    X2, y, test_size=0.2, random_state=42)\n\n'
+     'model2 = LinearRegression()\nmodel2.fit(X2_train, y_train)\ny_pred2 = model2.predict(X2_test)\n\n'
+     'print("weights:", model2.coef_.round(2))\ncheck("MAE, mm", mean_absolute_error(y_test, y_pred2), 1.46)\n'
+     'check("R²", r2_score(y_test, y_pred2), 0.72)'),
+    ("task", "**In words:** the weight of the total length was 0.55, now it is 0.35. Why did it change?", "", None),
+    ("answer", "Long possums also have wide skulls (correlation about 0.5). With one feature, the length also took the "
+               "credit of the skull width. Now 0.35 means: one cm longer, **with the same skull width**."),
+    ("task", "### Step 9. A useless column\n\n"
+             "**Predict:** we add a column of random numbers. Does R² on the **training** set go up or down?\n\n"
+             "**Task 9.** Fill the gaps and compare.\n\n"
+             "*Hint: `.score(X, y)` gives R². Use the training set.*",
+     'rng = np.random.default_rng(0)\nX3 = X2.copy()\nX3["luck"] = rng.normal(size=len(X3))\n'
+     'X3_train, X3_test, y_train, y_test = train_test_split(\n    X3, y, test_size=0.2, random_state=42)\n'
+     'model3 = LinearRegression().fit(X3_train, y_train)\n\n'
+     'before = model2.score(X2_train, y_train)\nafter = model3.score(FILL, FILL)\n\n'
+     'check("training R² before", before, 0.598, 0.001)\ncheck("training R² after", after, 0.607, 0.001)\n'
+     'print(f"{before:.3f} → {after:.3f}")',
+     'rng = np.random.default_rng(0)\nX3 = X2.copy()\nX3["luck"] = rng.normal(size=len(X3))\n'
+     'X3_train, X3_test, y_train, y_test = train_test_split(\n    X3, y, test_size=0.2, random_state=42)\n'
+     'model3 = LinearRegression().fit(X3_train, y_train)\n\n'
+     'before = model2.score(X2_train, y_train)\nafter = model3.score(X3_train, y_train)\n\n'
+     'check("training R² before", before, 0.598, 0.001)\ncheck("training R² after", after, 0.607, 0.001)\n'
+     'print(f"{before:.3f} → {after:.3f}")'),
+    ("md", "Random numbers, and the training R² went **up**. It never falls when you add a feature. "
+           "So never choose features by the training score."),
+    ("task", "### ★ Finished early? Is the gain real?\n\n"
+             "21 test possums are few. **Task 10.** Repeat the comparison on 20 different splits and count "
+             "how often two features win.\n\n"
+             "*Hint: the number of the split goes to `random_state`.*",
+     'def mae_of(columns, seed):\n    """Test MAE of a linear model on these columns, for one split."""\n'
+     '    a, b, c, d = train_test_split(df[columns], y, test_size=0.2, random_state=seed)\n'
+     '    return mean_absolute_error(d, LinearRegression().fit(a, c).predict(b))\n\n'
+     'wins = 0\nfor seed in range(20):\n    one = mae_of(["totlngth"], FILL)\n'
+     '    two = mae_of(["totlngth", "skullw"], FILL)\n    if two < one:\n        wins = wins + 1\n\n'
+     'check("wins of two features", wins, 16)',
+     'def mae_of(columns, seed):\n    """Test MAE of a linear model on these columns, for one split."""\n'
+     '    a, b, c, d = train_test_split(df[columns], y, test_size=0.2, random_state=seed)\n'
+     '    return mean_absolute_error(d, LinearRegression().fit(a, c).predict(b))\n\n'
+     'wins = 0\nfor seed in range(20):\n    one = mae_of(["totlngth"], seed)\n'
+     '    two = mae_of(["totlngth", "skullw"], seed)\n    if two < one:\n        wins = wins + 1\n\n'
+     'check("wins of two features", wins, 16)'),
+    ("answer", "Two features win on 16 of 20 splits: the gain is real, but one single split can still mislead you. "
+               "Cross-validation (Session 18) does this in a systematic way."),
+
+    # ---------------------------------------------------------------- Part 3: what happened
+    ("md", "## Part 3 — what happened?\n\n"
+           "- look → split → fit → measure → check the residuals → improve\n"
+           "- `X` is a table: `df[[\"a\"]]`, `y` is one column: `df[\"b\"]`\n"
+           "- `.fit()` on the **training** set, metrics on the **test** set\n"
+           "- MAE and RMSE have the unit of `y`; R² has no unit\n"
+           "- a second useful feature helped; a useless one also raises the training R²\n\n"
+           "**Add to *My commands*:** `train_test_split()`, `LinearRegression()`, `.fit()`, `.predict()`, "
+           "`mean_absolute_error()`, each with your own example."),
+
+    # ---------------------------------------------------------------- Part 4: at home
+    ("md", "## Part 4 — at home (~30 min)\n\nRestart the session (*Runtime → Restart session*), run the setup cell "
+           "and load the data again."),
+    ("task", "**Home 1.** Without your notes: predict the head length from the **skull width** only.\n\n"
+             "✓ Expected: MAE `1.71`, RMSE `2.23`, R² `0.62`",
+     "# your code here\n",
+     'df = pd.read_csv(url).dropna()\nX = df[["skullw"]]\ny = df["hdlngth"]\n'
+     'X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n\n'
+     'model = LinearRegression().fit(X_train, y_train)\ny_pred = model.predict(X_test)\n\n'
+     'check("MAE, mm", mean_absolute_error(y_test, y_pred), 1.71)\n'
+     'check("RMSE, mm", mean_squared_error(y_test, y_pred) ** 0.5, 2.23)\ncheck("R²", r2_score(y_test, y_pred), 0.62)'),
+    ("task", "**Home 2.** Take `totlngth`, `skullw` and **one more** feature of your choice. "
+             "Is the test MAE better than `1.46`?",
+     "# your code here\n",
+     'for extra in ["taill", "chest", "belly", "age"]:\n    X = df[["totlngth", "skullw", extra]]\n'
+     '    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n'
+     '    y_pred = LinearRegression().fit(X_train, y_train).predict(X_test)\n'
+     '    print(extra, round(mean_absolute_error(y_test, y_pred), 2))'),
+    ("answer", "Only the tail length gives a lower MAE on this split (1.39). The gain is small, and we looked at the test "
+               "set several times to find it: check it on other splits before you believe it."),
+    ("task", "**Home 3.** Explain your result in 3 sentences: the weight with its unit, the typical miss, "
+             "and whether you would trust the model.", "", None),
+    ("answer", "Example: *A skull wider by 1 mm goes with a head about 0.75 mm longer. On new possums the model misses by "
+               "about 1.7 mm. I would trust it for a rough estimate of similar possums, not outside the measured range.*"),
+    ("md", "**Home 4. Your own work.** On paper: one number you could predict with a line. What are x and y, "
+           "and which error would still be acceptable? ⚠️ **Do not upload work files to Colab.**"),
+
+    # ---------------------------------------------------------------- Part 5: extra
+    ("md", "## Part 5 — extra (optional)"),
+    ("task", "**Extra 1. Gradient descent.** This loop finds the line through (1, 2), (2, 4), (3, 5) step by step. "
+             "Run it. Then change `rate` to `0.2` and the number of steps to `5`. What happens?\n\n"
+             "✓ Expected: with `0.1` it gives `1.5 0.67`",
+     'x_gd = np.array([1, 2, 3])\ny_gd = np.array([2, 4, 5])\nw, b = 0, 0\nrate = 0.1\n\n'
+     'for step in range(1000):\n    error = (w * x_gd + b) - y_gd\n    w = w - rate * 2 * (error * x_gd).mean()\n'
+     '    b = b - rate * 2 * error.mean()\n\nprint(round(w, 2), round(b, 2))',
+     'x_gd = np.array([1, 2, 3])\ny_gd = np.array([2, 4, 5])\n\n'
+     'for rate, steps in [(0.1, 1000), (0.2, 5)]:\n    w, b = 0, 0\n    for step in range(steps):\n'
+     '        error = (w * x_gd + b) - y_gd\n        w = w - rate * 2 * (error * x_gd).mean()\n'
+     '        b = b - rate * 2 * error.mean()\n        if rate == 0.2:\n            print("step", step + 1, "w =", round(w, 2))\n'
+     '    print(rate, "→", round(w, 2), round(b, 2))'),
+    ("answer", "With 0.2 the weight jumps over the answer to the other side, and each jump is larger: it diverges."),
+    ("task", "**Extra 2. Two rulers.** We measure the length with a second ruler (1 mm of noise) and give the model "
+             "both columns. Run it, compare the weights with 0.55. Then replace `LinearRegression()` by `Ridge(alpha=100)`.\n\n"
+             "✓ Expected: large weights with opposite signs, but almost the same MAE",
+     'rng = np.random.default_rng(0)\nT = df[["totlngth"]].copy()\nT["ruler2"] = T["totlngth"] + rng.normal(0, 0.1, len(T))\n'
+     'a, b, c, d = train_test_split(T, df["hdlngth"], test_size=0.2, random_state=42)\n\n'
+     'twins = LinearRegression().fit(a, c)\nprint(twins.coef_.round(2), round(mean_absolute_error(d, twins.predict(b)), 2))',
+     'rng = np.random.default_rng(0)\nT = df[["totlngth"]].copy()\nT["ruler2"] = T["totlngth"] + rng.normal(0, 0.1, len(T))\n'
+     'a, b, c, d = train_test_split(T, df["hdlngth"], test_size=0.2, random_state=42)\n\n'
+     'for twins in [LinearRegression(), Ridge(alpha=100)]:\n    twins.fit(a, c)\n'
+     '    print(twins, twins.coef_.round(2), round(mean_absolute_error(d, twins.predict(b)), 2))'),
+    ("answer", "The two weights add up to about 0.55 in both models. Ridge keeps them small, "
+               "so the credit is shared and the signs make sense again."),
 ]))
 
 

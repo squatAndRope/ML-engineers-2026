@@ -1,7 +1,7 @@
 # Python & Data for Engineers
 
 Quarto slides for the 22 sessions of *Fundamentals of Machine Learning for Engineers*
-(1 Dec 2026 – 11 Mar 2027). Sessions 15–26 (Modules 3–4) are placeholder outlines. Published with GitHub Pages.
+(1 Dec 2026 – 11 Mar 2027). Session 15 and Sessions 17–26 (Modules 3–4) are placeholder outlines. Published with GitHub Pages.
 
 ## Structure
 
@@ -28,7 +28,7 @@ If you use a different repository name, replace `ML-engineers-2026` in
 
 ## Practice notebooks
 
-`notebooks/` holds one practice notebook per session (1–14) and `notebooks/solutions/` the worked
+`notebooks/` holds one practice notebook per session (1–14 and 16) and `notebooks/solutions/` the worked
 solutions. Both are generated — edit the tasks in `scripts/make_notebooks.py`, then run
 `python3 scripts/make_notebooks.py`. The calendar links each notebook to Google Colab (opened from
 the `main` branch on GitHub, so push before you publish) and offers it as a download; the solutions
