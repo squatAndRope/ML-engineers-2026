@@ -28,7 +28,7 @@ If you use a different repository name, replace `ML-engineers-2026` in
 
 ## Practice notebooks
 
-`notebooks/` holds one practice notebook per session (1–14) and `notebooks/solutions/` the worked
+`notebooks/` holds one practice notebook per session (1–14 and 16) and `notebooks/solutions/` the worked
 solutions. Both are generated — edit the tasks in `scripts/make_notebooks.py`, then run
 `python3 scripts/make_notebooks.py`. The calendar links each notebook to Google Colab (opened from
 the `main` branch on GitHub, so push before you publish) and offers it as a download; the solutions

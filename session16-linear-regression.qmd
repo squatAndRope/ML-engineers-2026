@@ -692,11 +692,15 @@ Same steps as a calibration, with much noisier data.
 ## Your turn [45 min]{.time}
 
 ::: {.exercise}
-**Together.** Load the data, plot it, fit the first line, read the weights.
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session16-linear-regression.ipynb){.colab-btn target="_blank"}
 
-**On your own.** Fill the gaps in the code, with hints and automatic checks.
+**First:** *File → Save a copy in Drive* (*Файл → Зберегти копію на Диску*).
 
-**At home.** Continue with the same dataset and explain your result.
+**Together, 15 min** (Part 1). Load the data, plot it, fit the first line, read the weights.
+
+**On your own, 30 min** (Part 2). Fill the gaps in the code, with hints and automatic checks.
+
+**At home** (Part 4). Continue with the same dataset and explain your result.
 :::
 
 Read the file directly from the course site:
