@@ -27,6 +27,64 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #9aa1ab;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #9aa1ab;  padding-left: 4px; }
+    div.sourceCode
+      { color: #1e2329; background-color: #f4f5f7; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #b42318; font-weight: bold; } /* Alert */
+    code span.at { color: #3d5f8f; } /* Attribute */
+    code span.bn { color: #a1561b; } /* BaseN */
+    code span.bu { color: #3d5f8f; } /* BuiltIn */
+    code span.cf { color: #1f3a5f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #2e6b4f; } /* Char */
+    code span.cn { color: #a1561b; } /* Constant */
+    code span.co { color: #6b7280; font-style: italic; } /* Comment */
+    code span.do { color: #6b7280; font-style: italic; } /* Documentation */
+    code span.dt { color: #7a5418; } /* DataType */
+    code span.dv { color: #a1561b; } /* DecVal */
+    code span.er { color: #b42318; font-weight: bold; } /* Error */
+    code span.fl { color: #a1561b; } /* Float */
+    code span.fu { color: #3d5f8f; } /* Function */
+    code span.im { color: #1f3a5f; font-weight: bold; } /* Import */
+    code span.kw { color: #1f3a5f; font-weight: bold; } /* Keyword */
+    code span.op { color: #374151; } /* Operator */
+    code span.ot { color: #3d5f8f; } /* Other */
+    code span.ss { color: #2e6b4f; } /* SpecialString */
+    code span.st { color: #2e6b4f; } /* String */
+    code span.va { color: #1e2329; } /* Variable */
+    code span.vs { color: #2e6b4f; } /* VerbatimString */
   </style>
   <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-3be159a56a904388779d48bc45cafa65.css">
   <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
@@ -131,100 +189,959 @@
   <h1 class="title">Regression: linear regression</h1>
   <p class="subtitle">Topic 3.2 · Tue 9 Feb 2027 · 1.5 h</p>
 </section>
-<section id="draft" class="slide level2 center">
-<h2>Draft</h2>
-<div class="muted">
-<p>Placeholder deck — the outline follows the course syllabus. Slides and the practice notebook are in preparation.</p>
-</div>
-</section>
 <section id="today" class="slide level2">
 <h2>Today</h2>
+<div class="case">
+<p>A gamma detector does not show energy. It shows a <strong>channel number</strong>: 700. Which energy is that, and how far can you trust the answer?</p>
+</div>
 <div class="agenda">
 <ol type="1">
-<li>Linear regression</li>
-<li>Training the model</li>
-<li>Evaluation</li>
-<li>Practice</li>
+<li>One line: from a channel to an energy</li>
+<li>How the computer finds the line</li>
+<li>How good is the line?</li>
+<li>When the line goes wrong</li>
+<li>Practice: 45 minutes in the notebook</li>
 </ol>
 </div>
 </section>
 <section>
-<section id="linear-regression" class="title-slide slide level1 divider center">
-<h1>Linear regression</h1>
+<section id="one-line" class="title-slide slide level1 divider center">
+<h1>One line</h1>
 
 </section>
-<section id="linear-regression-1" class="slide level2">
-<h2>Linear regression</h2>
+<section id="a-detector-gives-a-channel-we-need-an-energy-калібрування" class="slide level2">
+<h2>A detector gives a channel, we need an energy <span class="ua">калібрування</span></h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<ol type="1">
+<li><strong>A gamma ray arrives.</strong> Cs-137 always emits 662 keV</li>
+<li><strong>The detector sorts it into a channel.</strong> We see only a number: 589</li>
+<li><strong>We ask: which energy is that?</strong> Calibration builds the rule: channel → keV</li>
+</ol>
+<div class="muted-small">
+<p>Simulated calibration, scatter exaggerated.</p>
+</div>
+</div><div class="column" style="width:50%;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Channel we see</th>
+<th>Known energy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Am-241</td>
+<td>19</td>
+<td>60 keV</td>
+</tr>
+<tr class="even">
+<td>Na-22</td>
+<td>388</td>
+<td>511 keV</td>
+</tr>
+<tr class="odd">
+<td>Cs-137</td>
+<td>589</td>
+<td>662 keV</td>
+</tr>
+<tr class="even">
+<td>Mn-54</td>
+<td>676</td>
+<td>835 keV</td>
+</tr>
+<tr class="odd">
+<td>Co-60</td>
+<td>830</td>
+<td>1173 keV</td>
+</tr>
+<tr class="even">
+<td>Na-22</td>
+<td>983</td>
+<td>1275 keV</td>
+</tr>
+<tr class="odd">
+<td>Co-60</td>
+<td>999</td>
+<td>1333 keV</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+</section>
+<section id="the-line-turns-any-channel-into-an-energy" class="slide level2">
+<h2>The line turns any channel into an energy</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div id="759f6e86" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="session16-linear-regression_files/figure-revealjs/cell-3-output-1.png"></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:45%;">
+<p>The best line through the known points:</p>
+<p><span class="math display">\[E = 1.31 \cdot \text{channel} - 5\]</span></p>
+<p>An unknown peak in channel 700: <strong>about 914 keV</strong> <span class="ua">(weights not rounded)</span></p>
 <ul>
-<li>What it is</li>
-<li>Which assumptions must hold and how to check them</li>
+<li>finding the line is <strong>training</strong></li>
+<li>using it is <strong>prediction</strong></li>
 </ul>
-<div class="muted">
-<p>TODO: slides</p>
+<p>You have just done linear regression.</p>
+</div></div>
+</section>
+<section id="the-same-in-python" class="slide level2">
+<h2>The same in Python</h2>
+<div id="cb953325" class="cell" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> LinearRegression</span>
+<span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> pd.DataFrame({<span class="st">"channel"</span>: [<span class="dv">19</span>, <span class="dv">388</span>, <span class="dv">589</span>, <span class="dv">676</span>, <span class="dv">830</span>, <span class="dv">983</span>, <span class="dv">999</span>]})</span>
+<span id="cb1-4"><a aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> [<span class="dv">60</span>, <span class="dv">511</span>, <span class="dv">662</span>, <span class="dv">835</span>, <span class="dv">1173</span>, <span class="dv">1275</span>, <span class="dv">1333</span>]</span>
+<span id="cb1-5"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> LinearRegression()</span>
+<span id="cb1-7"><a aria-hidden="true" tabindex="-1"></a>model.fit(X, y)</span>
+<span id="cb1-8"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model.coef_, model.intercept_)</span>
+<span id="cb1-9"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model.predict(pd.DataFrame({<span class="st">"channel"</span>: [<span class="dv">700</span>]})))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1.31263486] -5.264960517996315
+[913.57944326]</code></pre>
+</div>
+</div>
+<ul>
+<li><code>X</code>: a <strong>table</strong>, one column per feature. <code>y</code>: one column of answers (Session 15)</li>
+<li><code>.fit()</code> = training, <code>.predict()</code> = prediction</li>
+</ul>
+</section>
+<section id="the-same-idea-in-two-languages" class="slide level2">
+<h2>The same idea in two languages</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>In the physics</th>
+<th>In machine learning</th>
+<th>Symbol</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Channel number</td>
+<td>Feature (input) <span class="ua">(ознака)</span></td>
+<td><span class="math inline">\(x\)</span></td>
+</tr>
+<tr class="even">
+<td>Known energy</td>
+<td>Target (what we predict) <span class="ua">(цільова змінна)</span></td>
+<td><span class="math inline">\(y\)</span></td>
+</tr>
+<tr class="odd">
+<td>Energy read from the line</td>
+<td>Prediction</td>
+<td><span class="math inline">\(\hat y\)</span></td>
+</tr>
+<tr class="even">
+<td>Gain and offset</td>
+<td>Parameters: weight and bias <span class="ua">(вага і зсув)</span></td>
+<td><span class="math inline">\(w\)</span>, <span class="math inline">\(b\)</span></td>
+</tr>
+<tr class="odd">
+<td>Calibration run</td>
+<td>Training (fitting)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Check with another source</td>
+<td>Estimate on unseen test data</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="the-model-is-a-weighted-sum" class="slide level2">
+<h2>The model is a weighted sum</h2>
+<p><span class="math display">\[\hat y = w x + b\]</span></p>
+<ul>
+<li>one feature: a straight line. <span class="math inline">\(w\)</span> is the slope, <span class="math inline">\(b\)</span> is the value at <span class="math inline">\(x = 0\)</span></li>
+</ul>
+<p><span class="math display">\[\hat y = w_1 x_1 + w_2 x_2 + \dots + w_p x_p + b\]</span></p>
+<ul>
+<li>many features: one weight for each feature</li>
+</ul>
+<p>“Linear” means linear in the <strong>weights</strong>. The features may be curved: <span class="math inline">\(\hat y = w_1 x + w_2 x^2 + b\)</span> is still linear regression.</p>
+</section></section>
+<section>
+<section id="how-the-line-is-found" class="title-slide slide level1 divider center">
+<h1>How the line is found</h1>
+
+</section>
+<section id="residual-measured-minus-predicted-залишок" class="slide level2">
+<h2>Residual: measured minus predicted <span class="ua">залишок</span></h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div id="a1b62dc1" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="session16-linear-regression_files/figure-revealjs/cell-5-output-1.png"></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:45%;">
+<p><span class="math display">\[e_i = y_i - \hat y_i\]</span></p>
+<ul>
+<li>every point has its own residual, shown in orange</li>
+<li>positive: the point is <strong>above</strong> the line</li>
+<li>negative: it is <strong>below</strong></li>
+</ul>
+<p>A good line keeps <strong>all</strong> residuals small at once.</p>
+</div></div>
+</section>
+<section id="which-line-is-better" class="slide level2">
+<h2>Which line is better?</h2>
+<p>Three points: (1, 2), (2, 4), (3, 5). Two candidate lines:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th><span class="math inline">\(x\)</span></th>
+<th><span class="math inline">\(y\)</span></th>
+<th><span class="math inline">\(\hat y = x + 1\)</span></th>
+<th><span class="math inline">\(\hat y = 1.5x + 0.67\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>2</td>
+<td>2</td>
+<td>2.17</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>4</td>
+<td>3</td>
+<td>3.67</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>5</td>
+<td>4</td>
+<td>5.17</td>
+</tr>
+</tbody>
+</table>
+<div class="predict">
+<p>The first line hits one point exactly. The second hits none. Which one is better, and how would you measure it?</p>
+</div>
+</section>
+<section id="least-squares-the-smallest-sum-of-squares-метод-найменших-квадратів" class="slide level2">
+<h2>Least squares: the smallest sum of squares <span class="ua">метод найменших квадратів</span></h2>
+<p><span class="math display">\[SSE = \sum (y_i - \hat y_i)^2\]</span></p>
+<ul>
+<li>first line: <span class="math inline">\(0^2 + 1^2 + 1^2 =\)</span> <strong>2.00</strong>. Second line: <strong>0.17</strong>. The second wins</li>
+</ul>
+<p>Why square the residuals?</p>
+<ul>
+<li>plus and minus cannot cancel</li>
+<li>large misses cost much more</li>
+<li>the curve is smooth, with one lowest point</li>
+</ul>
+<p>The price: one bad point can pull the whole line.</p>
+</section>
+<section id="for-a-straight-line-there-is-an-exact-answer" class="slide level2">
+<h2>For a straight line there is an exact answer</h2>
+<p><span class="math display">\[w = \frac{\sum (x_i - \bar x)(y_i - \bar y)}{\sum (x_i - \bar x)^2} \qquad\qquad b = \bar y - w \bar x\]</span></p>
+<ul>
+<li><span class="math inline">\(w\)</span>: how <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> vary together, divided by how much <span class="math inline">\(x\)</span> varies</li>
+<li><span class="math inline">\(b\)</span>: the best line always passes through the average point <span class="math inline">\((\bar x, \bar y)\)</span></li>
+</ul>
+<p>For the points (1, 2), (2, 4), (3, 5):</p>
+<ul>
+<li><span class="math inline">\(\bar x = 2\)</span>, <span class="math inline">\(\bar y = 3.67\)</span></li>
+<li><span class="math inline">\(w = 3 / 2 =\)</span> <strong>1.5</strong>, <span class="math inline">\(b = 3.67 - 1.5 \cdot 2 =\)</span> <strong>0.67</strong></li>
+</ul>
+</section>
+<section id="gradient-descent-walks-downhill-градієнтний-спуск" class="slide level2">
+<h2>Gradient descent walks downhill <span class="ua">градієнтний спуск</span></h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div id="c51067a4" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="session16-linear-regression_files/figure-revealjs/cell-6-output-1.png"></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:45%;">
+<ol type="1">
+<li>Start with any weights</li>
+<li>Find which way the error falls</li>
+<li>Take a small step that way</li>
+<li>Repeat until steps stop helping</li>
+</ol>
+<p>Like walking down into a valley in fog: you only feel the slope under your feet.</p>
+</div></div>
+</section>
+<section id="four-parts-of-gradient-descent" class="slide level2">
+<h2>Four parts of gradient descent</h2>
+<p><span class="math display">\[w \leftarrow w - \eta \cdot \frac{\partial J}{\partial w}\]</span></p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>What it does</th>
+<th>For linear regression</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Loss <span class="math inline">\(J\)</span> <span class="ua">(функція втрат)</span></td>
+<td>Says how wrong the model is</td>
+<td><span class="math inline">\(J = \frac{1}{n} \sum (\hat y_i - y_i)^2\)</span></td>
+</tr>
+<tr class="even">
+<td>Gradient <span class="math inline">\(\partial J / \partial w\)</span></td>
+<td>Points uphill, so we go the other way</td>
+<td><span class="math inline">\(\frac{2}{n} \sum (\hat y_i - y_i) \, x_i\)</span></td>
+</tr>
+<tr class="odd">
+<td>Learning rate <span class="math inline">\(\eta\)</span> <span class="ua">(швидкість навчання)</span></td>
+<td>Sets the step size</td>
+<td>You choose it, for example 0.1</td>
+</tr>
+<tr class="even">
+<td>Stopping rule</td>
+<td>Says when to finish</td>
+<td>Loss stops falling, or a step limit</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="the-same-answer-step-by-step" class="slide level2">
+<h2>The same answer, step by step</h2>
+<div id="79280e72" class="cell" data-execution_count="6">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>])</span>
+<span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> np.array([<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">5</span>])</span>
+<span id="cb3-3"><a aria-hidden="true" tabindex="-1"></a>w, b <span class="op">=</span> <span class="dv">0</span>, <span class="dv">0</span></span>
+<span id="cb3-4"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> step <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1000</span>):</span>
+<span id="cb3-6"><a aria-hidden="true" tabindex="-1"></a>    error <span class="op">=</span> (w <span class="op">*</span> x <span class="op">+</span> b) <span class="op">-</span> y</span>
+<span id="cb3-7"><a aria-hidden="true" tabindex="-1"></a>    w <span class="op">=</span> w <span class="op">-</span> <span class="fl">0.1</span> <span class="op">*</span> <span class="dv">2</span> <span class="op">*</span> (error <span class="op">*</span> x).mean()</span>
+<span id="cb3-8"><a aria-hidden="true" tabindex="-1"></a>    b <span class="op">=</span> b <span class="op">-</span> <span class="fl">0.1</span> <span class="op">*</span> <span class="dv">2</span> <span class="op">*</span> error.mean()</span>
+<span id="cb3-9"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(w, <span class="dv">2</span>), <span class="bu">round</span>(b, <span class="dv">2</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>1.5 0.67</code></pre>
+</div>
+</div>
+<ul>
+<li>the exact formula gave 1.5 and 0.67. The same line, found by walking</li>
+</ul>
+<div class="predict">
+<p>What happens if we change 0.1 to 0.2?</p>
+</div>
+</section>
+<section id="the-learning-rate-decides-whether-it-works" class="slide level2">
+<h2>The learning rate decides whether it works</h2>
+
+<img data-src="session16-linear-regression_files/figure-revealjs/cell-8-output-1.png" class="r-stretch"><ul>
+<li><strong>too small:</strong> safe, but very slow</li>
+<li><strong>about right:</strong> reaches the bottom in a few steps</li>
+<li><strong>too large:</strong> jumps over the bottom and diverges. In our example, 0.2 does this</li>
+</ul>
+</section>
+<section id="exact-formula-or-gradient-descent" class="slide level2">
+<h2>Exact formula or gradient descent?</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th></th>
+<th>Exact solution</th>
+<th>Gradient descent</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Result</td>
+<td>Best weights in one calculation</td>
+<td>Gets closer step by step</td>
+</tr>
+<tr class="even">
+<td>You must choose</td>
+<td>Nothing</td>
+<td>Learning rate, number of steps</td>
+</tr>
+<tr class="odd">
+<td>Large data, many features</td>
+<td>Slow, needs much memory</td>
+<td>Works well</td>
+</tr>
+<tr class="even">
+<td>Other models</td>
+<td>Only linear least squares</td>
+<td>Neural networks too</td>
+</tr>
+<tr class="odd">
+<td>In Python</td>
+<td><code>LinearRegression()</code></td>
+<td><code>SGDRegressor()</code></td>
+</tr>
+</tbody>
+</table>
+<div class="mistake">
+<p>Gradient descent without scaling the features. If one feature is about 0.01 and another about 1000, no single step size suits both.</p>
 </div>
 </section></section>
 <section>
-<section id="training-the-model" class="title-slide slide level1 divider center">
-<h1>Training the model</h1>
+<section id="how-good-is-the-line" class="title-slide slide level1 divider center">
+<h1>How good is the line?</h1>
 
 </section>
-<section id="training-the-model-1" class="slide level2">
-<h2>Training the model</h2>
-<ul>
-<li>Least squares method</li>
-<li>Gradient descent</li>
+<section id="test-the-model-on-data-it-has-not-seen" class="slide level2">
+<h2>Test the model on data it has not seen</h2>
+
+<img data-src="session16-linear-regression_files/figure-revealjs/cell-9-output-1.png" class="r-stretch"><ul>
+<li><strong>training set</strong> <span class="ua">(навчальна вибірка)</span>: the model finds its weights here</li>
+<li><strong>test set</strong> <span class="ua">(тестова вибірка)</span>: we measure the error here</li>
+<li>a model can memorise its training points and still fail on new ones</li>
 </ul>
-<div class="muted">
-<p>TODO: slides</p>
+<p>The same as checking a calibration with a source that was <strong>not</strong> used to make it.</p>
+</section>
+<section id="three-numbers-describe-the-error" class="slide level2">
+<h2>Three numbers describe the error</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th>Formula</th>
+<th>How to read it</th>
+<th>Our calibration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>MAE</td>
+<td><span class="math inline">\(\frac{1}{n} \sum \lvert y_i - \hat y_i \rvert\)</span></td>
+<td>Typical miss, in the units of <span class="math inline">\(y\)</span></td>
+<td>47 keV</td>
+</tr>
+<tr class="even">
+<td>RMSE</td>
+<td><span class="math inline">\(\sqrt{\frac{1}{n} \sum (y_i - \hat y_i)^2}\)</span></td>
+<td>Like MAE, but large misses count more</td>
+<td>58 keV</td>
+</tr>
+<tr class="odd">
+<td>R²</td>
+<td><span class="math inline">\(1 - \dfrac{SSE}{\sum (y_i - \bar y)^2}\)</span></td>
+<td>Share of the variation explained: 1 is perfect, 0 is no better than the average</td>
+<td>0.982</td>
+</tr>
+</tbody>
+</table>
+<div class="mistake">
+<p>Looking only at R². 0.982 looks excellent, yet a miss of 58 keV is useless for identifying isotopes. Compare the error with what the task needs.</p>
 </div>
+<div class="muted-small">
+<p>Computed on the same seven points used for the fit.</p>
+</div>
+</section>
+<section id="add-a-useless-column" class="slide level2">
+<h2>Add a useless column</h2>
+<div class="predict">
+<p>We add a column of <strong>random numbers</strong> to the features and train again. Does R² on the training data go up, go down, or stay the same?</p>
+</div>
+<div class="fragment">
+<p>It goes <strong>up</strong>, at least a little. On training data, R² <strong>never falls</strong> when you add a feature: the model always finds some use for it.</p>
+</div>
+</section>
+<section id="adjusted-r²-charges-a-price-for-every-feature" class="slide level2">
+<h2>Adjusted R² charges a price for every feature</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<div id="619e82d6" class="cell" data-execution_count="10">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="session16-linear-regression_files/figure-revealjs/cell-11-output-1.png"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="muted-small">
+<p>Practice data: 2 real features plus random columns, average of 300 runs.</p>
+</div>
+</div><div class="column" style="width:48%;">
+<p><span class="math display">\[R^2_{adj} = 1 - (1 - R^2)\,\frac{n - 1}{n - p - 1}\]</span></p>
+<ul>
+<li><span class="math inline">\(n\)</span> = number of rows, <span class="math inline">\(p\)</span> = number of features</li>
+<li>it rises only if the new feature helps more than chance would</li>
+</ul>
+<p>Use it to compare models with <strong>different numbers of features</strong>.</p>
+</div></div>
+</section>
+<section id="each-weight-has-a-meaning-and-a-unit" class="slide level2">
+<h2>Each weight has a meaning and a unit</h2>
+<p><span class="math display">\[E = 1.31 \cdot \text{channel} - 5\]</span></p>
+<ul>
+<li><strong>weight 1.31 keV per channel:</strong> one channel further means 1.31 keV more</li>
+<li><strong>offset −5 keV:</strong> the energy the line gives at channel 0</li>
+</ul>
+<p>Read weights with care:</p>
+<ul>
+<li>many features: the change in <span class="math inline">\(\hat y\)</span> when one feature grows by 1 and <strong>the others stay fixed</strong></li>
+<li>compare weights only after <strong>scaling</strong> the features</li>
+<li>if two features move together, their weights are unstable</li>
+<li>a weight shows association, not proof of cause</li>
+</ul>
 </section></section>
 <section>
-<section id="evaluation" class="title-slide slide level1 divider center">
-<h1>Evaluation</h1>
+<section id="when-the-line-goes-wrong" class="title-slide slide level1 divider center">
+<h1>When the line goes wrong</h1>
 
 </section>
-<section id="evaluation-1" class="slide level2">
-<h2>Evaluation</h2>
-<ul>
-<li>MAE, MSE / RMSE</li>
-<li>R², adjusted R²</li>
-</ul>
-<div class="muted">
-<p>TODO: slides</p>
+<section id="what-linear-regression-assumes" class="slide level2">
+<h2>What linear regression assumes</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Assumption</th>
+<th>In plain words</th>
+<th>If it fails</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Linearity</td>
+<td>The model has the right shape</td>
+<td>Predictions are systematically off</td>
+</tr>
+<tr class="even">
+<td>Independence</td>
+<td>One reading does not affect another</td>
+<td>Error bars on weights are too small</td>
+</tr>
+<tr class="odd">
+<td>Equal spread</td>
+<td>Noise is about the same everywhere</td>
+<td>Noisy points get too much influence</td>
+</tr>
+<tr class="even">
+<td>Normal residuals</td>
+<td>Errors form a bell curve</td>
+<td>Wrong intervals in small samples</td>
+</tr>
+<tr class="odd">
+<td>No near-duplicate features</td>
+<td>No feature repeats another</td>
+<td>Weights become unstable</td>
+</tr>
+</tbody>
+</table>
+<div class="tip">
+<p>Counting data often breaks “equal spread”: the uncertainty of <span class="math inline">\(N\)</span> counts is about <span class="math inline">\(\sqrt N\)</span>.</p>
 </div>
+</section>
+<section id="a-residual-plot-checks-the-model-at-a-glance" class="slide level2">
+<h2>A residual plot checks the model at a glance</h2>
+
+<img data-src="session16-linear-regression_files/figure-revealjs/cell-12-output-1.png" class="r-stretch"><ul>
+<li><strong>healthy:</strong> no pattern, the model shape is fine</li>
+<li><strong>curve:</strong> a pattern is left over, add a curved feature</li>
+<li><strong>funnel:</strong> the spread grows, use weights or a log scale</li>
+</ul>
+<div class="muted-small">
+<p>Simulated data.</p>
+</div>
+</section>
+<section id="features-that-repeat-each-other-мультиколінеарність" class="slide level2">
+<h2>Features that repeat each other <span class="ua">мультиколінеарність</span></h2>
+<p>Measure body length with <strong>two rulers</strong> and give the model both columns:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Weights</th>
+<th>Test RMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>One ruler</td>
+<td>0.55</td>
+<td>2.78 mm</td>
+</tr>
+<tr class="even">
+<td>Two rulers</td>
+<td><strong>+4.87 and −4.31</strong></td>
+<td>2.82 mm</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>the two weights still add up to about 0.55, so predictions barely change</li>
+<li>the model cannot tell which column deserves the credit: single weights lose their meaning</li>
+</ul>
+<div class="muted-small">
+<p>Practice data. The second ruler is simulated: the same length, about 1 mm of noise.</p>
+</div>
+</section>
+<section id="multicollinearity-notice-it-fix-it" class="slide level2">
+<h2>Multicollinearity: notice it, fix it</h2>
+<p><strong>How to notice it</strong></p>
+<ul>
+<li>two features with correlation above about 0.8</li>
+<li>a weight with a sign that makes no sense</li>
+<li>VIF above 5–10, where <span class="math inline">\(VIF = \dfrac{1}{1 - R^2}\)</span> when one feature is predicted from the others</li>
+</ul>
+<p><strong>What to do</strong></p>
+<ul>
+<li>drop one of the twins, or combine them</li>
+<li>use Ridge (in a few slides)</li>
+</ul>
+</section>
+<section id="bias-and-variance-two-ways-to-be-wrong-зміщення-і-дисперсія" class="slide level2">
+<h2>Bias and variance: two ways to be wrong <span class="ua">зміщення і дисперсія</span></h2>
+
+<img data-src="session16-linear-regression_files/figure-revealjs/cell-13-output-1.png" class="r-stretch"><ul>
+<li><strong>high bias:</strong> misses the real shape</li>
+<li><strong>balanced:</strong> follows the trend, ignores the noise</li>
+<li><strong>high variance:</strong> chases every point. This is overfitting <span class="ua">(перенавчання)</span></li>
+</ul>
+<div class="muted-small">
+<p>Simulated data, the same 11 points in each panel.</p>
+</div>
+</section>
+<section id="training-error-alone-will-mislead-you" class="slide level2">
+<h2>Training error alone will mislead you</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div id="bf7c6dbf" class="cell" data-execution_count="14">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="session16-linear-regression_files/figure-revealjs/cell-15-output-1.png"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="muted-small">
+<p>Simulated data, average of 600 repeated experiments with 15 points each.</p>
+</div>
+</div><div class="column" style="width:45%;">
+<ul>
+<li><strong>training error</strong> only falls as the model gets more flexible</li>
+<li><strong>error on new data</strong> falls, then rises. Here it is lowest at degree 3</li>
+</ul>
+<p>Both errors high: the model is <strong>too simple</strong>.</p>
+<p>Large gap between them: the model is <strong>too flexible</strong>.</p>
+</div></div>
+</section>
+<section id="regularization-keeps-the-weights-small-регуляризація" class="slide level2">
+<h2>Regularization keeps the weights small <span class="ua">регуляризація</span></h2>
+<p><span class="math display">\[\text{loss} = MSE + \lambda \cdot \text{penalty}\]</span></p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th></th>
+<th>Ridge (L2)</th>
+<th>Lasso (L1)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Penalty</td>
+<td><span class="math inline">\(\sum w_j^2\)</span></td>
+<td><span class="math inline">\(\sum \lvert w_j \rvert\)</span></td>
+</tr>
+<tr class="even">
+<td>Effect</td>
+<td>Shrinks all weights</td>
+<td>Sets some weights to exactly 0</td>
+</tr>
+<tr class="odd">
+<td>Use it when</td>
+<td>Features overlap</td>
+<td>Few features matter</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><span class="math inline">\(\lambda = 0\)</span> is ordinary least squares</li>
+<li>a very large <span class="math inline">\(\lambda\)</span> gives a flat, too simple model</li>
+</ul>
+<p>A little more bias for much less variance. More about this in Session 18.</p>
+</section>
+<section id="ridge-twins-agree-again" class="slide level2">
+<h2>Ridge: twins agree again</h2>
+<div class="columns">
+<div class="column" style="width:58%;">
+<div id="19502c77" class="cell" data-execution_count="16">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="session16-linear-regression_files/figure-revealjs/cell-17-output-1.png"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="muted-small">
+<p>Ridge on simulated data.</p>
+</div>
+</div><div class="column" style="width:42%;">
+<ul>
+<li>on the left, almost no penalty: the twins <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span> get <strong>different</strong> weights</li>
+<li>a stronger penalty pulls them <strong>together</strong></li>
+<li>too strong: every weight goes to 0 and the model says nothing</li>
+</ul>
+</div></div>
 </section>
 <section id="in-our-context" class="slide level2">
 <h2>In our context</h2>
 <div class="tip">
 <ul>
-<li>Stress vs load in the elastic range is close to linear — a good first model and a sanity check</li>
-<li>The fit predicts the <strong>mean</strong>; a safety assessment needs a margin: look at residuals and prediction intervals, not only R²</li>
+<li>Stress vs load in the elastic range is close to linear: a good first model and a sanity check</li>
+<li>The fit predicts the <strong>mean</strong>. A safety assessment needs a margin: look at residuals and prediction intervals, not only R²</li>
 <li>Check residuals against each input: a pattern means missing physics (plasticity, contact, geometry effects)</li>
 </ul>
 </div>
 </section>
-<section id="practice-40-min" class="slide level2">
-<h2>Practice <span class="time">40 min</span></h2>
+<section id="the-whole-method-in-six-steps" class="slide level2">
+<h2>The whole method in six steps</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Question to ask</th>
+<th>In Python</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Look at the data</td>
+<td>Is the trend roughly linear?</td>
+<td><code>df.plot.scatter()</code></td>
+</tr>
+<tr class="even">
+<td>2. Split</td>
+<td>What will I test on?</td>
+<td><code>train_test_split()</code></td>
+</tr>
+<tr class="odd">
+<td>3. Fit</td>
+<td>What are the weights?</td>
+<td><code>model.fit(X_train, y_train)</code></td>
+</tr>
+<tr class="even">
+<td>4. Measure</td>
+<td>Is the error small enough for the task?</td>
+<td><code>mean_absolute_error()</code></td>
+</tr>
+<tr class="odd">
+<td>5. Check residuals</td>
+<td>Is there a pattern left?</td>
+<td><code>plt.scatter(y_pred, residuals)</code></td>
+</tr>
+<tr class="even">
+<td>6. Improve</td>
+<td>New feature, or regularization?</td>
+<td><code>Ridge()</code>, <code>Lasso()</code></td>
+</tr>
+</tbody>
+</table>
+</section></section>
+<section>
+<section id="practice" class="title-slide slide level1 divider center">
+<h1>Practice</h1>
+
+</section>
+<section id="practice-data-the-head-length-of-a-possum" class="slide level2">
+<h2>Practice data: the head length of a possum</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<div id="a887ecee" class="cell" data-execution_count="17">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="session16-linear-regression_files/figure-revealjs/cell-18-output-1.png"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="muted-small">
+<p>Data: Lindenmayer et al.&nbsp;(1995), <em>Australian Journal of Zoology</em> 43, 449–458.</p>
+</div>
+</div><div class="column" style="width:48%;">
+<p>104 brushtail possums measured in Australia, <strong>101</strong> after removing rows with gaps.</p>
+<ul>
+<li><strong>target:</strong> head length, mm</li>
+<li><strong>first feature:</strong> total length, cm</li>
+<li><strong>also measured:</strong> skull width, chest, belly, tail, age</li>
+</ul>
+<p>Same steps as a calibration, with much noisier data.</p>
+</div></div>
+</section>
+<section id="your-turn-45-min" class="slide level2">
+<h2>Your turn <span class="time">45 min</span></h2>
 <div class="exercise">
-<ol type="1">
-<li>Build a linear regression on the bracket dataset and check the assumptions</li>
-<li>Implement gradient descent and compare with least squares</li>
-<li>Compute quality metrics</li>
-</ol>
+<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session16-linear-regression.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
+<p><strong>First:</strong> <em>File → Save a copy in Drive</em> (<em>Файл → Зберегти копію на Диску</em>).</p>
+<p><strong>Together, 15 min</strong> (Part 1). Load the data, plot it, fit the first line, read the weights.</p>
+<p><strong>On your own, 30 min</strong> (Part 2). Fill the gaps in the code, with hints and automatic checks.</p>
+<p><strong>At home</strong> (Part 4). Continue with the same dataset and explain your result.</p>
+</div>
+<p>Read the file directly from the course site:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-hidden="true" tabindex="-1"></a>url <span class="op">=</span> <span class="st">"https://squatandrope.github.io/ML-engineers-2026/data/possum.csv"</span></span>
+<span id="cb5-2"><a aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(url).dropna()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="together-the-first-line" class="slide level2">
+<h2>Together: the first line</h2>
+<div id="a071d318" class="cell" data-execution_count="19">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> train_test_split</span>
+<span id="cb6-2"><a aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> mean_absolute_error</span>
+<span id="cb6-3"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> df[[<span class="st">"totlngth"</span>]]</span>
+<span id="cb6-5"><a aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> df[<span class="st">"hdlngth"</span>]</span>
+<span id="cb6-6"><a aria-hidden="true" tabindex="-1"></a>X_train, X_test, y_train, y_test <span class="op">=</span> train_test_split(</span>
+<span id="cb6-7"><a aria-hidden="true" tabindex="-1"></a>    X, y, test_size<span class="op">=</span><span class="fl">0.2</span>, random_state<span class="op">=</span><span class="dv">42</span>)</span>
+<span id="cb6-8"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-9"><a aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> LinearRegression().fit(X_train, y_train)</span>
+<span id="cb6-10"><a aria-hidden="true" tabindex="-1"></a>y_pred <span class="op">=</span> model.predict(X_test)</span>
+<span id="cb6-11"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model.coef_.<span class="bu">round</span>(<span class="dv">2</span>), model.intercept_.<span class="bu">round</span>(<span class="dv">2</span>))</span>
+<span id="cb6-12"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(mean_absolute_error(y_test, y_pred), <span class="dv">2</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[0.55] 45.24
+2.13</code></pre>
+</div>
+</div>
+<ul>
+<li>1 cm longer possum: the head is about <strong>0.55 mm</strong> longer</li>
+<li>a typical miss on new possums: about <strong>2.1 mm</strong></li>
+</ul>
+</section>
+<section id="two-features-predict-better-than-one" class="slide level2">
+<h2>Two features predict better than one</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Features</th>
+<th>MAE, mm</th>
+<th>RMSE, mm</th>
+<th>R²</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Total length</td>
+<td>2.13</td>
+<td>2.78</td>
+<td>0.41</td>
+</tr>
+<tr class="even">
+<td>Skull width</td>
+<td>1.71</td>
+<td>2.23</td>
+<td>0.62</td>
+</tr>
+<tr class="odd">
+<td><strong>Total length and skull width</strong></td>
+<td><strong>1.46</strong></td>
+<td><strong>1.92</strong></td>
+<td><strong>0.72</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>the test set has only 21 possums: a different split gives noticeably different numbers</li>
+<li>before trusting a small gain, check it on several splits: that is <strong>cross-validation</strong> (Session 18)</li>
+</ul>
+<div class="muted-small">
+<p>Test set, 21 of 101 rows, <code>random_state=42</code>.</p>
 </div>
 </section>
-<section id="summary" class="slide level2">
-<h2>Summary</h2>
-<div class="muted">
-<p>TODO</p>
-</div>
+<section id="what-happened" class="slide level2">
+<h2>What happened?</h2>
+<ul>
+<li>linear regression: <span class="math inline">\(\hat y = w x + b\)</span>, one weight per feature</li>
+<li><strong>residual</strong> = measured − predicted. Least squares makes the sum of their squares smallest</li>
+<li>the exact formula and <strong>gradient descent</strong> find the same line</li>
+<li>measure on the <strong>test set</strong>: MAE and RMSE in the units of <span class="math inline">\(y\)</span>, R² without units</li>
+<li>plot the <strong>residuals</strong>: a pattern means the model misses something</li>
+<li>twin features make weights meaningless. <strong>Ridge</strong> and <strong>Lasso</strong> keep weights small</li>
+</ul>
+<p><strong>Add to <em>My commands</em>:</strong> <code>LinearRegression()</code>, <code>.fit()</code>, <code>.predict()</code>, <code>train_test_split()</code>, <code>mean_absolute_error()</code>.</p>
+</section>
+<section id="at-home-30-min" class="slide level2">
+<h2>At home (~30 min)</h2>
+<ul>
+<li><strong>our data:</strong> restart Colab; without your notes, predict head length from <strong>skull width</strong>. Do you get MAE 1.71? Then add one more feature of your choice. Is it better on the test set?</li>
+<li><strong>explain</strong> the result in 3 sentences: the weight with its unit, the typical miss, and whether you would trust it</li>
+<li><strong>your own work.</strong> On paper: one number you could predict with a line. What are <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>, and which error would still be acceptable?</li>
+</ul>
+<p><strong>Next session:</strong> classification and logistic regression. Case 1 is issued.</p>
+</section>
+<section id="the-exact-solution-for-many-features-extra-додатково" class="slide level2">
+<h2>The exact solution for many features <span class="ua">extra · додатково</span></h2>
+<p>Put the data in a matrix <span class="math inline">\(X\)</span>: one row per measurement, one column per feature, plus a column of ones for <span class="math inline">\(b\)</span>.</p>
+<p><span class="math display">\[J(w) = \lVert y - Xw \rVert^2\]</span></p>
+<p>At the minimum the gradient is zero: <span class="math inline">\(-2X^T(y - Xw) = 0\)</span></p>
+<p><span class="math display">\[w = (X^T X)^{-1} X^T y\]</span></p>
+<ul>
+<li>if two columns are almost copies, <span class="math inline">\(X^T X\)</span> is nearly singular and the weights blow up</li>
+<li>Ridge adds <span class="math inline">\(\lambda\)</span> to its diagonal: <span class="math inline">\(w = (X^T X + \lambda I)^{-1} X^T y\)</span> (in practice not for <span class="math inline">\(b\)</span>)</li>
+</ul>
+</section>
+<section id="where-the-gradient-formula-comes-from-extra-додатково" class="slide level2">
+<h2>Where the gradient formula comes from <span class="ua">extra · додатково</span></h2>
+<p><span class="math display">\[J = \frac{1}{n} \sum (w x_i + b - y_i)^2\]</span></p>
+<p>Chain rule: the derivative of the square, times the derivative of what is inside.</p>
+<p><span class="math display">\[\frac{\partial J}{\partial w} = \frac{2}{n} \sum (\hat y_i - y_i)\, x_i \qquad\qquad \frac{\partial J}{\partial b} = \frac{2}{n} \sum (\hat y_i - y_i)\]</span></p>
+<p>Set both to zero and solve for <span class="math inline">\(w\)</span> and <span class="math inline">\(b\)</span>: you get the exact formulas from the lecture.</p>
+</section>
+<section id="weighted-least-squares-for-counting-data-extra-додатково" class="slide level2">
+<h2>Weighted least squares for counting data <span class="ua">extra · додатково</span></h2>
+<p>When each point has its own uncertainty <span class="math inline">\(\sigma_i\)</span>, divide each residual by it:</p>
+<p><span class="math display">\[\chi^2 = \sum \frac{(y_i - \hat y_i)^2}{\sigma_i^2}\]</span></p>
+<p>For counts, <span class="math inline">\(\sigma_i^2 \approx N_i\)</span>. Precise points then pull the line harder than noisy ones.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-hidden="true" tabindex="-1"></a>model.fit(X, y, sample_weight<span class="op">=</span><span class="dv">1</span> <span class="op">/</span> sigma<span class="op">**</span><span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 
 
 </section></section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p>Session 16 · Regression: linear regression</p>
+<p>Session 16 · Linear regression</p>
 </div>
 </div></div>
 

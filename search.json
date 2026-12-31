@@ -336,60 +336,277 @@
     "text": "Summary\n\nTODO"
   },
   {
-    "objectID": "session16-linear-regression.html#draft",
-    "href": "session16-linear-regression.html#draft",
-    "title": "Regression: linear regression",
-    "section": "Draft",
-    "text": "Draft\n\nPlaceholder deck — the outline follows the course syllabus. Slides and the practice notebook are in preparation."
-  },
-  {
     "objectID": "session16-linear-regression.html#today",
     "href": "session16-linear-regression.html#today",
     "title": "Regression: linear regression",
     "section": "Today",
-    "text": "Today\n\n\nLinear regression\nTraining the model\nEvaluation\nPractice"
+    "text": "Today\n\nA gamma detector does not show energy. It shows a channel number: 700. Which energy is that, and how far can you trust the answer?\n\n\n\nOne line: from a channel to an energy\nHow the computer finds the line\nHow good is the line?\nWhen the line goes wrong\nPractice: 45 minutes in the notebook"
   },
   {
-    "objectID": "session16-linear-regression.html#linear-regression-1",
-    "href": "session16-linear-regression.html#linear-regression-1",
+    "objectID": "session16-linear-regression.html#a-detector-gives-a-channel-we-need-an-energy-калібрування",
+    "href": "session16-linear-regression.html#a-detector-gives-a-channel-we-need-an-energy-калібрування",
     "title": "Regression: linear regression",
-    "section": "Linear regression",
-    "text": "Linear regression\n\nWhat it is\nWhich assumptions must hold and how to check them\n\n\nTODO: slides"
+    "section": "A detector gives a channel, we need an energy калібрування",
+    "text": "A detector gives a channel, we need an energy калібрування\n\n\n\nA gamma ray arrives. Cs-137 always emits 662 keV\nThe detector sorts it into a channel. We see only a number: 589\nWe ask: which energy is that? Calibration builds the rule: channel → keV\n\n\nSimulated calibration, scatter exaggerated.\n\n\n\n\n\nSource\nChannel we see\nKnown energy\n\n\n\n\nAm-241\n19\n60 keV\n\n\nNa-22\n388\n511 keV\n\n\nCs-137\n589\n662 keV\n\n\nMn-54\n676\n835 keV\n\n\nCo-60\n830\n1173 keV\n\n\nNa-22\n983\n1275 keV\n\n\nCo-60\n999\n1333 keV"
   },
   {
-    "objectID": "session16-linear-regression.html#training-the-model-1",
-    "href": "session16-linear-regression.html#training-the-model-1",
+    "objectID": "session16-linear-regression.html#the-line-turns-any-channel-into-an-energy",
+    "href": "session16-linear-regression.html#the-line-turns-any-channel-into-an-energy",
     "title": "Regression: linear regression",
-    "section": "Training the model",
-    "text": "Training the model\n\nLeast squares method\nGradient descent\n\n\nTODO: slides"
+    "section": "The line turns any channel into an energy",
+    "text": "The line turns any channel into an energy\n\n\n\n\n\n\n\n\n\n\n\n\nThe best line through the known points:\n\\[E = 1.31 \\cdot \\text{channel} - 5\\]\nAn unknown peak in channel 700: about 914 keV (weights not rounded)\n\nfinding the line is training\nusing it is prediction\n\nYou have just done linear regression."
   },
   {
-    "objectID": "session16-linear-regression.html#evaluation-1",
-    "href": "session16-linear-regression.html#evaluation-1",
+    "objectID": "session16-linear-regression.html#the-same-in-python",
+    "href": "session16-linear-regression.html#the-same-in-python",
     "title": "Regression: linear regression",
-    "section": "Evaluation",
-    "text": "Evaluation\n\nMAE, MSE / RMSE\nR², adjusted R²\n\n\nTODO: slides"
+    "section": "The same in Python",
+    "text": "The same in Python\n\nfrom sklearn.linear_model import LinearRegression\n\nX = pd.DataFrame({\"channel\": [19, 388, 589, 676, 830, 983, 999]})\ny = [60, 511, 662, 835, 1173, 1275, 1333]\n\nmodel = LinearRegression()\nmodel.fit(X, y)\nprint(model.coef_, model.intercept_)\nprint(model.predict(pd.DataFrame({\"channel\": [700]})))\n\n[1.31263486] -5.264960517996315\n[913.57944326]\n\n\n\nX: a table, one column per feature. y: one column of answers (Session 15)\n.fit() = training, .predict() = prediction"
+  },
+  {
+    "objectID": "session16-linear-regression.html#the-same-idea-in-two-languages",
+    "href": "session16-linear-regression.html#the-same-idea-in-two-languages",
+    "title": "Regression: linear regression",
+    "section": "The same idea in two languages",
+    "text": "The same idea in two languages\n\n\n\n\n\n\n\n\nIn the physics\nIn machine learning\nSymbol\n\n\n\n\nChannel number\nFeature (input) (ознака)\n\\(x\\)\n\n\nKnown energy\nTarget (what we predict) (цільова змінна)\n\\(y\\)\n\n\nEnergy read from the line\nPrediction\n\\(\\hat y\\)\n\n\nGain and offset\nParameters: weight and bias (вага і зсув)\n\\(w\\), \\(b\\)\n\n\nCalibration run\nTraining (fitting)\n\n\n\nCheck with another source\nEstimate on unseen test data"
+  },
+  {
+    "objectID": "session16-linear-regression.html#the-model-is-a-weighted-sum",
+    "href": "session16-linear-regression.html#the-model-is-a-weighted-sum",
+    "title": "Regression: linear regression",
+    "section": "The model is a weighted sum",
+    "text": "The model is a weighted sum\n\\[\\hat y = w x + b\\]\n\none feature: a straight line. \\(w\\) is the slope, \\(b\\) is the value at \\(x = 0\\)\n\n\\[\\hat y = w_1 x_1 + w_2 x_2 + \\dots + w_p x_p + b\\]\n\nmany features: one weight for each feature\n\n“Linear” means linear in the weights. The features may be curved: \\(\\hat y = w_1 x + w_2 x^2 + b\\) is still linear regression."
+  },
+  {
+    "objectID": "session16-linear-regression.html#residual-measured-minus-predicted-залишок",
+    "href": "session16-linear-regression.html#residual-measured-minus-predicted-залишок",
+    "title": "Regression: linear regression",
+    "section": "Residual: measured minus predicted залишок",
+    "text": "Residual: measured minus predicted залишок\n\n\n\n\n\n\n\n\n\n\n\n\n\\[e_i = y_i - \\hat y_i\\]\n\nevery point has its own residual, shown in orange\npositive: the point is above the line\nnegative: it is below\n\nA good line keeps all residuals small at once."
+  },
+  {
+    "objectID": "session16-linear-regression.html#which-line-is-better",
+    "href": "session16-linear-regression.html#which-line-is-better",
+    "title": "Regression: linear regression",
+    "section": "Which line is better?",
+    "text": "Which line is better?\nThree points: (1, 2), (2, 4), (3, 5). Two candidate lines:\n\n\n\n\\(x\\)\n\\(y\\)\n\\(\\hat y = x + 1\\)\n\\(\\hat y = 1.5x + 0.67\\)\n\n\n\n\n1\n2\n2\n2.17\n\n\n2\n4\n3\n3.67\n\n\n3\n5\n4\n5.17\n\n\n\n\nThe first line hits one point exactly. The second hits none. Which one is better, and how would you measure it?"
+  },
+  {
+    "objectID": "session16-linear-regression.html#least-squares-the-smallest-sum-of-squares-метод-найменших-квадратів",
+    "href": "session16-linear-regression.html#least-squares-the-smallest-sum-of-squares-метод-найменших-квадратів",
+    "title": "Regression: linear regression",
+    "section": "Least squares: the smallest sum of squares метод найменших квадратів",
+    "text": "Least squares: the smallest sum of squares метод найменших квадратів\n\\[SSE = \\sum (y_i - \\hat y_i)^2\\]\n\nfirst line: \\(0^2 + 1^2 + 1^2 =\\) 2.00. Second line: 0.17. The second wins\n\nWhy square the residuals?\n\nplus and minus cannot cancel\nlarge misses cost much more\nthe curve is smooth, with one lowest point\n\nThe price: one bad point can pull the whole line."
+  },
+  {
+    "objectID": "session16-linear-regression.html#for-a-straight-line-there-is-an-exact-answer",
+    "href": "session16-linear-regression.html#for-a-straight-line-there-is-an-exact-answer",
+    "title": "Regression: linear regression",
+    "section": "For a straight line there is an exact answer",
+    "text": "For a straight line there is an exact answer\n\\[w = \\frac{\\sum (x_i - \\bar x)(y_i - \\bar y)}{\\sum (x_i - \\bar x)^2} \\qquad\\qquad b = \\bar y - w \\bar x\\]\n\n\\(w\\): how \\(x\\) and \\(y\\) vary together, divided by how much \\(x\\) varies\n\\(b\\): the best line always passes through the average point \\((\\bar x, \\bar y)\\)\n\nFor the points (1, 2), (2, 4), (3, 5):\n\n\\(\\bar x = 2\\), \\(\\bar y = 3.67\\)\n\\(w = 3 / 2 =\\) 1.5, \\(b = 3.67 - 1.5 \\cdot 2 =\\) 0.67"
+  },
+  {
+    "objectID": "session16-linear-regression.html#gradient-descent-walks-downhill-градієнтний-спуск",
+    "href": "session16-linear-regression.html#gradient-descent-walks-downhill-градієнтний-спуск",
+    "title": "Regression: linear regression",
+    "section": "Gradient descent walks downhill градієнтний спуск",
+    "text": "Gradient descent walks downhill градієнтний спуск\n\n\n\n\n\n\n\n\n\n\n\n\n\nStart with any weights\nFind which way the error falls\nTake a small step that way\nRepeat until steps stop helping\n\nLike walking down into a valley in fog: you only feel the slope under your feet."
+  },
+  {
+    "objectID": "session16-linear-regression.html#four-parts-of-gradient-descent",
+    "href": "session16-linear-regression.html#four-parts-of-gradient-descent",
+    "title": "Regression: linear regression",
+    "section": "Four parts of gradient descent",
+    "text": "Four parts of gradient descent\n\\[w \\leftarrow w - \\eta \\cdot \\frac{\\partial J}{\\partial w}\\]\n\n\n\n\n\n\n\n\nPart\nWhat it does\nFor linear regression\n\n\n\n\nLoss \\(J\\) (функція втрат)\nSays how wrong the model is\n\\(J = \\frac{1}{n} \\sum (\\hat y_i - y_i)^2\\)\n\n\nGradient \\(\\partial J / \\partial w\\)\nPoints uphill, so we go the other way\n\\(\\frac{2}{n} \\sum (\\hat y_i - y_i) \\, x_i\\)\n\n\nLearning rate \\(\\eta\\) (швидкість навчання)\nSets the step size\nYou choose it, for example 0.1\n\n\nStopping rule\nSays when to finish\nLoss stops falling, or a step limit"
+  },
+  {
+    "objectID": "session16-linear-regression.html#the-same-answer-step-by-step",
+    "href": "session16-linear-regression.html#the-same-answer-step-by-step",
+    "title": "Regression: linear regression",
+    "section": "The same answer, step by step",
+    "text": "The same answer, step by step\n\nx = np.array([1, 2, 3])\ny = np.array([2, 4, 5])\nw, b = 0, 0\n\nfor step in range(1000):\n    error = (w * x + b) - y\n    w = w - 0.1 * 2 * (error * x).mean()\n    b = b - 0.1 * 2 * error.mean()\n\nprint(round(w, 2), round(b, 2))\n\n1.5 0.67\n\n\n\nthe exact formula gave 1.5 and 0.67. The same line, found by walking\n\n\nWhat happens if we change 0.1 to 0.2?"
+  },
+  {
+    "objectID": "session16-linear-regression.html#the-learning-rate-decides-whether-it-works",
+    "href": "session16-linear-regression.html#the-learning-rate-decides-whether-it-works",
+    "title": "Regression: linear regression",
+    "section": "The learning rate decides whether it works",
+    "text": "The learning rate decides whether it works\n\n\ntoo small: safe, but very slow\nabout right: reaches the bottom in a few steps\ntoo large: jumps over the bottom and diverges. In our example, 0.2 does this"
+  },
+  {
+    "objectID": "session16-linear-regression.html#exact-formula-or-gradient-descent",
+    "href": "session16-linear-regression.html#exact-formula-or-gradient-descent",
+    "title": "Regression: linear regression",
+    "section": "Exact formula or gradient descent?",
+    "text": "Exact formula or gradient descent?\n\n\n\n\nExact solution\nGradient descent\n\n\n\n\nResult\nBest weights in one calculation\nGets closer step by step\n\n\nYou must choose\nNothing\nLearning rate, number of steps\n\n\nLarge data, many features\nSlow, needs much memory\nWorks well\n\n\nOther models\nOnly linear least squares\nNeural networks too\n\n\nIn Python\nLinearRegression()\nSGDRegressor()\n\n\n\n\nGradient descent without scaling the features. If one feature is about 0.01 and another about 1000, no single step size suits both."
+  },
+  {
+    "objectID": "session16-linear-regression.html#test-the-model-on-data-it-has-not-seen",
+    "href": "session16-linear-regression.html#test-the-model-on-data-it-has-not-seen",
+    "title": "Regression: linear regression",
+    "section": "Test the model on data it has not seen",
+    "text": "Test the model on data it has not seen\n\n\ntraining set (навчальна вибірка): the model finds its weights here\ntest set (тестова вибірка): we measure the error here\na model can memorise its training points and still fail on new ones\n\nThe same as checking a calibration with a source that was not used to make it."
+  },
+  {
+    "objectID": "session16-linear-regression.html#three-numbers-describe-the-error",
+    "href": "session16-linear-regression.html#three-numbers-describe-the-error",
+    "title": "Regression: linear regression",
+    "section": "Three numbers describe the error",
+    "text": "Three numbers describe the error\n\n\n\n\n\n\n\n\n\nMetric\nFormula\nHow to read it\nOur calibration\n\n\n\n\nMAE\n\\(\\frac{1}{n} \\sum \\lvert y_i - \\hat y_i \\rvert\\)\nTypical miss, in the units of \\(y\\)\n47 keV\n\n\nRMSE\n\\(\\sqrt{\\frac{1}{n} \\sum (y_i - \\hat y_i)^2}\\)\nLike MAE, but large misses count more\n58 keV\n\n\nR²\n\\(1 - \\dfrac{SSE}{\\sum (y_i - \\bar y)^2}\\)\nShare of the variation explained: 1 is perfect, 0 is no better than the average\n0.982\n\n\n\n\nLooking only at R². 0.982 looks excellent, yet a miss of 58 keV is useless for identifying isotopes. Compare the error with what the task needs.\n\n\nComputed on the same seven points used for the fit."
+  },
+  {
+    "objectID": "session16-linear-regression.html#add-a-useless-column",
+    "href": "session16-linear-regression.html#add-a-useless-column",
+    "title": "Regression: linear regression",
+    "section": "Add a useless column",
+    "text": "Add a useless column\n\nWe add a column of random numbers to the features and train again. Does R² on the training data go up, go down, or stay the same?\n\n\nIt goes up, at least a little. On training data, R² never falls when you add a feature: the model always finds some use for it."
+  },
+  {
+    "objectID": "session16-linear-regression.html#adjusted-r²-charges-a-price-for-every-feature",
+    "href": "session16-linear-regression.html#adjusted-r²-charges-a-price-for-every-feature",
+    "title": "Regression: linear regression",
+    "section": "Adjusted R² charges a price for every feature",
+    "text": "Adjusted R² charges a price for every feature\n\n\n\n\n\n\n\n\n\n\n\n\nPractice data: 2 real features plus random columns, average of 300 runs.\n\n\n\\[R^2_{adj} = 1 - (1 - R^2)\\,\\frac{n - 1}{n - p - 1}\\]\n\n\\(n\\) = number of rows, \\(p\\) = number of features\nit rises only if the new feature helps more than chance would\n\nUse it to compare models with different numbers of features."
+  },
+  {
+    "objectID": "session16-linear-regression.html#each-weight-has-a-meaning-and-a-unit",
+    "href": "session16-linear-regression.html#each-weight-has-a-meaning-and-a-unit",
+    "title": "Regression: linear regression",
+    "section": "Each weight has a meaning and a unit",
+    "text": "Each weight has a meaning and a unit\n\\[E = 1.31 \\cdot \\text{channel} - 5\\]\n\nweight 1.31 keV per channel: one channel further means 1.31 keV more\noffset −5 keV: the energy the line gives at channel 0\n\nRead weights with care:\n\nmany features: the change in \\(\\hat y\\) when one feature grows by 1 and the others stay fixed\ncompare weights only after scaling the features\nif two features move together, their weights are unstable\na weight shows association, not proof of cause"
+  },
+  {
+    "objectID": "session16-linear-regression.html#what-linear-regression-assumes",
+    "href": "session16-linear-regression.html#what-linear-regression-assumes",
+    "title": "Regression: linear regression",
+    "section": "What linear regression assumes",
+    "text": "What linear regression assumes\n\n\n\n\n\n\n\n\nAssumption\nIn plain words\nIf it fails\n\n\n\n\nLinearity\nThe model has the right shape\nPredictions are systematically off\n\n\nIndependence\nOne reading does not affect another\nError bars on weights are too small\n\n\nEqual spread\nNoise is about the same everywhere\nNoisy points get too much influence\n\n\nNormal residuals\nErrors form a bell curve\nWrong intervals in small samples\n\n\nNo near-duplicate features\nNo feature repeats another\nWeights become unstable\n\n\n\n\nCounting data often breaks “equal spread”: the uncertainty of \\(N\\) counts is about \\(\\sqrt N\\)."
+  },
+  {
+    "objectID": "session16-linear-regression.html#a-residual-plot-checks-the-model-at-a-glance",
+    "href": "session16-linear-regression.html#a-residual-plot-checks-the-model-at-a-glance",
+    "title": "Regression: linear regression",
+    "section": "A residual plot checks the model at a glance",
+    "text": "A residual plot checks the model at a glance\n\n\nhealthy: no pattern, the model shape is fine\ncurve: a pattern is left over, add a curved feature\nfunnel: the spread grows, use weights or a log scale\n\n\nSimulated data."
+  },
+  {
+    "objectID": "session16-linear-regression.html#features-that-repeat-each-other-мультиколінеарність",
+    "href": "session16-linear-regression.html#features-that-repeat-each-other-мультиколінеарність",
+    "title": "Regression: linear regression",
+    "section": "Features that repeat each other мультиколінеарність",
+    "text": "Features that repeat each other мультиколінеарність\nMeasure body length with two rulers and give the model both columns:\n\n\n\nModel\nWeights\nTest RMSE\n\n\n\n\nOne ruler\n0.55\n2.78 mm\n\n\nTwo rulers\n+4.87 and −4.31\n2.82 mm\n\n\n\n\nthe two weights still add up to about 0.55, so predictions barely change\nthe model cannot tell which column deserves the credit: single weights lose their meaning\n\n\nPractice data. The second ruler is simulated: the same length, about 1 mm of noise."
+  },
+  {
+    "objectID": "session16-linear-regression.html#multicollinearity-notice-it-fix-it",
+    "href": "session16-linear-regression.html#multicollinearity-notice-it-fix-it",
+    "title": "Regression: linear regression",
+    "section": "Multicollinearity: notice it, fix it",
+    "text": "Multicollinearity: notice it, fix it\nHow to notice it\n\ntwo features with correlation above about 0.8\na weight with a sign that makes no sense\nVIF above 5–10, where \\(VIF = \\dfrac{1}{1 - R^2}\\) when one feature is predicted from the others\n\nWhat to do\n\ndrop one of the twins, or combine them\nuse Ridge (in a few slides)"
+  },
+  {
+    "objectID": "session16-linear-regression.html#bias-and-variance-two-ways-to-be-wrong-зміщення-і-дисперсія",
+    "href": "session16-linear-regression.html#bias-and-variance-two-ways-to-be-wrong-зміщення-і-дисперсія",
+    "title": "Regression: linear regression",
+    "section": "Bias and variance: two ways to be wrong зміщення і дисперсія",
+    "text": "Bias and variance: two ways to be wrong зміщення і дисперсія\n\n\nhigh bias: misses the real shape\nbalanced: follows the trend, ignores the noise\nhigh variance: chases every point. This is overfitting (перенавчання)\n\n\nSimulated data, the same 11 points in each panel."
+  },
+  {
+    "objectID": "session16-linear-regression.html#training-error-alone-will-mislead-you",
+    "href": "session16-linear-regression.html#training-error-alone-will-mislead-you",
+    "title": "Regression: linear regression",
+    "section": "Training error alone will mislead you",
+    "text": "Training error alone will mislead you\n\n\n\n\n\n\n\n\n\n\n\n\nSimulated data, average of 600 repeated experiments with 15 points each.\n\n\n\ntraining error only falls as the model gets more flexible\nerror on new data falls, then rises. Here it is lowest at degree 3\n\nBoth errors high: the model is too simple.\nLarge gap between them: the model is too flexible."
+  },
+  {
+    "objectID": "session16-linear-regression.html#regularization-keeps-the-weights-small-регуляризація",
+    "href": "session16-linear-regression.html#regularization-keeps-the-weights-small-регуляризація",
+    "title": "Regression: linear regression",
+    "section": "Regularization keeps the weights small регуляризація",
+    "text": "Regularization keeps the weights small регуляризація\n\\[\\text{loss} = MSE + \\lambda \\cdot \\text{penalty}\\]\n\n\n\n\nRidge (L2)\nLasso (L1)\n\n\n\n\nPenalty\n\\(\\sum w_j^2\\)\n\\(\\sum \\lvert w_j \\rvert\\)\n\n\nEffect\nShrinks all weights\nSets some weights to exactly 0\n\n\nUse it when\nFeatures overlap\nFew features matter\n\n\n\n\n\\(\\lambda = 0\\) is ordinary least squares\na very large \\(\\lambda\\) gives a flat, too simple model\n\nA little more bias for much less variance. More about this in Session 18."
+  },
+  {
+    "objectID": "session16-linear-regression.html#ridge-twins-agree-again",
+    "href": "session16-linear-regression.html#ridge-twins-agree-again",
+    "title": "Regression: linear regression",
+    "section": "Ridge: twins agree again",
+    "text": "Ridge: twins agree again\n\n\n\n\n\n\n\n\n\n\n\n\nRidge on simulated data.\n\n\n\non the left, almost no penalty: the twins \\(x_1\\) and \\(x_2\\) get different weights\na stronger penalty pulls them together\ntoo strong: every weight goes to 0 and the model says nothing"
   },
   {
     "objectID": "session16-linear-regression.html#in-our-context",
     "href": "session16-linear-regression.html#in-our-context",
     "title": "Regression: linear regression",
     "section": "In our context",
-    "text": "In our context\n\n\nStress vs load in the elastic range is close to linear — a good first model and a sanity check\nThe fit predicts the mean; a safety assessment needs a margin: look at residuals and prediction intervals, not only R²\nCheck residuals against each input: a pattern means missing physics (plasticity, contact, geometry effects)"
+    "text": "In our context\n\n\nStress vs load in the elastic range is close to linear: a good first model and a sanity check\nThe fit predicts the mean. A safety assessment needs a margin: look at residuals and prediction intervals, not only R²\nCheck residuals against each input: a pattern means missing physics (plasticity, contact, geometry effects)"
   },
   {
-    "objectID": "session16-linear-regression.html#practice-40-min",
-    "href": "session16-linear-regression.html#practice-40-min",
+    "objectID": "session16-linear-regression.html#the-whole-method-in-six-steps",
+    "href": "session16-linear-regression.html#the-whole-method-in-six-steps",
     "title": "Regression: linear regression",
-    "section": "Practice 40 min",
-    "text": "Practice 40 min\n\n\nBuild a linear regression on the bracket dataset and check the assumptions\nImplement gradient descent and compare with least squares\nCompute quality metrics"
+    "section": "The whole method in six steps",
+    "text": "The whole method in six steps\n\n\n\n\n\n\n\n\nStep\nQuestion to ask\nIn Python\n\n\n\n\n1. Look at the data\nIs the trend roughly linear?\ndf.plot.scatter()\n\n\n2. Split\nWhat will I test on?\ntrain_test_split()\n\n\n3. Fit\nWhat are the weights?\nmodel.fit(X_train, y_train)\n\n\n4. Measure\nIs the error small enough for the task?\nmean_absolute_error()\n\n\n5. Check residuals\nIs there a pattern left?\nplt.scatter(y_pred, residuals)\n\n\n6. Improve\nNew feature, or regularization?\nRidge(), Lasso()"
   },
   {
-    "objectID": "session16-linear-regression.html#summary",
-    "href": "session16-linear-regression.html#summary",
+    "objectID": "session16-linear-regression.html#practice-data-the-head-length-of-a-possum",
+    "href": "session16-linear-regression.html#practice-data-the-head-length-of-a-possum",
     "title": "Regression: linear regression",
-    "section": "Summary",
-    "text": "Summary\n\nTODO"
+    "section": "Practice data: the head length of a possum",
+    "text": "Practice data: the head length of a possum\n\n\n\n\n\n\n\n\n\n\n\n\nData: Lindenmayer et al. (1995), Australian Journal of Zoology 43, 449–458.\n\n\n104 brushtail possums measured in Australia, 101 after removing rows with gaps.\n\ntarget: head length, mm\nfirst feature: total length, cm\nalso measured: skull width, chest, belly, tail, age\n\nSame steps as a calibration, with much noisier data."
+  },
+  {
+    "objectID": "session16-linear-regression.html#your-turn-45-min",
+    "href": "session16-linear-regression.html#your-turn-45-min",
+    "title": "Regression: linear regression",
+    "section": "Your turn 45 min",
+    "text": "Your turn 45 min\n\nOpen in Colab\nFirst: File → Save a copy in Drive (Файл → Зберегти копію на Диску).\nTogether, 15 min (Part 1). Load the data, plot it, fit the first line, read the weights.\nOn your own, 30 min (Part 2). Fill the gaps in the code, with hints and automatic checks.\nAt home (Part 4). Continue with the same dataset and explain your result.\n\nRead the file directly from the course site:\nurl = \"https://squatandrope.github.io/ML-engineers-2026/data/possum.csv\"\ndf = pd.read_csv(url).dropna()"
+  },
+  {
+    "objectID": "session16-linear-regression.html#together-the-first-line",
+    "href": "session16-linear-regression.html#together-the-first-line",
+    "title": "Regression: linear regression",
+    "section": "Together: the first line",
+    "text": "Together: the first line\n\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import mean_absolute_error\n\nX = df[[\"totlngth\"]]\ny = df[\"hdlngth\"]\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, random_state=42)\n\nmodel = LinearRegression().fit(X_train, y_train)\ny_pred = model.predict(X_test)\nprint(model.coef_.round(2), model.intercept_.round(2))\nprint(round(mean_absolute_error(y_test, y_pred), 2))\n\n[0.55] 45.24\n2.13\n\n\n\n1 cm longer possum: the head is about 0.55 mm longer\na typical miss on new possums: about 2.1 mm"
+  },
+  {
+    "objectID": "session16-linear-regression.html#two-features-predict-better-than-one",
+    "href": "session16-linear-regression.html#two-features-predict-better-than-one",
+    "title": "Regression: linear regression",
+    "section": "Two features predict better than one",
+    "text": "Two features predict better than one\n\n\n\nFeatures\nMAE, mm\nRMSE, mm\nR²\n\n\n\n\nTotal length\n2.13\n2.78\n0.41\n\n\nSkull width\n1.71\n2.23\n0.62\n\n\nTotal length and skull width\n1.46\n1.92\n0.72\n\n\n\n\nthe test set has only 21 possums: a different split gives noticeably different numbers\nbefore trusting a small gain, check it on several splits: that is cross-validation (Session 18)\n\n\nTest set, 21 of 101 rows, random_state=42."
+  },
+  {
+    "objectID": "session16-linear-regression.html#what-happened",
+    "href": "session16-linear-regression.html#what-happened",
+    "title": "Regression: linear regression",
+    "section": "What happened?",
+    "text": "What happened?\n\nlinear regression: \\(\\hat y = w x + b\\), one weight per feature\nresidual = measured − predicted. Least squares makes the sum of their squares smallest\nthe exact formula and gradient descent find the same line\nmeasure on the test set: MAE and RMSE in the units of \\(y\\), R² without units\nplot the residuals: a pattern means the model misses something\ntwin features make weights meaningless. Ridge and Lasso keep weights small\n\nAdd to My commands: LinearRegression(), .fit(), .predict(), train_test_split(), mean_absolute_error()."
+  },
+  {
+    "objectID": "session16-linear-regression.html#at-home-30-min",
+    "href": "session16-linear-regression.html#at-home-30-min",
+    "title": "Regression: linear regression",
+    "section": "At home (~30 min)",
+    "text": "At home (~30 min)\n\nour data: restart Colab; without your notes, predict head length from skull width. Do you get MAE 1.71? Then add one more feature of your choice. Is it better on the test set?\nexplain the result in 3 sentences: the weight with its unit, the typical miss, and whether you would trust it\nyour own work. On paper: one number you could predict with a line. What are \\(x\\) and \\(y\\), and which error would still be acceptable?\n\nNext session: classification and logistic regression. Case 1 is issued."
+  },
+  {
+    "objectID": "session16-linear-regression.html#the-exact-solution-for-many-features-extra-додатково",
+    "href": "session16-linear-regression.html#the-exact-solution-for-many-features-extra-додатково",
+    "title": "Regression: linear regression",
+    "section": "The exact solution for many features extra · додатково",
+    "text": "The exact solution for many features extra · додатково\nPut the data in a matrix \\(X\\): one row per measurement, one column per feature, plus a column of ones for \\(b\\).\n\\[J(w) = \\lVert y - Xw \\rVert^2\\]\nAt the minimum the gradient is zero: \\(-2X^T(y - Xw) = 0\\)\n\\[w = (X^T X)^{-1} X^T y\\]\n\nif two columns are almost copies, \\(X^T X\\) is nearly singular and the weights blow up\nRidge adds \\(\\lambda\\) to its diagonal: \\(w = (X^T X + \\lambda I)^{-1} X^T y\\) (in practice not for \\(b\\))"
+  },
+  {
+    "objectID": "session16-linear-regression.html#where-the-gradient-formula-comes-from-extra-додатково",
+    "href": "session16-linear-regression.html#where-the-gradient-formula-comes-from-extra-додатково",
+    "title": "Regression: linear regression",
+    "section": "Where the gradient formula comes from extra · додатково",
+    "text": "Where the gradient formula comes from extra · додатково\n\\[J = \\frac{1}{n} \\sum (w x_i + b - y_i)^2\\]\nChain rule: the derivative of the square, times the derivative of what is inside.\n\\[\\frac{\\partial J}{\\partial w} = \\frac{2}{n} \\sum (\\hat y_i - y_i)\\, x_i \\qquad\\qquad \\frac{\\partial J}{\\partial b} = \\frac{2}{n} \\sum (\\hat y_i - y_i)\\]\nSet both to zero and solve for \\(w\\) and \\(b\\): you get the exact formulas from the lecture."
+  },
+  {
+    "objectID": "session16-linear-regression.html#weighted-least-squares-for-counting-data-extra-додатково",
+    "href": "session16-linear-regression.html#weighted-least-squares-for-counting-data-extra-додатково",
+    "title": "Regression: linear regression",
+    "section": "Weighted least squares for counting data extra · додатково",
+    "text": "Weighted least squares for counting data extra · додатково\nWhen each point has its own uncertainty \\(\\sigma_i\\), divide each residual by it:\n\\[\\chi^2 = \\sum \\frac{(y_i - \\hat y_i)^2}{\\sigma_i^2}\\]\nFor counts, \\(\\sigma_i^2 \\approx N_i\\). Precise points then pull the line harder than noisy ones.\nmodel.fit(X, y, sample_weight=1 / sigma**2)"
   },
   {
     "objectID": "session09-fix.html#what-did-you-find-in-your-own-files",
@@ -970,7 +1187,7 @@
     "href": "index.html#calendar",
     "title": "Python & Data for Engineers",
     "section": "Calendar",
-    "text": "Calendar\nSessions 10–14 are being prepared: materials appear here before each session.\n\n\n\n#\nDate\nTopic\nSlides\nNotebook\n\n\n\n\n1\nTue 1 Dec 2026\n1.1 Language basics\nopen PDF cheat sheet\nColab .ipynb solutions\n\n\n2\nTue 8 Dec 2026\n1.2 A first table: people, rows and types\nopen PDF\nColab .ipynb solutions\n\n\n3\nThu 10 Dec 2026\n1.3 Text: cleaning names and categories\nopen PDF\nColab .ipynb solutions\n\n\n4\nTue 15 Dec 2026\n1.4 NumPy: thousands of numbers at once\nopen PDF\nColab .ipynb solutions\n\n\n5\nThu 17 Dec 2026\n2.1 The register in Excel: sheets and duplicates\nopen PDF\nColab .ipynb solutions\n\n\n\n20 Dec – 4 Jan\nChristmas break\n\n\n\n\n6\nTue 5 Jan 2027\n2.2 Filtering: ask the register questions\nopen PDF\nColab .ipynb solutions\n\n\n7\nThu 7 Jan 2027\n2.3 Numbers written as text\nopen PDF\nColab .ipynb solutions\n\n\n8\nTue 12 Jan 2027\n2.4 Missing values\nopen PDF\nColab .ipynb solutions\n\n\n9\nThu 14 Jan 2027\n2.5 Fixing values safely: copies\nopen PDF\nColab .ipynb solutions\n\n\n10\nTue 19 Jan 2027\n2.6 Categories and dictionaries; hidden duplicates\n\n\n\n\n11\nThu 21 Jan 2027\n2.7 Dates\n\n\n\n\n12\nTue 26 Jan 2027\n2.8 From cells to functions\n\n\n\n\n13\nThu 28 Jan 2027\n2.9 Scripts: from Colab to a .py file and VS Code\n\n\n\n\n14\nTue 2 Feb 2027\n2.10 Project: from a raw export to a dataset for ML\n\n\n\n\n15\nThu 4 Feb 2027\n3.1 Introduction to machine learning\ndraft PDF\n\n\n\n16\nTue 9 Feb 2027\n3.2 Regression, linear regression\ndraft PDF\n\n\n\n17\nThu 11 Feb 2027\n3.3 Classification, logistic regression · Case 1 issued\ndraft PDF\n\n\n\n18\nTue 16 Feb 2027\n3.4 Model validation, regularisation\ndraft PDF\n\n\n\n19\nThu 18 Feb 2027\n3.5 Decision trees and ensembles\ndraft PDF\n\n\n\n20\nTue 23 Feb 2027\n3.6 Unsupervised learning\ndraft PDF\n\n\n\n21\nThu 25 Feb 2027\nCase 1 review\ndraft PDF\n\n\n\n22\nTue 2 Mar 2027\n4.1 Introduction to neural networks · Case 2 issued\ndraft PDF\n\n\n\n23\nThu 4 Mar 2027\n4.2 Neural network architectures and layers\ndraft PDF\n\n\n\n24\nTue 9 Mar 2027\n4.3 Optimisation and training diagnostics\ndraft PDF\n\n\n\n25\nThu 11 Mar 2027\n4.4 Physics-informed ML (PINNs)\ndraft PDF\n\n\n\n26\nTue 16 Mar 2027\nCase 2 defence\ndraft PDF"
+    "text": "Calendar\nSessions 10–14 are being prepared: materials appear here before each session.\n\n\n\n#\nDate\nTopic\nSlides\nNotebook\n\n\n\n\n1\nTue 1 Dec 2026\n1.1 Language basics\nopen PDF cheat sheet\nColab .ipynb solutions\n\n\n2\nTue 8 Dec 2026\n1.2 A first table: people, rows and types\nopen PDF\nColab .ipynb solutions\n\n\n3\nThu 10 Dec 2026\n1.3 Text: cleaning names and categories\nopen PDF\nColab .ipynb solutions\n\n\n4\nTue 15 Dec 2026\n1.4 NumPy: thousands of numbers at once\nopen PDF\nColab .ipynb solutions\n\n\n5\nThu 17 Dec 2026\n2.1 The register in Excel: sheets and duplicates\nopen PDF\nColab .ipynb solutions\n\n\n\n20 Dec – 4 Jan\nChristmas break\n\n\n\n\n6\nTue 5 Jan 2027\n2.2 Filtering: ask the register questions\nopen PDF\nColab .ipynb solutions\n\n\n7\nThu 7 Jan 2027\n2.3 Numbers written as text\nopen PDF\nColab .ipynb solutions\n\n\n8\nTue 12 Jan 2027\n2.4 Missing values\nopen PDF\nColab .ipynb solutions\n\n\n9\nThu 14 Jan 2027\n2.5 Fixing values safely: copies\nopen PDF\nColab .ipynb solutions\n\n\n10\nTue 19 Jan 2027\n2.6 Categories and dictionaries; hidden duplicates\n\n\n\n\n11\nThu 21 Jan 2027\n2.7 Dates\n\n\n\n\n12\nTue 26 Jan 2027\n2.8 From cells to functions\n\n\n\n\n13\nThu 28 Jan 2027\n2.9 Scripts: from Colab to a .py file and VS Code\n\n\n\n\n14\nTue 2 Feb 2027\n2.10 Project: from a raw export to a dataset for ML\n\n\n\n\n15\nThu 4 Feb 2027\n3.1 Introduction to machine learning\ndraft PDF\n\n\n\n16\nTue 9 Feb 2027\n3.2 Regression, linear regression\nopen PDF\nColab .ipynb solutions\n\n\n17\nThu 11 Feb 2027\n3.3 Classification, logistic regression · Case 1 issued\ndraft PDF\n\n\n\n18\nTue 16 Feb 2027\n3.4 Model validation, regularisation\ndraft PDF\n\n\n\n19\nThu 18 Feb 2027\n3.5 Decision trees and ensembles\ndraft PDF\n\n\n\n20\nTue 23 Feb 2027\n3.6 Unsupervised learning\ndraft PDF\n\n\n\n21\nThu 25 Feb 2027\nCase 1 review\ndraft PDF\n\n\n\n22\nTue 2 Mar 2027\n4.1 Introduction to neural networks · Case 2 issued\ndraft PDF\n\n\n\n23\nThu 4 Mar 2027\n4.2 Neural network architectures and layers\ndraft PDF\n\n\n\n24\nTue 9 Mar 2027\n4.3 Optimisation and training diagnostics\ndraft PDF\n\n\n\n25\nThu 11 Mar 2027\n4.4 Physics-informed ML (PINNs)\ndraft PDF\n\n\n\n26\nTue 16 Mar 2027\nCase 2 defence\ndraft PDF"
   },
   {
     "objectID": "index.html#extra-materials",
@@ -1509,7 +1726,7 @@
     "href": "data.html",
     "title": "Course data",
     "section": "",
-    "text": "All data in this course are invented: no real people, no real plant. They look like the files you meet at work, problems included, so you can practise on them safely.\nColumns of inspections_raw.csv\nThe raw file has the kind of problems a real export has. Finding them is part of the course.\nIn Colab you read a file directly from this site:\nThe files are made by a script (scripts/make_course_data.py), so every expected result in the notebooks is known exactly."
+    "text": "All data in this course are invented, except the possum measurements for Session 16: no real people, no real plant. They look like the files you meet at work, problems included, so you can practise on them safely.\nColumns of inspections_raw.csv\nThe raw file has the kind of problems a real export has. Finding them is part of the course.\nIn Colab you read a file directly from this site:\nThe files are made by a script (scripts/make_course_data.py), so every expected result in the notebooks is known exactly."
   },
   {
     "objectID": "data.html#data-for-the-extra-materials",
