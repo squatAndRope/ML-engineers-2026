@@ -3,7 +3,7 @@ format: html
 title: "Course data"
 ---
 
-All data in this course are **invented**: no real people, no real plant. They look like the files
+All data in this course are **invented**, except the possum measurements for Session 16: no real people, no real plant. They look like the files
 you meet at work, problems included, so you can practise on them safely.
 
 | File | What it is | Used in |
@@ -13,6 +13,7 @@ you meet at work, problems included, so you can practise on them safely.
 | [inspections_2026_H1.xlsx](data/inspections_2026_H1.xlsx) | the same register as an **Excel file**, one sheet per month (Jan–Jun) | Sessions 5–6 |
 | [inspections_raw.csv](data/inspections_raw.csv) | the inspection register of a fictional power plant, January–June 2026, **as exported**: not yet cleaned. All months in one file | Sessions 7–14 |
 | [inspections_2026_07.csv](data/inspections_2026_07.csv) | the export for July, from another system | Sessions 12–13 |
+| [possum.csv](data/possum.csv) | **real data**: 104 brushtail possums measured in Australia, with 3 gaps. Lindenmayer et al. (1995), *Australian Journal of Zoology* 43, 449–458; file from the R package DAAG | Session 16 |
 
 **Columns of `inspections_raw.csv`**
 
