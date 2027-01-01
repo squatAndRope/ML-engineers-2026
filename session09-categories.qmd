@@ -1,0 +1,325 @@
+---
+title: "Categories, dictionaries and hidden duplicates"
+subtitle: "Topic 2.5 · Thu 14 Jan 2027 · 1.5 h"
+session: "Session 9"
+module: "Module 2 · Data"
+format:
+  revealjs:
+    theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module2.scss]
+    footer: "Session 9 · Categories and dictionaries"
+---
+
+## What did you find in your own files?
+
+- the smallest and the largest value: were they possible?
+- an impossible one: a unit, an error code, a typo?
+
+::: {.muted}
+5 minutes. We talk about the problems, not about the data.
+:::
+
+## Today
+
+::: {.case}
+The auditor calls again: *one heat exchanger, inspected twice on the same day, with the same numbers?*
+But we removed all copies in Session 5. Or not?
+:::
+
+::: {.agenda}
+1. One name for one thing: IDs, types, statuses
+2. A dictionary, and the trap of the day
+3. The hidden copies, and the final answer for the manager
+4. Detective round: 6 questions
+:::
+
+## Where we stopped
+
+```{python}
+#| echo: false
+import numpy as np
+import pandas as pd
+
+url = "data/inspections_2026_H1.xlsx"
+sheets = pd.read_excel(url, sheet_name=None)
+raw = pd.concat(sheets, ignore_index=True).drop_duplicates()
+df = raw.copy()
+df["pressure_bar "] = pd.to_numeric(df["pressure_bar "].str.replace(",", "."))
+df["inspector"] = df["inspector"].fillna("unknown")
+no_reading = df["vibration_mm_s"] < 0
+df.loc[no_reading, "vibration_mm_s"] = np.nan
+kelvin = df["temperature_C"] > 200
+df.loc[kelvin, "temperature_C"] = df["temperature_C"] - 273.15
+```
+
+- `raw`: all sheets in one table, 794 rows. Never changed
+- `df = raw.copy()`: pressure as numbers, `"unknown"` inspectors, no Kelvin, no `-1`
+
+```{python}
+print(df["equipment_id"].nunique())
+```
+
+::: {.predict}
+The plant has **60** pieces of equipment. Why do we see 168?
+:::
+
+# One name for one thing {.divider}
+
+## One heat exchanger, four IDs
+
+```
+'HX-309'   'HX-309 '   ' HX-309'   'hx-309'
+```
+
+```{python}
+df["equipment_id"] = df["equipment_id"].str.strip().str.upper()
+print(df["equipment_id"].nunique())
+```
+
+- the same fix as for the cities in Session 3: no spaces, one size of letters
+- 168 → **60**: now it matches the plant
+
+## Types and statuses: the same fix [категорія]{.ua}
+
+```{python}
+df["equipment_type"] = df["equipment_type"].str.strip().str.lower()
+df["status"] = df["status"].str.strip().str.lower()
+print(df["equipment_type"].value_counts())
+```
+
+- 12 spellings → **3** types. Session 6 found 264 pumps; really there are 332 rows
+- a column with a few repeated values is a **category**
+
+## One status too many?
+
+```{python}
+df["status"].value_counts()
+```
+
+::: {.predict}
+`.str.strip()` and `.str.lower()` did their work. Is `nok` a third status, or the same as `defect`?
+:::
+
+::: {.fragment}
+- another **word**, so no text method can help. And Python cannot know
+- ask the plant. The answer: *NOK is what the old form called a defect*
+:::
+
+## Your turn [12 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session09-categories.ipynb){.colab-btn target="_blank"}
+
+**First:** *File → Save a copy in Drive* (*Файл → Зберегти копію на Диску*).
+
+**Part 1 — one name for one thing** (steps 1–2).
+:::
+
+# A dictionary {.divider}
+
+## 🔍 A dictionary: word → meaning [словник]{.ua}
+
+```{python}
+meaning = {"nok": "defect"}
+print(meaning["nok"])
+```
+
+```python
+meaning["ok"]
+```
+
+```
+KeyError: 'ok'
+```
+
+- `{key: value}`: you ask with the **key**, you get the **value**
+- a key that is not there: `KeyError`, as with a wrong column name (Session 6)
+- you have met one: `sheets` in Session 5, sheet name → table
+
+## The trap of the day
+
+`.map(dictionary)` translates every value of a column.
+
+::: {.predict}
+9 rows say `nok`, 25 say `defect`, 760 say `ok`. What do we get?
+
+```python
+meaning = {"nok": "defect"}
+new_status = df["status"].map(meaning)
+print(new_status.isna().sum())
+```
+:::
+
+## 785 statuses are gone
+
+```{python}
+new_status = df["status"].map(meaning)
+print(new_status.isna().sum())
+```
+
+- `.map()` looks up **every** value. `ok` and `defect` are not in the dictionary: `NaN`
+- and no error this time
+
+::: {.mistake}
+`.map()` with an incomplete dictionary: every value without a translation becomes `NaN`.
+Count `.isna().sum()` after it.
+:::
+
+## Change only what is in the dictionary
+
+```{python}
+df["status"] = df["status"].replace(meaning)
+print(df["status"].value_counts())
+```
+
+- `.replace(dictionary)`: changes `nok`, leaves the rest as it is
+- 25 + 9 = **34** defects
+
+## A dictionary renames columns too
+
+```{python}
+df = df.rename(columns={"pressure_bar ": "pressure_bar"})
+print(df["pressure_bar"].max())
+```
+
+- old name → new name. The space from Session 6 is gone at last
+- `.rename()` gives a **new** table: store it with `=`
+
+## Your turn [10 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session09-categories.ipynb){.colab-btn target="_blank"}
+
+**Part 2 — a dictionary** (steps 3–5).
+:::
+
+# Hidden duplicates {.divider}
+
+## The auditor's question
+
+*The same equipment, twice on the same day?*
+
+```{python}
+same_day = ["equipment_id", "inspection_date"]
+print(raw.duplicated(subset=same_day).sum())
+print(df.duplicated(subset=same_day).sum())
+```
+
+- `subset=[...]`: compare only these columns
+- in `raw`: **0**. In the cleaned table: **15**
+- `'HX-312'` and `' HX-312'` were different texts. The dirty ID was **hiding** the copies
+
+## Look at one pair
+
+```{python}
+#| echo: false
+cols = ["inspection_id", "inspection_date", "equipment_id", "inspector", "temperature_C", "vibration_mm_s"]
+```
+
+```python
+one_day = df["inspection_date"] == "2026-02-16"
+hx_312 = df["equipment_id"] == "HX-312"
+df[one_day & hx_312]
+```
+
+```{python}
+#| echo: false
+one_day = df["inspection_date"] == "2026-02-16"
+hx_312 = df["equipment_id"] == "HX-312"
+df[one_day & hx_312][cols]
+```
+
+::: {.predict}
+Two inspections on one day, or one inspection entered twice?
+:::
+
+::: {.fragment}
+- the same inspector, the same temperature, the same vibration. Only the **number** is different
+- `I-00781` is from the end of the list: someone typed it in again, later
+:::
+
+## Check all 15 pairs
+
+```{python}
+without_number = df.drop(columns="inspection_id")
+print(without_number.duplicated().sum())
+```
+
+- `.drop(columns=...)`: the table without this column. `df` does not change
+- also 15: in every pair **everything** except the number is the same. Real copies
+
+```{python}
+df = df.drop_duplicates(subset=same_day)
+print(df.shape)
+```
+
+- 794 → **779** inspections. Write it down for the auditor: *15 entered twice, removed*
+
+::: {.mistake}
+Removing duplicates **before** cleaning the text, and stopping there. Clean first, then look for copies again.
+:::
+
+## The final answer for the manager
+
+```{python}
+high = df["vibration_mm_s"] > 5
+failed = df["failed_within_30d"] == "yes"
+print(high.sum(), (high & failed).sum())
+print(len(df), failed.sum())
+```
+
+| | Session 6 | Today, clean data |
+|---|---|---|
+| high vibration, failed | 51 of 70 (73 %) | 50 of 69 (72 %) |
+| all inspections, failed | 115 of 794 (14.5 %) | 114 of 779 (14.6 %) |
+
+- the answer stays: high vibration warns of a failure
+- in Session 6 you could not know that. Now you can **sign** the report
+
+# Detective round {.divider}
+
+## 🕵️ You are the detective [20 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session09-categories.ipynb){.colab-btn target="_blank"}
+
+**Part 3 — hidden duplicates** (step 6), then **Part 4 — detective round.** Work in pairs. 6 questions.
+:::
+
+- on paper, for each question: the **command**, the **answer**, and: *is it strange?*
+- your tools: `df[condition]`, `&`, `.sum()`, `.max()`, `.value_counts()`
+- stuck for 2 minutes? Take the next question
+
+## What did you find?
+
+| | Question | Session 6 | Now |
+|---|---|---|---|
+| 1 | inspections of pumps | 264 | 327 |
+| 2 | inspections of PMP-017 | 8 | 13 |
+| 3 | highest vibration of PMP-017 | 3.1 | 3.2 |
+| 4 | defects | | 34 |
+| 5 | status `defect`, and it failed | | 14 |
+| 6 | status `ok`, and it failed | | **100** |
+
+- questions 1–3: the same commands as in Session 6. The data was wrong, not the code
+- question 6: the status said `ok`, and 100 failed. The status alone does **not** warn you
+
+## What happened?
+
+- clean the text first: `.str.strip()`, `.str.upper()` or `.str.lower()`
+- another word for the same thing: a **dictionary** `{"nok": "defect"}`, after you ask
+- `.map()` makes `NaN` from everything that is not in the dictionary; `.replace()` leaves it
+- `.duplicated(subset=[...])`: copies hide behind a different number or a different spelling
+
+**Add to *My commands*:** `{key: value}`, `.replace()`, `.rename(columns=...)`, `.duplicated(subset=[...])`.
+
+## At home (~30 min)
+
+- **our data:** restart Colab; without your notes, clean `equipment_id` and `equipment_type`, remove the hidden copies: how many inspections of **valves**?
+- **your own data:** a table from work. **Do not upload work files to Colab.** In Excel, answer on paper:
+  1. one column with categories: which spellings mean the same? (*Filter* shows the list)
+  2. write the dictionary: `{"old word": "right word", …}`
+  3. which 2–3 columns together say "this is the same record"?
+
+**Read more (optional):** [Python dictionaries, GeeksforGeeks](https://www.geeksforgeeks.org/python/python-dictionary/){target="_blank"}, up to "Adding and updating".
+
+**Next session:** which equipment fails more often? We ask all groups at once.

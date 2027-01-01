@@ -3543,6 +3543,163 @@ S.append(("session08-fix", "Fixing values safely: copies", [
 ]))
 
 
+# --------------------------------------------------------------------------- Session 9: categories
+CLEAN_7_8_SETUP = (
+    XL_SETUP.replace("import pandas as pd", "import numpy as np\nimport pandas as pd") + "\n\n"
+    "# Session 5: all sheets in one table, no copies. raw stays as it is\n"
+    "sheets = pd.read_excel(url, sheet_name=None)\n"
+    "raw = pd.concat(sheets, ignore_index=True).drop_duplicates()\n"
+    "df = raw.copy()\n\n"
+    "# Session 7: pressure as numbers, unknown inspectors\n"
+    'df["pressure_bar "] = pd.to_numeric(df["pressure_bar "].str.replace(",", "."))\n'
+    'df["inspector"] = df["inspector"].fillna("unknown")\n\n'
+    "# Session 8: -1 is no reading, Kelvin to Celsius\n"
+    'no_reading = df["vibration_mm_s"] < 0\n'
+    'df.loc[no_reading, "vibration_mm_s"] = np.nan\n'
+    'kelvin = df["temperature_C"] > 200\n'
+    'df.loc[kelvin, "temperature_C"] = df["temperature_C"] - 273.15\n'
+    "df.shape")
+
+S.append(("session09-categories", "Categories, dictionaries and hidden duplicates", [
+    ("md", SAVE_COPY + "**How this notebook works.** Run the cells from the top with **Shift + Enter**. "
+           "Examples: run them and look. **Tasks**: write 1–2 lines and compare with **✓ Expected**. "
+           "Where it says **Predict**, write your guess first, then run.\n\n"
+           "The setup cell is long: it repeats our fixes from Sessions 5, 7 and 8. Read the comments, then run it."),
+    ("code", CLEAN_7_8_SETUP),
+
+    # ---------------------------------------------------------------- Part 1: one name for one thing
+    ("md", "## Part 1 — one name for one thing\n\n"
+           "**The case.** The auditor calls: *one heat exchanger, inspected twice on the same day, with the same "
+           "numbers?* But we removed all copies in Session 5. Before we can answer, every piece of equipment needs "
+           "**one** name.\n\n### Step 1. The ID"),
+    ("code", 'print(df["equipment_id"].nunique())\ndf["equipment_id"].unique()[:12]'),
+    ("md", "The plant has 60 pieces of equipment. We see 168 IDs: spaces and small letters, like the cities in Session 3."),
+    ("task", "**Task 1.** Clean `equipment_id`: `.str.strip()`, then `.str.upper()`. **Store** it, and count the "
+             "different IDs again.\n\n✓ Expected: `60`",
+     "# your code here\n",
+     'df["equipment_id"] = df["equipment_id"].str.strip().str.upper()\nprint(df["equipment_id"].nunique())'),
+
+    ("md", "### Step 2. Type and status"),
+    ("code", 'df["equipment_type"].unique()'),
+    ("task", "**Task 2.** Clean `equipment_type`: no spaces, small letters (`.str.lower()`). Store it and show "
+             "`.value_counts()`.\n\n✓ Expected: `pump` 332, `valve` 261, `heat exchanger` 201",
+     "# your code here\n",
+     'df["equipment_type"] = df["equipment_type"].str.strip().str.lower()\ndf["equipment_type"].value_counts()'),
+    ("task", "**Task 3.** The same for `status`.\n\n✓ Expected: `ok` 760, `defect` 25, `nok` 9",
+     "# your code here\n",
+     'df["status"] = df["status"].str.strip().str.lower()\ndf["status"].value_counts()'),
+    ("md", "`nok` is another **word**: no text method can help. We asked the plant: *NOK is what the old form called "
+           "a defect*."),
+
+    # ---------------------------------------------------------------- Part 2: a dictionary
+    ("md", "## Part 2 — a dictionary\n\n### Step 3. 🔍 `{key: value}`\n\n"
+           "A dictionary: you ask with the **key**, you get the **value**."),
+    ("code", 'meaning = {"nok": "defect"}\nprint(meaning["nok"])'),
+    ("task", "**Task 4.** **Predict, then run:** `meaning[\"ok\"]`.\n\n"
+             "✓ Expected: `KeyError: 'ok'`. This key is not in the dictionary",
+     "# your code here\n", '# meaning["ok"]   # KeyError: \'ok\''),
+    ("task", "**Task 5.** Make a dictionary `full_name` with two keys: `\"PMP\"` → `\"pump\"` and "
+             "`\"VLV\"` → `\"valve\"`. Print the value for `\"VLV\"`.\n\n✓ Expected: `valve`",
+     "# your code here\n", 'full_name = {"PMP": "pump", "VLV": "valve"}\nprint(full_name["VLV"])'),
+
+    ("md", "### Step 4. Translate a column\n\n`.map(dictionary)` translates every value. **Predict:** how many "
+           "statuses will be missing (`NaN`) after this?"),
+    ("code", 'new_status = df["status"].map(meaning)\nprint(new_status.isna().sum())'),
+    ("md", "**785**, and no error. `ok` and `defect` are not in the dictionary, so `.map()` gives `NaN`. "
+           "Luckily we did not store it in `df`.\n\n"
+           "`.replace(dictionary)` changes only the values that are in the dictionary and leaves the rest."),
+    ("task", "**Task 6.** Use `.replace(meaning)` on `status`, store it, and show `.value_counts()`.\n\n"
+             "✓ Expected: `ok` 760, `defect` 34",
+     "# your code here\n", 'df["status"] = df["status"].replace(meaning)\ndf["status"].value_counts()'),
+
+    ("md", "### Step 5. Rename a column\n\nThe same idea, old name → new name: "
+           "`df.rename(columns={\"old\": \"new\"})`. It gives a **new** table: store it with `df = …`."),
+    ("task", "**Task 7.** Rename `\"pressure_bar \"` (with the space) to `\"pressure_bar\"`. Then print the maximum of "
+             "`df[\"pressure_bar\"]`.\n\n✓ Expected: `60.3`, and no `KeyError`",
+     "# your code here\n",
+     'df = df.rename(columns={"pressure_bar ": "pressure_bar"})\nprint(df["pressure_bar"].max())'),
+
+    # ---------------------------------------------------------------- Part 3: hidden duplicates
+    ("md", "## Part 3 — hidden duplicates\n\n### Step 6. The same equipment, twice on the same day?\n\n"
+           "`.duplicated(subset=[...])` compares only the columns in the list. First in `raw`, with the old IDs:"),
+    ("code", 'same_day = ["equipment_id", "inspection_date"]\nprint(raw.duplicated(subset=same_day).sum())'),
+    ("task", "**Task 8.** Now the same in `df`, with clean IDs.\n\n"
+             "✓ Expected: `15`. The different spellings were hiding the copies",
+     "# your code here\n", "print(df.duplicated(subset=same_day).sum())"),
+    ("md", "Look at one pair. What is different?"),
+    ("code", 'one_day = df["inspection_date"] == "2026-02-16"\nhx_312 = df["equipment_id"] == "HX-312"\n'
+             "df[one_day & hx_312]"),
+    ("md", "Only `inspection_id`. Is it so in all 15 pairs? Take the table **without** this column and count the "
+           "full copies:"),
+    ("code", 'without_number = df.drop(columns="inspection_id")\nprint(without_number.duplicated().sum())'),
+    ("task", "**Task 9.** Also 15: real copies, entered twice. Remove them: `.drop_duplicates(subset=same_day)`. "
+             "**Store** the result and print the shape.\n\n✓ Expected: `(779, 12)`",
+     "# your code here\n", "df = df.drop_duplicates(subset=same_day)\nprint(df.shape)"),
+
+    # ---------------------------------------------------------------- Part 4: detective round
+    ("md", "## Part 4 — 🕵️ detective round (in pairs)\n\n"
+           "No **✓ Expected** here. For each question write on paper: the **command**, the **answer**, and "
+           "*is it strange?* Stuck for 2 minutes? Take the next question.\n\n"
+           "You need Task 9 done: `df` has 779 rows. Compare questions 1–3 with your answers from Session 6."),
+    ("task", "**Question 1.** How many inspections of pumps are there?",
+     "# your code here\n", 'pump = df["equipment_type"] == "pump"\nprint(pump.sum())'),
+    ("answer", "327. In Session 6 we found 264: the other spellings were missing"),
+    ("task", "**Question 2.** How many times was `PMP-017` inspected?",
+     "# your code here\n", 'pmp_017 = df["equipment_id"] == "PMP-017"\nprint(pmp_017.sum())'),
+    ("answer", "13. In Session 6 we found 8"),
+    ("task", "**Question 3.** What was its highest vibration?",
+     "# your code here\n", 'print(df[pmp_017]["vibration_mm_s"].max())'),
+    ("answer", "3.2 mm/s. In Session 6: 3.1. The highest value was in a row with another spelling"),
+    ("task", "**Question 4.** How many inspections ended with the status `defect`?",
+     "# your code here\n", 'defect = df["status"] == "defect"\nprint(defect.sum())'),
+    ("answer", "34"),
+    ("task", "**Question 5.** How many of them failed within 30 days?",
+     "# your code here\n", 'failed = df["failed_within_30d"] == "yes"\nprint((defect & failed).sum())'),
+    ("answer", "14 of 34"),
+    ("task", "**Question 6.** And how many had the status `ok`, and failed?",
+     "# your code here\n", 'ok = df["status"] == "ok"\nprint((ok & failed).sum())'),
+    ("answer", "100. Strange and important: most failures had the status `ok`. The status alone does not warn you"),
+    ("task", "**★ Finished early?** The final answer for the manager: how many inspections had vibration above 5, "
+             "and how many of them failed? Compare with 51 of 70 from Session 6.",
+     "# your code here\n",
+     'high = df["vibration_mm_s"] > 5\nprint(high.sum())\nprint((high & failed).sum())'),
+    ("answer", "50 of 69 (72 %), in the whole register 114 of 779 (14.6 %). The answer stays, and now we can sign it"),
+
+    # ---------------------------------------------------------------- Part 5: what happened
+    ("md", "## Part 5 — what happened?\n\n"
+           "- clean the text first: `.str.strip()`, `.str.upper()` or `.str.lower()`\n"
+           "- another word for the same thing: a **dictionary**, after you ask\n"
+           "- `.map()` makes `NaN` from every value that is not in the dictionary; `.replace()` leaves it\n"
+           "- `.duplicated(subset=[...])` compares only some columns. Clean first, then look for copies again\n\n"
+           "**Add to *My commands*:** `{key: value}`, `.replace()`, `.rename(columns=...)`, "
+           "`.duplicated(subset=[...])`, each with your own example."),
+
+    # ---------------------------------------------------------------- Part 6: at home
+    ("md", "## Part 6 — at home\n\n"
+           "**On our data (15 min).** Restart the session (*Runtime → Restart session*) and run the setup cell. "
+           "Without your notes: clean `equipment_id` and `equipment_type`, remove the hidden copies. "
+           "How many inspections of **valves** are there?\n\n✓ Expected: `257`\n\n"
+           "**On your own data (15 min).** Take a table from your work. ⚠️ **Do not upload work files to Colab.** "
+           "In Excel, answer on paper:\n\n"
+           "1. One column with categories: which spellings mean the same? (*Filter*, *Фільтр*, shows the list)\n"
+           "2. Write the dictionary: `{\"old word\": \"right word\", …}`\n"
+           "3. Which 2–3 columns together say \"this is the same record\"?\n\n"
+           "Bring the **answers**, not the file."),
+
+    # ---------------------------------------------------------------- Part 7: extra
+    ("md", "## Part 7 — extra (optional)"),
+    ("task", "**Extra 1.** `.map()` is useful when the dictionary is **complete**. Make a new column `days` from "
+             "`equipment_type`: a pump is inspected every 30 days, a valve every 60, a heat exchanger every 90 "
+             "(invented numbers). Check that no value is missing.\n\n✓ Expected: `0` missing",
+     "# your code here\n",
+     'interval = {"pump": 30, "valve": 60, "heat exchanger": 90}\ndf["days"] = df["equipment_type"].map(interval)\n'
+     'print(df["days"].isna().sum())'),
+    ("task", "**Extra 2.** The first three letters of an ID say the type: `.str[:3]` (Session 3). Count them.\n\n"
+             "✓ Expected: `PMP` 327, `VLV` 257, `HX-` 195: the same as `equipment_type`",
+     "# your code here\n", 'df["equipment_id"].str[:3].value_counts()'),
+]))
+
+
 # --------------------------------------------------------------------------- Session 16
 # Linear regression on real data (possum). Part 1 together, Part 2 gaps with automatic checks:
 # participants replace FILL (an undefined name, so a forgotten gap stops with a clear NameError).
