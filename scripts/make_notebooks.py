@@ -3700,6 +3700,155 @@ S.append(("session09-categories", "Categories, dictionaries and hidden duplicate
 ]))
 
 
+# --------------------------------------------------------------------------- Session 10: groups
+CLEAN_ALL_SETUP = (
+    XL_SETUP.replace("import pandas as pd", "import numpy as np\nimport pandas as pd") + "\n\n"
+    "# Session 5: all sheets in one table, no copies. raw stays as it is\n"
+    "sheets = pd.read_excel(url, sheet_name=None)\n"
+    "raw = pd.concat(sheets, ignore_index=True).drop_duplicates()\n"
+    "df = raw.copy()\n\n"
+    "# Session 7: pressure as numbers, unknown inspectors\n"
+    'df = df.rename(columns={"pressure_bar ": "pressure_bar"})\n'
+    'df["pressure_bar"] = pd.to_numeric(df["pressure_bar"].str.replace(",", "."))\n'
+    'df["inspector"] = df["inspector"].fillna("unknown")\n\n'
+    "# Session 8: -1 is no reading, Kelvin to Celsius, two typos in the year\n"
+    'no_reading = df["vibration_mm_s"] < 0\n'
+    'df.loc[no_reading, "vibration_mm_s"] = np.nan\n'
+    'kelvin = df["temperature_C"] > 200\n'
+    'df.loc[kelvin, "temperature_C"] = df["temperature_C"] - 273.15\n'
+    'df["install_year"] = df["install_year"].replace({1895: 1985, 1896: 1986})\n\n'
+    "# Session 9: one name for one thing, hidden copies\n"
+    'df["equipment_id"] = df["equipment_id"].str.strip().str.upper()\n'
+    'df["equipment_type"] = df["equipment_type"].str.strip().str.lower()\n'
+    'df["status"] = df["status"].str.strip().str.lower().replace({"nok": "defect"})\n'
+    'df = df.drop_duplicates(subset=["equipment_id", "inspection_date"])\n'
+    "df.shape")
+
+S.append(("session10-groups", "New columns and groups: what fails more often?", [
+    ("md", SAVE_COPY + "**How this notebook works.** Run the cells from the top with **Shift + Enter**. "
+           "Examples: run them and look. **Tasks**: write 1–2 lines and compare with **✓ Expected**. "
+           "Where it says **Predict**, write your guess first, then run.\n\n"
+           "The setup cell repeats **all** our fixes from Sessions 5–9. Read the comments, then run it. "
+           "You should see `(779, 12)`."),
+    ("code", CLEAN_ALL_SETUP),
+
+    # ---------------------------------------------------------------- Part 1: new columns
+    ("md", "## Part 1 — new columns\n\n"
+           "**The case.** Your manager has money for extra checks: *pumps, valves or heat exchangers? Which ones fail "
+           "most often?*\n\n### Step 1. 🔍 Why 0 and 1?"),
+    ("code", "example = [1, 0, 0, 1, 0]   # 1 = failed\nprint(sum(example))\nprint(sum(example) / len(example))"),
+    ("md", "The **sum** of 0/1 counts the failures. The **mean** is the **share**: 0.4 = 40 %."),
+    ("md", "### Step 2. From words to numbers\n\n"
+           "`df[\"new name\"] = …` makes a **new column**. `.map(dictionary)` translates the words (Session 9)."),
+    ("task", "**Task 1.** Make the dictionary `yes_no`: `\"yes\"` → `1`, `\"no\"` → `0`. Then make the column `failed` from "
+             "`failed_within_30d` with `.map()`. Check how many values are missing.\n\n✓ Expected: `0`",
+     "# your code here\n",
+     'yes_no = {"yes": 1, "no": 0}\ndf["failed"] = df["failed_within_30d"].map(yes_no)\n'
+     'print(df["failed"].isna().sum())'),
+    ("task", "**Task 2.** Now one word is enough: the sum and the mean (3 decimals) of `failed`.\n\n"
+             "✓ Expected: `114` and `0.146` (14.6 %)",
+     "# your code here\n", 'print(df["failed"].sum())\nprint(df["failed"].mean().round(3))'),
+
+    ("md", "### Step 3. Calculate a column"),
+    ("task", "**Task 3.** Make the column `age`: 2026 minus `install_year`. Print the youngest and the oldest.\n\n"
+             "✓ Expected: `11` and `42`",
+     "# your code here\n", 'df["age"] = 2026 - df["install_year"]\nprint(df["age"].min())\nprint(df["age"].max())'),
+    ("task", "**Task 4.** Make the column `old`: is `age` above 30? (`True` / `False`.) How many rows are `True`?\n\n"
+             "✓ Expected: `297`",
+     "# your code here\n", 'df["old"] = df["age"] > 30\nprint(df["old"].sum())'),
+    ("code", 'df[["equipment_id", "install_year", "age", "old", "failed"]].head()'),
+
+    # ---------------------------------------------------------------- Part 2: groups
+    ("md", "## Part 2 — groups\n\n### Step 4. All groups at once\n\nBy hand, one type at a time:"),
+    ("code", 'pump = df["equipment_type"] == "pump"\nprint(df[pump]["failed"].sum())'),
+    ("md", "`.groupby()` does it for **every** type. Read from left to right: make groups, take the column, "
+           "one number for each group."),
+    ("code", 'df.groupby("equipment_type")["failed"].sum()'),
+    ("md", "Pumps have the most failures: 46. **Predict:** are pumps the worst?"),
+    ("task", "**Task 5.** The same line, but with `.mean()` instead of `.sum()` (3 decimals: `.round(3)`).\n\n"
+             "✓ Expected: `heat exchanger` 0.144, `pump` 0.141, `valve` 0.156. Pumps have the **lowest** share",
+     "# your code here\n", 'df.groupby("equipment_type")["failed"].mean().round(3)'),
+    ("md", "There are simply more inspections of pumps. `.agg([...])` shows several numbers together:"),
+    ("code", 'df.groupby("equipment_type")["failed"].agg(["sum", "count", "mean"]).round(3)'),
+    ("md", "**The rule:** groups have different sizes, so compare **shares**, not sums. And look at `count`."),
+
+    ("md", "### Step 5. Another question\n\nThe three types are almost the same. Ask another column."),
+    ("task", "**Task 6.** The share of failures for old and not old equipment (column `old`).\n\n"
+             "✓ Expected: `False` 0.120, `True` 0.189",
+     "# your code here\n", 'df.groupby("old")["failed"].mean().round(3)'),
+
+    # ---------------------------------------------------------------- Part 3: detective round
+    ("md", "## Part 3 — 🕵️ detective round (in pairs)\n\n"
+           "**Where should the money go?** No **✓ Expected** here. For each question write on paper: the **command**, "
+           "the **answer**, and *would I spend money because of it?* Stuck for 2 minutes? Take the next question.\n\n"
+           "You need the column `failed` from Task 1."),
+    ("task", "**Question 1.** Make a column `high`: vibration above 5. What share failed with and without high vibration?",
+     "# your code here\n", 'df["high"] = df["vibration_mm_s"] > 5\ndf.groupby("high")["failed"].mean().round(3)'),
+    ("answer", "72.5 % with high vibration, 9.0 % without. Yes: this is where to look first"),
+    ("task", "**Question 2.** What share failed for each `status`?",
+     "# your code here\n", 'df.groupby("status")["failed"].mean().round(3)'),
+    ("answer", "`defect` 41.2 %, `ok` 13.4 %. A defect is a warning, but weaker than high vibration"),
+    ("task", "**Question 3.** Which inspector has the highest share of failures? "
+             "(Add `.sort_values(ascending=False)`.)",
+     "# your code here\n",
+     'df.groupby("inspector")["failed"].mean().round(3).sort_values(ascending=False)'),
+    ("answer", "M. Shevchenko, 17.0 %. But inspectors do not cause failures: small differences between groups "
+               "happen by chance. No money for this one"),
+    ("task", "**Question 4.** Which piece of equipment (`equipment_id`) has the highest share? "
+             "How many inspections does it have? (Use `.agg([...])` and `.sort_values(\"mean\", ascending=False)`.)",
+     "# your code here\n",
+     'by_id = df.groupby("equipment_id")["failed"].agg(["sum", "count", "mean"]).round(3)\n'
+     'by_id.sort_values("mean", ascending=False).head()'),
+    ("answer", "PMP-005: 7 of 12 (58.3 %). Only 12 inspections, so it is a reason to look closer, not a proof"),
+    ("task", "**Question 5.** The mean vibration of the inspections that failed (`failed` is 1) and did not fail (0)?",
+     "# your code here\n", 'df.groupby("failed")["vibration_mm_s"].mean().round(1)'),
+    ("answer", "4.4 and 2.3 mm/s"),
+    ("task", "**Question 6.** The safety report needs pressure in MPa (1 bar = 0.1 MPa). Make the column "
+             "`pressure_MPa`. What is the highest value (2 decimals)?",
+     "# your code here\n",
+     'df["pressure_MPa"] = df["pressure_bar"] * 0.1\nprint(round(df["pressure_MPa"].max(), 2))'),
+    ("answer", "6.03 MPa"),
+    ("task", "**★ Finished early?** Two columns make smaller groups: `df.groupby([\"old\", \"high\"])`. "
+             "Which of the four groups fails most often?",
+     "# your code here\n",
+     'df.groupby(["old", "high"])["failed"].agg(["count", "mean"]).round(3)'),
+    ("answer", "Old **and** high vibration: 83.3 %, 24 inspections. Not old, no high vibration: only 6.4 %"),
+
+    # ---------------------------------------------------------------- Part 4: what happened
+    ("md", "## Part 4 — what happened?\n\n"
+           "- `df[\"new\"] = …`: a new column from words, from a calculation, or from a condition\n"
+           "- 0/1: the **sum** counts, the **mean** is the share\n"
+           "- `df.groupby(\"group\")[\"column\"].mean()`: one number for each group\n"
+           "- groups of different sizes: compare **shares**, not sums, and look at `count`\n\n"
+           "**Add to *My commands*:** `df[\"new\"] = …`, `.groupby()`, `.agg([...])`, each with your own example."),
+
+    # ---------------------------------------------------------------- Part 5: at home
+    ("md", "## Part 5 — at home\n\n"
+           "**On our data (15 min).** Restart the session (*Runtime → Restart session*) and run the setup cell. "
+           "Without your notes: what share of inspections failed for equipment older than **35** years, and for the "
+           "rest?\n\n✓ Expected: `0.218` and `0.120`\n\n"
+           "**On your own data (15 min).** Take a table from your work. ⚠️ **Do not upload work files to Colab.** "
+           "Answer on paper:\n\n"
+           "1. Which column could you **calculate**? (an age, a difference, a ratio, above a limit)\n"
+           "2. Which groups would you compare? Are they the same size?\n"
+           "3. Your own \"failed yes/no\": what would be 1, and what 0?\n\n"
+           "Bring the **answers**, not the file."),
+
+    # ---------------------------------------------------------------- Part 6: extra
+    ("md", "## Part 6 — extra (optional)"),
+    ("task", "**Extra 1.** Several columns at once: the mean `vibration_mm_s`, `temperature_C` and `pressure_bar` for each "
+             "`equipment_type` (1 decimal). Put a **list** of names after `.groupby()`.\n\n"
+             "✓ Expected: pumps vibrate the most (3.0), heat exchangers are the hottest (79.3), valves have the highest "
+             "pressure (41.3)",
+     "# your code here\n",
+     'df.groupby("equipment_type")[["vibration_mm_s", "temperature_C", "pressure_bar"]].mean().round(1)'),
+    ("task", "**Extra 2.** How many pieces of equipment had **no** failure at all? (Group by `equipment_id`, sum, then a "
+             "condition and `.sum()`.)\n\n✓ Expected: `19` of 60",
+     "# your code here\n",
+     'failures = df.groupby("equipment_id")["failed"].sum()\nprint((failures == 0).sum())'),
+]))
+
+
 # --------------------------------------------------------------------------- Session 16
 # Linear regression on real data (possum). Part 1 together, Part 2 gaps with automatic checks:
 # participants replace FILL (an undefined name, so a forgotten gap stops with a clear NameError).

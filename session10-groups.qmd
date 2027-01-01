@@ -1,0 +1,265 @@
+---
+title: "New columns and groups: what fails more often?"
+subtitle: "Topic 2.6 · Tue 19 Jan 2027 · 1.5 h"
+session: "Session 10"
+module: "Module 2 · Data"
+format:
+  revealjs:
+    theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module2.scss]
+    footer: "Session 10 · New columns and groups"
+---
+
+## What did you find in your own files?
+
+- which spellings mean the same? What is in your dictionary?
+- which 2–3 columns together say "this is the same record"?
+
+::: {.muted}
+5 minutes. We talk about the problems, not about the data.
+:::
+
+## Today
+
+::: {.case}
+The report is signed. Your manager has money for extra checks, but not for everything:
+*pumps, valves or heat exchangers? Which ones fail most often?*
+:::
+
+::: {.agenda}
+1. New columns: a 0/1 for failure, the age of the equipment
+2. One question for every group at once, and the trap of the day
+3. Detective round: 6 questions
+:::
+
+```{python}
+#| echo: false
+import numpy as np
+import pandas as pd
+
+url = "data/inspections_2026_H1.xlsx"
+sheets = pd.read_excel(url, sheet_name=None)
+raw = pd.concat(sheets, ignore_index=True).drop_duplicates()
+df = raw.copy()
+df = df.rename(columns={"pressure_bar ": "pressure_bar"})
+df["pressure_bar"] = pd.to_numeric(df["pressure_bar"].str.replace(",", "."))
+df["inspector"] = df["inspector"].fillna("unknown")
+no_reading = df["vibration_mm_s"] < 0
+df.loc[no_reading, "vibration_mm_s"] = np.nan
+kelvin = df["temperature_C"] > 200
+df.loc[kelvin, "temperature_C"] = df["temperature_C"] - 273.15
+df["install_year"] = df["install_year"].replace({1895: 1985, 1896: 1986})
+df["equipment_id"] = df["equipment_id"].str.strip().str.upper()
+df["equipment_type"] = df["equipment_type"].str.strip().str.lower()
+df["status"] = df["status"].str.strip().str.lower().replace({"nok": "defect"})
+df = df.drop_duplicates(subset=["equipment_id", "inspection_date"])
+```
+
+## Where we stopped
+
+```{python}
+print(df.shape)
+df[["equipment_id", "install_year", "vibration_mm_s", "failed_within_30d"]].head(3)
+```
+
+- 779 clean inspections. In the notebook, one long setup cell repeats all our fixes
+- too long? We make it one line in Session 12
+
+# New columns {.divider}
+
+## From words to numbers
+
+"How often" is a number. But our failure column has words: `yes` and `no`.
+
+```{python}
+yes_no = {"yes": 1, "no": 0}
+df["failed"] = df["failed_within_30d"].map(yes_no)
+print(df["failed"].isna().sum())
+```
+
+- `df["new name"] = …`: a name that does not exist yet makes a **new column**
+- `.map()` with a **complete** dictionary. The check from Session 9: 0 missing
+- the old column stays, so you can always compare
+
+## 🔍 Why 0 and 1? [частка]{.ua}
+
+```{python}
+failed = [1, 0, 0, 1, 0]
+print(sum(failed))
+print(sum(failed) / len(failed))
+```
+
+- the **sum** of 0/1: how many failed
+- the **mean** of 0/1: the **share** that failed. 0.4 = 40 %
+
+```{python}
+print(df["failed"].sum())
+print(df["failed"].mean().round(3))
+```
+
+- 114 failures, 14.6 %: the same as in Session 9, with one word of code
+
+## Calculate a column
+
+```{python}
+df["age"] = 2026 - df["install_year"]
+print(df["age"].min(), df["age"].max())
+```
+
+- as in Session 3: one calculation for the whole column
+- an **age** says more than a year: 42 years old, not "1984"
+
+```{python}
+df["old"] = df["age"] > 30
+print(df["old"].sum())
+```
+
+- a condition is a column too: `True` / `False` for every row
+
+## Three ways to make a new column
+
+| You have | You want | How |
+|---|---|---|
+| words | numbers | `.map({"yes": 1, "no": 0})` |
+| numbers | another number | `2026 - df["install_year"]` |
+| a limit | yes or no | `df["age"] > 30` |
+
+::: {.tip}
+A model in Module 3 sees only columns. What you know as an engineer (age, a ratio, a limit) helps it only if you **make a column** from it.
+:::
+
+## Your turn [12 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session10-groups.ipynb){.colab-btn target="_blank"}
+
+**First:** *File → Save a copy in Drive* (*Файл → Зберегти копію на Диску*).
+
+**Part 1 — new columns** (steps 1–3).
+:::
+
+# Groups {.divider}
+
+## By hand: one group at a time
+
+```{python}
+pump = df["equipment_type"] == "pump"
+print(df[pump]["failed"].sum())
+```
+
+- then the same for valves, then for heat exchangers: 3 times
+- and for 60 pieces of equipment? 60 times?
+
+## All groups at once [групування]{.ua}
+
+```{python}
+df.groupby("equipment_type")["failed"].sum()
+```
+
+Read it from left to right:
+
+- `groupby("equipment_type")`: put the rows into groups, one for each type
+- `["failed"]`: take this column
+- `.sum()`: one number for **each** group
+
+## The trap of the day
+
+::: {.predict}
+46 pumps failed, 40 valves, 28 heat exchangers. So: spend the money on pumps?
+:::
+
+::: {.fragment}
+```{python}
+df["equipment_type"].value_counts()
+```
+
+- there are simply **more** inspections of pumps. More rows, more failures
+:::
+
+## Count, or share?
+
+```{python}
+df.groupby("equipment_type")["failed"].agg(["sum", "count", "mean"]).round(3)
+```
+
+- `.agg([...])`: several numbers for each group
+- pumps: the most failures, but the **lowest share**, 14.1 %
+
+::: {.mistake}
+Comparing **sums** of groups with different sizes. "How often" is a share: use `.mean()` of 0/1, and look at `count` too.
+:::
+
+## So which type?
+
+- 14.1 %, 14.4 %, 15.6 %: almost the same. The **type** does not tell us where to look
+- a good question, and an honest answer: *not this column*. Ask another one:
+
+```{python}
+print(df.groupby("old")["failed"].mean().round(3))
+```
+
+- older than 30 years: 18.9 %. Younger: 12.0 %. The age says a little
+
+## Your turn [10 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session10-groups.ipynb){.colab-btn target="_blank"}
+
+**Part 2 — groups** (steps 4–5).
+:::
+
+# Detective round {.divider}
+
+## 🕵️ You are the detective [20 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session10-groups.ipynb){.colab-btn target="_blank"}
+
+**Part 3 — detective round.** Work in pairs. 6 questions: where should the money go?
+:::
+
+- on paper, for each question: the **command**, the **answer**, and: *would I spend money because of it?*
+- your tools: a new column, `.groupby()`, `.mean()`, `.agg()`, `.sort_values()`
+- stuck for 2 minutes? Take the next question
+
+## What did you find?
+
+| | Question | Answer |
+|---|---|---|
+| 1 | share of failures, vibration above 5 or not | **72.5 %** and 9.0 % |
+| 2 | share of failures by status | `defect` 41.2 %, `ok` 13.4 % |
+| 3 | the inspector with the highest share | M. Shevchenko, 17.0 % |
+| 4 | the equipment with the highest share | PMP-005, 7 of 12 (58.3 %) |
+| 5 | mean vibration, failed or not | 4.4 and 2.3 mm/s |
+| 6 | highest pressure in MPa | 6.03 |
+
+- question 3: does the inspector **cause** failures? No. A group can differ by chance
+- question 4: only 12 inspections. A reason to look closer, not a proof
+
+## The answer for the manager
+
+- **not by type**: pumps, valves and heat exchangers fail almost equally often
+- **by vibration**: above 5 mm/s, 7 of 10 failed within 30 days
+- then by age: older than 30 years fails more often
+
+::: {.tip}
+"Which group?" was the wrong question, and the data showed the better one. Write both in the report.
+:::
+
+## What happened?
+
+- `df["new"] = …`: a new column from words, from a calculation, or from a condition
+- 0/1: the **sum** counts, the **mean** is the share
+- `df.groupby("group")["column"].mean()`: one number for each group
+- groups of different sizes: compare **shares**, not sums, and look at `count`
+
+**Add to *My commands*:** `df["new"] = …`, `.groupby()`, `.agg([...])`.
+
+## At home (~30 min)
+
+- **our data:** restart Colab; without your notes: is the equipment older than **35** years worse? The share of failures in both groups
+- **your own data:** a table from work. **Do not upload work files to Colab.** On paper:
+  1. which column could you **calculate**? (an age, a difference, a ratio, above a limit)
+  2. which groups would you compare? Are they the same size?
+  3. your own "failed yes/no": what would be 1, and what 0?
+
+**Next session:** plots. Which columns really help to see a failure coming?
