@@ -4202,6 +4202,195 @@ print(pd.read_excel("data/clean/inspections_h1_clean.xlsx").shape)'''),
 ]))
 
 
+# --------------------------------------------------------------------------- Session 13: project
+S.append(("session13-project", "Project: a new raw file, from cleaning to a table for ML", [
+    ("md", SAVE_COPY + '**Today is a project.** You get a new raw file and make a table for a model. Almost every command is one you know: use your *My commands* page and your older notebooks.\n\nCompare with **✓ Expected** in Parts 1 and 2. Part 3 has no answers: you work in pairs.'),
+    ('code', '''# Setup: run this cell first
+import numpy as np
+import pandas as pd
+
+url = "https://squatandrope.github.io/ML-engineers-2026/data/inspections_2026_07.csv"'''),
+    ('md', '## Part 1 — read the file\n\n**The case.** The July file is here. The plant changed its software. Your manager: *clean it, join it with January–June, and give me one table for the model.*\n\n### Step 1. Look, then read\n\n`pd.read_csv(url)` alone gives a `ParserError`. In a text editor the file looks like this:\n\n```\ninspection_id;inspection_date;equipment_id;equipment_type;install_year;...\nI-00879;2026-07-01;HX-314;heat exchanger;2013;T. Melnyk;79,6;4,0;2,1;OK;;no\n```'),
+    ('task', '**Task 1.** Read the file as `july_raw`. Tell pandas two things: `sep=";"` and `decimal=","`. Print the shape.\n\n✓ Expected: `(137, 12)`. If you see 1 column, check `sep`', '''# your code here
+''', '''july_raw = pd.read_csv(url, sep=";", decimal=",")
+print(july_raw.shape)'''),
+    ('task', '**Task 2.** Are the numbers really numbers? Print the largest `temperature_C`.\n\n✓ Expected: `362.75`. A number, but what unit? (Session 8)', '''# your code here
+''', 'print(july_raw["temperature_C"].max())'),
+    ('md', '## Part 2 — clean it, with the checklist\n\n### Step 2. Your function from Session 12'),
+    ('task', '**Task 3.** Run this cell. You get an `AttributeError`: `.str` is for **text**, but in July one column is already a number. Find the line (the arrow in the error shows it), delete it, and run again.\n\n✓ Expected: `(132, 14)`', '''def clean(raw):
+    df = raw.copy()
+
+    # Session 5: full copies
+    df = df.drop_duplicates()
+
+    # Session 7: pressure as numbers, unknown inspectors
+    df = df.rename(columns={"pressure_bar ": "pressure_bar"})
+    df["pressure_bar"] = pd.to_numeric(df["pressure_bar"].str.replace(",", "."))
+    df["inspector"] = df["inspector"].fillna("unknown")
+
+    # Session 8: -1 is no reading, Kelvin to Celsius, two typos in the year
+    no_reading = df["vibration_mm_s"] < 0
+    df.loc[no_reading, "vibration_mm_s"] = np.nan
+    kelvin = df["temperature_C"] > 200
+    df.loc[kelvin, "temperature_C"] = df["temperature_C"] - 273.15
+    df["install_year"] = df["install_year"].replace({1895: 1985, 1896: 1986})
+
+    # Session 9: one name for one thing
+    df["equipment_id"] = df["equipment_id"].str.strip().str.upper()
+    df["equipment_type"] = df["equipment_type"].str.strip().str.lower()
+    df["status"] = df["status"].str.strip().str.lower().replace({"nok": "defect"})
+
+    # Session 9: hidden copies
+    df = df.drop_duplicates(subset=["equipment_id", "inspection_date"])
+
+    # Session 10: new columns
+    df["failed"] = df["failed_within_30d"].map({"yes": 1, "no": 0})
+    df["age"] = 2026 - df["install_year"]
+
+    return df
+
+july = clean(july_raw)
+print(july.shape)''', '''def clean(raw):
+    df = raw.copy()
+
+    # Session 5: full copies
+    df = df.drop_duplicates()
+
+    # Session 7: one column name, unknown inspectors
+    df = df.rename(columns={"pressure_bar ": "pressure_bar"})
+    df["inspector"] = df["inspector"].fillna("unknown")
+
+    # Session 8: -1 is no reading, Kelvin to Celsius, two typos in the year
+    no_reading = df["vibration_mm_s"] < 0
+    df.loc[no_reading, "vibration_mm_s"] = np.nan
+    kelvin = df["temperature_C"] > 200
+    df.loc[kelvin, "temperature_C"] = df["temperature_C"] - 273.15
+    df["install_year"] = df["install_year"].replace({1895: 1985, 1896: 1986})
+
+    # Session 9: one name for one thing
+    df["equipment_id"] = df["equipment_id"].str.strip().str.upper()
+    df["equipment_type"] = df["equipment_type"].str.strip().str.lower()
+    df["status"] = df["status"].str.strip().str.lower().replace({"nok": "defect"})
+
+    # Session 9: hidden copies
+    df = df.drop_duplicates(subset=["equipment_id", "inspection_date"])
+
+    # Session 10: new columns
+    df["failed"] = df["failed_within_30d"].map({"yes": 1, "no": 0})
+    df["age"] = 2026 - df["install_year"]
+
+    return df
+
+july = clean(july_raw)
+print(july.shape)'''),
+    ('answer', 'The line with `pd.to_numeric(… .str.replace(",", "."))`. The comma belongs to the **reading** (`decimal=","`), not to the cleaning'),
+    ('md', '### Step 3. The checklist\n\nNo error. So is it correct? Check: **rows, numbers, names, missing, raw**.'),
+    ('task', '**Task 4. Rows.** 137 before, 132 after. How many rows are full copies? Use `july_raw.duplicated().sum()`. And the others?\n\n✓ Expected: `3` full copies. The other 2 are hidden copies: the same equipment on the same day (Session 9)', '''# your code here
+''', 'print(july_raw.duplicated().sum())'),
+    ('task', '**Task 5. Numbers.** Run this cell. One value is impossible. Which one?\n\n✓ Expected: a year 1894, so an age of 132', '''numbers = ["install_year", "age", "temperature_C", "pressure_bar", "vibration_mm_s"]
+print(july[numbers].min())
+print(july[numbers].max())''', '''numbers = ["install_year", "age", "temperature_C", "pressure_bar", "vibration_mm_s"]
+print(july[numbers].min())
+print(july[numbers].max())'''),
+    ('task', '**Task 6.** Which equipment is it? Show the row with `install_year` below 1950. Then show **all** rows of this equipment, only `inspection_date` and `install_year`. What is the correct year?\n\n✓ Expected: VLV-219. The other two rows say `1984`', '''# your code here
+''', '''too_old = july["install_year"] < 1950
+print(july[too_old]["equipment_id"])
+one_valve = july["equipment_id"] == "VLV-219"
+print(july[one_valve][["inspection_date", "install_year"]])'''),
+    ('task', '**Task 7.** Go back to `clean()` in Task 3. Add `1894: 1984` to the dictionary of the years, run that cell again, and then this one.\n\n✓ Expected: `42`', 'print(july["age"].max())', '''def clean(raw):
+    df = raw.copy()
+
+    # Session 5: full copies
+    df = df.drop_duplicates()
+
+    # Session 7: one column name, unknown inspectors
+    df = df.rename(columns={"pressure_bar ": "pressure_bar"})
+    df["inspector"] = df["inspector"].fillna("unknown")
+
+    # Session 8: -1 is no reading, Kelvin to Celsius, three typos in the year
+    no_reading = df["vibration_mm_s"] < 0
+    df.loc[no_reading, "vibration_mm_s"] = np.nan
+    kelvin = df["temperature_C"] > 200
+    df.loc[kelvin, "temperature_C"] = df["temperature_C"] - 273.15
+    df["install_year"] = df["install_year"].replace({1894: 1984, 1895: 1985, 1896: 1986})
+
+    # Session 9: one name for one thing
+    df["equipment_id"] = df["equipment_id"].str.strip().str.upper()
+    df["equipment_type"] = df["equipment_type"].str.strip().str.lower()
+    df["status"] = df["status"].str.strip().str.lower().replace({"nok": "defect"})
+
+    # Session 9: hidden copies
+    df = df.drop_duplicates(subset=["equipment_id", "inspection_date"])
+
+    # Session 10: new columns
+    df["failed"] = df["failed_within_30d"].map({"yes": 1, "no": 0})
+    df["age"] = 2026 - df["install_year"]
+
+    return df
+
+july = clean(july_raw)
+print(july.shape)
+print(july["age"].max())'''),
+    ('md', '### Step 4. The rest of the checklist'),
+    ('task', '**Task 8. Names.** Print `.unique()` for `equipment_type` and for `status`.\n\n✓ Expected: 3 types and 2 statuses', '''# your code here
+''', '''print(july["equipment_type"].unique())
+print(july["status"].unique())'''),
+    ('task', '**Task 9. Missing, and raw.** Print `july.isna().sum()`. Which columns have missing values? Then the largest temperature in `july_raw`: still the same as in Task 2?\n\n✓ Expected: `temperature_C` 2, `vibration_mm_s` 1, `comment` 101. And `362.75`: raw is untouched', '''# your code here
+''', '''print(july.isna().sum())
+print(july_raw["temperature_C"].max())'''),
+    ('md', '## Part 3 — 🕵️ the hand-over (in pairs)\n\nNo **✓ Expected** here. After each step print the **shape**, and explain every row that is gone.\n\nFirst, January–June. **Reading** is different (Excel, sheets, commas in the pressure), **cleaning** is the same function:'),
+    ('code', '''sheets = pd.read_excel("https://squatandrope.github.io/ML-engineers-2026/data/inspections_2026_H1.xlsx", sheet_name=None)
+h1_raw = pd.concat(sheets, ignore_index=True)
+h1_raw["pressure_bar "] = pd.to_numeric(h1_raw["pressure_bar "].str.replace(",", "."))
+h1 = clean(h1_raw)
+print(h1.shape)'''),
+    ('task', '**Question 1.** Join both tables with `pd.concat([h1, july], ignore_index=True)` (Session 5) as `both`. How many inspections?', '''# your code here
+''', '''both = pd.concat([h1, july], ignore_index=True)
+print(both.shape)'''),
+    ('answer', '911 rows: 779 + 132. And still 14 columns, so the names of the columns are the same in both tables'),
+    ('task', '**Question 2.** How many rows does `both.dropna()` leave? Which column is guilty?', '''# your code here
+''', '''print(both.dropna().shape)
+print(both.isna().sum())'''),
+    ('answer', 'Only 173 of 911. `comment` is empty in most rows, and that is normal'),
+    ('task', '**Question 3.** First choose the columns: `vibration_mm_s`, `temperature_C`, `pressure_bar`, `age`, `equipment_type` and `failed`. **Then** `.dropna()`. Call it `model_table`. How many rows now?', '''# your code here
+''', '''columns = ["vibration_mm_s", "temperature_C", "pressure_bar", "age", "equipment_type", "failed"]
+model_table = both[columns].dropna()
+print(model_table.shape)'''),
+    ('answer', '888 rows. 23 inspections without a temperature or a vibration are gone'),
+    ('task', '**Question 4.** Make `X` (5 columns, a **list** of names, so two pairs of brackets) and `y` (one column, `failed`). Print both shapes. Why is `failed` not in `X`?', '''# your code here
+''', '''X = model_table[["vibration_mm_s", "temperature_C", "pressure_bar", "age", "equipment_type"]]
+y = model_table["failed"]
+print(X.shape)
+print(y.shape)'''),
+    ('answer', '`(888, 5)` and `(888,)`. `failed` is the answer. If the model sees it, it does not learn, it copies'),
+    ('task', '**Question 5.** How many failures are in `y`, and what share is it? A lazy "model" always says *no failure*. How often is it right? Would you buy it?', '''# your code here
+''', '''print(y.sum())
+print(y.mean().round(3))
+print((1 - y.mean()).round(3))'''),
+    ('answer', '129 failures, 14.5 %. The lazy model is right in 85.5 % and never warns us. So we need a better way to measure a model'),
+    ('task', '**Question 6.** Save `model_table` as `"data/clean/for_model.csv"` (Session 12: make the folder, `index=False`), read it back and check the shape.', '''# your code here
+''', '''import os
+
+os.makedirs("data/clean", exist_ok=True)
+model_table.to_csv("data/clean/for_model.csv", index=False)
+check = pd.read_csv("data/clean/for_model.csv")
+print(check.shape)'''),
+    ('answer', '`(888, 6)`: five columns for X, and `failed` for y'),
+    ('task', '**★ Finished early?** Write the README for the next person, 4 lines: which files, which months, how many rows and why some are gone, what 1 means in `failed`.', '', None),
+    ('answer', 'For example: *Inspections January–July 2026, from inspections_2026_H1.xlsx and inspections_2026_07.csv. 888 rows: copies and 23 rows without a reading are removed. Temperature in °C, pressure in bar, vibration in mm/s, age in years (2026 minus the install year). failed = 1: the equipment failed within 30 days after the inspection.*'),
+    ('md', '⚠️ Files in Colab are temporary. To keep `for_model.csv`: folder icon → `⋮` next to the file → *Download* (*Завантажити*).'),
+    ('md', '## Part 4 — what happened?\n\n- reading is different for each system, cleaning is the same function\n- a function corrects only the mistakes it **knows**. The checklist finds the new ones: **rows, numbers, names, missing, raw**\n- first choose the columns, **then** `.dropna()`\n- X: what we give. y: what we want to predict\n\n**Add to *My commands*:** `sep=";"`, `decimal=","`, `.dropna()`, and the checklist.'),
+    ('md', '## Part 5 — at home\n\n**On our data (15 min).** Restart the session (*Runtime → Restart session*). Without your notes: read the July file. What is the largest pressure?\n\n✓ Expected: `57.3`\n\n**On your own data (15 min).** One table from your work. ⚠️ **Do not upload work files to Colab.** On paper, one page:\n\n1. What would you like to **predict**? What is 1, and what is 0?\n2. Which columns are X? Do you know them **before** the event?\n3. Which 3 things must you clean first?\n\n**Keep this page.** In the machine learning part you will need a real question.'),
+    ('md', '## Part 6 — extra (optional)'),
+    ('task', '**Extra 1.** A model wants numbers, but `equipment_type` is a word. `pd.get_dummies(X)` makes a yes/no column for each type. How many columns now?\n\n✓ Expected: 7: four numbers and three types', '''# your code here
+''', '''print(pd.get_dummies(X).shape)
+print(pd.get_dummies(X).columns.tolist())'''),
+    ('task', '**Extra 2.** Did July have a larger share of failures than January–June? (Session 10: the mean of `failed`.)\n\n✓ Expected: no: 12.9 % in July, 14.6 % before', '''# your code here
+''', '''print(july["failed"].mean().round(3))
+print(h1["failed"].mean().round(3))'''),
+]))
+
+
 # --------------------------------------------------------------------------- Session 16
 # Linear regression on real data (possum). Part 1 together, Part 2 gaps with automatic checks:
 # participants replace FILL (an undefined name, so a forgotten gap stops with a clear NameError).

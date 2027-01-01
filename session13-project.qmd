@@ -1,0 +1,331 @@
+---
+title: "Project: a new raw file, from cleaning to a table for ML"
+subtitle: "Topic 2.9 · Thu 28 Jan 2027 · 1.5 h"
+session: "Session 13"
+module: "Module 2 · Data"
+format:
+  revealjs:
+    theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module2.scss]
+    footer: "Session 13 · Project"
+---
+
+## What did you find in your own folders?
+
+- which file is the raw one? Could anybody change it by accident?
+- your steps of cleaning: which one comes **first**?
+
+::: {.muted}
+5 minutes. We talk about the problems, not about the data.
+:::
+
+## Today
+
+::: {.case}
+The July file is here. The plant changed its software, so the file looks different.
+Your manager: *clean it, join it with January–June, and give me one table for the model.*
+:::
+
+::: {.agenda}
+1. Read a file from another system
+2. Clean it yourself, with a checklist
+3. One table for the model: X, y, and the trap of the day
+:::
+
+Today **you** do the work. Almost every command is one you know.
+
+# Read the file {.divider}
+
+## First attempt
+
+```python
+july_raw = pd.read_csv("inspections_2026_07.csv")
+```
+
+```text
+ParserError: Expected 4 fields in line 23, saw 5
+```
+
+So we look at the file itself, in a text editor:
+
+```text
+inspection_id;inspection_date;equipment_id;equipment_type;install_year; …
+I-00879;2026-07-01;HX-314;heat exchanger;2013;T. Melnyk;79,6;4,0;2,1;OK;;no
+```
+
+::: {.predict}
+What separates the columns? And how is 79.6 written?
+:::
+
+## Tell pandas how the file is written
+
+```{python}
+#| echo: false
+import numpy as np
+import pandas as pd
+url = "data/inspections_2026_07.csv"
+```
+
+```{python}
+july_raw = pd.read_csv(url, sep=";", decimal=",")
+print(july_raw.shape)
+print(july_raw["temperature_C"].max())
+```
+
+| | |
+|---|---|
+| `sep=";"` | the columns are separated by `;` [роздільник]{.ua} |
+| `decimal=","` | 79,6 is a number, with a comma |
+
+- typical for Excel with Ukrainian settings: the comma is already used inside the numbers
+- 363 °C? We know this one: Kelvin
+
+# Clean it yourself {.divider}
+
+## Does our `clean()` work?
+
+```python
+july = clean(july_raw)
+```
+
+```text
+AttributeError: Can only use .str accessor with string values
+```
+
+- read the **last** line: `.str` is for text, but here something is already a number
+- which line of `clean()` is it?
+
+::: {.fragment}
+The pressure. In January–June it was text, so we corrected the comma. In July `decimal=","` has already done it.
+:::
+
+## Reading is different, cleaning is the same
+
+| | January–June | July |
+|---|---|---|
+| **reading** | Excel, 6 sheets, pressure as text | CSV, `;`, decimal commas |
+| **cleaning** | `clean()` | the same `clean()` |
+
+- so the comma belongs to the **reading**. We take this line out of `clean()`
+- a new system next year? You change only the reading
+
+## The checklist
+
+After **every** cleaning, before you trust the result:
+
+1. **rows:** how many before, how many after? Why?
+2. **numbers:** smallest and largest of each column. Possible?
+3. **names:** `.unique()` for each word column
+4. **missing:** `.isna().sum()`
+5. **raw:** still untouched?
+
+::: {.tip}
+Like a check after a repair: the pump runs, but you still measure it.
+:::
+
+## Your turn [25 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session13-project.ipynb){.colab-btn target="_blank"}
+
+**First:** *File → Save a copy in Drive* (*Файл → Зберегти копію на Диску*).
+
+**Parts 1 and 2 — read and clean July** (steps 1–4). `clean()` will run, and one mistake will still be there. The checklist finds it.
+:::
+
+## What did the checklist find?
+
+```{python}
+#| echo: false
+def clean(raw):
+    df = raw.copy()
+
+    # Session 5: full copies
+    df = df.drop_duplicates()
+
+    # Session 7: one column name, unknown inspectors
+    df = df.rename(columns={"pressure_bar ": "pressure_bar"})
+    df["inspector"] = df["inspector"].fillna("unknown")
+
+    # Session 8: -1 is no reading, Kelvin to Celsius, two typos in the year
+    no_reading = df["vibration_mm_s"] < 0
+    df.loc[no_reading, "vibration_mm_s"] = np.nan
+    kelvin = df["temperature_C"] > 200
+    df.loc[kelvin, "temperature_C"] = df["temperature_C"] - 273.15
+    df["install_year"] = df["install_year"].replace({1895: 1985, 1896: 1986})
+
+    # Session 9: one name for one thing
+    df["equipment_id"] = df["equipment_id"].str.strip().str.upper()
+    df["equipment_type"] = df["equipment_type"].str.strip().str.lower()
+    df["status"] = df["status"].str.strip().str.lower().replace({"nok": "defect"})
+
+    # Session 9: hidden copies
+    df = df.drop_duplicates(subset=["equipment_id", "inspection_date"])
+
+    # Session 10: new columns
+    df["failed"] = df["failed_within_30d"].map({"yes": 1, "no": 0})
+    df["age"] = 2026 - df["install_year"]
+
+    return df
+july = clean(july_raw)
+```
+
+```{python}
+valve = july["equipment_id"] == "VLV-219"
+july[valve][["inspection_date", "equipment_id", "install_year"]]
+```
+
+```{python}
+#| echo: false
+def clean(raw):
+    df = raw.copy()
+
+    # Session 5: full copies
+    df = df.drop_duplicates()
+
+    # Session 7: one column name, unknown inspectors
+    df = df.rename(columns={"pressure_bar ": "pressure_bar"})
+    df["inspector"] = df["inspector"].fillna("unknown")
+
+    # Session 8: -1 is no reading, Kelvin to Celsius, three typos in the year
+    no_reading = df["vibration_mm_s"] < 0
+    df.loc[no_reading, "vibration_mm_s"] = np.nan
+    kelvin = df["temperature_C"] > 200
+    df.loc[kelvin, "temperature_C"] = df["temperature_C"] - 273.15
+    df["install_year"] = df["install_year"].replace({1894: 1984, 1895: 1985, 1896: 1986})
+
+    # Session 9: one name for one thing
+    df["equipment_id"] = df["equipment_id"].str.strip().str.upper()
+    df["equipment_type"] = df["equipment_type"].str.strip().str.lower()
+    df["status"] = df["status"].str.strip().str.lower().replace({"nok": "defect"})
+
+    # Session 9: hidden copies
+    df = df.drop_duplicates(subset=["equipment_id", "inspection_date"])
+
+    # Session 10: new columns
+    df["failed"] = df["failed_within_30d"].map({"yes": 1, "no": 0})
+    df["age"] = 2026 - df["install_year"]
+
+    return df
+july = clean(july_raw)
+```
+
+- a valve 132 years old. `clean()` knew 1895 and 1896, but not 1894. **No error**: it did nothing
+- two other July rows say 1984, and so does January–June. Two digits changed places
+- we do not guess the year, we **find** it. Then it goes into the dictionary in `clean()`
+
+# A table for the model {.divider}
+
+## What does a model want? [ознаки, ціль]{.ua}
+
+| | | |
+|---|---|---|
+| **X** | the columns we **give** | vibration, temperature, pressure, age, type |
+| **y** | the column it should **predict** | `failed` |
+
+- one row = one inspection, in X and in y, in the same order
+- most models do not accept **missing** values. So first we remove the rows with no reading
+
+## The trap of the day
+
+`.dropna()` removes the rows with a missing value.
+
+```{python}
+print(july.shape)
+print(july.dropna().shape)
+```
+
+::: {.predict}
+Only 3 readings are missing in July. Why did we lose more than 100 rows?
+:::
+
+::: {.fragment}
+::: {.mistake}
+`.dropna()` looks at **every** column, also at `comment`, and most comments are empty.
+An empty comment is not a missing reading.
+:::
+:::
+
+## First choose the columns, then drop
+
+```{python}
+columns = ["vibration_mm_s", "temperature_C", "pressure_bar", "age", "equipment_type", "failed"]
+for_model = july[columns].dropna()
+print(for_model.shape)
+```
+
+- 129 of 132 rows stay
+- always print the shape **before and after** `.dropna()`
+
+## 🕵️ The last detective round [20 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session13-project.ipynb){.colab-btn target="_blank"}
+
+**Part 3 — the hand-over.** Work in pairs. Join January–June with July, make X and y, save the file. 6 questions.
+:::
+
+- after each step: the **shape**. Can you explain every row that is gone?
+- stuck for 2 minutes? Take the next question
+
+## What did you get?
+
+```{python}
+#| echo: false
+sheets = pd.read_excel("data/inspections_2026_H1.xlsx", sheet_name=None)
+h1_raw = pd.concat(sheets, ignore_index=True)
+h1_raw["pressure_bar "] = pd.to_numeric(h1_raw["pressure_bar "].str.replace(",", "."))
+h1 = clean(h1_raw)
+both = pd.concat([h1, july], ignore_index=True)
+model_table = both[columns].dropna()
+X = model_table[["vibration_mm_s", "temperature_C", "pressure_bar", "age", "equipment_type"]]
+y = model_table["failed"]
+```
+
+| Step | Rows |
+|---|---|
+| January–June, clean | 779 |
+| July, clean | 132 |
+| together | 911 |
+| without missing readings | **888** |
+
+- **X:** 888 rows, 5 columns. **y:** 888 values, 129 failures
+- you can explain every row that is gone. This is what the auditor wanted in Session 5
+
+## The question for February
+
+```{python}
+print(y.mean().round(3))
+```
+
+::: {.predict}
+A very lazy "model" always says: *no failure*. How often is it right?
+:::
+
+::: {.fragment}
+In 85.5 % of the inspections! And it never warns us, not once. So "how often is it right" is **not** enough.
+How do we measure a good model? This is where machine learning starts.
+:::
+
+## You can do this now
+
+- **read** a file: Excel with many sheets, CSV from another system
+- **find** what is wrong: copies, text numbers, `-1`, Kelvin, typos, five names for one thing
+- **correct** it in one function, and the original stays untouched
+- **check** it: rows, numbers, names, missing, raw
+- **choose** the columns, and hand over X and y
+
+::: {.tip}
+In Session 2 you opened your first table. Today you took a file you had never seen, and made it ready for a model.
+:::
+
+## At home (~30 min)
+
+- **our data:** restart Colab; without your notes: read the July file. What is the largest pressure?
+- **your own data:** one table from work. **Do not upload work files to Colab.** On paper, one page:
+  1. what would you like to **predict**? What is 1, and what is 0?
+  2. which columns are X? Do you know them **before** the event?
+  3. which 3 things must you clean first?
+
+**Keep this page.** In the machine learning part you will need a real question.
+
+**Add to *My commands*:** `sep=";"`, `decimal=","`, `.dropna()`, and the checklist.

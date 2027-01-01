@@ -38,7 +38,7 @@ commands for Windows (PowerShell), macOS and Linux.
 
 ## Calendar
 
-Sessions 13–14 are being prepared: materials appear here before each session.
+Session 14 is being prepared: materials appear here before each session.
 
 | # | Date | Topic | Slides | Notebook |
 |:-:|------|-------|--------|----------|
@@ -55,7 +55,7 @@ Sessions 13–14 are being prepared: materials appear here before each session.
 | 10 | Tue 19 Jan 2027 | 2.6 New columns and groups: what fails more often? | [open](session10-groups.qmd){target="_blank" .slide-btn} [PDF](pdf/session10-groups.pdf){download="" .slide-btn .pdf-btn} | [Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session10-groups.ipynb){target="_blank" .slide-btn} [.ipynb](notebooks/session10-groups.ipynb){download="" .slide-btn .pdf-btn} [solutions](notebooks/solutions/session10-groups-solutions.ipynb){download="" .slide-btn .pdf-btn .sol-btn} |
 | 11 | Thu 21 Jan 2027 | 2.7 Plots: which columns help to predict a failure? | [open](session11-plots.qmd){target="_blank" .slide-btn} [PDF](pdf/session11-plots.pdf){download="" .slide-btn .pdf-btn} | [Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session11-plots.ipynb){target="_blank" .slide-btn} [.ipynb](notebooks/session11-plots.ipynb){download="" .slide-btn .pdf-btn} [solutions](notebooks/solutions/session11-plots-solutions.ipynb){download="" .slide-btn .pdf-btn .sol-btn} |
 | 12 | Tue 26 Jan 2027 | 2.8 A cleaning function and a project folder | [open](session12-function.qmd){target="_blank" .slide-btn} [PDF](pdf/session12-function.pdf){download="" .slide-btn .pdf-btn} | [Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session12-function.ipynb){target="_blank" .slide-btn} [.ipynb](notebooks/session12-function.ipynb){download="" .slide-btn .pdf-btn} [solutions](notebooks/solutions/session12-function-solutions.ipynb){download="" .slide-btn .pdf-btn .sol-btn} |
-| 13 | Thu 28 Jan 2027 | 2.9 Project: a new raw file, from cleaning to a table for ML | | |
+| 13 | Thu 28 Jan 2027 | 2.9 Project: a new raw file, from cleaning to a table for ML | [open](session13-project.qmd){target="_blank" .slide-btn} [PDF](pdf/session13-project.pdf){download="" .slide-btn .pdf-btn} | [Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session13-project.ipynb){target="_blank" .slide-btn} [.ipynb](notebooks/session13-project.ipynb){download="" .slide-btn .pdf-btn} [solutions](notebooks/solutions/session13-project-solutions.ipynb){download="" .slide-btn .pdf-btn .sol-btn} |
 | 14 | Tue 2 Feb 2027 | Machine learning starts: topic to be confirmed | | |
 | 15 | Thu 4 Feb 2027 | 3.1 Introduction to machine learning | [draft](session15-ml-intro.qmd){target="_blank" .slide-btn} [PDF](pdf/session15-ml-intro.pdf){download="" .slide-btn .pdf-btn} | |
 | 16 | Tue 9 Feb 2027 | 3.2 Regression, linear regression | [open](session16-linear-regression.qmd){target="_blank" .slide-btn} [PDF](pdf/session16-linear-regression.pdf){download="" .slide-btn .pdf-btn} | [Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session16-linear-regression.ipynb){target="_blank" .slide-btn} [.ipynb](notebooks/session16-linear-regression.ipynb){download="" .slide-btn .pdf-btn} [solutions](notebooks/solutions/session16-linear-regression-solutions.ipynb){download="" .slide-btn .pdf-btn .sol-btn} |
