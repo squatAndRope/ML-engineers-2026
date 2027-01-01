@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/tabby.min.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-2a590c65dd780d72b3f42eaa1bcb4705.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.7.33">
+
+  <title>Python &amp; Data for Engineers – One line of cleaning: a function and a project folder</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="site_libs/revealjs/dist/reveal.css">
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #9aa1ab;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #9aa1ab;  padding-left: 4px; }
+    div.sourceCode
+      { color: #1e2329; background-color: #f4f5f7; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #b42318; font-weight: bold; } /* Alert */
+    code span.at { color: #3d5f8f; } /* Attribute */
+    code span.bn { color: #a1561b; } /* BaseN */
+    code span.bu { color: #3d5f8f; } /* BuiltIn */
+    code span.cf { color: #1f3a5f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #2e6b4f; } /* Char */
+    code span.cn { color: #a1561b; } /* Constant */
+    code span.co { color: #6b7280; font-style: italic; } /* Comment */
+    code span.do { color: #6b7280; font-style: italic; } /* Documentation */
+    code span.dt { color: #7a5418; } /* DataType */
+    code span.dv { color: #a1561b; } /* DecVal */
+    code span.er { color: #b42318; font-weight: bold; } /* Error */
+    code span.fl { color: #a1561b; } /* Float */
+    code span.fu { color: #3d5f8f; } /* Function */
+    code span.im { color: #1f3a5f; font-weight: bold; } /* Import */
+    code span.kw { color: #1f3a5f; font-weight: bold; } /* Keyword */
+    code span.op { color: #374151; } /* Operator */
+    code span.ot { color: #3d5f8f; } /* Other */
+    code span.ss { color: #2e6b4f; } /* SpecialString */
+    code span.st { color: #2e6b4f; } /* String */
+    code span.va { color: #1e2329; } /* Variable */
+    code span.vs { color: #2e6b4f; } /* VerbatimString */
+  </style>
+  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-ac02a82ebb53e6ae48b03c80f70af478.css">
+  <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <p class="module-pill">Module 2 · Data</p>
+  <p class="session-no">Session 12</p>
+  <h1 class="title">One line of cleaning: a function and a project folder</h1>
+  <p class="subtitle">Topic 2.8 · Tue 26 Jan 2027 · 1.5 h</p>
+</section>
+<section id="what-did-you-find-in-your-own-files" class="slide level2">
+<h2>What did you find in your own files?</h2>
+<ul>
+<li>a histogram: how many hills? Did any value stand alone?</li>
+<li>what would you like to <strong>predict</strong>, and which 3 columns could help?</li>
+</ul>
+<div class="muted">
+<p>5 minutes. We talk about the problems, not about the data.</p>
+</div>
+</section>
+<section id="today" class="slide level2">
+<h2>Today</h2>
+<div class="case">
+<p>We know which columns the model needs. But the auditor asks: <em>show me how the raw file became this table.</em> And your manager adds: <em>the July file comes on Thursday. Can you do it again?</em></p>
+</div>
+<div class="agenda">
+<ol type="1">
+<li>A function: all our cleaning in one line, and the trap of the day</li>
+<li>A project folder: where the raw file lives, and where the result goes</li>
+<li>Detective round: a colleague’s function runs, but the result is wrong</li>
+</ol>
+</div>
+</section>
+<section id="where-we-stopped" class="slide level2">
+<h2>Where we stopped</h2>
+<ul>
+<li>20 lines of cleaning, <strong>copied</strong> into every notebook since Session 9</li>
+<li>you find a new mistake in the data. In how many notebooks do you correct the code?</li>
+</ul>
+<div class="fragment">
+<p>Copied code becomes five different versions. We want <strong>one</strong> place, with a name.</p>
+</div>
+</section>
+<section>
+<section id="a-function" class="title-slide slide level1 divider center">
+<h1>A function</h1>
+
+</section>
+<section id="give-your-code-a-name-функція" class="slide level2">
+<h2>🔍 Give your code a name <span class="ua">функція</span></h2>
+<div id="2b3ab1a4" class="cell" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> to_celsius(kelvin):</span>
+<span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> kelvin <span class="op">-</span> <span class="fl">273.15</span></span>
+<span id="cb1-3"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(to_celsius(<span class="fl">353.15</span>))</span>
+<span id="cb1-5"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(to_celsius(<span class="fl">373.15</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>80.0
+100.0</code></pre>
+</div>
+</div>
+<ul>
+<li>you already <strong>use</strong> functions: <code>len()</code>, <code>print()</code>, <code>sum()</code>. Now you <strong>write</strong> one</li>
+<li><code>def</code> only saves the recipe. Nothing runs until you call it by name</li>
+</ul>
+</section>
+<section id="read-the-function" class="slide level2">
+<h2>Read the function</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><code>def to_celsius(…):</code></td>
+<td><em>define</em> a function with this name. Do not forget the <code>:</code></td>
+</tr>
+<tr class="even">
+<td><code>kelvin</code></td>
+<td>the <strong>input</strong>: a name for what somebody gives us <span class="ua">аргумент</span></td>
+</tr>
+<tr class="odd">
+<td>4 spaces</td>
+<td>this line is <strong>inside</strong> the function</td>
+</tr>
+<tr class="even">
+<td><code>return …</code></td>
+<td>the <strong>output</strong>: give this back</td>
+</tr>
+</tbody>
+</table>
+<div class="tip">
+<p>Like a formula in a standard: written once, used for any number you put in.</p>
+</div>
+</section>
+<section id="it-works-for-a-whole-column-too" class="slide level2">
+<h2>It works for a whole column too</h2>
+<div id="77b00b45" class="cell" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> to_age(year):</span>
+<span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">2026</span> <span class="op">-</span> year</span>
+<span id="cb3-3"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(to_age(<span class="dv">1984</span>))</span>
+<span id="cb3-5"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(to_age(raw[<span class="st">"install_year"</span>]).<span class="bu">max</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>42
+131</code></pre>
+</div>
+</div>
+<div class="predict">
+<p>131 years old. What do we see here?</p>
+</div>
+<div class="fragment">
+<p>The year 1895 from Session 8: this is the <strong>raw</strong> table. The function is correct, the data is not.</p>
+</div>
+</section>
+<section id="the-trap-of-the-day" class="slide level2">
+<h2>The trap of the day</h2>
+<div id="5e54cde8" class="cell" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> to_bar(mpa):</span>
+<span id="cb5-2"><a aria-hidden="true" tabindex="-1"></a>    mpa <span class="op">*</span> <span class="dv">10</span></span>
+<span id="cb5-3"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(to_bar(<span class="fl">1.6</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>None</code></pre>
+</div>
+</div>
+<div class="predict">
+<p>No error. Why <code>None</code>, and not 16?</p>
+</div>
+<div class="fragment">
+<div class="mistake">
+<p>No <code>return</code>. Python calculates 16, then forgets it. <code>None</code> means “nothing came back”.</p>
+</div>
+</div>
+</section>
+<section id="all-our-cleaning-one-name" class="slide level2">
+<h2>All our cleaning, one name</h2>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> clean(raw):</span>
+<span id="cb7-2"><a aria-hidden="true" tabindex="-1"></a>    df <span class="op">=</span> raw.copy()</span>
+<span id="cb7-3"><a aria-hidden="true" tabindex="-1"></a>    df <span class="op">=</span> df.drop_duplicates()</span>
+<span id="cb7-4"><a aria-hidden="true" tabindex="-1"></a>    <span class="co"># Session 7: pressure as numbers, unknown inspectors</span></span>
+<span id="cb7-5"><a aria-hidden="true" tabindex="-1"></a>    <span class="co"># Session 8: no reading, Kelvin, two typos in the year</span></span>
+<span id="cb7-6"><a aria-hidden="true" tabindex="-1"></a>    <span class="co"># Session 9: one name for one thing, hidden copies</span></span>
+<span id="cb7-7"><a aria-hidden="true" tabindex="-1"></a>    <span class="co"># Session 10: failed, age</span></span>
+<span id="cb7-8"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> df</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<ul>
+<li>in: the raw table. Out: the clean one</li>
+<li><code>raw.copy()</code> first: the function never touches what you gave it</li>
+<li>the <strong>order</strong> counts: first clean the names, then look for hidden copies</li>
+</ul>
+</section>
+<section id="one-line" class="slide level2">
+<h2>One line</h2>
+<div id="c356dea5" class="cell" data-execution_count="6">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> clean(raw)</span>
+<span id="cb8-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(raw.shape)</span>
+<span id="cb8-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.shape)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>(819, 12)
+(779, 14)</code></pre>
+</div>
+</div>
+<ul>
+<li>819 rows in, 779 out. Two more columns: <code>failed</code> and <code>age</code></li>
+<li>the answer for the auditor: <em>this function, line by line</em></li>
+</ul>
+<div id="e0a2a7d6" class="cell" data-execution_count="7">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(raw[<span class="st">"temperature_C"</span>].<span class="bu">max</span>())</span>
+<span id="cb10-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"temperature_C"</span>].<span class="bu">max</span>().<span class="bu">round</span>(<span class="dv">2</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>357.95
+87.5</code></pre>
+</div>
+</div>
+<ul>
+<li><code>raw</code> still has its Kelvin: the original is not touched</li>
+</ul>
+</section>
+<section id="your-turn-18-min" class="slide level2">
+<h2>Your turn <span class="time">18 min</span></h2>
+<div class="exercise">
+<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session12-function.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
+<p><strong>First:</strong> <em>File → Save a copy in Drive</em> (<em>Файл → Зберегти копію на Диску</em>).</p>
+<p><strong>Part 1 — a function</strong> (steps 1–3). In step 3 you finish <code>clean()</code>.</p>
+</div>
+</section></section>
+<section>
+<section id="a-project-folder" class="title-slide slide level1 divider center">
+<h1>A project folder</h1>
+
+</section>
+<section id="do-you-know-this-folder" class="slide level2">
+<h2>Do you know this folder?</h2>
+<pre class="text"><code>data.xlsx
+data_new.xlsx
+data_final.xlsx
+data_final_v2_CORRECT.xlsx</code></pre>
+<div class="predict">
+<p>Which file came from the plant? And who changed the others?</p>
+</div>
+<div class="fragment">
+<p>Nobody knows. So the auditor cannot trust any of them.</p>
+</div>
+</section>
+<section id="one-place-for-each-thing-папка" class="slide level2">
+<h2>One place for each thing <span class="ua">папка</span></h2>
+<pre class="text"><code>pump-project/
+├── data/
+│   ├── raw/      the file as it came. Nobody changes it
+│   └── clean/    made by the code
+├── cleaning.ipynb
+└── README.txt    what it is, where it came from, when</code></pre>
+<ul>
+<li>delete everything in <code>clean/</code>: the code makes it again in a second</li>
+<li>delete <code>raw/</code>: it is lost</li>
+</ul>
+</section>
+<section id="make-the-folders-save-the-result" class="slide level2">
+<h2>Make the folders, save the result</h2>
+<div id="8381fcac" class="cell" data-execution_count="9">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb14-2"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-3"><a aria-hidden="true" tabindex="-1"></a>os.makedirs(<span class="st">"data/raw"</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb14-4"><a aria-hidden="true" tabindex="-1"></a>os.makedirs(<span class="st">"data/clean"</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb14-5"><a aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-6"><a aria-hidden="true" tabindex="-1"></a>df.to_csv(<span class="st">"data/clean/inspections_h1_clean.csv"</span>, index<span class="op">=</span><span class="va">False</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><code>os.makedirs(…)</code></td>
+<td>make a folder. <code>exist_ok=True</code>: no error if it is already there</td>
+</tr>
+<tr class="even">
+<td><code>.to_csv(path, index=False)</code></td>
+<td>save the table, <strong>without</strong> the row numbers</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="always-read-it-back" class="slide level2">
+<h2>Always read it back</h2>
+<div id="ea753737" class="cell" data-execution_count="10">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a aria-hidden="true" tabindex="-1"></a>check <span class="op">=</span> pd.read_csv(<span class="st">"data/clean/inspections_h1_clean.csv"</span>)</span>
+<span id="cb15-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(check.shape)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>(779, 14)</code></pre>
+</div>
+</div>
+<ul>
+<li>779 rows, 14 columns: the same as <code>df</code>. Now you may send it</li>
+<li>without <code>index=False</code> you get 15: an extra column <code>Unnamed: 0</code></li>
+</ul>
+<div class="mistake">
+<p>Files in Colab are <strong>temporary</strong>. When the session ends, they are gone. Folder icon on the left → <code>⋮</code> next to the file → <em>Download</em> (<em>Завантажити</em>).</p>
+</div>
+</section>
+<section id="your-turn-10-min" class="slide level2">
+<h2>Your turn <span class="time">10 min</span></h2>
+<div class="exercise">
+<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session12-function.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
+<p><strong>Part 2 — a project folder</strong> (steps 4–5).</p>
+</div>
+</section></section>
+<section>
+<section id="detective-round" class="title-slide slide level1 divider center">
+<h1>Detective round</h1>
+
+</section>
+<section id="you-are-the-detective-20-min" class="slide level2">
+<h2>🕵️ You are the detective <span class="time">20 min</span></h2>
+<div class="exercise">
+<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session12-function.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
+<p><strong>Part 3 — detective round.</strong> Your colleague is on holiday and left you a cleaning function. It runs without any error. <strong>There are 5 mistakes in it.</strong> Work in pairs.</p>
+</div>
+<ul>
+<li>first look at the <strong>result</strong>: what is impossible? Then find the line</li>
+<li>correct one mistake, run again, look again</li>
+<li>stuck for 2 minutes? Compare with your own <code>clean()</code></li>
+</ul>
+</section>
+<section id="what-did-you-find" class="slide level2">
+<h2>What did you find?</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>What you saw</th>
+<th>The mistake</th>
+<th>Correct</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>only 60 rows</td>
+<td>copies by <code>equipment_id</code> only: one row per machine</td>
+<td>add <code>"inspection_date"</code></td>
+</tr>
+<tr class="even">
+<td>120.8 °C</td>
+<td><code>- 237.15</code></td>
+<td><code>- 273.15</code></td>
+</tr>
+<tr class="odd">
+<td>vibration 0</td>
+<td>−1 became <code>0</code>: “no reading” looks like a perfect pump</td>
+<td><code>np.nan</code></td>
+</tr>
+<tr class="even">
+<td>status <code>nok</code> is still there</td>
+<td><code>.replace()</code> <strong>before</strong> <code>.str.lower()</code>: it looked for <code>nok</code>, but found <code>NOK</code></td>
+<td>change the order</td>
+</tr>
+<tr class="odd">
+<td><code>test</code> has changed</td>
+<td><code>df = raw</code> is the same table with a second name</td>
+<td><code>raw.copy()</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="the-answer-for-the-manager" class="slide level2">
+<h2>The answer for the manager</h2>
+<ul>
+<li>no error message does <strong>not</strong> mean a correct result. Python checks the grammar, <strong>you</strong> check the engineering</li>
+<li>after each cleaning, the same four questions: <strong>how many rows? smallest and largest? which names? is raw untouched?</strong></li>
+<li>write these checks under your function. On Thursday you will need them</li>
+</ul>
+</section>
+<section id="what-happened" class="slide level2">
+<h2>What happened?</h2>
+<ul>
+<li>a function: a name, an input, a <code>return</code>. Written once, used many times</li>
+<li>no <code>return</code>: you get <code>None</code></li>
+<li><code>raw/</code> is never changed, <code>clean/</code> is always made by the code</li>
+<li>save with <code>index=False</code>, then read it back</li>
+</ul>
+<p><strong>Add to <em>My commands</em>:</strong> <code>def … return</code>, <code>os.makedirs()</code>, <code>.to_csv(…, index=False)</code>.</p>
+</section>
+<section id="at-home-30-min" class="slide level2">
+<h2>At home (~30 min)</h2>
+<ul>
+<li><strong>our data:</strong> restart Colab; without your notes: a function <code>to_fahrenheit(celsius)</code>: multiply by 1.8, then add 32. What is 100 °C?</li>
+<li><strong>your own data:</strong> a folder from work. <strong>Do not upload work files to Colab.</strong> Answer on paper:
+<ol type="1">
+<li>which file is the raw one? Can anybody change it by accident?</li>
+<li>draw your folders: <code>raw</code>, <code>clean</code>, and a README with 3 lines</li>
+<li>write the <strong>steps</strong> of your cleaning, in order, one line each</li>
+</ol></li>
+</ul>
+<p><strong>Next session:</strong> the July file is here, from <strong>another system</strong>. Will <code>clean()</code> work? You clean it yourself, from the raw file to a table for the model.</p>
+
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+<p>Session 12 · A function and a folder</p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': true,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 760,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script>
+    /* Layout v2 helpers.
+       1. Turns every "# Section {.divider}" slide into a small agenda:
+          "Part i of n", finished sections greyed with a tick, current one highlighted, the rest below.
+       2. fit(): shrinks code blocks and tables that are wider than the slide. */
+    (function () {
+      function build() {
+        var divs = Array.prototype.slice.call(document.querySelectorAll('.reveal .slides section.divider'));
+        if (!divs.length || divs[0].querySelector('.div-part')) return;
+        var titles = divs.map(function (d) {
+          var h = d.querySelector('h1');
+          return h ? h.textContent.trim() : '';
+        });
+        divs.forEach(function (d, i) {
+          var h = d.querySelector('h1');
+          if (!h) return;
+          var part = document.createElement('p');
+          part.className = 'div-part';
+          part.textContent = 'Part ' + (i + 1) + ' of ' + divs.length;
+          var done = document.createElement('div');
+          done.className = 'div-done';
+          titles.slice(0, i).forEach(function (t) {
+            var p = document.createElement('p');
+            p.textContent = '✓ ' + t;
+            done.appendChild(p);
+          });
+          var next = document.createElement('div');
+          next.className = 'div-next';
+          titles.slice(i + 1).forEach(function (t) {
+            var p = document.createElement('p');
+            p.textContent = t;
+            next.appendChild(p);
+          });
+          d.insertBefore(part, h);
+          d.insertBefore(done, h);
+          h.parentNode.insertBefore(next, h.nextSibling);
+        });
+      }
+      /* Code and tables that are wider than the slide: shrink just that block, step by step,
+         down to the old code size, so long lines are not cut off. Runs when a slide is shown. */
+      function fitNoLayout(s) {
+        s.querySelectorAll('pre').forEach(function (p) {
+          var el = p.querySelector('code') || p;
+          var f = 0.78;
+          while (el.scrollWidth > el.clientWidth + 1 && f > 0.6) {
+            f -= 0.04;
+            p.style.fontSize = f.toFixed(2) + 'em';
+          }
+        });
+      }
+      function fit(s) {
+        if (!s || s.dataset.fitted) return;
+        s.dataset.fitted = '1';
+        s.querySelectorAll('pre').forEach(function (p) {
+          var el = p.querySelector('code') || p;
+          var f = 0.78;
+          while (el.scrollWidth > el.clientWidth + 1 && f > 0.6) {
+            f -= 0.04;
+            p.style.fontSize = f.toFixed(2) + 'em';
+          }
+        });
+        s.querySelectorAll('table').forEach(function (t) {
+          var w = s.clientWidth;
+          if (t.scrollWidth > w) t.style.fontSize = Math.max(0.45, 0.72 * w / t.scrollWidth).toFixed(2) + 'em';
+        });
+        if (window.Reveal) Reveal.layout();
+      }
+      build();
+      if (window.Reveal && /print-pdf/.test(location.search)) {
+        /* PDF export: every slide is on the page at once; fit them all and never re-layout */
+        Reveal.on('ready', function () {
+          build();
+          document.querySelectorAll('.reveal .slides section').forEach(function (s) {
+            s.dataset.fitted = '';
+            fitNoLayout(s);
+          });
+        });
+      } else if (window.Reveal) {
+        Reveal.on('ready', function () { build(); Reveal.layout(); fit(Reveal.getCurrentSlide()); });
+        Reveal.on('slidechanged', function (e) { fit(e.currentSlide); });
+        if (Reveal.isReady && Reveal.isReady()) { Reveal.layout(); fit(Reveal.getCurrentSlide()); }
+      }
+    })();
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+            const codeEl = trigger.previousElementSibling.cloneNode(true);
+            for (const childEl of codeEl.children) {
+              if (isCodeAnnotation(childEl)) {
+                childEl.remove();
+              }
+            }
+            return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/squatAndRope\.github\.io\/ML-engineers-2026\/");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
