@@ -270,7 +270,7 @@
 <li><code>import</code>: “in this notebook I use pandas”. Without it: <code>NameError: name 'pd' is not defined</code></li>
 <li><code>as pd</code>: a <strong>nickname</strong> <span class="ua">(псевдонім)</span>. Python accepts any name:</li>
 </ul>
-<div id="4c14ca50" class="cell" data-execution_count="2">
+<div id="a91de295" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> tables</span>
 <span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a>tables.read_csv(url).shape</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="2">
@@ -301,7 +301,7 @@
 <span id="cb5-3"><a aria-hidden="true" tabindex="-1"></a>url <span class="op">=</span> <span class="st">"https://squatandrope.github.io/ML-engineers-2026/data/people.csv"</span></span>
 <span id="cb5-4"><a aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(url)</span>
 <span id="cb5-5"><a aria-hidden="true" tabindex="-1"></a>df.head()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div id="d7fbdf49" class="cell" data-execution_count="3">
+<div id="443f7be7" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display" data-execution_count="3">
 <div>
 <style scoped="">
@@ -392,7 +392,7 @@
 <p><code>df</code> alone shows a small table <strong>whole</strong>. A big one, pandas cuts. Here <code>url_big</code> is the address of <code>inspections_raw.csv</code>:</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a>big <span class="op">=</span> pd.read_csv(url_big)</span>
 <span id="cb6-2"><a aria-hidden="true" tabindex="-1"></a>big</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div id="96562233" class="cell" data-execution_count="5">
+<div id="d7af1fdc" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display" data-execution_count="5">
 <div>
 <style scoped="">
@@ -524,7 +524,7 @@
 </section>
 <section id="look-before-you-calculate" class="slide level2">
 <h2>Look before you calculate</h2>
-<div id="3b765550" class="cell" data-execution_count="6">
+<div id="c5854e68" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.shape)                      <span class="co"># (rows, columns)</span></span>
 <span id="cb7-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"years_experience"</span>].mean()) <span class="co"># one column → one number</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -559,7 +559,7 @@
 </section>
 <section id="not-a-number" class="slide level2">
 <h2>Not a number</h2>
-<div id="f1da0728" class="cell" data-execution_count="7">
+<div id="7dab0beb" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"height_cm"</span>].<span class="bu">sum</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="7">
 <pre><code>'172181165175 cm178168183170176162185167178'</code></pre>
@@ -572,7 +572,7 @@
 </section>
 <section id="the-same-thing-without-pandas" class="slide level2">
 <h2>🔍 The same thing without pandas</h2>
-<div id="c240f5fe" class="cell" data-execution_count="8">
+<div id="2dd7692a" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"172"</span> <span class="op">+</span> <span class="st">"181"</span>)</span>
 <span id="cb12-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">172</span> <span class="op">+</span> <span class="dv">181</span>)</span>
 <span id="cb12-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(<span class="st">"172"</span>), <span class="bu">type</span>(<span class="dv">172</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -660,7 +660,7 @@ dtype: object</code></pre>
 </section>
 <section id="fix-it" class="slide level2">
 <h2>Fix it</h2>
-<div id="f7ad46fb" class="cell" data-execution_count="9">
+<div id="8378eca5" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"height_cm"</span>] <span class="op">=</span> df[<span class="st">"height_cm"</span>].replace(<span class="st">"175 cm"</span>, <span class="st">"175"</span>)</span>
 <span id="cb18-2"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"height_cm"</span>] <span class="op">=</span> df[<span class="st">"height_cm"</span>].astype(<span class="bu">int</span>)</span>
 <span id="cb18-3"><a aria-hidden="true" tabindex="-1"></a></span>
@@ -682,7 +682,7 @@ dtype: object</code></pre>
 <p>After the two lines of the fix, is the original value <code>"175 cm"</code> still in <code>df</code>?</p>
 </div>
 <div class="fragment">
-<div id="91599018" class="cell" data-execution_count="10">
+<div id="5251cca3" class="cell" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"height_cm"</span>][<span class="dv">3</span>])</span>
 <span id="cb20-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.read_csv(url)[<span class="st">"height_cm"</span>][<span class="dv">3</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -694,7 +694,7 @@ dtype: object</code></pre>
 <li><code>[3]</code>: row 3. In <code>df</code>: <code>175</code>; in the file: <code>175 cm</code></li>
 <li><code>df["height_cm"] = …</code> <strong>overwrote</strong> the column: the old values are gone from <code>df</code></li>
 <li>the file did not change. To start again: read it again</li>
-<li>a rule we will need often (Session 9): keep the raw data, change a <strong>copy</strong></li>
+<li>a rule we will need often (Session 8): keep the raw data, change a <strong>copy</strong></li>
 </ul>
 </div>
 </section>

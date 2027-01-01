@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script><script src="site_libs/clipboard/clipboard.min.js"></script>
 <script src="site_libs/quarto-html/tabby.min.js"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
@@ -9,7 +9,7 @@
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-2a590c65dd780d72b3f42eaa1bcb4705.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.7.33">
 
-  <title>Python &amp; Data for Engineers – Numbers written as text</title>
+  <title>Python &amp; Data for Engineers – Numbers as text and missing values</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -178,6 +178,9 @@
       margin-right: 0; 
     }
   </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" integrity="sha512-c3Nl8+7g4LMSTdrm621y7kf9v3SDPnhxLNhcjFJbKECVnmZHTdo+IRO05sNLTH/D3vA6u1X32ehoLC7WFVdheg==" crossorigin="anonymous"></script>
+  
+  <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -186,21 +189,8 @@
 <section id="title-slide" class="quarto-title-block center">
   <p class="module-pill">Module 2 · Data</p>
   <p class="session-no">Session 7</p>
-  <h1 class="title">Numbers written as text</h1>
+  <h1 class="title">Numbers as text and missing values</h1>
   <p class="subtitle">Topic 2.3 · Thu 7 Jan 2027 · 1.5 h</p>
-</section>
-<section id="quick-recap" class="slide level2">
-<h2>Quick recap</h2>
-<div class="predict">
-<p>High vibration <strong>and</strong> a failure. What is wrong here?</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a>df[high <span class="kw">and</span> failed]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<div class="fragment">
-<ul>
-<li><code>ValueError</code>: <code>and</code> wants <strong>one</strong> <code>True</code> / <code>False</code>, it gets 794</li>
-<li>on columns: <code>high &amp; failed</code>, or <code>(…) &amp; (…)</code> with brackets. <code>|</code> means <em>or</em></li>
-</ul>
-</div>
 </section>
 <section id="what-did-you-find-in-your-own-files" class="slide level2">
 <h2>What did you find in your own files?</h2>
@@ -215,13 +205,13 @@
 <section id="today" class="slide level2">
 <h2>Today</h2>
 <div class="case">
-<p>The safety report needs pressure in <strong>MPa</strong>, not bar. One multiplication, five minutes of work. Or not?</p>
+<p>High vibration warns of a failure (Session 6). Your manager asks the next question: <em>and high pressure? Look at everything above 50 bar.</em></p>
 </div>
 <div class="agenda">
 <ol type="1">
-<li>Pressure is text: a decimal comma</li>
-<li>Comma to point, text to number</li>
-<li>Decimals are approximate: the trap of the day</li>
+<li>A maximum that is wrong: pressure is text</li>
+<li>Empty cells: the trap of the day</li>
+<li>Detective round: 6 questions, you find the commands</li>
 </ol>
 </div>
 </section>
@@ -230,169 +220,390 @@
 <h1>Pressure is text</h1>
 
 </section>
-<section id="can-we-calculate" class="slide level2">
-<h2>Can we calculate?</h2>
-<div class="predict">
-<p><code>pressure_bar</code> has type <code>object</code> (text). What does this give?</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"pressure_bar "</span>].astype(<span class="bu">float</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<section id="the-highest-pressure" class="slide level2">
+<h2>The highest pressure?</h2>
+<div id="d283134c" class="cell" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"pressure_bar "</span>].<span class="bu">max</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>9.9</code></pre>
 </div>
-<div class="fragment">
-<pre><code>ValueError: could not convert string to float: '13,2'</code></pre>
-<ul>
-<li><code>13,2</code>: a <strong>decimal comma</strong> <span class="ua">(десяткова кома)</span>. Normal in Ukraine and in Excel</li>
-<li>Python wants a <strong>point</strong>: <code>13.2</code>. One comma makes the whole column text</li>
-</ul>
+</div>
+<div id="520b2fa1" class="cell" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>df[[<span class="st">"inspection_id"</span>, <span class="st">"pressure_bar "</span>]].head(<span class="dv">4</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="3">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+
+<table class="dataframe caption-top" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header" style="text-align: right;">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">inspection_id</th>
+<th data-quarto-table-cell-role="th">pressure_bar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>I-00001</td>
+<td>13.8</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>I-00002</td>
+<td>13.8</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>I-00003</td>
+<td>10.1</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>I-00004</td>
+<td>48.2</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div class="predict">
+<p>The maximum is 9.9, but the fourth row has 48.2. What happened?</p>
 </div>
 </section>
-<section id="how-many" class="slide level2">
-<h2>How many?</h2>
-<div id="4e7681d6" class="cell" data-execution_count="2">
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"pressure_bar "</span>].<span class="bu">str</span>.contains(<span class="st">","</span>).<span class="bu">sum</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<section id="text-is-compared-like-words-текст" class="slide level2">
+<h2>🔍 Text is compared like words <span class="ua">текст</span></h2>
+<div id="a6498a60" class="cell" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="fl">48.2</span> <span class="op">&gt;</span> <span class="fl">9.9</span>)</span>
+<span id="cb4-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"48.2"</span> <span class="op">&gt;</span> <span class="st">"9.9"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>True
+False</code></pre>
+</div>
+</div>
+<ul>
+<li>numbers: 48.2 is larger</li>
+<li>text: letter by letter, like in a dictionary. <code>"9"</code> comes after <code>"4"</code>, so <code>"9.9"</code> wins</li>
+<li>no error, only a wrong answer. Check the type: <code>df["pressure_bar "].dtype</code> gives <code>object</code> or <code>str</code>: <strong>text</strong></li>
+</ul>
+</section>
+<section id="why-is-it-text" class="slide level2">
+<h2>Why is it text?</h2>
+<div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"pressure_bar "</span>].astype(<span class="bu">float</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<pre><code>ValueError: could not convert string to float: '13,2'</code></pre>
+<div id="b468a076" class="cell" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"pressure_bar "</span>].<span class="bu">str</span>.contains(<span class="st">","</span>).<span class="bu">sum</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>239</code></pre>
 </div>
 </div>
 <ul>
-<li><code>.str.contains(",")</code>: <code>True</code> / <code>False</code> for every value; <code>.sum()</code> counts them</li>
-<li>239 of 794 values have a comma</li>
+<li><code>13,2</code>: a <strong>decimal comma</strong> <span class="ua">(десяткова кома)</span>. Python wants a <strong>point</strong>: <code>13.2</code></li>
+<li>239 of 794 values have a comma. One is enough to make the whole column text</li>
 </ul>
-</section></section>
-<section>
-<section id="comma-to-point-text-to-number" class="title-slide slide level1 divider center">
-<h1>Comma to point, text to number</h1>
-
 </section>
-<section id="two-steps" class="slide level2">
-<h2>Two steps</h2>
-<div id="aea18bf8" class="cell" data-execution_count="3">
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> df[<span class="st">"pressure_bar "</span>].<span class="bu">str</span>.replace(<span class="st">","</span>, <span class="st">"."</span>)</span>
-<span id="cb6-2"><a aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> pd.to_numeric(p)</span>
-<span id="cb6-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(p.dtype)</span>
-<span id="cb6-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(p.mean().<span class="bu">round</span>(<span class="dv">1</span>), p.<span class="bu">max</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<section id="comma-to-point-text-to-number" class="slide level2">
+<h2>Comma to point, text to number</h2>
+<div id="e21b0978" class="cell" data-execution_count="6">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-hidden="true" tabindex="-1"></a>pressure <span class="op">=</span> df[<span class="st">"pressure_bar "</span>].<span class="bu">str</span>.replace(<span class="st">","</span>, <span class="st">"."</span>)</span>
+<span id="cb10-2"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"pressure_bar "</span>] <span class="op">=</span> pd.to_numeric(pressure)</span>
+<span id="cb10-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"pressure_bar "</span>].<span class="bu">max</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>float64
-20.5 60.3</code></pre>
+<pre><code>60.3</code></pre>
 </div>
 </div>
 <ul>
 <li><code>.str.replace(",", ".")</code>: in every value, <code>,</code> → <code>.</code>. Still <strong>text</strong></li>
 <li><code>pd.to_numeric()</code>: text → numbers. One bad value? It stops and shows it</li>
-<li>store it: <code>df["pressure_bar "] = …</code></li>
+<li>the real maximum: <strong>60.3</strong> bar, not 9.9</li>
 </ul>
 </section>
-<section id="your-turn-20-min" class="slide level2">
-<h2>Your turn <span class="time">20 min</span></h2>
+<section id="the-answer-for-the-manager" class="slide level2">
+<h2>The answer for the manager</h2>
+<div id="326a8d2e" class="cell" data-execution_count="7">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a aria-hidden="true" tabindex="-1"></a>high_pressure <span class="op">=</span> df[<span class="st">"pressure_bar "</span>] <span class="op">&gt;</span> <span class="dv">50</span></span>
+<span id="cb12-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(high_pressure.<span class="bu">sum</span>())</span>
+<span id="cb12-3"><a aria-hidden="true" tabindex="-1"></a>df[high_pressure][<span class="st">"failed_within_30d"</span>].value_counts()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>70</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="7">
+<pre><code>failed_within_30d
+no     65
+yes     5
+Name: count, dtype: int64</code></pre>
+</div>
+</div>
+<ul>
+<li>pressure above 50 bar: <strong>5 of 70</strong> failed (7 %)</li>
+<li>the whole register: 115 of 794 (14.5 %). High vibration: 51 of 70 (73 %)</li>
+<li>so in this register, high pressure is <strong>not</strong> a warning. Vibration is</li>
+</ul>
+</section>
+<section id="your-turn-15-min" class="slide level2">
+<h2>Your turn <span class="time">15 min</span></h2>
 <div class="exercise">
 <p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session07-numbers.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
 <p><strong>First:</strong> <em>File → Save a copy in Drive</em> (<em>Файл → Зберегти копію на Диску</em>).</p>
-<p><strong>Part 1 — pressure is text</strong> (step 1) and <strong>Part 2 — the fix</strong> (steps 2–3).</p>
+<p><strong>Part 1 — pressure is text</strong> (steps 1–3).</p>
 </div>
 </section></section>
 <section>
-<section id="decimals-are-approximate" class="title-slide slide level1 divider center">
-<h1>Decimals are approximate</h1>
+<section id="empty-cells" class="title-slide slide level1 divider center">
+<h1>Empty cells</h1>
 
+</section>
+<section id="an-auditor-calls-пропуски" class="slide level2">
+<h2>An auditor calls <span class="ua">пропуски</span></h2>
+<p><em>Who did each inspection? Is anything missing?</em></p>
+<div id="3dbd8c2e" class="cell" data-execution_count="8">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a aria-hidden="true" tabindex="-1"></a>df.isna().<span class="bu">sum</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="8">
+<pre><code>inspection_id          0
+inspection_date        0
+equipment_id           0
+equipment_type         0
+install_year           0
+inspector             39
+temperature_C         14
+pressure_bar           0
+vibration_mm_s         0
+status                 0
+comment              644
+failed_within_30d      0
+dtype: int64</code></pre>
+</div>
+</div>
+<ul>
+<li><code>.isna()</code>: <code>True</code> where a value is <strong>missing</strong>; <code>.sum()</code> counts them, for every column</li>
+</ul>
+</section>
+<section id="three-columns-three-stories" class="slide level2">
+<h2>Three columns, three stories</h2>
+<ul>
+<li><code>inspector</code> 39: who did it? Lost information</li>
+<li><code>temperature_C</code> 14: the measurement is lost</li>
+<li><code>comment</code> 644: <strong>normal</strong>. An empty comment means “nothing to say”</li>
+</ul>
+<div class="tip">
+<p>Not every gap is an error. First ask: why is it empty? Then decide.</p>
+</div>
 </section>
 <section id="the-trap-of-the-day" class="slide level2">
 <h2>The trap of the day</h2>
-<p>12 inspections measured <strong>13.8 bar</strong> = 1.38 MPa (1 bar = 0.1 MPa).</p>
+<p>pandas shows a missing value as <code>NaN</code> (<em>not a number</em>). In code: <code>np.nan</code>.</p>
 <div class="predict">
-<p>How many rows does <code>mpa == 1.38</code> find?</p>
-<div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-hidden="true" tabindex="-1"></a>mpa <span class="op">=</span> df[<span class="st">"pressure_bar "</span>] <span class="op">*</span> <span class="fl">0.1</span></span>
-<span id="cb8-2"><a aria-hidden="true" tabindex="-1"></a>(mpa <span class="op">==</span> <span class="fl">1.38</span>).<span class="bu">sum</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Find the 14 missing temperatures. How many rows does this give?</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a aria-hidden="true" tabindex="-1"></a>no_temperature <span class="op">=</span> df[<span class="st">"temperature_C"</span>] <span class="op">==</span> np.nan</span>
+<span id="cb17-2"><a aria-hidden="true" tabindex="-1"></a>df[no_temperature]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="zero" class="slide level2">
-<h2>Zero</h2>
-<div id="fdb4cd90" class="cell" data-execution_count="5">
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a>mpa <span class="op">=</span> df[<span class="st">"pressure_bar "</span>] <span class="op">*</span> <span class="fl">0.1</span></span>
-<span id="cb9-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>((mpa <span class="op">==</span> <span class="fl">1.38</span>).<span class="bu">sum</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<section id="zero-rows" class="slide level2">
+<h2>Zero rows</h2>
+<div id="2bf9ce19" class="cell" data-execution_count="9">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a aria-hidden="true" tabindex="-1"></a>no_temperature <span class="op">=</span> df[<span class="st">"temperature_C"</span>] <span class="op">==</span> np.nan</span>
+<span id="cb18-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(no_temperature.<span class="bu">sum</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>0</code></pre>
 </div>
 </div>
-<div class="fragment">
-<div id="18e65d33" class="cell" data-execution_count="6">
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="fl">13.8</span> <span class="op">*</span> <span class="fl">0.1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="ebff33ca" class="cell" data-execution_count="10">
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a aria-hidden="true" tabindex="-1"></a>no_temperature <span class="op">=</span> df[<span class="st">"temperature_C"</span>].isna()</span>
+<span id="cb20-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(no_temperature.<span class="bu">sum</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>1.3800000000000001</code></pre>
-</div>
-</div>
-<ul>
-<li><code>1.3800000000000001</code>: not exactly 1.38</li>
-</ul>
-</div>
-</section>
-<section id="наближення" class="slide level2">
-<h2>🔍 0.1 + 0.2 <span class="ua">наближення</span></h2>
-<div id="725ea7d2" class="cell" data-execution_count="7">
-<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span>)</span>
-<span id="cb13-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span> <span class="op">==</span> <span class="fl">0.3</span>)</span>
-<span id="cb13-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.isclose(<span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span>, <span class="fl">0.3</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>0.30000000000000004
-False
-True</code></pre>
-</div>
-</div>
-<ul>
-<li>a computer stores decimals in <strong>binary</strong>. <code>0.1</code> has no exact form, like 1/3 = 0.333… in decimal</li>
-<li>the tiny error appears after a calculation (Session 1: approximate numbers)</li>
-<li><code>np.isclose(a, b)</code>: <strong>almost</strong> equal?</li>
-</ul>
-</section>
-<section id="found-them" class="slide level2">
-<h2>Found them</h2>
-<div id="8b4c2784" class="cell" data-execution_count="8">
-<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.isclose(mpa, <span class="fl">1.38</span>).<span class="bu">sum</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>12</code></pre>
+<pre><code>14</code></pre>
 </div>
 </div>
 <div class="mistake">
-<p>Comparing calculated decimals with <code>==</code>. Use <code>np.isclose()</code>, or compare with <code>&gt;</code> / <code>&lt;</code>.</p>
-</div>
-<div class="tip">
-<p>Limits in safety work are usually <code>&gt;</code> or <code>&lt;</code> (“above 16 bar”): those are safe. The trap is <code>==</code> after a unit conversion.</p>
+<p>Looking for gaps with <code>== np.nan</code>. It finds <strong>nothing</strong>, ever, and gives no error. Use <code>.isna()</code>.</p>
 </div>
 </section>
-<section id="your-turn-25-min" class="slide level2">
-<h2>Your turn <span class="time">25 min</span></h2>
+<section id="unknown-unknown-невідоме" class="slide level2">
+<h2>🔍 Unknown = unknown? <span class="ua">невідоме</span></h2>
+<div id="1b004a01" class="cell" data-execution_count="11">
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.nan</span>
+<span id="cb22-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">==</span> np.nan)</span>
+<span id="cb22-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">==</span> x)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>False
+False</code></pre>
+</div>
+</div>
+<ul>
+<li><code>NaN</code> means <em>unknown</em>. Is one unknown temperature equal to another? Nobody knows: <code>False</code></li>
+<li>even <code>x == x</code> is <code>False</code></li>
+</ul>
+</section>
+<section id="fill-the-gap-or-leave-it" class="slide level2">
+<h2>Fill the gap, or leave it?</h2>
+<div id="0a03f7a9" class="cell" data-execution_count="12">
+<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a aria-hidden="true" tabindex="-1"></a>temperature <span class="op">=</span> df[<span class="st">"temperature_C"</span>]</span>
+<span id="cb24-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(temperature.mean().<span class="bu">round</span>(<span class="dv">1</span>))</span>
+<span id="cb24-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(temperature.fillna(<span class="dv">0</span>).mean().<span class="bu">round</span>(<span class="dv">1</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>67.6
+66.4</code></pre>
+</div>
+</div>
+<ul>
+<li><code>.fillna(value)</code>: put this value in every gap</li>
+<li>a measurement: <code>0</code> is <strong>invented</strong>. 14 inspections at 0 °C never happened</li>
+<li><code>.mean()</code> skips <code>NaN</code> by itself: leave the gaps</li>
+</ul>
+<div id="fdf50fc6" class="cell" data-execution_count="13">
+<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"inspector"</span>] <span class="op">=</span> df[<span class="st">"inspector"</span>].fillna(<span class="st">"unknown"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<ul>
+<li>a name: <code>"unknown"</code> is honest</li>
+</ul>
+</section>
+<section id="our-decision-for-the-auditor" class="slide level2">
+<h2>Our decision for the auditor</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>Gaps</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>inspector</code></td>
+<td>39</td>
+<td>fill: <code>"unknown"</code></td>
+</tr>
+<tr class="even">
+<td><code>temperature_C</code></td>
+<td>14</td>
+<td>leave <code>NaN</code></td>
+</tr>
+<tr class="odd">
+<td><code>comment</code></td>
+<td>644</td>
+<td>leave empty: normal</td>
+</tr>
+</tbody>
+</table>
+<div class="tip">
+<p>Write your decisions down. In a safety analysis, <em>how</em> the data was cleaned is part of the result.</p>
+</div>
+</section>
+<section id="your-turn-15-min-1" class="slide level2">
+<h2>Your turn <span class="time">15 min</span></h2>
 <div class="exercise">
 <p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session07-numbers.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
-<p><strong>Part 3 — 🔍 decimals</strong> (step 4) and <strong>Part 4 — temperature</strong> (step 5). Finished early? <strong>Part 7 — extra</strong>.</p>
+<p><strong>Part 2 — empty cells</strong> (steps 4–6).</p>
 </div>
+</section></section>
+<section>
+<section id="detective-round" class="title-slide slide level1 divider center">
+<h1>Detective round</h1>
+
+</section>
+<section id="you-are-the-detective-15-min" class="slide level2">
+<h2>🕵️ You are the detective <span class="time">15 min</span></h2>
+<div class="exercise">
+<p><a href="https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session07-numbers.ipynb" class="colab-btn" target="_blank">Open in Colab</a></p>
+<p><strong>Part 3 — detective round.</strong> Work in pairs. 6 questions, one or two lines of code each.</p>
+</div>
+<ul>
+<li>on paper, for each question: the <strong>command</strong>, the <strong>answer</strong>, and: <em>is it strange?</em></li>
+<li>your tools: <code>df[condition]</code>, <code>&amp;</code>, <code>.isna()</code>, <code>.sum()</code>, <code>.min()</code>, <code>.mean()</code>, <code>.value_counts()</code></li>
+<li>stuck for 2 minutes? Take the next question</li>
+</ul>
+</section>
+<section id="what-did-you-find" class="slide level2">
+<h2>What did you find?</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th></th>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>mean pressure</td>
+<td>20.5 bar</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>lowest pressure</td>
+<td>3.9 bar</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>equipment types above 50 bar</td>
+<td>only valves, in 4 spellings</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>pressure above 50 <strong>and</strong> vibration above 5</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>unknown inspector <strong>and</strong> a failure</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>most inspections</td>
+<td>I. Tkachenko, 147</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>question 3: <code>valve</code>, <code>Valve</code>, <code>VALVE</code>, <code>valve</code>: one type, written differently. We fix it in Session 9</li>
+</ul>
 </section>
 <section id="what-happened" class="slide level2">
 <h2>What happened?</h2>
 <ul>
-<li>one comma, unit or word makes the whole column <strong>text</strong></li>
+<li>numbers stored as text: no error, but a <strong>wrong maximum</strong>. Look at the type first</li>
 <li><code>.str.replace(",", ".")</code> fixes the text; <code>pd.to_numeric()</code> makes numbers; store it with <code>=</code></li>
-<li>decimals are <strong>approximate</strong>: <code>0.1 + 0.2 == 0.3</code> is <code>False</code></li>
-<li>compare calculated decimals with <code>np.isclose()</code>, not <code>==</code></li>
-<li><code>n/a</code> and empty cells: <code>read_csv</code> makes them <code>NaN</code> (missing) by itself</li>
+<li><code>.isna().sum()</code>: the gaps in every column at once</li>
+<li><code>NaN == NaN</code> is <code>False</code>: <code>== np.nan</code> never finds anything</li>
+<li><code>.fillna()</code>: fine for a name, dangerous for a measurement</li>
 </ul>
-<p><strong>Add to <em>My commands</em>:</strong> <code>.str.replace()</code>, <code>pd.to_numeric()</code>, <code>np.isclose()</code>.</p>
+<p><strong>Add to <em>My commands</em>:</strong> <code>.str.replace()</code>, <code>pd.to_numeric()</code>, <code>.isna()</code>, <code>.fillna()</code>.</p>
 </section>
 <section id="at-home-30-min" class="slide level2">
 <h2>At home (~30 min)</h2>
 <ul>
-<li><strong>our data:</strong> restart Colab; without your notes: pressure as numbers; how many above 50 bar?</li>
+<li><strong>our data:</strong> restart Colab; without your notes, from Excel to the answer: how many inspections had pressure above <strong>40</strong> bar?</li>
 <li><strong>your own data:</strong> a table from work. <strong>Do not upload work files to Colab.</strong> In Excel, answer on paper:
 <ol type="1">
 <li>which columns should be numbers? (Excel puts text on the <strong>left</strong> of a cell)</li>
-<li>decimal commas, units (<code>12 bar</code>), words (<code>n/a</code>, <code>—</code>)?</li>
-<li>which <strong>one line</strong> of Python would fix each one?</li>
+<li>how many empty cells in the important columns? (<em>Filter → (Blanks)</em>)</li>
+<li>which gaps are <strong>normal</strong>, which are lost information?</li>
 </ol></li>
 </ul>
-<p><strong>Next session:</strong> missing values: <code>NaN</code>, and why <code>NaN == NaN</code> is <code>False</code>.</p>
+<p><strong>Next session:</strong> 358 °C in a pump? We fix impossible values, and keep the original untouched.</p>
 
 
 </section></section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p>Session 7 · Numbers as text</p>
+<p>Session 7 · Numbers as text, missing values</p>
 </div>
 </div></div>
 
