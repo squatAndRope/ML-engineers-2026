@@ -3125,8 +3125,13 @@ S.append(("session06-select", "Filtering: ask the register questions", [
 
     # ---------------------------------------------------------------- Part 1: columns
     ("md", "## Part 1 — columns\n\n### Step 1. One column, or several\n\n"
-           "One column: `df[\"name\"]`. Several columns: a **list** of names inside, so two pairs of brackets: "
-           "`df[[\"a\", \"b\"]]`."),
+           "One column: `df[\"status\"]`. For several columns, first make a **list** of names (Session 1), then "
+           "choose them from the table:"),
+    ("code", 'columns = ["inspection_id", "equipment_id", "vibration_mm_s"]   # a list of names\n'
+             'df[columns].head()                                              # choose these columns'),
+    ("md", "The same in one line. Now you see **two** pairs of brackets, and each does its own job:\n\n"
+           "- **outer** `df[ … ]`: choose from the table\n"
+           "- **inner** `[\"a\", \"b\"]`: the list of names"),
     ("code", 'df[["inspection_id", "equipment_id", "vibration_mm_s"]].head()'),
     ("task", "**Task 1.** Show only `inspection_date`, `inspector` and `status`, first 5 rows.\n\n"
              "✓ Expected: a table with 3 columns",
@@ -3846,6 +3851,154 @@ S.append(("session10-groups", "New columns and groups: what fails more often?", 
              "condition and `.sum()`.)\n\n✓ Expected: `19` of 60",
      "# your code here\n",
      'failures = df.groupby("equipment_id")["failed"].sum()\nprint((failures == 0).sum())'),
+]))
+
+
+# --------------------------------------------------------------------------- Session 11: plots
+PLOT_SETUP = (
+    CLEAN_ALL_SETUP.replace("import pandas as pd", "import pandas as pd\nimport matplotlib.pyplot as plt", 1)
+    .replace("\ndf.shape", '\n\n# Session 10: new columns\ndf["failed"] = df["failed_within_30d"].map({"yes": 1, "no": 0})\n'
+                           'df["age"] = 2026 - df["install_year"]\ndf.shape'))
+
+S.append(("session11-plots", "Plots: which columns help to predict a failure?", [
+    ("md", SAVE_COPY + "**How this notebook works.** Run the cells from the top with **Shift + Enter**. "
+           "Examples: run them and look. **Tasks**: write a few lines and compare with **✓ Expected**. "
+           "Where it says **Predict**, write your guess first, then run.\n\n"
+           "The setup cell repeats all our fixes and the new columns from Session 10. You should see `(779, 14)`."),
+    ("code", PLOT_SETUP),
+
+    # ---------------------------------------------------------------- Part 1: one column
+    ("md", "## Part 1 — one column\n\n"
+           "**The case.** Your manager: *from February, a model should warn us before a failure.* A model learns from "
+           "columns. Which ones do we give it?\n\n### Step 1. A histogram\n\n"
+           "`plt.hist(column, bins=30)` cuts the range into 30 intervals and counts the rows in each. "
+           "First `raw`, before cleaning:"),
+    ("code", 'plt.hist(raw["temperature_C"], bins=30)\nplt.xlabel("temperature, °C")\nplt.ylabel("inspections")\nplt.show()'),
+    ("task", "**Task 1.** What is the small group on the right?\n\n"
+             "✓ Expected: 13 temperatures in Kelvin (Session 8). One plot shows them at once",
+     "", None),
+    ("task", "**Task 2.** The same histogram for the clean table `df`. Copy the cell above and change one word. "
+             "How many hills do you see?\n\n"
+             "✓ Expected: three hills, about 50, 63 and 79 °C: valves, pumps, heat exchangers",
+     "# your code here\n",
+     'plt.hist(df["temperature_C"], bins=30)\nplt.xlabel("temperature, °C")\nplt.ylabel("inspections")\nplt.show()'),
+
+    ("md", "### Step 2. Your own histogram"),
+    ("task", "**Task 3.** A histogram of `vibration_mm_s` from `df`, 30 bins, both axes named, **with the unit**. "
+             "Where are most values?\n\n✓ Expected: most are between 1 and 3 mm/s, with a long tail to 7.5",
+     "# your code here\n",
+     'plt.hist(df["vibration_mm_s"], bins=30)\nplt.xlabel("vibration, mm/s")\nplt.ylabel("inspections")\nplt.show()'),
+
+    ("md", "### Step 3. Failed or not: two histograms in one plot\n\n"
+           "The same `bins` for both, so we can compare. `alpha=0.6` makes the colours transparent."),
+    ("code", 'failed = df["failed"] == 1\nnot_failed = df["failed"] == 0\nsteps = [0, 1, 2, 3, 4, 5, 6, 7, 8]\n\n'
+             'plt.hist(df[not_failed]["vibration_mm_s"], bins=steps, alpha=0.6, label="no failure")\n'
+             'plt.hist(df[failed]["vibration_mm_s"], bins=steps, alpha=0.6, label="failed")\n'
+             'plt.xlabel("vibration, mm/s")\nplt.ylabel("inspections")\nplt.legend()\nplt.show()'),
+    ("task", "**Task 4.** From which vibration are there more failures than good inspections?\n\n"
+             "✓ Expected: from 5 mm/s. The two groups stand apart, so vibration helps a model",
+     "", None),
+
+    # ---------------------------------------------------------------- Part 2: two columns
+    ("md", "## Part 2 — two columns\n\n### Step 4. A scatter plot\n\n"
+           "`plt.scatter(x, y)`: one point for each inspection. `s=10`: small points."),
+    ("code", 'plt.scatter(df["pressure_bar"], df["temperature_C"], s=10)\nplt.xlabel("pressure, bar")\n'
+             'plt.ylabel("temperature, °C")\nplt.show()'),
+    ("md", "Higher pressure, lower temperature. `.corr()` gives one number: near 1 they go up together, near 0 no "
+           "straight line, near −1 one goes up and the other down."),
+    ("task", "**Task 5.** `df[\"pressure_bar\"].corr(df[\"temperature_C\"])`, 2 decimals.\n\n"
+             "✓ Expected: `-0.79`: strong. **Predict:** does pressure cool the equipment?",
+     "# your code here\n", 'print(df["pressure_bar"].corr(df["temperature_C"]).round(2))'),
+    ("md", "### Step 5. Look inside the groups"),
+    ("task", "**Task 6.** Take only the pumps: `pumps = df[df[\"equipment_type\"] == \"pump\"]`. "
+             "The same correlation, only for `pumps`?\n\n"
+             "✓ Expected: `-0.09`: almost nothing. The strong line came from three different **types** of equipment",
+     "# your code here\n",
+     'pumps = df[df["equipment_type"] == "pump"]\nprint(pumps["pressure_bar"].corr(pumps["temperature_C"]).round(2))'),
+    ("md", "**The rule:** a strong correlation is not a cause. First ask: are there groups in my data?\n\n"
+           "Now all number columns against `failed`:"),
+    ("code", 'numbers = ["vibration_mm_s", "age", "temperature_C", "pressure_bar", "failed"]\n'
+             'df[numbers].corr()["failed"].round(2)'),
+
+    # ---------------------------------------------------------------- Part 3: detective round
+    ("md", "## Part 3 — 🕵️ detective round (in pairs)\n\n"
+           "**Choose the columns for the model.** No **✓ Expected** here. For each question: a plot or a number, and one "
+           "sentence on paper: *what do I see?* Stuck for 2 minutes? Take the next question."),
+    ("task", "**Question 1.** A histogram of `pressure_bar`. Why are there two separate groups?",
+     "# your code here\n",
+     'plt.hist(df["pressure_bar"], bins=30)\nplt.xlabel("pressure, bar")\nplt.ylabel("inspections")\nplt.show()'),
+    ("answer", "Above about 20 bar there are only valves. Pumps and heat exchangers are below 16 bar"),
+    ("task", "**Question 2.** Only for `pumps` (Task 6): a scatter plot, vibration to the right, temperature up. "
+             "And the correlation?",
+     "# your code here\n",
+     'plt.scatter(pumps["vibration_mm_s"], pumps["temperature_C"], s=10)\nplt.xlabel("vibration, mm/s")\n'
+     'plt.ylabel("temperature, °C")\nplt.show()\n'
+     'print(pumps["vibration_mm_s"].corr(pumps["temperature_C"]).round(2))'),
+    ("answer", "0.38: pumps that vibrate more are also a bit warmer. Here the group does not explain it: all are pumps"),
+    ("task", "**Question 3.** PMP-005 had the highest share of failures (Session 10). Draw its vibration, row after row: "
+             "`plt.plot(pump_5[\"vibration_mm_s\"], \"o-\")`, where `pump_5` has only the rows of PMP-005. What do you see?",
+     "# your code here\n",
+     'pump_5 = df[df["equipment_id"] == "PMP-005"]\nplt.plot(pump_5["vibration_mm_s"], "o-")\n'
+     'plt.xlabel("row in the register")\nplt.ylabel("vibration, mm/s")\nplt.show()'),
+    ("answer", "It grows all the time, from 3.3 to 7.3 mm/s. We could see the failure coming"),
+    ("task", "**Question 4.** The same for PMP-017. What is different?",
+     "# your code here\n",
+     'pump_17 = df[df["equipment_id"] == "PMP-017"]\nplt.plot(pump_17["vibration_mm_s"], "o-")\n'
+     'plt.xlabel("row in the register")\nplt.ylabel("vibration, mm/s")\nplt.show()'),
+    ("answer", "It stays between 2.5 and 3.2 mm/s. Look at the numbers on the axis: the plot zooms in, so small changes look big"),
+    ("task", "**Question 5.** The correlation of `temperature_C` with `failed` was 0.08 for all equipment. "
+             "And only for `pumps`?",
+     "# your code here\n", 'print(pumps["temperature_C"].corr(pumps["failed"]).round(2))'),
+    ("answer", "0.23. 70 °C is hot for a pump, but cool for a heat exchanger. So temperature helps more **together** "
+               "with the type"),
+    ("task", "**Question 6.** Your list for the model: three columns you **give** it, and two you do **not**. "
+             "Why? One sentence for each.",
+     "", None),
+    ("answer", "Give: `vibration_mm_s`, `age`, `temperature_C` together with `equipment_type`. Not: `inspection_id`, "
+               "`inspector`, and **never** `failed_within_30d`: it is the answer itself, and nobody knows it on the day "
+               "of the inspection"),
+    ("task", "**★ Finished early?** Two plots from Questions 3 and 4 in one picture, with `label=` and `plt.legend()`. "
+             "Now both pumps have the same axis.",
+     "# your code here\n",
+     'plt.plot(pump_5["vibration_mm_s"], "o-", label="PMP-005")\n'
+     'plt.plot(pump_17["vibration_mm_s"], "o-", label="PMP-017")\n'
+     'plt.xlabel("row in the register")\nplt.ylabel("vibration, mm/s")\nplt.legend()\nplt.show()'),
+
+    # ---------------------------------------------------------------- Part 4: what happened
+    ("md", "## Part 4 — what happened?\n\n"
+           "- a histogram: where the values are, and which ones stand alone\n"
+           "- a scatter plot: two columns, one point for each row. `.corr()`: a number from −1 to 1\n"
+           "- a strong correlation can come from **groups**: look inside them\n"
+           "- a good column for a model: the failures stand apart, and you know it **before** the failure\n\n"
+           "**Add to *My commands*:** `plt.hist()`, `plt.scatter()`, `.corr()`, `plt.xlabel()`, each with your own example."),
+
+    # ---------------------------------------------------------------- Part 5: at home
+    ("md", "## Part 5 — at home\n\n"
+           "**On our data (15 min).** Restart the session (*Runtime → Restart session*) and run the setup cell. "
+           "Without your notes: a histogram of `vibration_mm_s`, only for **valves**, with both axes named. "
+           "What is the largest value?\n\n✓ Expected: `7.1`\n\n"
+           "**On your own data (15 min).** Take a table from your work. ⚠️ **Do not upload work files to Colab.** "
+           "In Excel, select a number column and choose *Insert → Histogram* (*Вставлення → Гістограма*). "
+           "Answer on paper:\n\n"
+           "1. How many hills? Are there groups behind them?\n"
+           "2. Does any value stand alone at the edge?\n"
+           "3. What would you like to **predict**, and which 3 columns could help?\n\n"
+           "Bring the **answers**, not the file."),
+
+    # ---------------------------------------------------------------- Part 6: extra
+    ("md", "## Part 6 — extra (optional)"),
+    ("task", "**Extra 1.** Draw the histogram of `vibration_mm_s` three times: with `bins=5`, `bins=30` and `bins=200`. "
+             "Which one tells you the most?\n\n"
+             "✓ Expected: 30. With 5 you lose the shape, with 200 you see only noise",
+     "# your code here\n",
+     'plt.hist(df["vibration_mm_s"], bins=5)\nplt.show()\nplt.hist(df["vibration_mm_s"], bins=30)\nplt.show()\n'
+     'plt.hist(df["vibration_mm_s"], bins=200)\nplt.show()'),
+    ("task", "**Extra 2.** `plt.savefig(\"vibration.png\", dpi=150)` saves a plot as a picture for a report. Put it "
+             "**before** `plt.show()`. Find the file in Colab: the folder icon on the left.\n\n"
+             "✓ Expected: a file `vibration.png`",
+     "# your code here\n",
+     'plt.hist(df["vibration_mm_s"], bins=30)\nplt.xlabel("vibration, mm/s")\nplt.ylabel("inspections")\n'
+     'plt.savefig("vibration.png", dpi=150)\nplt.show()'),
 ]))
 
 

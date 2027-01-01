@@ -56,11 +56,20 @@ print(df.shape)
 ## Several columns: a list of names
 
 ```{python}
+columns = ["inspection_id", "vibration_mm_s"]
+df[columns].head(3)
+```
+
+- `columns`: a **list** of names, as in Session 1
+- `df[ … ]`: **choose** from the table
+
+The same in one line, so you see **two** pairs of brackets:
+
+```python
 df[["inspection_id", "vibration_mm_s"]].head(3)
 ```
 
-- one column: `df["name"]`
-- several: a **list** of names inside, so **two** pairs of brackets: `df[["a", "b"]]`
+- outer: choose from the table. Inner: the list. One column needs no list: `df["status"]`
 
 ## A column that "does not exist"
 

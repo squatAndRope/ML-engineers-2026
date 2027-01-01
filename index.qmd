@@ -38,7 +38,7 @@ commands for Windows (PowerShell), macOS and Linux.
 
 ## Calendar
 
-Sessions 11–14 are being prepared: materials appear here before each session.
+Sessions 12–14 are being prepared: materials appear here before each session.
 
 | # | Date | Topic | Slides | Notebook |
 |:-:|------|-------|--------|----------|
@@ -53,7 +53,7 @@ Sessions 11–14 are being prepared: materials appear here before each session.
 | 8 | Tue 12 Jan 2027 | 2.4 Fixing values safely: copies | [open](session08-fix.qmd){target="_blank" .slide-btn} [PDF](pdf/session08-fix.pdf){download="" .slide-btn .pdf-btn} | [Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session08-fix.ipynb){target="_blank" .slide-btn} [.ipynb](notebooks/session08-fix.ipynb){download="" .slide-btn .pdf-btn} [solutions](notebooks/solutions/session08-fix-solutions.ipynb){download="" .slide-btn .pdf-btn .sol-btn} |
 | 9 | Thu 14 Jan 2027 | 2.5 Categories, dictionaries and hidden duplicates | [open](session09-categories.qmd){target="_blank" .slide-btn} [PDF](pdf/session09-categories.pdf){download="" .slide-btn .pdf-btn} | [Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session09-categories.ipynb){target="_blank" .slide-btn} [.ipynb](notebooks/session09-categories.ipynb){download="" .slide-btn .pdf-btn} [solutions](notebooks/solutions/session09-categories-solutions.ipynb){download="" .slide-btn .pdf-btn .sol-btn} |
 | 10 | Tue 19 Jan 2027 | 2.6 New columns and groups: what fails more often? | [open](session10-groups.qmd){target="_blank" .slide-btn} [PDF](pdf/session10-groups.pdf){download="" .slide-btn .pdf-btn} | [Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session10-groups.ipynb){target="_blank" .slide-btn} [.ipynb](notebooks/session10-groups.ipynb){download="" .slide-btn .pdf-btn} [solutions](notebooks/solutions/session10-groups-solutions.ipynb){download="" .slide-btn .pdf-btn .sol-btn} |
-| 11 | Thu 21 Jan 2027 | 2.7 Plots: which columns help to predict a failure? | | |
+| 11 | Thu 21 Jan 2027 | 2.7 Plots: which columns help to predict a failure? | [open](session11-plots.qmd){target="_blank" .slide-btn} [PDF](pdf/session11-plots.pdf){download="" .slide-btn .pdf-btn} | [Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session11-plots.ipynb){target="_blank" .slide-btn} [.ipynb](notebooks/session11-plots.ipynb){download="" .slide-btn .pdf-btn} [solutions](notebooks/solutions/session11-plots-solutions.ipynb){download="" .slide-btn .pdf-btn .sol-btn} |
 | 12 | Tue 26 Jan 2027 | 2.8 A cleaning function and a project folder | | |
 | 13 | Thu 28 Jan 2027 | 2.9 Project: a new raw file, from cleaning to a table for ML | | |
 | 14 | Tue 2 Feb 2027 | Machine learning starts: topic to be confirmed | | |

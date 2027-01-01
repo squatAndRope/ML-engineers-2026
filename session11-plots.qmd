@@ -1,0 +1,358 @@
+---
+title: "Plots: which columns help to predict a failure?"
+subtitle: "Topic 2.7 · Thu 21 Jan 2027 · 1.5 h"
+session: "Session 11"
+module: "Module 2 · Data"
+format:
+  revealjs:
+    theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module2.scss]
+    footer: "Session 11 · Plots"
+---
+
+## What did you find in your own files?
+
+- which column could you **calculate**?
+- your own "failed yes/no": what is 1, and what is 0?
+
+::: {.muted}
+5 minutes. We talk about the problems, not about the data.
+:::
+
+## Today
+
+::: {.case}
+Your manager: *from February, a model should warn us before a failure.* A model learns from columns.
+We have twelve, and a few new ones. **Which ones do we give it?**
+:::
+
+::: {.agenda}
+1. One column: a histogram
+2. Two columns: a scatter plot, a correlation, and the trap of the day
+3. Detective round: choose the columns
+:::
+
+```{python}
+#| echo: false
+import numpy as np
+import pandas as pd
+
+url = "data/inspections_2026_H1.xlsx"
+sheets = pd.read_excel(url, sheet_name=None)
+raw = pd.concat(sheets, ignore_index=True).drop_duplicates()
+df = raw.copy()
+df = df.rename(columns={"pressure_bar ": "pressure_bar"})
+df["pressure_bar"] = pd.to_numeric(df["pressure_bar"].str.replace(",", "."))
+df["inspector"] = df["inspector"].fillna("unknown")
+no_reading = df["vibration_mm_s"] < 0
+df.loc[no_reading, "vibration_mm_s"] = np.nan
+kelvin = df["temperature_C"] > 200
+df.loc[kelvin, "temperature_C"] = df["temperature_C"] - 273.15
+df["install_year"] = df["install_year"].replace({1895: 1985, 1896: 1986})
+df["equipment_id"] = df["equipment_id"].str.strip().str.upper()
+df["equipment_type"] = df["equipment_type"].str.strip().str.lower()
+df["status"] = df["status"].str.strip().str.lower().replace({"nok": "defect"})
+df = df.drop_duplicates(subset=["equipment_id", "inspection_date"])
+yes_no = {"yes": 1, "no": 0}
+df["failed"] = df["failed_within_30d"].map(yes_no)
+df["age"] = 2026 - df["install_year"]
+
+import matplotlib.pyplot as plt
+plt.style.use("assets/course.mplstyle")
+plt.rcParams["figure.figsize"] = (6.4, 3.7)
+```
+
+## 🔍 Why look, if we can calculate? [графік]{.ua}
+
+```{python}
+pump_a = [5, 5, 5, 5]
+pump_b = [1, 1, 9, 9]
+print(sum(pump_a) / len(pump_a))
+print(sum(pump_b) / len(pump_b))
+```
+
+- two pumps, the same mean vibration: 5
+- one is steady. The other jumps between very good and very bad
+- one number hides this. A **picture** shows it
+
+# One column {.divider}
+
+## A histogram: where are the values? [гістограма]{.ua}
+
+```python
+import matplotlib.pyplot as plt
+
+plt.hist(raw["temperature_C"], bins=30)
+plt.xlabel("temperature, °C")
+plt.ylabel("inspections")
+plt.show()
+```
+
+:::: {.columns}
+::: {.column width="58%"}
+```{python}
+#| echo: false
+import matplotlib.pyplot as plt
+
+plt.hist(raw["temperature_C"], bins=30)
+plt.xlabel("temperature, °C")
+plt.ylabel("inspections")
+plt.show()
+```
+:::
+::: {.column width="42%"}
+::: {.fragment}
+This is `raw`, before cleaning. The small group on the right, above 300: **Kelvin**. We searched for it in Session 8; here you see it at once.
+:::
+:::
+::::
+
+## Read the command
+
+| | |
+|---|---|
+| `import matplotlib.pyplot as plt` | the plotting package, short name `plt` |
+| `plt.hist(column, bins=30)` | cut the range into 30 intervals, count the rows in each |
+| `plt.xlabel("…")`, `plt.ylabel("…")` | what is on the axes, **with the unit** |
+| `plt.show()` | the plot is ready, show it |
+
+::: {.tip}
+Plot every number column once, before you calculate anything. Impossible values stand alone at the edge.
+:::
+
+## After cleaning: three hills
+
+```python
+plt.hist(df["temperature_C"], bins=30)
+plt.xlabel("temperature, °C")
+plt.ylabel("inspections")
+plt.show()
+```
+
+:::: {.columns}
+::: {.column width="58%"}
+```{python}
+#| echo: false
+plt.hist(df["temperature_C"], bins=30)
+plt.xlabel("temperature, °C")
+plt.ylabel("inspections")
+plt.show()
+```
+:::
+::: {.column width="42%"}
+::: {.predict}
+Why three hills, and not one?
+:::
+
+::: {.fragment}
+Three kinds of equipment: valves are the coolest, pumps in the middle, heat exchangers the hottest.
+:::
+:::
+::::
+
+## Did it fail? Two histograms in one plot
+
+```python
+steps = [0, 1, 2, 3, 4, 5, 6, 7, 8]
+plt.hist(df[not_failed]["vibration_mm_s"], bins=steps, alpha=0.6, label="no failure")
+plt.hist(df[failed]["vibration_mm_s"], bins=steps, alpha=0.6, label="failed")
+plt.legend()
+```
+
+:::: {.columns}
+::: {.column width="58%"}
+```{python}
+#| echo: false
+failed = df["failed"] == 1
+not_failed = df["failed"] == 0
+steps = [0, 1, 2, 3, 4, 5, 6, 7, 8]
+plt.hist(df[not_failed]["vibration_mm_s"], bins=steps, alpha=0.6, label="no failure")
+plt.hist(df[failed]["vibration_mm_s"], bins=steps, alpha=0.6, label="failed")
+plt.xlabel("vibration, mm/s")
+plt.ylabel("inspections")
+plt.legend()
+plt.show()
+```
+:::
+::: {.column width="42%"}
+- the failures are **further right**. Above 5 there are more failures than good inspections
+- a column where the two groups stand apart helps a model. `alpha`: transparent; `label` + `legend`: names
+:::
+::::
+
+## Your turn [12 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session11-plots.ipynb){.colab-btn target="_blank"}
+
+**First:** *File → Save a copy in Drive* (*Файл → Зберегти копію на Диску*).
+
+**Part 1 — one column** (steps 1–3).
+:::
+
+# Two columns {.divider}
+
+## A scatter plot: one point, one inspection [діаграма розсіювання]{.ua}
+
+```python
+plt.scatter(df["pressure_bar"], df["temperature_C"], s=10)
+plt.xlabel("pressure, bar")
+plt.ylabel("temperature, °C")
+plt.show()
+```
+
+:::: {.columns}
+::: {.column width="58%"}
+```{python}
+#| echo: false
+plt.scatter(df["pressure_bar"], df["temperature_C"], s=10)
+plt.xlabel("pressure, bar")
+plt.ylabel("temperature, °C")
+plt.show()
+```
+:::
+::: {.column width="42%"}
+- the first column goes to the right, the second goes up
+
+::: {.predict}
+Higher pressure, lower temperature. Does pressure **cool** the equipment?
+:::
+:::
+::::
+
+## Correlation: one number for the picture [кореляція]{.ua}
+
+```{python}
+print(df["pressure_bar"].corr(df["temperature_C"]).round(2))
+```
+
+| `.corr()` | The points |
+|---|---|
+| near 1 | go up together |
+| near 0 | no straight line |
+| near −1 | one goes up, the other goes down |
+
+−0.79 is **strong**. So is it true?
+
+## The trap of the day
+
+The same points, one colour for each type:
+
+:::: {.columns}
+::: {.column width="58%"}
+```{python}
+#| echo: false
+for name in ["valve", "pump", "heat exchanger"]:
+    one_type = df[df["equipment_type"] == name]
+    plt.scatter(one_type["pressure_bar"], one_type["temperature_C"], s=10, label=name)
+plt.xlabel("pressure, bar")
+plt.ylabel("temperature, °C")
+plt.legend()
+plt.show()
+```
+:::
+::: {.column width="42%"}
+- three separate clouds. Inside each one **almost no** line: valves −0.16, pumps −0.09, heat exchangers 0.21
+- valves work at high pressure and stay cool; heat exchangers the opposite. The **type** makes the line
+:::
+::::
+
+## Correlation is not a cause
+
+::: {.mistake}
+A strong correlation, and straight to "A causes B". First ask: are there **groups** in my data?
+Colour the points by group and look again.
+:::
+
+- no command warned us: `.corr()` gave a correct number. Only the picture showed why
+
+## Which columns go with a failure?
+
+```{python}
+numbers = ["vibration_mm_s", "age", "temperature_C", "pressure_bar", "failed"]
+df[numbers].corr()["failed"].round(2)
+```
+
+- **vibration** 0.52: by far the strongest
+- **age** 0.09, **temperature** 0.08: weak. **Pressure** −0.02: nothing
+- weak is not useless: in Session 10, equipment older than 30 failed in 18.9 %, younger in 12.0 %
+
+## Your turn [10 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session11-plots.ipynb){.colab-btn target="_blank"}
+
+**Part 2 — two columns** (steps 4–5).
+:::
+
+# Detective round {.divider}
+
+## 🕵️ You are the detective [20 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session11-plots.ipynb){.colab-btn target="_blank"}
+
+**Part 3 — detective round.** Work in pairs. 6 questions, then choose the columns for the model.
+:::
+
+- for each question: a **plot** or a number, and one sentence: *what do I see?*
+- your tools: `plt.hist()`, `plt.scatter()`, `plt.plot()`, `.corr()`, `df[condition]`
+- stuck for 2 minutes? Take the next question
+
+## Could we see it coming?
+
+```python
+plt.plot(df[pmp_005]["vibration_mm_s"], "o-", label="PMP-005")
+plt.plot(df[pmp_017]["vibration_mm_s"], "o-", label="PMP-017")
+```
+
+:::: {.columns}
+::: {.column width="58%"}
+```{python}
+#| echo: false
+pmp_005 = df["equipment_id"] == "PMP-005"
+pmp_017 = df["equipment_id"] == "PMP-017"
+plt.plot(df[pmp_005]["vibration_mm_s"], "o-", label="PMP-005")
+plt.plot(df[pmp_017]["vibration_mm_s"], "o-", label="PMP-017")
+plt.xlabel("row in the register (January to June)")
+plt.ylabel("vibration, mm/s")
+plt.legend()
+plt.show()
+```
+:::
+::: {.column width="42%"}
+- PMP-017 is steady. PMP-005 grows from 3.3 to 7.3 in half a year, and failed 7 times
+- its mean, 5.1, says much less than this line
+:::
+::::
+
+## What goes to the model?
+
+| Column | Give it? | Why |
+|---|---|---|
+| `vibration_mm_s` | **yes** | the failures stand apart, 0.52 |
+| `age` | yes | weak, but old equipment fails more often |
+| `temperature_C`, `equipment_type` | yes, **together** | 70 °C is hot for a pump, cool for a heat exchanger |
+| `pressure_bar` | maybe | −0.02: let the model check |
+| `inspection_id`, `inspector` | no | a number of a form and a name do not cause failures |
+| `failed_within_30d` | **never** | it **is** the answer: nobody knows it on the day of the inspection |
+
+## What happened?
+
+- a histogram: where the values are, and which ones stand alone
+- a scatter plot: two columns, one point for each row. `.corr()`: a number from −1 to 1
+- a strong correlation can come from **groups**: colour them and look again
+- a good column for a model: the failures stand apart, and you know it **before** the failure
+
+**Add to *My commands*:** `plt.hist()`, `plt.scatter()`, `.corr()`, and `plt.xlabel()` with the unit.
+
+## At home (~30 min)
+
+- **our data:** restart Colab; without your notes: a histogram of `vibration_mm_s`, only for valves, with both axes named. What is the largest value?
+- **your own data:** a table from work. **Do not upload work files to Colab.** In Excel, select a column and *Insert → Histogram*; answer on paper:
+  1. how many hills? Are there groups behind them?
+  2. does any value stand alone at the edge?
+  3. what would you like to **predict**, and which 3 columns could help?
+
+**Read more (optional):** [Matplotlib, GeeksforGeeks](https://www.geeksforgeeks.org/data-visualization/data-visualization-using-matplotlib/){target="_blank"}, only the section "Histogram".
+
+**Next session:** our cleaning is 25 lines long. We make it **one** line, and a project folder around it.
