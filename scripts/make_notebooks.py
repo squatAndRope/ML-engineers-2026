@@ -4002,6 +4002,206 @@ S.append(("session11-plots", "Plots: which columns help to predict a failure?", 
 ]))
 
 
+# --------------------------------------------------------------------------- Session 12: a function and a folder
+S.append(("session12-function", "One line of cleaning: a function and a project folder", [
+    ("md", SAVE_COPY + '**How this notebook works.** Run the cells from the top with **Shift + Enter**. Examples: run them and look. **Tasks**: write a few lines and compare with **✓ Expected**. Where it says **Predict**, write your guess first, then run.\n\nToday the setup cell only **reads** the file. The cleaning is your job. You should see `(819, 12)`.'),
+    ('code', '# Setup: run this cell first\nimport numpy as np\nimport pandas as pd\n\nurl = "https://squatandrope.github.io/ML-engineers-2026/data/inspections_2026_H1.xlsx"\nsheets = pd.read_excel(url, sheet_name=None)\nraw = pd.concat(sheets, ignore_index=True)\nraw.shape'),
+    ('md', '## Part 1 — a function\n\n**The case.** The auditor: *show me how the raw file became this table.* Your manager: *the July file comes on Thursday. Can you do it again?* So we put all our cleaning in **one** place, with a name.\n\n### Step 1. 🔍 Your first function\n\n`def` saves a recipe. It runs only when you call it by name.'),
+    ('code', 'def to_celsius(kelvin):\n    return kelvin - 273.15\n\nprint(to_celsius(353.15))\nprint(to_celsius(373.15))'),
+    ('task', '**Task 1.** Write a function `to_bar(mpa)`: 1 MPa is 10 bar. Then print `to_bar(1.6)`.\n\nRemember the `:` at the end of the first line, and 4 spaces in the second.\n\n✓ Expected: `16.0`', '''# your code here
+''', '''def to_bar(mpa):
+    return mpa * 10
+
+print(to_bar(1.6))'''),
+    ('task', '**Task 2.** Write `to_age(year)`: 2026 minus the year. Then use it on a **whole column**: the largest value of `to_age(raw["install_year"])`.\n\n✓ Expected: `131`. **Think:** is the function wrong, or the data?', '''# your code here
+''', '''def to_age(year):
+    return 2026 - year
+
+print(to_age(raw["install_year"]).max())'''),
+    ('answer', 'The data: the year 1895 (Session 8). `raw` is not cleaned yet'),
+    ('md', '### Step 2. The trap of the day\n\n**Predict:** what does this print?'),
+    ('code', 'def to_mpa(bar):\n    bar / 10\n\nprint(to_mpa(16))'),
+    ('task', '**Task 3.** No error, but `None`: nothing came back. Copy the function here and correct it.\n\n✓ Expected: `1.6`', '''# your code here
+''', '''def to_mpa(bar):
+    return bar / 10
+
+print(to_mpa(16))'''),
+    ('md', '### Step 3. All our cleaning in one function\n\nThe steps are in the order of our sessions. Every line has 4 spaces: it is **inside** the function. (In Colab: select lines and press **Tab** to move them to the right.)'),
+    ('task', '**Task 4.** Three lines are missing: the ones from **Session 9**. Write them under the comments, then run.\n\n✓ Expected: `(779, 14)` and two names: `ok`, `defect`. If you see more names, look at your `status` line', '''def clean(raw):
+    df = raw.copy()
+
+    # Session 5: full copies
+    df = df.drop_duplicates()
+
+    # Session 7: pressure as numbers, unknown inspectors
+    df = df.rename(columns={"pressure_bar ": "pressure_bar"})
+    df["pressure_bar"] = pd.to_numeric(df["pressure_bar"].str.replace(",", "."))
+    df["inspector"] = df["inspector"].fillna("unknown")
+
+    # Session 8: -1 is no reading, Kelvin to Celsius, two typos in the year
+    no_reading = df["vibration_mm_s"] < 0
+    df.loc[no_reading, "vibration_mm_s"] = np.nan
+    kelvin = df["temperature_C"] > 200
+    df.loc[kelvin, "temperature_C"] = df["temperature_C"] - 273.15
+    df["install_year"] = df["install_year"].replace({1895: 1985, 1896: 1986})
+
+    # Session 9: one name for one thing. YOUR 3 LINES:
+    # equipment_id: no spaces, capital letters
+
+    # equipment_type: no spaces, small letters
+
+    # status: no spaces, small letters, then "nok" becomes "defect"
+
+
+    # Session 9: hidden copies
+    df = df.drop_duplicates(subset=["equipment_id", "inspection_date"])
+
+    # Session 10: new columns
+    df["failed"] = df["failed_within_30d"].map({"yes": 1, "no": 0})
+    df["age"] = 2026 - df["install_year"]
+
+    return df
+
+df = clean(raw)
+print(df.shape)
+print(df["status"].unique())''', '''def clean(raw):
+    df = raw.copy()
+
+    # Session 5: full copies
+    df = df.drop_duplicates()
+
+    # Session 7: pressure as numbers, unknown inspectors
+    df = df.rename(columns={"pressure_bar ": "pressure_bar"})
+    df["pressure_bar"] = pd.to_numeric(df["pressure_bar"].str.replace(",", "."))
+    df["inspector"] = df["inspector"].fillna("unknown")
+
+    # Session 8: -1 is no reading, Kelvin to Celsius, two typos in the year
+    no_reading = df["vibration_mm_s"] < 0
+    df.loc[no_reading, "vibration_mm_s"] = np.nan
+    kelvin = df["temperature_C"] > 200
+    df.loc[kelvin, "temperature_C"] = df["temperature_C"] - 273.15
+    df["install_year"] = df["install_year"].replace({1895: 1985, 1896: 1986})
+
+    # Session 9: one name for one thing
+    df["equipment_id"] = df["equipment_id"].str.strip().str.upper()
+    df["equipment_type"] = df["equipment_type"].str.strip().str.lower()
+    df["status"] = df["status"].str.strip().str.lower().replace({"nok": "defect"})
+
+    # Session 9: hidden copies
+    df = df.drop_duplicates(subset=["equipment_id", "inspection_date"])
+
+    # Session 10: new columns
+    df["failed"] = df["failed_within_30d"].map({"yes": 1, "no": 0})
+    df["age"] = 2026 - df["install_year"]
+
+    return df
+
+df = clean(raw)
+print(df.shape)
+print(df["status"].unique())'''),
+    ('task', '**Task 5.** Is the original untouched? Print the largest `temperature_C` in `raw`, and in `df`.\n\n✓ Expected: `357.95` in `raw` (still Kelvin) and `87.5` in `df`', '''# your code here
+''', '''print(raw["temperature_C"].max())
+print(df["temperature_C"].max().round(2))'''),
+    ('md', '## Part 2 — a project folder\n\n### Step 4. Make the folders, keep the raw file\n\n`data/raw`: the file as it came, nobody changes it. `data/clean`: made by the code.\n\n`urlretrieve` downloads the file exactly as it is. Run the cell, then click the **folder icon** on the left. Nothing there? Click *Refresh*.'),
+    ('code', 'import os\nfrom urllib.request import urlretrieve\n\nos.makedirs("data/raw", exist_ok=True)\nos.makedirs("data/clean", exist_ok=True)\n\nurlretrieve(url, "data/raw/inspections_2026_H1.xlsx")\nprint(os.listdir("data/raw"))'),
+    ('md', '### Step 5. Save the result, read it back'),
+    ('task', '**Task 6.** Save `df` as `"data/clean/inspections_h1_clean.csv"` with `.to_csv(…, index=False)`. Read it back with `pd.read_csv()` as `check` and print its shape.\n\n✓ Expected: `(779, 14)`, the same as `df`', '''# your code here
+''', '''df.to_csv("data/clean/inspections_h1_clean.csv", index=False)
+check = pd.read_csv("data/clean/inspections_h1_clean.csv")
+print(check.shape)'''),
+    ('task', '**Task 7.** The same once more, but **without** `index=False`, as `"data/clean/test.csv"`. How many columns now? Which one is new?\n\n✓ Expected: 15. The new one is `Unnamed: 0`: the row numbers', '''# your code here
+''', '''df.to_csv("data/clean/test.csv")
+test_file = pd.read_csv("data/clean/test.csv")
+print(test_file.shape)
+print(test_file.columns[0])'''),
+    ('md', '⚠️ Files in Colab are **temporary**. When the session ends, they are gone. To keep the clean file: folder icon → `⋮` next to the file → *Download* (*Завантажити*).'),
+    ('md', '## Part 3 — 🕵️ detective round (in pairs)\n\nYour colleague is on holiday and left you this cleaning function. It runs without any error. **There are 5 mistakes in it.**\n\nFor each question: look at the **result** first, then find the line. Correct it **in this cell**, run it again, and go to the next question. Stuck for 2 minutes? Compare with your own `clean()`.'),
+    ('task', "**The colleague's function.** Run it as it is. Then correct it here, one mistake after another.", '''def colleague_clean(raw):
+    df = raw
+
+    # Kelvin to Celsius
+    kelvin = df["temperature_C"] > 200
+    df.loc[kelvin, "temperature_C"] = df["temperature_C"] - 237.15
+
+    # -1 is no reading
+    no_reading = df["vibration_mm_s"] < 0
+    df.loc[no_reading, "vibration_mm_s"] = 0
+
+    # one name for one thing
+    df["equipment_id"] = df["equipment_id"].str.strip().str.upper()
+    df["status"] = df["status"].replace({"nok": "defect"}).str.strip().str.lower()
+
+    # copies
+    df = df.drop_duplicates(subset=["equipment_id"])
+    return df
+
+
+test = raw.copy()
+result = colleague_clean(test)
+print(result.shape)''', '''def colleague_clean(raw):
+    df = raw.copy()
+
+    # Kelvin to Celsius
+    kelvin = df["temperature_C"] > 200
+    df.loc[kelvin, "temperature_C"] = df["temperature_C"] - 273.15
+
+    # -1 is no reading
+    no_reading = df["vibration_mm_s"] < 0
+    df.loc[no_reading, "vibration_mm_s"] = np.nan
+
+    # one name for one thing
+    df["equipment_id"] = df["equipment_id"].str.strip().str.upper()
+    df["status"] = df["status"].str.strip().str.lower().replace({"nok": "defect"})
+
+    # copies
+    df = df.drop_duplicates(subset=["equipment_id", "inspection_date"])
+    return df
+
+
+test = raw.copy()
+result = colleague_clean(test)
+print(result.shape)'''),
+    ('task', '**Question 1.** How many rows are left? How many should there be? Which line throws away too much?', '''# your code here
+''', '''print(result.shape)
+print(df.shape)'''),
+    ('answer', '60 instead of 779. `subset=["equipment_id"]` keeps one row for each machine. Correct: `["equipment_id", "inspection_date"]`'),
+    ('task', '**Question 2.** What is the largest temperature in `result`? Is it possible here? (Correct Question 1 first.)', '''# your code here
+''', 'print(result["temperature_C"].max().round(2))'),
+    ('answer', '120.8 °C before the correction. Two digits changed places: `237.15` instead of `273.15`. Correct: 87.5'),
+    ('task', '**Question 3.** What is the smallest vibration in `result`? What did −1 mean, and what does this number mean?', '''# your code here
+''', 'print(result["vibration_mm_s"].min())'),
+    ('answer', '0 before the correction: a machine that does not vibrate at all. But −1 meant **no reading**. Correct: `np.nan`, then the smallest is 0.4'),
+    ('task', '**Question 4.** Which names are in `status`? One is too many. The line looks correct: read it **from left to right**.', '''# your code here
+''', 'print(result["status"].unique())'),
+    ('answer', '`nok` is still there. `.replace()` looks for `nok`, but at that moment the text is still `NOK`. First `.str.strip().str.lower()`, then `.replace()`'),
+    ('task', '**Question 5.** We gave the function the table `test`. Compare the largest temperature in `raw` and in `test`. What did the function do to **our** table?', '''# your code here
+''', '''print(raw["temperature_C"].max())
+print(test["temperature_C"].max())'''),
+    ('answer', '`test` changed (87.5 instead of 357.95): `df = raw` is the same table with a second name. Correct: `df = raw.copy()`. Then both are 357.95'),
+    ('task', '**Question 6.** Write one message to your colleague, 2 sentences: what was wrong, and what should they check every time?', '', None),
+    ('answer', 'For example: *Your function ran without errors, but it lost 719 rows, changed the raw table and turned "no reading" into 0. After each cleaning, please check the number of rows, the smallest and largest values, the names, and that raw is untouched.*'),
+    ('task', '**★ Finished early?** Write a function `report(table)` that prints the shape, the smallest and largest temperature, and the names in `status`. Use it on `df` and on `result`.\n\nThis one only prints, so it needs no `return`.', '''# your code here
+''', '''def report(table):
+    print(table.shape)
+    print(table["temperature_C"].min(), table["temperature_C"].max())
+    print(table["status"].unique())
+
+report(df)
+report(result)'''),
+    ('md', '## Part 4 — what happened?\n\n- a function: a name, an input, a `return`. Written once, used many times\n- no `return`: you get `None`\n- `raw/` is never changed, `clean/` is always made by the code\n- no error message does **not** mean a correct result: check rows, smallest and largest, names, raw\n\n**Add to *My commands*:** `def … return`, `os.makedirs()`, `.to_csv(…, index=False)`, each with your own example.'),
+    ('md', '## Part 5 — at home\n\n**On our data (15 min).** Restart the session (*Runtime → Restart session*). Without your notes: a function `to_fahrenheit(celsius)`: multiply by 1.8, then add 32. What is 100 °C?\n\n✓ Expected: `212.0`\n\n**On your own data (15 min).** Take a folder from your work. ⚠️ **Do not upload work files to Colab.** Answer on paper:\n\n1. Which file is the raw one? Can anybody change it by accident?\n2. Draw your folders: `raw`, `clean`, and a README with 3 lines\n3. Write the **steps** of your cleaning, in order, one line each\n\nBring the **answers**, not the file.'),
+    ('md', '## Part 6 — extra (optional)'),
+    ('task', '**Extra 1.** A function can have **two** inputs. Write `too_high(table, limit)`: it returns only the rows with `vibration_mm_s` above `limit`. How many rows for `too_high(df, 5)`?\n\n✓ Expected: `69`', '''# your code here
+''', '''def too_high(table, limit):
+    return table[table["vibration_mm_s"] > limit]
+
+print(len(too_high(df, 5)))'''),
+    ('task', '**Extra 2.** Your manager wants Excel, not CSV: `df.to_excel("data/clean/inspections_h1_clean.xlsx", index=False)`. Save it, read it back with `pd.read_excel()` and check the shape.\n\n✓ Expected: `(779, 14)`', '''# your code here
+''', '''df.to_excel("data/clean/inspections_h1_clean.xlsx", index=False)
+print(pd.read_excel("data/clean/inspections_h1_clean.xlsx").shape)'''),
+]))
+
+
 # --------------------------------------------------------------------------- Session 16
 # Linear regression on real data (possum). Part 1 together, Part 2 gaps with automatic checks:
 # participants replace FILL (an undefined name, so a forgotten gap stops with a clear NameError).

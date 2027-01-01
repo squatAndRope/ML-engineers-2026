@@ -1,0 +1,323 @@
+---
+title: "One line of cleaning: a function and a project folder"
+subtitle: "Topic 2.8 · Tue 26 Jan 2027 · 1.5 h"
+session: "Session 12"
+module: "Module 2 · Data"
+format:
+  revealjs:
+    theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module2.scss]
+    footer: "Session 12 · A function and a folder"
+---
+
+## What did you find in your own files?
+
+- a histogram: how many hills? Did any value stand alone?
+- what would you like to **predict**, and which 3 columns could help?
+
+::: {.muted}
+5 minutes. We talk about the problems, not about the data.
+:::
+
+## Today
+
+::: {.case}
+We know which columns the model needs. But the auditor asks: *show me how the raw file became this table.*
+And your manager adds: *the July file comes on Thursday. Can you do it again?*
+:::
+
+::: {.agenda}
+1. A function: all our cleaning in one line, and the trap of the day
+2. A project folder: where the raw file lives, and where the result goes
+3. Detective round: a colleague's function runs, but the result is wrong
+:::
+
+```{python}
+#| echo: false
+import os, tempfile
+import numpy as np
+import pandas as pd
+
+sheets = pd.read_excel("data/inspections_2026_H1.xlsx", sheet_name=None)
+raw = pd.concat(sheets, ignore_index=True)
+```
+
+## Where we stopped
+
+- 20 lines of cleaning, **copied** into every notebook since Session 9
+- you find a new mistake in the data. In how many notebooks do you correct the code?
+
+::: {.fragment}
+Copied code becomes five different versions. We want **one** place, with a name.
+:::
+
+# A function {.divider}
+
+## 🔍 Give your code a name [функція]{.ua}
+
+```{python}
+def to_celsius(kelvin):
+    return kelvin - 273.15
+
+print(to_celsius(353.15))
+print(to_celsius(373.15))
+```
+
+- you already **use** functions: `len()`, `print()`, `sum()`. Now you **write** one
+- `def` only saves the recipe. Nothing runs until you call it by name
+
+## Read the function
+
+| | |
+|---|---|
+| `def to_celsius(…):` | *define* a function with this name. Do not forget the `:` |
+| `kelvin` | the **input**: a name for what somebody gives us [аргумент]{.ua} |
+| 4 spaces | this line is **inside** the function |
+| `return …` | the **output**: give this back |
+
+::: {.tip}
+Like a formula in a standard: written once, used for any number you put in.
+:::
+
+## It works for a whole column too
+
+```{python}
+def to_age(year):
+    return 2026 - year
+
+print(to_age(1984))
+print(to_age(raw["install_year"]).max())
+```
+
+::: {.predict}
+131 years old. What do we see here?
+:::
+
+::: {.fragment}
+The year 1895 from Session 8: this is the **raw** table. The function is correct, the data is not.
+:::
+
+## The trap of the day
+
+```{python}
+def to_bar(mpa):
+    mpa * 10
+
+print(to_bar(1.6))
+```
+
+::: {.predict}
+No error. Why `None`, and not 16?
+:::
+
+::: {.fragment}
+::: {.mistake}
+No `return`. Python calculates 16, then forgets it. `None` means "nothing came back".
+:::
+:::
+
+## All our cleaning, one name
+
+```python
+def clean(raw):
+    df = raw.copy()
+    df = df.drop_duplicates()
+    # Session 7: pressure as numbers, unknown inspectors
+    # Session 8: no reading, Kelvin, two typos in the year
+    # Session 9: one name for one thing, hidden copies
+    # Session 10: failed, age
+    return df
+```
+
+- in: the raw table. Out: the clean one
+- `raw.copy()` first: the function never touches what you gave it
+- the **order** counts: first clean the names, then look for hidden copies
+
+## One line
+
+```{python}
+#| echo: false
+def clean(raw):
+    df = raw.copy()
+
+    # Session 5: full copies
+    df = df.drop_duplicates()
+
+    # Session 7: pressure as numbers, unknown inspectors
+    df = df.rename(columns={"pressure_bar ": "pressure_bar"})
+    df["pressure_bar"] = pd.to_numeric(df["pressure_bar"].str.replace(",", "."))
+    df["inspector"] = df["inspector"].fillna("unknown")
+
+    # Session 8: -1 is no reading, Kelvin to Celsius, two typos in the year
+    no_reading = df["vibration_mm_s"] < 0
+    df.loc[no_reading, "vibration_mm_s"] = np.nan
+    kelvin = df["temperature_C"] > 200
+    df.loc[kelvin, "temperature_C"] = df["temperature_C"] - 273.15
+    df["install_year"] = df["install_year"].replace({1895: 1985, 1896: 1986})
+
+    # Session 9: one name for one thing
+    df["equipment_id"] = df["equipment_id"].str.strip().str.upper()
+    df["equipment_type"] = df["equipment_type"].str.strip().str.lower()
+    df["status"] = df["status"].str.strip().str.lower().replace({"nok": "defect"})
+
+    # Session 9: hidden copies
+    df = df.drop_duplicates(subset=["equipment_id", "inspection_date"])
+
+    # Session 10: new columns
+    df["failed"] = df["failed_within_30d"].map({"yes": 1, "no": 0})
+    df["age"] = 2026 - df["install_year"]
+
+    return df
+```
+
+```{python}
+df = clean(raw)
+print(raw.shape)
+print(df.shape)
+```
+
+- 819 rows in, 779 out. Two more columns: `failed` and `age`
+- the answer for the auditor: *this function, line by line*
+
+```{python}
+print(raw["temperature_C"].max())
+print(df["temperature_C"].max().round(2))
+```
+
+- `raw` still has its Kelvin: the original is not touched
+
+## Your turn [18 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session12-function.ipynb){.colab-btn target="_blank"}
+
+**First:** *File → Save a copy in Drive* (*Файл → Зберегти копію на Диску*).
+
+**Part 1 — a function** (steps 1–3). In step 3 you finish `clean()`.
+:::
+
+# A project folder {.divider}
+
+## Do you know this folder?
+
+```text
+data.xlsx
+data_new.xlsx
+data_final.xlsx
+data_final_v2_CORRECT.xlsx
+```
+
+::: {.predict}
+Which file came from the plant? And who changed the others?
+:::
+
+::: {.fragment}
+Nobody knows. So the auditor cannot trust any of them.
+:::
+
+## One place for each thing [папка]{.ua}
+
+```text
+pump-project/
+├── data/
+│   ├── raw/      the file as it came. Nobody changes it
+│   └── clean/    made by the code
+├── cleaning.ipynb
+└── README.txt    what it is, where it came from, when
+```
+
+- delete everything in `clean/`: the code makes it again in a second
+- delete `raw/`: it is lost
+
+## Make the folders, save the result
+
+```{python}
+#| echo: false
+os.chdir(tempfile.mkdtemp())
+```
+
+```{python}
+import os
+
+os.makedirs("data/raw", exist_ok=True)
+os.makedirs("data/clean", exist_ok=True)
+
+df.to_csv("data/clean/inspections_h1_clean.csv", index=False)
+```
+
+| | |
+|---|---|
+| `os.makedirs(…)` | make a folder. `exist_ok=True`: no error if it is already there |
+| `.to_csv(path, index=False)` | save the table, **without** the row numbers |
+
+## Always read it back
+
+```{python}
+check = pd.read_csv("data/clean/inspections_h1_clean.csv")
+print(check.shape)
+```
+
+- 779 rows, 14 columns: the same as `df`. Now you may send it
+- without `index=False` you get 15: an extra column `Unnamed: 0`
+
+::: {.mistake}
+Files in Colab are **temporary**. When the session ends, they are gone. Folder icon on the left → `⋮` next to the file →
+*Download* (*Завантажити*).
+:::
+
+## Your turn [10 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session12-function.ipynb){.colab-btn target="_blank"}
+
+**Part 2 — a project folder** (steps 4–5).
+:::
+
+# Detective round {.divider}
+
+## 🕵️ You are the detective [20 min]{.time}
+
+::: {.exercise}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session12-function.ipynb){.colab-btn target="_blank"}
+
+**Part 3 — detective round.** Your colleague is on holiday and left you a cleaning function.
+It runs without any error. **There are 5 mistakes in it.** Work in pairs.
+:::
+
+- first look at the **result**: what is impossible? Then find the line
+- correct one mistake, run again, look again
+- stuck for 2 minutes? Compare with your own `clean()`
+
+## What did you find?
+
+| What you saw | The mistake | Correct |
+|---|---|---|
+| only 60 rows | copies by `equipment_id` only: one row per machine | add `"inspection_date"` |
+| 120.8 °C | `- 237.15` | `- 273.15` |
+| vibration 0 | −1 became `0`: "no reading" looks like a perfect pump | `np.nan` |
+| status `nok` is still there | `.replace()` **before** `.str.lower()`: it looked for `nok`, but found `NOK` | change the order |
+| `test` has changed | `df = raw` is the same table with a second name | `raw.copy()` |
+
+## The answer for the manager
+
+- no error message does **not** mean a correct result. Python checks the grammar, **you** check the engineering
+- after each cleaning, the same four questions: **how many rows? smallest and largest? which names? is raw untouched?**
+- write these checks under your function. On Thursday you will need them
+
+## What happened?
+
+- a function: a name, an input, a `return`. Written once, used many times
+- no `return`: you get `None`
+- `raw/` is never changed, `clean/` is always made by the code
+- save with `index=False`, then read it back
+
+**Add to *My commands*:** `def … return`, `os.makedirs()`, `.to_csv(…, index=False)`.
+
+## At home (~30 min)
+
+- **our data:** restart Colab; without your notes: a function `to_fahrenheit(celsius)`: multiply by 1.8, then add 32. What is 100 °C?
+- **your own data:** a folder from work. **Do not upload work files to Colab.** Answer on paper:
+  1. which file is the raw one? Can anybody change it by accident?
+  2. draw your folders: `raw`, `clean`, and a README with 3 lines
+  3. write the **steps** of your cleaning, in order, one line each
+
+**Next session:** the July file is here, from **another system**. Will `clean()` work? You clean it yourself, from the raw file to a table for the model.
