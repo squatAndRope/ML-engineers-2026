@@ -218,7 +218,7 @@
 </section>
 <section id="where-we-stopped-from-excel-to-one-table" class="slide level2">
 <h2>Where we stopped: from Excel to one table</h2>
-<div id="a3b2bdc3" class="cell" data-execution_count="2">
+<div id="4fe010dc" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a>sheets <span class="op">=</span> pd.read_excel(url, sheet_name<span class="op">=</span><span class="va">None</span>)</span>
 <span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.concat(sheets, ignore_index<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb1-3"><a aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> df.drop_duplicates()</span>
@@ -239,8 +239,9 @@
 </section>
 <section id="several-columns-a-list-of-names" class="slide level2">
 <h2>Several columns: a list of names</h2>
-<div id="a6366a82" class="cell" data-execution_count="3">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>df[[<span class="st">"inspection_id"</span>, <span class="st">"vibration_mm_s"</span>]].head(<span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="d73f608e" class="cell" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>columns <span class="op">=</span> [<span class="st">"inspection_id"</span>, <span class="st">"vibration_mm_s"</span>]</span>
+<span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a>df[columns].head(<span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
 <div>
 <style scoped="">
@@ -288,16 +289,21 @@
 </div>
 </div>
 <ul>
-<li>one column: <code>df["name"]</code></li>
-<li>several: a <strong>list</strong> of names inside, so <strong>two</strong> pairs of brackets: <code>df[["a", "b"]]</code></li>
+<li><code>columns</code>: a <strong>list</strong> of names, as in Session 1</li>
+<li><code>df[ … ]</code>: <strong>choose</strong> from the table</li>
+</ul>
+<p>The same in one line, so you see <strong>two</strong> pairs of brackets:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a>df[[<span class="st">"inspection_id"</span>, <span class="st">"vibration_mm_s"</span>]].head(<span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<ul>
+<li>outer: choose from the table. Inner: the list. One column needs no list: <code>df["status"]</code></li>
 </ul>
 </section>
 <section id="a-column-that-does-not-exist" class="slide level2">
 <h2>A column that “does not exist”</h2>
-<div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"pressure_bar"</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-hidden="true" tabindex="-1"></a>df[<span class="st">"pressure_bar"</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <pre><code>KeyError: 'pressure_bar'</code></pre>
 <div class="fragment">
-<div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a>df.columns</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-hidden="true" tabindex="-1"></a>df.columns</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <pre><code>Index(['inspection_id', 'inspection_date', 'equipment_id', 'equipment_type',
        'install_year', 'inspector', 'temperature_C', 'pressure_bar ', …</code></pre>
 <ul>
@@ -321,11 +327,11 @@
 </section>
 <section id="stores-asks" class="slide level2">
 <h2>🔍 <code>=</code> stores, <code>==</code> asks</h2>
-<div id="54ff193d" class="cell" data-execution_count="4">
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">5</span></span>
-<span id="cb8-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">==</span> <span class="dv">5</span>)</span>
-<span id="cb8-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">==</span> <span class="dv">7</span>)</span>
-<span id="cb8-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">&gt;</span> <span class="dv">3</span> <span class="kw">and</span> x <span class="op">&lt;</span> <span class="dv">10</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="74456435" class="cell" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">5</span></span>
+<span id="cb9-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">==</span> <span class="dv">5</span>)</span>
+<span id="cb9-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">==</span> <span class="dv">7</span>)</span>
+<span id="cb9-4"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">&gt;</span> <span class="dv">3</span> <span class="kw">and</span> x <span class="op">&lt;</span> <span class="dv">10</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>True
 False
@@ -339,15 +345,15 @@ True</code></pre>
 </section>
 <section id="a-condition-on-every-row-умова" class="slide level2">
 <h2>A condition on every row <span class="ua">умова</span></h2>
-<div id="35af6546" class="cell" data-execution_count="5">
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-hidden="true" tabindex="-1"></a>high <span class="op">=</span> df[<span class="st">"vibration_mm_s"</span>] <span class="op">&gt;</span> <span class="dv">5</span></span>
-<span id="cb10-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(high.<span class="bu">sum</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="e5523929" class="cell" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a aria-hidden="true" tabindex="-1"></a>high <span class="op">=</span> df[<span class="st">"vibration_mm_s"</span>] <span class="op">&gt;</span> <span class="dv">5</span></span>
+<span id="cb11-2"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(high.<span class="bu">sum</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>70</code></pre>
 </div>
 </div>
 <p><code>df[high]</code>, first rows and 4 columns:</p>
-<div id="16fb0e70" class="cell" data-execution_count="6">
+<div id="383202d4" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display" data-execution_count="6">
 <div>
 <style scoped="">
@@ -411,9 +417,9 @@ True</code></pre>
 <h2>The trap of the day</h2>
 <div class="predict">
 <p>High vibration <strong>and</strong> old equipment. Does this work?</p>
-<div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a aria-hidden="true" tabindex="-1"></a>high <span class="op">=</span> df[<span class="st">"vibration_mm_s"</span>] <span class="op">&gt;</span> <span class="dv">5</span></span>
-<span id="cb12-2"><a aria-hidden="true" tabindex="-1"></a>old <span class="op">=</span> df[<span class="st">"install_year"</span>] <span class="op">&lt;</span> <span class="dv">1990</span></span>
-<span id="cb12-3"><a aria-hidden="true" tabindex="-1"></a>df[high <span class="kw">and</span> old]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a aria-hidden="true" tabindex="-1"></a>high <span class="op">=</span> df[<span class="st">"vibration_mm_s"</span>] <span class="op">&gt;</span> <span class="dv">5</span></span>
+<span id="cb13-2"><a aria-hidden="true" tabindex="-1"></a>old <span class="op">=</span> df[<span class="st">"install_year"</span>] <span class="op">&lt;</span> <span class="dv">1990</span></span>
+<span id="cb13-3"><a aria-hidden="true" tabindex="-1"></a>df[high <span class="kw">and</span> old]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="and-does-not-work-on-columns" class="slide level2">
@@ -423,10 +429,10 @@ True</code></pre>
 <li><code>and</code> wants <strong>one</strong> <code>True</code> or <code>False</code>. It gets a Series: a vector of 794</li>
 <li>on columns: <code>&amp;</code> (and), <code>|</code> (or), and <strong>brackets</strong> around each condition</li>
 </ul>
-<div id="b0333480" class="cell" data-execution_count="7">
-<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a aria-hidden="true" tabindex="-1"></a>old <span class="op">=</span> df[<span class="st">"install_year"</span>] <span class="op">&lt;</span> <span class="dv">1990</span></span>
-<span id="cb14-2"><a aria-hidden="true" tabindex="-1"></a>high_and_old <span class="op">=</span> high <span class="op">&amp;</span> old</span>
-<span id="cb14-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(high_and_old.<span class="bu">sum</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="0eeb6b0e" class="cell" data-execution_count="7">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a aria-hidden="true" tabindex="-1"></a>old <span class="op">=</span> df[<span class="st">"install_year"</span>] <span class="op">&lt;</span> <span class="dv">1990</span></span>
+<span id="cb15-2"><a aria-hidden="true" tabindex="-1"></a>high_and_old <span class="op">=</span> high <span class="op">&amp;</span> old</span>
+<span id="cb15-3"><a aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(high_and_old.<span class="bu">sum</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>18</code></pre>
 </div>
@@ -523,8 +529,8 @@ True</code></pre>
 </section>
 <section id="the-answer-for-the-manager" class="slide level2">
 <h2>The answer for the manager</h2>
-<div id="de0fa396" class="cell" data-execution_count="8">
-<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a aria-hidden="true" tabindex="-1"></a>df[high][<span class="st">"failed_within_30d"</span>].value_counts()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="b0d62892" class="cell" data-execution_count="8">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a aria-hidden="true" tabindex="-1"></a>df[high][<span class="st">"failed_within_30d"</span>].value_counts()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="8">
 <pre><code>failed_within_30d
 yes    51
