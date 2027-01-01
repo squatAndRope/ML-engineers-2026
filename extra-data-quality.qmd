@@ -1,6 +1,6 @@
 ---
 title: "Data cleaning in one go"
-subtitle: "Extra material, outside the session plan · a compact version of Sessions 9–10"
+subtitle: "Extra material, outside the session plan · a compact version of Sessions 7–9"
 session: "Extra"
 module: "Module 2 · Data"
 format:

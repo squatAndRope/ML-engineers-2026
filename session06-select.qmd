@@ -83,7 +83,7 @@ Index(['inspection_id', 'inspection_date', 'equipment_id', 'equipment_type',
 ```
 
 - `'pressure_bar '`: a **space** at the end, like `'kyiv '` in Session 3
-- for now: `df["pressure_bar "]`. We rename it in Session 10
+- for now: `df["pressure_bar "]`. We rename it in Session 9
 :::
 
 ## Your turn [10 min]{.time}
@@ -214,10 +214,10 @@ Would you sign this report today? Look at answers 5 to 9 again.
 
 | What we saw | What is wrong | We fix it in |
 |---|---|---|
-| 357.95 °C | too hot: another unit? | Session 9 |
-| vibration −1 | impossible: the sensor said nothing | Session 9 |
-| installed in 1895 | a typo | Session 9 |
-| 8 × PMP-017, 264 pumps | `pmp-017`, `PUMP`, `pump `: `==` misses them | Session 10 |
+| 357.95 °C | too hot: another unit? | Session 8 |
+| vibration −1 | impossible: the sensor said nothing | Session 8 |
+| installed in 1895 | a typo | Session 8 |
+| 8 × PMP-017, 264 pumps | `pmp-017`, `PUMP`, `pump `: `==` misses them | Session 9 |
 
 - `.min()` and `.max()` show the strange values first: look at the **edges**
 - `==` finds only the **exact** text. `.value_counts()` shows all spellings

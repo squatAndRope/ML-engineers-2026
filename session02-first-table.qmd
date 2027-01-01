@@ -281,7 +281,7 @@ print(pd.read_csv(url)["height_cm"][3])
 - `[3]`: row 3. In `df`: `175`; in the file: `175 cm`
 - `df["height_cm"] = …` **overwrote** the column: the old values are gone from `df`
 - the file did not change. To start again: read it again
-- a rule we will need often (Session 9): keep the raw data, change a **copy**
+- a rule we will need often (Session 8): keep the raw data, change a **copy**
 :::
 
 ## Your turn [25 min]{.time}

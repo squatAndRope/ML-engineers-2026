@@ -31,7 +31,7 @@ Your manager asks: *do high vibrations warn of a failure?* First you need all mo
 3. Duplicates: can you trust the file?
 :::
 
-From today until Session 14: **one register**, cleaned step by step, until we can answer the manager.
+From today until Session 13: **one register**, cleaned step by step, until we can answer the manager.
 
 ```{python}
 #| echo: false
@@ -166,7 +166,7 @@ print(row_57 == row_x)
 ```
 
 - `==` compares **every** value, character by character
-- one space: a **different** row. Remember it: Session 10
+- one space: a **different** row. Remember it: Session 9
 :::
 
 ## What is duplicated?
@@ -309,7 +309,7 @@ One heat exchanger, four ways to write it:
 ```
 
 - the plant has **60** pieces of equipment, the table has 168 IDs
-- the same ID written differently, like the cities in Session 3. When it is cleaned, more duplicates appear: Session 10
+- the same ID written differently, like the cities in Session 3. When it is cleaned, more duplicates appear: Session 9
 
 ## What happened?
 

@@ -1,12 +1,12 @@
 ---
 title: "Fixing values safely: copies"
-subtitle: "Topic 2.5 · Thu 14 Jan 2027 · 1.5 h"
-session: "Session 9"
+subtitle: "Topic 2.4 · Tue 12 Jan 2027 · 1.5 h"
+session: "Session 8"
 module: "Module 2 · Data"
 format:
   revealjs:
     theme: [default, assets/slides.scss, assets/slides-v2.scss, assets/module2.scss]
-    footer: "Session 9 · Fixing values"
+    footer: "Session 8 · Fixing values"
 ---
 
 ## What did you find in your own files?
@@ -78,7 +78,7 @@ print(clean["vibration_mm_s"].isna().sum())
 ```
 
 - `.loc[rows, column]`: these cells, and only these
-- rows: a condition (Session 6). `np.nan`: unknown (Session 8)
+- rows: a condition (Session 6). `np.nan`: unknown (Session 7)
 - 8 values of `-1` are now `NaN`
 
 ## The trap of the day
@@ -140,7 +140,7 @@ print((clean["vibration_mm_s"] < 0).sum())
 ## Your turn [20 min]{.time}
 
 ::: {.exercise}
-[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session09-fix.ipynb){.colab-btn target="_blank"}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session08-fix.ipynb){.colab-btn target="_blank"}
 
 **First:** *File → Save a copy in Drive* (*Файл → Зберегти копію на Диску*).
 
@@ -176,7 +176,7 @@ print(clean["temperature_C"].mean().round(1))
 | `temperature_C` | Kelvin | 13 | − 273.15 |
 | `vibration_mm_s` | `-1`: no reading | 8 | `NaN` |
 | `install_year` | swapped digits | 2 | 1985, 1986 |
-| `inspector` | missing | 39 | `"unknown"` (Session 8) |
+| `inspector` | missing | 39 | `"unknown"` (Session 7) |
 
 ::: {.tip}
 `raw` + this log: anyone can repeat your cleaning and check it.
@@ -185,7 +185,7 @@ print(clean["temperature_C"].mean().round(1))
 ## Your turn [25 min]{.time}
 
 ::: {.exercise}
-[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session09-fix.ipynb){.colab-btn target="_blank"}
+[Open in Colab](https://colab.research.google.com/github/squatAndRope/ML-engineers-2026/blob/main/notebooks/session08-fix.ipynb){.colab-btn target="_blank"}
 
 **Part 4 — start again, with a copy** (steps 4–6). Finished early? **Part 7 — extra**.
 :::

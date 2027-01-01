@@ -2574,13 +2574,13 @@ S.append(("session02-first-table", "A first table: people, rows and types", [
              "Why does it work on text here?\n\n✓ Expected: `'1996-06-16'`: Kateryna Rudenko",
      "# your code here\n", 'df["birth_date"].max()'),
     ("answer", "Text is compared **letter by letter**, from the left. In the form year-month-day this gives the "
-               "right order by chance. With `16.06.1996` it would not: we make real dates in Session 11."),
+               "right order by chance. With `16.06.1996` it would not: real dates are a topic of their own."),
     ("task", "**Task 12.** **Predict first:** is the original value `\"175 cm\"` still in `df`? Check row 3 with "
              "`df[\"height_cm\"][3]`. Then read the file again and check row 3 there.\n\n"
              "✓ Expected: `175` in `df`; `'175 cm'` in the file",
      "# your code here\n", 'print(df["height_cm"][3])\nprint(pd.read_csv(url)["height_cm"][3])'),
     ("answer", "`df[\"height_cm\"] = …` **overwrote** the column: the old values are gone from `df`. The file did "
-               "not change, so reading it again brings them back. Later (Session 9) we keep the raw data and "
+               "not change, so reading it again brings them back. Later (Session 8) we keep the raw data and "
                "change a **copy**."),
 
     # ---------------------------------------------------------------- Part 4: what happened
@@ -2962,7 +2962,7 @@ S.append(("session05-duplicates", "The register in Excel: sheets and duplicates"
              "✓ Expected: `(268, 12)`: 137 + 131",
      "# your code here\n", "two_months = pd.concat([jan, feb], ignore_index=True)\nprint(two_months.shape)"),
     ("md", "Six sheets, one by one, is a lot of typing. `sheet_name=None` reads **all** sheets at once. "
-           "`sheets` then holds 6 tables, each under its sheet name (a *dictionary*: Session 10). "
+           "`sheets` then holds 6 tables, each under its sheet name (a *dictionary*: Session 9). "
            "`pd.concat` glues them all."),
     ("code", "sheets = pd.read_excel(url, sheet_name=None)\nprint(len(sheets))\n"
              "df = pd.concat(sheets, ignore_index=True)\nprint(df.shape)"),
@@ -3089,14 +3089,14 @@ S.append(("session05-duplicates", "The register in Excel: sheets and duplicates"
      "# your code here\n", "pd.concat(sheets).tail()"),
     ("task", "**Extra 2.** The plant has **60** pieces of equipment. How many different `equipment_id` does "
              "the table have? Then try `.str.strip().str.upper()` first (Session 3, do not store it).\n\n"
-             "✓ Expected: `168`, then `60`. The same ID is written in different ways: Session 10",
+             "✓ Expected: `168`, then `60`. The same ID is written in different ways: Session 9",
      "# your code here\n",
      'print(df["equipment_id"].nunique())\nprint(df["equipment_id"].str.strip().str.upper().nunique())'),
     ("task", "**Extra 3.** Which columns make two rows \"the same\"? `subset=` compares only the columns you name. "
              "Load the file again as `raw` (all sheets, `pd.concat`) and count:\n\n"
              "1. `raw.duplicated(subset=\"inspection_id\")`: the same number\n"
              "2. `raw.duplicated(subset=[\"equipment_id\", \"inspection_date\"])`: the same equipment on the same day\n\n"
-             "✓ Expected: `25` and `25`. Here the same rows. After cleaning `equipment_id` (Session 10) the second "
+             "✓ Expected: `25` and `25`. Here the same rows. After cleaning `equipment_id` (Session 9) the second "
              "number grows: hidden duplicates",
      "# your code here\n",
      'raw = pd.concat(pd.read_excel(url, sheet_name=None), ignore_index=True)\n'
@@ -3139,7 +3139,7 @@ S.append(("session06-select", "Filtering: ask the register questions", [
     ("code", "df.columns"),
     ("task", "**Task 2.** Find the problem in the name and show the first 5 pressures.\n\n"
              "✓ Expected: the name is `'pressure_bar '`, with a **space** at the end (as `'kyiv '` in Session 3). "
-             "`df[\"pressure_bar \"].head()` works. We rename it in Session 10",
+             "`df[\"pressure_bar \"].head()` works. We rename it in Session 9",
      "# your code here\n", 'df["pressure_bar "].head()'),
 
     # ---------------------------------------------------------------- Part 2: rows
@@ -3205,22 +3205,22 @@ S.append(("session06-select", "Filtering: ask the register questions", [
     ("answer", "7.5 mm/s, **two** rows: `HX-311` and `PMP-019`"),
     ("task", "**Question 5.** What is the highest temperature (in °C)?",
      "# your code here\n", 'print(df["temperature_C"].max())'),
-    ("answer", "357.95. Strange: 13 values are above 300. They are in **Kelvin** (Session 9)"),
+    ("answer", "357.95. Strange: 13 values are above 300. They are in **Kelvin** (Session 8)"),
     ("task", "**Question 6.** What is the lowest vibration?",
      "# your code here\n", 'print(df["vibration_mm_s"].min())'),
-    ("answer", "−1.0. Strange: a vibration cannot be negative. The sensor gave no reading (Session 9)"),
+    ("answer", "−1.0. Strange: a vibration cannot be negative. The sensor gave no reading (Session 8)"),
     ("task", "**Question 7.** In which year was the oldest equipment installed?",
      "# your code here\n", 'print(df["install_year"].min())'),
-    ("answer", "1895. Strange: a typo (Session 9)"),
+    ("answer", "1895. Strange: a typo (Session 8)"),
     ("task", "**Question 8.** How many inspections did pump `PMP-017` have? What was its highest vibration?",
      "# your code here\n", 'pump_17 = df[df["equipment_id"] == "PMP-017"]\nprint(len(pump_17))\n'
                            'print(pump_17["vibration_mm_s"].max())'),
     ("answer", "8 inspections, 3.1 mm/s. But 5 more are written another way, for example `pmp-017`: "
-               "really 13, and 3.2 mm/s (Session 10)"),
+               "really 13, and 3.2 mm/s (Session 9)"),
     ("task", "**Question 9.** How many inspections of pumps? (`equipment_type` is `\"pump\"`) "
              "Then check all the spellings with `.value_counts()`.",
      "# your code here\n", 'print((df["equipment_type"] == "pump").sum())\ndf["equipment_type"].value_counts()'),
-    ("answer", "264 with `== \"pump\"`. But there are also `PUMP`, `Pump` and `pump ` with a space: really 332 (Session 10)"),
+    ("answer", "264 with `== \"pump\"`. But there are also `PUMP`, `Pump` and `pump ` with a space: really 332 (Session 9)"),
     ("task", "**★ Finished early?** Which inspector did the most inspections?",
      "# your code here\n", 'df["inspector"].value_counts()'),
     ("answer", "I. Tkachenko: 147"),
@@ -3265,220 +3265,164 @@ S.append(("session06-select", "Filtering: ask the register questions", [
              "temperature above 200?\n\n✓ Expected: `21`: 8 with vibration −1 and 13 in Kelvin",
      "# your code here\n", 'odd = (df["vibration_mm_s"] < 0) | (df["temperature_C"] > 200)\nprint(odd.sum())'),
     ("task", "**Extra 3.** `.isin([...])` checks against a list. How many inspections have `status` "
-             "`\"Defect\"` or `\"NOK\"`?\n\n✓ Expected: `27`. But 7 more are written `\"defect\"`: the real number is 34 (Session 10)",
+             "`\"Defect\"` or `\"NOK\"`?\n\n✓ Expected: `27`. But 7 more are written `\"defect\"`: the real number is 34 (Session 9)",
      "# your code here\n", 'print(df["status"].isin(["Defect", "NOK"]).sum())\ndf["status"].value_counts()'),
 ]))
 
 
 # --------------------------------------------------------------------------- Session 7
-S.append(("session07-numbers", "Numbers written as text", [
+S.append(("session07-numbers", "Numbers as text and missing values", [
     ("md", SAVE_COPY + "**How this notebook works.** Run the cells from the top with **Shift + Enter**. "
            "Examples: run them and look. **Tasks**: write 1–2 lines and compare with **✓ Expected**. "
            "Where it says **Predict**, write your guess first, then run."),
-    ("code", REG_SETUP.replace("import pandas as pd", "import numpy as np\nimport pandas as pd")
-             + "\n\ndf = pd.read_csv(url)\ndf = df.drop_duplicates()   # Session 5\ndf.shape"),
+    ("code", XL_SETUP.replace("import pandas as pd", "import numpy as np\nimport pandas as pd")
+             + "\n\nsheets = pd.read_excel(url, sheet_name=None)\ndf = pd.concat(sheets, ignore_index=True)\n"
+               "df = df.drop_duplicates()   # Session 5\ndf.shape"),
 
-    # ---------------------------------------------------------------- Part 1: the problem
-    ("md", "## Part 1 — pressure is text\n\n### Step 1. The warning sign\n\n"
-           "`pressure_bar ` (with the space, Session 6) should be a number. What type is it? "
-           "(`object` in Colab, `str` in pandas 3: text.)"),
+    # ---------------------------------------------------------------- Part 1: pressure is text
+    ("md", "## Part 1 — pressure is text\n\n"
+           "**The case.** High vibration warns of a failure (Session 6). Your manager asks: *and high pressure? "
+           "Look at everything above 50 bar.*\n\n### Step 1. The highest pressure\n\n"
+           "Start with the maximum. Mind the space in the name `\"pressure_bar \"` (Session 6)."),
+    ("code", 'print(df["pressure_bar "].max())\ndf[["inspection_id", "pressure_bar "]].head(4)'),
+    ("md", "The maximum is `9.9`, but the fourth row has `48.2`. Something is wrong. Look at the type:"),
     ("code", 'print(df["pressure_bar "].dtype)'),
-    ("task", "**Task 1.** **Predict:** what does `.astype(float)` on this column give? Run it.\n\n"
+    ("md", "`object` (or `str` in a newer pandas): the column is **text**. Python compares text like words in a "
+           "dictionary, letter by letter."),
+    ("task", "**Task 1.** **Predict, then run:** `48.2 > 9.9` and `\"48.2\" > \"9.9\"`.\n\n"
+             "✓ Expected: `True` and `False`. The letter `\"9\"` comes after `\"4\"`",
+     "# your code here\n", 'print(48.2 > 9.9)\nprint("48.2" > "9.9")'),
+
+    ("md", "### Step 2. Why is it text?"),
+    ("task", "**Task 2.** Try to make numbers: `.astype(float)` on the column `\"pressure_bar \"`. "
+             "Read the last line of the error.\n\n"
              "✓ Expected: `ValueError: could not convert string to float: '13,2'`",
      "# your code here\n", '# df["pressure_bar "].astype(float)   # ValueError: \'13,2\''),
-    ("md", "`13,2`: a **decimal comma**. In Ukraine and in Excel with Ukrainian settings it is normal. "
-           "Python wants a **point**: `13.2`."),
-    ("task", "**Task 2.** How many values have a comma? `.str.contains(\",\")` gives `True` / `False` "
-             "for every row (Session 3 extra), and `.sum()` counts them.\n\n✓ Expected: `239`",
+    ("md", "`13,2`: a **decimal comma**. With Ukrainian settings in Excel it is normal. Python wants a **point**: "
+           "`13.2`.\n\n`.str.contains(\",\")` gives `True` where a value has a comma."),
+    ("task", "**Task 3.** How many values have a comma? Add `.sum()`.\n\n✓ Expected: `239`",
      "# your code here\n", 'print(df["pressure_bar "].str.contains(",").sum())'),
 
-    # ---------------------------------------------------------------- Part 2: the fix
-    ("md", "## Part 2 — comma to point, text to number\n\n### Step 2. `.str.replace()`\n\n"
-           "`.str.replace(\",\", \".\")`: in every value, replace `,` with `.`. The result is still **text**."),
-    ("code", 'df["pressure_bar "].str.replace(",", ".").head(12)'),
-    ("md", "### Step 3. `pd.to_numeric()`: text to numbers\n\n"
-           "`pd.to_numeric(column)` turns a text column into numbers. If one value is not a number, "
-           "it stops with an error and shows it."),
-    ("code", 'pressure = df["pressure_bar "].str.replace(",", ".")\npd.to_numeric(pressure).head()'),
-    ("task", "**Task 3.** Store the numbers back in the column `\"pressure_bar \"` and check its type.\n\n"
-             "✓ Expected: `float64`",
+    ("md", "### Step 3. Comma to point, text to number\n\n"
+           "First the text: `.str.replace(\",\", \".\")` changes `,` to `.` in every value. The result is still text."),
+    ("code", 'pressure = df["pressure_bar "].str.replace(",", ".")\npressure.head(4)'),
+    ("task", "**Task 4.** Now the numbers: `pd.to_numeric(pressure)`. **Store** the result in the column "
+             "`\"pressure_bar \"`, then print its maximum.\n\n✓ Expected: `60.3`",
+     "# your code here\n", 'df["pressure_bar "] = pd.to_numeric(pressure)\nprint(df["pressure_bar "].max())'),
+    ("task", "**Task 5.** The manager's question. Make the condition `high_pressure` (above 50 bar) and count "
+             "the rows.\n\n✓ Expected: `70`",
+     "# your code here\n", 'high_pressure = df["pressure_bar "] > 50\nprint(high_pressure.sum())'),
+    ("task", "**Task 6.** How many of these 70 failed? Take the rows `df[high_pressure]`, the column "
+             "`\"failed_within_30d\"`, and `.value_counts()`.\n\n"
+             "✓ Expected: `no 65`, `yes 5`. That is 7 %; in the whole register 14.5 %. Here, high pressure is not a warning",
+     "# your code here\n", 'df[high_pressure]["failed_within_30d"].value_counts()'),
+
+    # ---------------------------------------------------------------- Part 2: empty cells
+    ("md", "## Part 2 — empty cells\n\n**The case goes on.** An auditor asks: *who did each inspection? "
+           "Is anything missing?*\n\n### Step 4. Where are the gaps?\n\n"
+           "pandas shows a missing value as `NaN` (*not a number*). `.isna()` gives `True` where a value is missing; "
+           "`.sum()` counts them, for **every column** at once."),
+    ("code", "df.isna().sum()"),
+    ("task", "**Task 7.** Three columns have gaps. Write for each one: is it lost information, or is it normal?\n\n"
+             "✓ Expected: `inspector` 39 and `temperature_C` 14 are lost information. `comment` 644 is normal: "
+             "nothing to say",
+     "", None),
+
+    ("md", "### Step 5. 🔍 `NaN` is not equal to itself\n\nIn code, a missing value is `np.nan`. "
+           "**Predict:** how many missing temperatures will this find?"),
+    ("code", 'no_temperature = df["temperature_C"] == np.nan\nprint(no_temperature.sum())'),
+    ("md", "**Zero**, and no error. Ask Python directly:"),
+    ("code", "x = np.nan\nprint(x == np.nan)\nprint(x == x)"),
+    ("md", "`NaN` means *unknown*. Is one unknown temperature equal to another? Nobody knows, so `==` says "
+           "`False`, **always**.\n\n**The rule:** look for gaps with `.isna()`, never with `==`."),
+    ("task", "**Task 8.** Make the condition `no_temperature` the right way and count the rows.\n\n✓ Expected: `14`",
+     "# your code here\n", 'no_temperature = df["temperature_C"].isna()\nprint(no_temperature.sum())'),
+
+    ("md", "### Step 6. Fill the gap, or leave it?\n\n`.fillna(value)` puts a value in every gap. "
+           "**Predict:** what happens to the mean temperature if we fill with `0`?"),
+    ("code", 'temperature = df["temperature_C"]\nprint(temperature.mean().round(1))\n'
+             'print(temperature.fillna(0).mean().round(1))'),
+    ("md", "14 inspections at 0 °C never happened: we would **invent** data. `.mean()` skips `NaN` by itself, "
+           "so we leave the gaps.\n\nA missing name is different: `\"unknown\"` is honest."),
+    ("task", "**Task 9.** Fill the missing `inspector` with `\"unknown\"` and **store** it in the column. "
+             "Then count the values of the column.\n\n✓ Expected: the last line is `unknown 39`",
      "# your code here\n",
-     'df["pressure_bar "] = pd.to_numeric(df["pressure_bar "].str.replace(",", "."))\n'
-     'print(df["pressure_bar "].dtype)'),
-    ("task", "**Task 4.** Now you can calculate: mean, maximum and minimum pressure (1 decimal).\n\n"
-             "✓ Expected: `20.5`, `60.3`, `3.9` bar",
-     "# your code here\n",
-     'p = df["pressure_bar "]\nprint(p.mean().round(1))\nprint(p.max())\nprint(p.min())'),
+     'df["inspector"] = df["inspector"].fillna("unknown")\ndf["inspector"].value_counts()'),
 
-    # ---------------------------------------------------------------- Part 3: 🔍 decimals
-    ("md", "## Part 3 — 🔍 decimals are approximate\n\n### Step 4. bar to MPa\n\n"
-           "1 bar = 0.1 MPa. 12 inspections measured **13.8 bar**, that is 1.38 MPa. **Predict:** how many "
-           "rows will `mpa == 1.38` find?"),
-    ("code", 'mpa = df["pressure_bar "] * 0.1\nprint((df["pressure_bar "] == 13.8).sum())\nprint((mpa == 1.38).sum())'),
-    ("md", "**Zero!** Look at the numbers exactly:"),
-    ("code", "print(13.8 * 0.1)\nprint(0.1 + 0.2)\nprint(0.1 + 0.2 == 0.3)"),
-    ("md", "The computer stores decimals in **binary**. `0.1` has no exact binary form, like 1/3 has no exact "
-           "decimal form (0.333…). The tiny error shows up after a calculation (Session 1: *approximate numbers*)."),
-    ("task", "**Task 5.** `np.isclose(a, b)` asks: **almost** equal? Count the rows with 1.38 MPa again.\n\n"
-             "✓ Expected: `12`",
-     "# your code here\n", "print(np.isclose(mpa, 1.38).sum())"),
-    ("task", "**Task 6.** **Predict, then run:** `0.1 * 3 == 0.3` and `np.isclose(0.1 * 3, 0.3)`.\n\n"
-             "✓ Expected: `False` and `True`",
-     "# your code here\n", "print(0.1 * 3 == 0.3)\nprint(np.isclose(0.1 * 3, 0.3))"),
-    ("md", "**The rule:** never compare calculated decimals with `==`. Use `np.isclose()`, or compare with "
-           "`>` / `<`."),
+    # ---------------------------------------------------------------- Part 3: detective round
+    ("md", "## Part 3 — 🕵️ detective round (15 min, in pairs)\n\n"
+           "Now there is no **✓ Expected**. For each question write on paper: the **command**, the **answer**, and "
+           "*is it strange?* One or two lines of code are enough. Stuck for 2 minutes? Take the next question.\n\n"
+           "You need Tasks 4 and 9 done: pressure as numbers, and `\"unknown\"` inspectors."),
+    ("task", "**Question 1.** What is the mean pressure (1 decimal)?",
+     "# your code here\n", 'print(df["pressure_bar "].mean().round(1))'),
+    ("answer", "20.5 bar"),
+    ("task", "**Question 2.** What is the lowest pressure?",
+     "# your code here\n", 'print(df["pressure_bar "].min())'),
+    ("answer", "3.9 bar"),
+    ("task", "**Question 3.** Which equipment types work above 50 bar? "
+             "(Use `high_pressure` from Task 5.)",
+     "# your code here\n", 'df[high_pressure]["equipment_type"].value_counts()'),
+    ("answer", "Only valves. Strange: four spellings, `valve`, `Valve`, `VALVE` and `valve ` with a space (Session 9)"),
+    ("task", "**Question 4.** How many inspections had pressure above 50 bar **and** vibration above 5 mm/s?",
+     "# your code here\n", 'high_vibration = df["vibration_mm_s"] > 5\nprint((high_pressure & high_vibration).sum())'),
+    ("answer", "1"),
+    ("task", "**Question 5.** How many inspections have an unknown inspector **and** a failure within 30 days?",
+     "# your code here\n", 'unknown = df["inspector"] == "unknown"\nfailed = df["failed_within_30d"] == "yes"\n'
+     'print((unknown & failed).sum())'),
+    ("answer", "4. For these failures nobody can ask the inspector what they saw"),
+    ("task", "**Question 6.** Who did the most inspections, and how many?",
+     "# your code here\n", 'df["inspector"].value_counts()'),
+    ("answer", "I. Tkachenko, 147"),
+    ("task", "**★ Finished early?** `df.dropna()` removes every row with **any** gap. How many of 794 rows stay? "
+             "Why so few?",
+     "# your code here\n", "print(df.dropna().shape)"),
+    ("answer", "Only 148: `comment` is empty in 644 rows, so they went too, with all their good data. "
+               "`df.dropna(subset=[\"temperature_C\"])` looks only at this column: 780 rows stay"),
 
-    # ---------------------------------------------------------------- Part 4: temperature
-    ("md", "## Part 4 — and temperature?\n\n### Step 5. `n/a` became `NaN`\n\n"
-           "In the file, some temperatures are `n/a` or empty. `temperature_C` is still a number column: "
-           "`read_csv` turned them into `NaN` (*not a number*, a **missing** value) by itself."),
-    ("task", "**Task 7.** How many temperatures are missing? `.isna()` gives `True` for a missing value.\n\n"
-             "✓ Expected: `14` (Session 8 is about missing values)",
-     "# your code here\n", 'print(df["temperature_C"].isna().sum())'),
-
-    # ---------------------------------------------------------------- Part 5: what happened
-    ("md", "## Part 5 — what happened?\n\n"
-           "- one value with a comma, a unit or a word makes the whole column **text**\n"
+    # ---------------------------------------------------------------- Part 4: what happened
+    ("md", "## Part 4 — what happened?\n\n"
+           "- numbers stored as text give **no error, but a wrong maximum**. Look at the type first\n"
            "- `.str.replace(\",\", \".\")`: fix the text; `pd.to_numeric()`: make it numbers; store it with `=`\n"
-           "- decimals are **approximate**: `0.1 + 0.2 == 0.3` is `False`\n"
-           "- compare calculated decimals with `np.isclose()`, not with `==`\n\n"
-           "**Add to *My commands*:** `.str.replace()`, `pd.to_numeric()`, `np.isclose()`, each with your own example."),
+           "- `.isna().sum()`: the gaps in every column at once\n"
+           "- `NaN == NaN` is `False`: `== np.nan` never finds anything\n"
+           "- `.fillna()`: fine for a name (`\"unknown\"`), dangerous for a measurement\n\n"
+           "**Add to *My commands*:** `.str.replace()`, `pd.to_numeric()`, `.isna()`, `.fillna()`, each with your own example."),
 
-    # ---------------------------------------------------------------- Part 6: at home
-    ("md", "## Part 6 — at home\n\n"
+    # ---------------------------------------------------------------- Part 5: at home
+    ("md", "## Part 5 — at home\n\n"
            "**On our data (15 min).** Restart the session (*Runtime → Restart session*) and run the setup cell. "
-           "Without your notes: make `pressure_bar ` a number column. How many inspections had pressure "
-           "above 50 bar?\n\n✓ Expected: `70`\n\n"
+           "Without your notes: how many inspections had pressure above **40** bar?\n\n✓ Expected: `151`\n\n"
            "**On your own data (15 min).** Take a table from your work. ⚠️ **Do not upload work files to Colab.** "
            "In Excel, answer on paper:\n\n"
            "1. Which columns should be numbers? Tip: Excel puts text **on the left** of a cell and numbers on the right.\n"
-           "2. Are there decimal commas, units (`12 bar`), words (`n/a`, `—`, `none`)?\n"
-           "3. Which **one line** of Python would fix each problem?\n\n"
+           "2. How many empty cells has each important column? (*Filter → (Blanks)*, *Фільтр → (Пусті)*)\n"
+           "3. Which gaps are **normal** (like `comment`), which are lost information?\n\n"
            "Bring the **answers**, not the file."),
 
-    # ---------------------------------------------------------------- Part 7: extra
-    ("md", "## Part 7 — extra (optional)"),
-    ("task", "**Extra 1.** `pd.to_numeric(..., errors=\"coerce\")` does not stop: every value it cannot read "
-             "becomes `NaN`. Load the file again as `raw` and try it on `pressure_bar ` **without** the "
+    # ---------------------------------------------------------------- Part 6: extra
+    ("md", "## Part 6 — extra (optional)\n\n### 🔍 Decimals are approximate\n\n"
+           "1 bar = 0.1 MPa. 12 inspections measured **13.8 bar**, that is 1.38 MPa. **Predict:** how many rows "
+           "will `mpa == 1.38` find?"),
+    ("code", 'mpa = df["pressure_bar "] * 0.1\nprint((mpa == 1.38).sum())\nprint(13.8 * 0.1)\nprint(0.1 + 0.2 == 0.3)'),
+    ("md", "The computer stores decimals in **binary**. `0.1` has no exact binary form, like 1/3 has no exact "
+           "decimal form. The tiny error shows up after a calculation."),
+    ("task", "**Extra 1.** `np.isclose(a, b)` asks: **almost** equal? Count the rows with 1.38 MPa again.\n\n"
+             "✓ Expected: `12`. Never compare calculated decimals with `==`; `>` and `<` are safe",
+     "# your code here\n", "print(np.isclose(mpa, 1.38).sum())"),
+    ("task", "**Extra 2.** `pd.to_numeric(..., errors=\"coerce\")` does not stop: every value it cannot read "
+             "becomes `NaN`. Load the file again as `raw` and try it on `\"pressure_bar \"` **without** the "
              "replace. How many values are lost?\n\n"
              "✓ Expected: `239`. Dangerous: no error, the data just disappears",
      "# your code here\n",
-     'raw = pd.read_csv(url).drop_duplicates()\nlost = pd.to_numeric(raw["pressure_bar "], errors="coerce")\n'
-     'print(lost.isna().sum())'),
-    ("task", "**Extra 2.** Another way: round before comparing. **Predict:** `round(0.1 + 0.2, 2) == 0.3`?\n\n"
-             "✓ Expected: `True`",
-     "# your code here\n", "print(round(0.1 + 0.2, 2) == 0.3)"),
+     'raw = pd.concat(pd.read_excel(url, sheet_name=None), ignore_index=True).drop_duplicates()\n'
+     'lost = pd.to_numeric(raw["pressure_bar "], errors="coerce")\nprint(lost.isna().sum())'),
 ]))
 
 
 # --------------------------------------------------------------------------- Session 8
 REG_NP_SETUP = REG_SETUP.replace("import pandas as pd", "import numpy as np\nimport pandas as pd")
-S.append(("session08-missing", "Missing values", [
-    ("md", SAVE_COPY + "**How this notebook works.** Run the cells from the top with **Shift + Enter**. "
-           "Examples: run them and look. **Tasks**: write 1–2 lines and compare with **✓ Expected**. "
-           "Where it says **Predict**, write your guess first, then run."),
-    ("code", REG_NP_SETUP + "\n\ndf = pd.read_csv(url)\n"
-             "df = df.drop_duplicates()                                                  # Session 5\n"
-             'df["pressure_bar "] = pd.to_numeric(df["pressure_bar "].str.replace(",", "."))   # Session 7\n'
-             "df.shape"),
-
-    # ---------------------------------------------------------------- Part 1: where are the gaps?
-    ("md", "## Part 1 — where are the gaps?\n\n### Step 1. `.isna()`: `True` for a missing value\n\n"
-           "A missing value is shown as `NaN` (*not a number*). `.isna()` gives `True` where a value is "
-           "missing; `.sum()` counts them, for **every column** at once."),
-    ("code", "df.isna().sum()"),
-    ("task", "**Task 1.** Which three columns have missing values, and how many?\n\n"
-             "✓ Expected: `inspector` 39, `temperature_C` 14, `comment` 644",
-     "", None),
-    ("task", "**Task 2.** Show the rows where `temperature_C` is missing (`df[condition]`, Session 6), "
-             "only `inspection_id`, `equipment_id` and `temperature_C`.\n\n✓ Expected: 14 rows with `NaN`",
-     "# your code here\n",
-     'no_temp = df["temperature_C"].isna()\ndf[no_temp][["inspection_id", "equipment_id", "temperature_C"]]'),
-    ("task", "**Task 3.** Think, then write your answer: which of the three is **not** a problem?\n\n"
-             "✓ Expected: `comment`. An empty comment means \"nothing to say\". A missing inspector or "
-             "temperature is lost information",
-     "", None),
-
-    # ---------------------------------------------------------------- Part 2: 🔍 NaN
-    ("md", "## Part 2 — 🔍 `NaN` is not equal to itself\n\n### Step 2. Find the missing temperatures with `==`?\n\n"
-           "**Predict:** how many rows will this find?"),
-    ("code", 'df[df["temperature_C"] == np.nan]'),
-    ("md", "**Zero rows.** Ask Python directly:"),
-    ("code", "x = np.nan\nprint(x == np.nan)\nprint(x == x)\nprint(x is np.nan)"),
-    ("md", "`NaN` means *unknown*. Is one unknown temperature equal to another unknown temperature? "
-           "Nobody knows, so `==` says `False`, **always**, even for `x == x`.\n\n"
-           "`is` asks something else: is it **the same object**? (Session 1: names are labels.) "
-           "Do not use it for values; use `.isna()`."),
-    ("task", "**Task 4.** Count the missing temperatures the right way.\n\n✓ Expected: `14`",
-     "# your code here\n", 'print(df["temperature_C"].isna().sum())'),
-    ("md", "**The rule:** `== np.nan` never finds anything. Missing values: `.isna()`."),
-
-    # ---------------------------------------------------------------- Part 3: what to do with them
-    ("md", "## Part 3 — what to do with them\n\n### Step 3. Remove rows: `.dropna()`\n\n"
-           "`.dropna()` removes every row that has **any** missing value. **Predict:** how many of 794 "
-           "rows stay?"),
-    ("code", "df.dropna().shape"),
-    ("task", "**Task 5.** Only 143! Why? (Look at Task 1.)\n\n"
-             "✓ Expected: `comment` is empty in 644 rows, so `.dropna()` removed them, with all their good data",
-     "", None),
-    ("md", "`.dropna(subset=[\"temperature_C\"])` looks only at the columns in the list."),
-    ("task", "**Task 6.** How many rows have a temperature? Use `subset`. Do not store it.\n\n"
-             "✓ Expected: `(780, 12)`",
-     "# your code here\n", 'df.dropna(subset=["temperature_C"]).shape'),
-
-    ("md", "### Step 4. Fill them: `.fillna()`\n\n"
-           "`.fillna(value)` puts a value in every gap. For a name, `\"unknown\"` is honest."),
-    ("task", "**Task 7.** Fill the missing `inspector` with `\"unknown\"`, **store** it (Session 3), and count "
-             "the values.\n\n✓ Expected: `unknown 39`",
-     "# your code here\n",
-     'df["inspector"] = df["inspector"].fillna("unknown")\ndf["inspector"].value_counts()'),
-
-    ("md", "### Step 5. Do not invent measurements\n\n**Predict:** what happens to the mean temperature "
-           "if we fill the gaps with `0`?"),
-    ("task", "**Task 8.** Compare `df[\"temperature_C\"].mean()` with `df[\"temperature_C\"].fillna(0).mean()` "
-             "(1 decimal). Do not store it.\n\n"
-             "✓ Expected: `67.6` and `66.4`. 14 inspections at 0 °C never happened. `.mean()` skips `NaN` by itself: "
-             "leave the gaps as they are",
-     "# your code here\n",
-     'print(df["temperature_C"].mean().round(1))\nprint(df["temperature_C"].fillna(0).mean().round(1))'),
-    ("md", "**Our decision:** `inspector` → `\"unknown\"`; `temperature_C` stays `NaN`; `comment` stays empty. "
-           "Write it down: a decision about data is part of the result."),
-
-    # ---------------------------------------------------------------- Part 4: what happened
-    ("md", "## Part 4 — what happened?\n\n"
-           "- `.isna().sum()`: missing values in every column at once\n"
-           "- `NaN == NaN` is `False`: `== np.nan` never finds anything. Use `.isna()`\n"
-           "- `.dropna()` removes a row if **any** value is missing: check the shape, use `subset=[...]`\n"
-           "- `.fillna()` fills gaps: fine for a name (`\"unknown\"`), dangerous for a measurement\n"
-           "- not every gap is a problem: an empty comment is normal\n\n"
-           "**Add to *My commands*:** `.isna()`, `.dropna(subset=[...])`, `.fillna()`, each with your own example."),
-
-    # ---------------------------------------------------------------- Part 5: at home
-    ("md", "## Part 5 — at home\n\n"
-           "**On our data (15 min).** Restart the session (*Runtime → Restart session*) and run the setup cell. "
-           "Without your notes: count the gaps per column, fill `inspector`, and check that `temperature_C` "
-           "still has 14 gaps.\n\n"
-           "**On your own data (15 min).** Take a table from your work. ⚠️ **Do not upload work files to Colab.** "
-           "In Excel (*Filter → (Blanks)*, *Фільтр → (Пусті)*), answer on paper:\n\n"
-           "1. How many empty cells has each important column?\n"
-           "2. Which gaps are **normal** (like `comment`), which are lost information?\n"
-           "3. Which may you fill, and with what? Which must stay empty?\n\n"
-           "Bring the **answers**, not the file."),
-
-    # ---------------------------------------------------------------- Part 6: extra
-    ("md", "## Part 6 — extra (optional)"),
-    ("task", "**Extra 1.** `.count()` counts the values that are **not** missing. Check: "
-             "`count` + `isna().sum()` = number of rows.\n\n✓ Expected: `780 + 14 = 794`",
-     "# your code here\n",
-     'print(df["temperature_C"].count())\nprint(df["temperature_C"].isna().sum())\nprint(len(df))'),
-    ("task", "**Extra 2.** What share of inspections has no inspector, in %? (`.isna().mean()`, 1 decimal; "
-             "load the file again as `raw`, because you filled `inspector`.)\n\n✓ Expected: `4.9`",
-     "# your code here\n",
-     'raw = pd.read_csv(url).drop_duplicates()\nprint((raw["inspector"].isna().mean() * 100).round(1))'),
-]))
-
-
-S.append(("session09-fix", "Fixing values safely: copies", [
+S.append(("session08-fix", "Fixing values safely: copies", [
     ("md", SAVE_COPY + "**How this notebook works.** Run the cells from the top with **Shift + Enter**. "
            "Examples: run them and look. **Tasks**: write 1–2 lines and compare with **✓ Expected**. "
            "Where it says **Predict**, write your guess first, then run."),
@@ -3504,7 +3448,7 @@ S.append(("session09-fix", "Fixing values safely: copies", [
     # ---------------------------------------------------------------- Part 2: fix it
     ("md", "## Part 2 — fix it with `.loc`\n\n### Step 2. Change only some cells\n\n"
            "`.loc[rows, column] = value` changes only these cells. Rows: a condition (Session 6). "
-           "`-1` means \"no reading\": the value is **unknown**, so `np.nan` (Session 8), not 0.\n\n"
+           "`-1` means \"no reading\": the value is **unknown**, so `np.nan` (Session 7), not 0.\n\n"
            "We want to keep `raw` as in the file, so we fix a table called `clean`:"),
     ("code", 'clean = raw\nneg = clean["vibration_mm_s"] < 0\nclean.loc[neg, "vibration_mm_s"] = np.nan\n'
              'print(clean["vibration_mm_s"].isna().sum())'),
@@ -3549,7 +3493,7 @@ S.append(("session09-fix", "Fixing values safely: copies", [
     ("md", "### Step 6. Swapped digits\n\nWhat did `HX-311` have in its other inspections?"),
     ("code", 'raw[raw["equipment_id"] == "HX-311"]["install_year"].value_counts()'),
     ("md", "`1985` ten times, `1895` once: two digits were swapped. `VLV-203` has the same story: "
-           "`1986` twelve times, and `1896` once, in a row where the ID is written `' vlv-203 '` (Session 10). Here we **know** the right value, so we fix it, not `NaN`."),
+           "`1986` twelve times, and `1896` once, in a row where the ID is written `' vlv-203 '` (Session 9). Here we **know** the right value, so we fix it, not `NaN`."),
     ("task", "**Task 9.** In `clean`, change `1895` to `1985` and `1896` to `1986`. Then the smallest "
              "`install_year` in `clean` and in `raw`.\n\n✓ Expected: `1984` and `1895`",
      "# your code here\n",
@@ -3591,7 +3535,7 @@ S.append(("session09-fix", "Fixing values safely: copies", [
      "# your code here\n",
      'test = raw.copy()\nhot = test["temperature_C"] > 200\ntest.loc[hot, "temperature_C"] = 0\n'
      'print((test["temperature_C"] > 200).sum())'),
-    ("task", "**Extra 2.** Fill the missing `inspector` in `clean` with `\"unknown\"` (Session 8). "
+    ("task", "**Extra 2.** Fill the missing `inspector` in `clean` with `\"unknown\"` (Session 7). "
              "Then count the missing inspectors in `raw` and in `clean`.\n\n✓ Expected: `39` and `0`",
      "# your code here\n",
      'clean["inspector"] = clean["inspector"].fillna("unknown")\n'
